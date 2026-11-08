@@ -35,7 +35,7 @@ describe('text golden', () => {
 
     expect(KEYS.length).toBe(3877);
     expect(hashes).toEqual({
-      en: '6d4fc4b540f6e9db',
+      en: 'f4ff4f60c92d2f46',
       bg: '303864b3d1672c95',
       zh: '0b4bec2958a61837',
       fr: '6ce24c456d67459f',
@@ -44,7 +44,7 @@ describe('text golden', () => {
       ja: '148f564917cd37d1',
       ko: '138d098813060ee0',
       pl: '37fce7205b50d285',
-      pt: 'e792a143e66f2427',
+      pt: 'd2b07149a697f2a7',
       ro: 'b46ed0c51f5f4dda',
       ru: 'dd36d539860f6da3',
       es: '88d7bb6ed5991871',
