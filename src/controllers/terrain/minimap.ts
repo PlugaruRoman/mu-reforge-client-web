@@ -1,4 +1,5 @@
 import { assetWorldNum } from '../assets/worldAssets';
+import { maps } from '../maps';
 import type { ENUM_WORLD } from '@/core/types';
 import {
   MinimapMarkerKind,
@@ -68,6 +69,14 @@ onLanguageChanged(() => {
   cache.clear();
 });
 
+/**
+ * The picture is there, and the map uses it: a map drawn from a piece of another map's world
+ * (`MapLayer.minimap: false`, Ignaroth's Nest in Vulcanus) has none, as in our client.
+ */
+function hasMinimap(map: ENUM_WORLD): boolean {
+  return maps.layerFor(map)?.minimap !== false && hasDataFile(minimapImagePath(map));
+}
+
 function minimapImagePath(map: ENUM_WORLD): string {
   return `World${assetWorldNum(map)}/mini_map.OZT`;
 }
@@ -88,7 +97,7 @@ export function loadWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> 
 
 /** Warm the HTTP cache for the picture; the TGA decode waits for the first TAB. */
 export function prefetchWorldMinimap(map: ENUM_WORLD): void {
-  if (cache.has(map) || !hasDataFile(minimapImagePath(map))) return;
+  if (cache.has(map) || !hasMinimap(map)) return;
   void prefetchAsset(resolveDataUrl(minimapImagePath(map)));
 }
 
@@ -116,7 +125,7 @@ async function fetchDataBytes(path: string): Promise<Uint8Array | null> {
 async function readWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> {
   const worldNum = assetWorldNum(map);
   // A tree without the picture has no minimap: the sprite loader would hand back an empty pixel.
-  if (!hasDataFile(minimapImagePath(map))) return null;
+  if (!hasMinimap(map)) return null;
 
   let image: MuSprite;
   try {

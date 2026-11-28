@@ -14,8 +14,11 @@ const REFORGE_JEWELS: ReadonlySet<number> = new Set(Object.values(REFORGE_JEWEL)
 /** Group 14 only, like every jewel dropped on gear. */
 export const isReforgeJewel = (item: Item) => item.group === 14 && REFORGE_JEWELS.has(item.num);
 
-/** The rings and pendants the Jewel of Sea raises (`IsUpgradeableJewelery`), up to +9. */
-export const UPGRADEABLE_JEWELRY: ReadonlySet<number> = new Set([8, 9, 12, 13, 21, 22, 23, 24, 25, 26, 27, 28]);
+/**
+ * The rings and pendants the Jewel of Sea raises (`IsUpgradeableJewelery`), up to +9, and Ignaroth's Ring 200,
+ * a Ring of Fire with its own model (S Items/JeweleryUpgrade.cs `RingNumbers`).
+ */
+export const UPGRADEABLE_JEWELRY: ReadonlySet<number> = new Set([8, 9, 12, 13, 21, 22, 23, 24, 25, 26, 27, 28, 200]);
 const MAX_JEWELRY_LEVEL = 9;
 /** `MAX_SOCKETS`. */
 const MAX_SOCKETS = 5;

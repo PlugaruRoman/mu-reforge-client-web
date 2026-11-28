@@ -109,6 +109,9 @@ export const TIMER_ENTRIES: readonly TimerEntry[] = [
   row('lordOfKundun', 'swampOfPeace', 'invasions', dailyAt([at(12, 31), at(19, 31)], 120), 13),
   row('centaurBosses', 'raklion', 'invasions', dailyAt([at(15, 31), at(21, 31)], 120), 12),
   row('selupan', 'raklionBossRoom', 'invasions', dailyAt([at(17, 31), at(23, 31)], 120), 14),
+  // The weekly guild boss (S GameLogic/Ignaroth): Friday 22:00 in Moldova, 20:00 UTC in winter (the table has no
+  // summer time). The Ashen Gate is open up to 25 minutes, then the dragon is awake for two hours.
+  row('ignaroth', 'ignarothNest', 'invasions', weekly(FRIDAY, [at(20, 0)], 145)),
 ];
 
 /** A moment on the UTC clock, as far as a timetable cares. */

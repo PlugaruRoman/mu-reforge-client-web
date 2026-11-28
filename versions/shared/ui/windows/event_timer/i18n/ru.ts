@@ -63,6 +63,7 @@ export default {
   'eventTimer.name.lordOfKundun': 'Владыка Кундун',
   'eventTimer.name.centaurBosses': 'Кентавры',
   'eventTimer.name.selupan': 'Селупан',
+  'eventTimer.name.ignaroth': 'Игнарот',
   'eventTimer.where.bloodCastle18': 'Кровавый Замок 1-8',
   'eventTimer.where.devilSquare17': 'Площадь Дьявола 1-7',
   'eventTimer.where.chaosCastle17': 'Замок Хаоса 1-7',
@@ -89,5 +90,6 @@ export default {
   'eventTimer.where.swampOfPeace': 'Болото Мира',
   'eventTimer.where.raklion': 'Раклион',
   'eventTimer.where.raklionBossRoom': 'Логово босса Раклиона',
+  'eventTimer.where.ignarothNest': 'Гнездо Игнарота (Вулканус)',
   'eventTimer.column.starts': 'Начало',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -66,6 +66,16 @@ describe('reforge data', () => {
     for (const world of OUR_WORLDS) expect(reforgeData.worlds).toContain(maps.assetWorldNum(world));
   });
 
+  it("draws Ignaroth's Nest from Vulcanus' world, cut to its room, with no minimap", () => {
+    const nest = ENUM_WORLD.WD_100IGNAROTH_NEST;
+    expect(maps.assetWorldNum(nest)).toBe(64);
+    expect(reforgeData.worlds).toContain(64);
+    expect(maps.tiles(nest)).toEqual(maps.tiles(ENUM_WORLD.WD_63PK_FIELD));
+    expect(maps.layerFor(nest)?.area).toEqual({ min: { x: 122, y: 184 }, max: { x: 180, y: 232 }, margin: 4 });
+    expect(maps.layerFor(nest)?.minimap).toBe(false);
+    expect(maps.layerFor(ENUM_WORLD.WD_63PK_FIELD)?.area).toBeUndefined();
+  });
+
   // One 404 rejects the whole terrain download (getTerrainData.ts): every file a world loads exists,
   // spelled the way the loader asks for it.
   it('has every terrain file and tile its worlds load', () => {

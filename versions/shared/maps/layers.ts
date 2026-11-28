@@ -43,6 +43,7 @@ import { karutan2Layer } from './karutan2';
 import { teamvsteamLayer } from './teamvsteam';
 import { deepdungeonLayer } from './deepdungeon';
 import { deepdungeonlowerLayer } from './deepdungeonlower';
+import { ignarothnestLayer } from './ignarothnest';
 
 /**
  * Every map the client can load. The only place maps are enumerated: no
@@ -95,4 +96,5 @@ export const MAP_LAYERS: readonly MapLayer[] = [
   teamvsteamLayer,
   deepdungeonLayer,
   deepdungeonlowerLayer,
+  ignarothnestLayer,
 ];

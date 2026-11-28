@@ -16,7 +16,7 @@ all.ts                finds them and adds them to versions/shared/items' registr
 - The source is our C++ client's item tables (`mu-reforge-client-next/src/bin/Data/Items/GroupNN_*.json`
   and `Items/Models/*.json`); the new client has no `Item_eng.bmd`. `tools/reforgeItems.ts` fills each
   group's column layout (the stock files' Item.txt header) from those rows.
-- New items (98): the Olympiad Hero weapons, wings and capes (and their stage 1), the 4th wings, the
+- New items (99): the Olympiad Hero weapons, wings and capes (and their stage 1), the 4th wings, the
   Tigris set (104 in groups 7, 8, 9, 11), the socket spheres 12/71-74, the shop's small wings
   12/130-135, event tickets 13/46-48 and 13/125, and group 14's shop, flower event, wing craft, zen box,
   jewel and socket gem items, the Ancient Soul Stone 14/178 (S `AncientSmith.cs`, `Item/AncientGem.glb`), the muun
@@ -26,7 +26,8 @@ all.ts                finds them and adds them to versions/shared/items' registr
   Imperial socket items: the Rage Fighter's Imperial Claw 0/40, the Summoner's Imperial Book 5/24 and the Dark
   Lord's Imperial Shield 6/22 (S `Weapons.cs` `CreateImperialWeapons`, `Armors.cs` `CreateImperialShield`;
   `Item/ImperialClaw.glb`, `ImperialBook.glb`, `ImperialShield.glb`), socketable through the version's
-  `extraSocketItems`.
+  `extraSocketItems`, and Ignaroth's Ring 13/200 (S `Items/Jewelery.cs` `CreateIgnarothRing`, `Item/IgnarothRing.glb`):
+  the weekly guild boss's Ring of Fire on its own model.
   Each was checked against the server's initializers (S
   `Persistence/Initialization/VersionSeasonSix/Items/*.cs`, `GameLogic/Olympiad/OlympiadHeroItems.cs`);
   client-only rows (lucky items 62-72, "-J" items, cash shop items the server does not sell, the rings
@@ -71,6 +72,12 @@ all.ts                finds them and adds them to versions/shared/items' registr
   - `Label`: our ground name colour (`UI/Reforge/ReforgeGroundItemLabel.cpp`, `GROUND_LABELS` in the tool), bold:
     jewel yellow for Skill, Luck, Chaos Assembly and the Ancient Soul Stone, orange for the spirit stones and
     Garuda's Feather and Flame, cyan for the Jewel of Sea and the Socket Gem.
+  - `Like`: the stock index of its group whose number rules it follows (`LIKE` in the tool): Ignaroth's Ring is a
+    Ring of Fire (21), so `item_rules` `ruleIndex` gives it the ring's defensive excellent lines, "Increase Attribute
+    Damage" and the bag's ring sorting. Its Jewel of Sea upgrade is `modules/inventory/reforgeJewels.ts`.
+  - `Pose`: the model JSON's `inventory` / `ground` transforms (`OWN_POSES` in the tool), for a model the stock pose of
+    its `Like` does not fit (Ignaroth's Ring is about five times the Ring of Fire): read by `actors/itemIcon.ts` and
+    `actors/itemAngle.ts` `itemRestPose`.
   - `Names`: our `de` / `es` / `pt` names (those that differ from English). `itemBaseName` shows them in
     that language after the pack's own fixes (`i18n/itemNames.ts`) and before `item_<lang>.bmd`, which
     names a renamed item by its Season 6 name and has none for a new one.
@@ -82,7 +89,7 @@ all.ts                finds them and adds them to versions/shared/items' registr
   ground and in the bag (only worn and carried).
 - The Hero Cape's wing shadow while worn as cloth (`CastsWingShadow` / `WearsHeroCapeCloth`).
 - The jewels' tinted chrome (`ReforgeRenderStyles.cpp`, Jewel of Skill aqua, Jewel of Luck gold) and
-  our inventory / ground transforms (`inventory`, `ground` in the model JSON).
+  our inventory / ground transforms (`inventory`, `ground` in the model JSON), but for the `OWN_POSES` items.
 - The model JSON's `glow.meshes` (which meshes take the level shine: the Imperial Claw 0-2, Book 0-2, Shield 0, 1, 4)
   and `renderStyle: textured`: the level shine goes over the whole model.
 

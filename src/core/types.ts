@@ -162,6 +162,8 @@ export enum ENUM_WORLD {
   WD_92DEEP_DUNGEON3 = 92,
   WD_93DEEP_DUNGEON4 = 93,
   WD_94DEEP_DUNGEON5 = 94,
+  /** Mu Reforge only: Ignaroth's Nest (server map 100), drawn from Vulcanus' World64 - versions/shared/maps/ignarothnest. */
+  WD_100IGNAROTH_NEST = 100,
   NUM_WD,
 }
 

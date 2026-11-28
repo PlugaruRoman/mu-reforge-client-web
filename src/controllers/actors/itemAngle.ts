@@ -12,6 +12,7 @@
  * `o->Angle` is MU's Z-up (pitch, roll, yaw); `transform.rot` is
  * `(-Angle[0], Angle[2], -Angle[1])` in radians (see controllers/render/renderAngles.ts).
  */
+import { itemDef } from '../items/registry';
 
 // ---- 1. tuning ---------------------------------------------------------
 
@@ -103,6 +104,9 @@ const DEFAULT_POSE: RestPose = { angle: [0, 0, -45] };
  * `POSE_TABLE`, the long tail of per-item tweaks after them.
  */
 export function itemRestPose(group: number, num: number): ItemRestPose {
+  // An item file's own model transforms (Mu Reforge's `Pose`, our client's model JSON) over ItemAngle.
+  const own = itemDef(group, num)?.Pose?.ground;
+  if (own) return { angle: own.angle, scale: own.scale };
   const pose = restPose(group, num);
 
   return { angle: pose.angle, scale: pose.scale ?? baseScale(group, num) };

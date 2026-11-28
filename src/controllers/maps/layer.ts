@@ -46,6 +46,17 @@ export interface MapLayer {
   readonly assetWorld?: number;
 
   /**
+   * The part of the `assetWorld` this map uses, when it is a piece of another map's world: every cell
+   * outside `min..max` becomes `NoMove`, every cell more than `margin` cells outside it `NoGround` too,
+   * and the world objects standing there are not created - an island (Mu Reforge's Ignaroth's Nest
+   * in Vulcanus, `ReforgeMaps.cpp` ApplyMapArea / IsOutsideMapArea). Applied by `terrain/mapArea.ts`.
+   */
+  readonly area?: MapArea;
+
+  /** False: the map has no minimap, though its `assetWorld` folder holds one (Ignaroth's Nest). */
+  readonly minimap?: false;
+
+  /**
    * Tile textures by slot - 0 Grass01, 1 Grass02, 2 Ground01, 3 Ground02,
    * 4 Ground03, 5 Water01, 6 Wood01, 7 Rock01 … 13 Rock07 - the list
    * `LoadWorld` (MapManager.cpp:1362-1420) binds from `World<n>`. A slot the
@@ -213,6 +224,9 @@ export type PerWorld<T> = T | ByWorld<T>;
 
 /** A tile position on the 256×256 grid. */
 export type Spawn = { readonly x: number; readonly y: number };
+
+/** `MapLayer.area`: the walkable cells (inclusive) and how many cells around them stay drawn. */
+export type MapArea = { readonly min: Spawn; readonly max: Spawn; readonly margin: number };
 
 /** An interior footprint in tiles, with the point its ambience centres on. */
 export type Room = {

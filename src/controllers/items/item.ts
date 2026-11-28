@@ -84,6 +84,28 @@ export type ItemRecord = {
   Mount?: ItemMount;
   /** The item's own names by language code (`de`, `es`, ...), shown before a language pack's. */
   Names?: Readonly<Record<string, string>>;
+  /**
+   * A stock item of the same group whose rules this one follows where the original names items by number
+   * (`item_rules/itemStats.ts` `ruleIndex`): the ring / pendant option lines and attribute damage of the
+   * tooltip, the bag's sorting. Mu Reforge's Ignaroth's Ring 13/200 is a Ring of Fire, 21.
+   */
+  Like?: number;
+  /** Its own model's transforms, where the stock pose of its number (or of its `Like`) does not fit the model. */
+  Pose?: ItemPose;
+};
+
+/**
+ * Our client's model JSON (`Items/Models/GroupNN_*.json`): `inventory` is the bag icon (`RenderObjectScreen`'s
+ * angle, `RenderItem3D`'s anchor in the item's squares, `o->Scale`), `ground` the dropped item (`ItemAngle`'s
+ * angle and scale). Angles in degrees, `o->Angle` order.
+ */
+export type ItemPose = {
+  readonly inventory?: {
+    readonly angle: readonly [number, number, number];
+    readonly anchor: readonly [number, number];
+    readonly scale: number;
+  };
+  readonly ground?: { readonly angle: readonly [number, number, number]; readonly scale: number };
 };
 
 export type ItemFollower = { readonly scale: number };

@@ -8,6 +8,7 @@ import type { CameraLayer } from './layer';
  */
 export const pkFieldLayer: CameraLayer = {
   name: 'pkField',
-  worlds: [ENUM_WORLD.WD_63PK_FIELD],
+  // Mu Reforge's Ignaroth's Nest is Vulcanus too (our client's `IsPKField`).
+  worlds: [ENUM_WORLD.WD_63PK_FIELD, ENUM_WORLD.WD_100IGNAROTH_NEST],
   distance: 2000,
 };

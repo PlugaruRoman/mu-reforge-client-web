@@ -5,7 +5,9 @@ import { isFastWing, wingLinkMatrix, wingSpec } from '@/controllers/actors/wings
 import { isBook, isBow, isCrossbow, isShield, isSwordformGloves, swordformGlovesModel } from '@/controllers/actors/weaponClass';
 import { itemHeldSprites } from '@/controllers/item_fx/itemLooks';
 import { ammoReload, attackRange, hasAmmo } from '@/controllers/combat/weaponRange';
-import { dropLabel, isJewel, isSocketItem, itemDef, itemValue } from '@/controllers/item_rules';
+import { dropLabel, isJewel, isRing, isSocketItem, itemDef, itemValue } from '@/controllers/item_rules';
+import { itemRestPose } from '@/controllers/actors/itemAngle';
+import { REFORGE_JEWEL, reforgeJewelApplies } from '@/modules/inventory/reforgeJewels';
 import { isRidingMount, mountKind, petSpec, ridesDarkHorse } from '@/controllers/pets';
 import type { Item } from '@/ecs/world';
 import { loadGameVersion } from '@/version';
@@ -158,6 +160,30 @@ describe('reforge items', () => {
     it('takes them as socket items, beside the stock ones, and nothing next to them', () => {
       for (const [g, n] of [[0, 40], [5, 24], [6, 22], [0, 26], [6, 17]]) expect(isSocketItem(g, n)).toBe(true);
       for (const [g, n] of [[0, 35], [0, 41], [5, 23], [6, 21]]) expect(isSocketItem(g, n)).toBe(false);
+    });
+  });
+
+  describe("Ignaroth's Ring 13/200", () => {
+    it('is a 1x1 Ring of Fire on its own model, ruled as the Ring of Fire', () => {
+      expect(ItemsDatabase.getItem(13, 200)).toMatchObject({
+        ItemName: "Ignaroth's Ring", X: 1, Y: 1, ItemSlot: 10, Fire: 1, Lvl: 30, Dur: 50, RequiredLvl: 30, Like: 21,
+        szModelFolder: 'Item/', szModelName: 'IgnarothRing.glb',
+      });
+      const def = itemDef(13, 200);
+      expect(def && isRing(def)).toBe(true);
+      expect(def?.resistances).toEqual([0, 0, 0, 1, 0, 0, 0]);
+    });
+
+    it('lies and shows at the size of its own model', () => {
+      expect(itemRestPose(13, 200)).toEqual({ angle: [0, 0, 20], scale: 0.25 });
+      expect(ItemsDatabase.getItem(13, 200)?.Pose?.inventory?.scale).toBe(0.0006);
+    });
+
+    it('takes the Jewel of Sea up to +9, like the Ring of Fire', () => {
+      const sea = { group: 14, num: REFORGE_JEWEL.sea } as Item;
+      const facts = { hasSkill: false, wing: false, socketItem: false };
+      expect(reforgeJewelApplies(sea, { group: 13, num: 200, lvl: 8 } as Item, facts)).toBe(true);
+      expect(reforgeJewelApplies(sea, { group: 13, num: 200, lvl: 9 } as Item, facts)).toBe(false);
     });
   });
 });

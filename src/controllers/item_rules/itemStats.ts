@@ -87,6 +87,8 @@ export type ItemDef = {
   jewel?: boolean;
   /** The item file's `Label`: its own ground name colour. */
   groundLabel?: string;
+  /** The item file's `Like`: the stock index of its group whose rules it follows (`ruleIndex`). */
+  like?: number;
 };
 
 const defCache = new Map<string, ItemDef | null>();
@@ -154,6 +156,7 @@ export function itemDef(group: number, index: number): ItemDef | null {
     modelName: String(raw.szModelName ?? ''),
     jewel: raw.Jewel === true || undefined,
     groundLabel: typeof raw.Label === 'string' ? raw.Label : undefined,
+    like: typeof raw.Like === 'number' ? raw.Like : undefined,
   };
 
   defCache.set(key, def);
@@ -255,17 +258,27 @@ export function isWing(def: ItemDef): boolean {
 }
 
 /** `ITEM_RING_OF_ICE` up to the Pendant of Lighting (13/8-11) and 13/20-24 (`CalcPartType`, ZzzInfomation.cpp:1082-1090). */
+/**
+ * The index the original's number ranges judge the item by: its own, or the stock item's it is `Like`
+ * (Mu Reforge's Ignaroth's Ring 13/200 is a Ring of Fire, 13/21).
+ */
+export function ruleIndex(def: ItemDef): number {
+  return def.like ?? def.index;
+}
+
 export function isRing(def: ItemDef): boolean {
+  const index = ruleIndex(def);
   return (
     def.group === ItemGroup.Helper &&
-    ((def.index >= 8 && def.index <= 11) || (def.index >= 20 && def.index <= 24))
+    ((index >= 8 && index <= 11) || (index >= 20 && index <= 24))
   );
 }
 
 export function isPendant(def: ItemDef): boolean {
+  const index = ruleIndex(def);
   return (
     def.group === ItemGroup.Helper &&
-    ((def.index >= 12 && def.index <= 13) || (def.index >= 25 && def.index <= 28))
+    ((index >= 12 && index <= 13) || (index >= 25 && index <= 28))
   );
 }
 

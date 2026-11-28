@@ -65,6 +65,7 @@ import { World, type TerrainLayers } from '../../ecs/world';
 import { assetWorldNum } from '../assets/worldAssets';
 import { devQuery } from '../../core/devSeams';
 import { maps } from '../maps';
+import { applyMapArea, objectsInMapArea } from './mapArea';
 
 const TERRAIN_AMBIENT = 0;
 
@@ -114,6 +115,14 @@ export async function prepareTerrain(scene: Scene, map: ENUM_WORLD) {
     terrainMappingBytes,
     objsBuffer
   );
+
+  // A map that is a piece of another map's world (Ignaroth's Nest in Vulcanus): its cells and objects
+  // are cut before the ground is built from them (mapArea.ts).
+  const area = maps.layerFor(map)?.area;
+  if (area) {
+    applyMapArea(bulk.attributes, area);
+    bulk.objects = objectsInMapArea(bulk.objects, area);
+  }
 
   const lightName = `World${worldNum}/TerrainLight.OZJ`;
 
@@ -350,7 +359,8 @@ export async function getTerrainData(
   // the map ends in a coast instead of a cut (terrainEdge.ts). It shares this
   // material, which is what keeps the sea outside the map in step with the
   // sea inside it. Classic draws none of it, the way it draws no sky dome.
-  if (lightingTier()) {
+  // An island (`MapLayer.area`) has no coast at the world's border to carry on.
+  if (lightingTier() && !maps.layerFor(map)?.area) {
     const edge = createTerrainEdge('_worldEdge_' + worldNum, scene, {
       height: terrainHeight,
       layer1: terrainMapping.layer1,

@@ -50,6 +50,8 @@ export const NEW_ITEMS: readonly string[] = [
   // The Imperial socket items: the Rage Fighter's claw, the Summoner's book, the Dark Lord's shield
   // (S Items/Weapons.cs CreateImperialWeapons, Items/Armors.cs CreateImperialShield).
   '0/40', '5/24', '6/22',
+  // Ignaroth's Ring, the weekly guild boss's reward (S VersionSeasonSix/Items/Jewelery.cs CreateIgnarothRing).
+  '13/200',
 ];
 
 /**
@@ -103,6 +105,18 @@ const GROUND_LABELS: Readonly<Record<string, string>> = {
  */
 const MUUN_PETS: ReadonlySet<string> = new Set([150, 151, 152, 153, 154, 155].map(n => `13/${n}`));
 const MUUN_PET_SCALE = 0.9;
+
+/**
+ * Our items that follow a stock item's rules where the original names items by number (`ItemRecord.Like`): Ignaroth's
+ * Ring is a Ring of Fire (`IgnarothRing` in GameLogic/Reforge/ReforgeItemTypes.h, CalcExcellentOptions, CSItemOption.cpp).
+ */
+const LIKE: Readonly<Record<string, number>> = { '13/200': 21 };
+
+/**
+ * Our items whose own model is drawn with the model JSON's `inventory` / `ground` transforms (`ItemRecord.Pose`): the
+ * stock pose of the item they are `Like` is sized for another model. Ignaroth's Ring is about five times the Ring of Fire.
+ */
+const OWN_POSES: ReadonlySet<string> = new Set(['13/200']);
 
 /**
  * The Divine Horses (`IsDivineHorse`, GameLogic/Reforge/ReforgeItemTypes.h; `ReforgeDivineHorse.h`): ridden by the
@@ -170,6 +184,7 @@ export type JsonItem = {
   tags?: string[];
   requirements?: { level?: number; strength?: number; dexterity?: number; energy?: number; vitality?: number; leadership?: number };
   classRequirements?: Record<string, number>;
+  resistances?: { ice?: number; poison?: number; lightning?: number; fire?: number; earth?: number; wind?: number; water?: number };
 };
 
 /**
@@ -178,7 +193,14 @@ export type JsonItem = {
  */
 const CLOTH_CAPES: Record<string, number> = { heroCape: 0 };
 
-export type JsonModel = { number: number; file?: string; model?: string; itemEffect?: string };
+export type JsonModel = {
+  number: number;
+  file?: string;
+  model?: string;
+  itemEffect?: string;
+  inventory?: { anchor?: [number, number]; rotation?: [number, number, number]; scale?: number };
+  ground?: { rotation?: [number, number, number]; scale?: number };
+};
 
 type Row = Record<string, number | string | unknown>;
 
@@ -207,6 +229,13 @@ function column(key: string, i: JsonItem): number | undefined {
     case 'Command': case 'Comm': return r.leadership ?? 0;
     case 'Type': return i.attackType ?? 0;
     case 'Zen': return i.buyPrice ?? 0;
+    case 'Ice': return i.resistances?.ice;
+    case 'Poison': return i.resistances?.poison;
+    case 'Light': return i.resistances?.lightning;
+    case 'Fire': return i.resistances?.fire;
+    case 'Earth': return i.resistances?.earth;
+    case 'Wind': return i.resistances?.wind;
+    case 'Water': return i.resistances?.water;
     default: return undefined;
   }
 }
@@ -287,6 +316,15 @@ export function extras(
   if (label) out.Label = label;
   if (MUUN_PETS.has(`${group}/${item.number}`)) out.Follower = { scale: MUUN_PET_SCALE };
   if (DIVINE_HORSES.has(`${group}/${item.number}`)) out.Mount = divineHorseMount(bones.length ? bones : readBones());
+  const like = LIKE[`${group}/${item.number}`];
+  if (like !== undefined) out.Like = like;
+  if (OWN_POSES.has(`${group}/${item.number}`)) {
+    const pose: Row = {};
+    const inv = model.inventory;
+    if (inv?.scale) pose.inventory = { angle: inv.rotation ?? [270, -10, 0], anchor: inv.anchor ?? [0.5, 0.6], scale: inv.scale };
+    if (model.ground?.scale) pose.ground = { angle: model.ground.rotation ?? [0, 0, -45], scale: model.ground.scale };
+    out.Pose = pose;
+  }
   return out;
 }
 

@@ -22,6 +22,7 @@ import {
   isWeaponOfArchangel,
   isWing,
   itemStats,
+  ruleIndex,
   type HeroStats,
   type ItemDef,
   type ItemStats,
@@ -800,7 +801,8 @@ const ANCIENT_BONUS_TEXT: Readonly<Record<number, TextKey>> = {
 /** Rings and pendants also name their attribute damage (CSItemOption.cpp:670-676). */
 function hasAttributeDamage(def: ItemDef): boolean {
   if (def.group !== ItemGroup.Helper) return false;
-  return (def.index >= 8 && def.index <= 9) || (def.index >= 12 && def.index <= 13) || (def.index >= 21 && def.index <= 28);
+  const index = ruleIndex(def);
+  return (index >= 8 && index <= 9) || (index >= 12 && index <= 13) || (index >= 21 && index <= 28);
 }
 
 /** `RenderDefaultOptionText` (CSItemOption.cpp:664-680): an ancient piece's stat bonus. */

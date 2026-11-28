@@ -6,7 +6,7 @@ import { gameVersion } from '../../version';
 import type { VersionData } from '../../version/contract';
 import type { ByWorld, MapLayer, MapOverride, PerWorld, Room, Spawn } from './layer';
 
-export type { ByWorld, MapLayer, MapOverride, PerWorld, Room, Spawn } from './layer';
+export type { ByWorld, MapArea, MapLayer, MapOverride, PerWorld, Room, Spawn } from './layer';
 
 type VersionMaps = VersionData['maps'];
 

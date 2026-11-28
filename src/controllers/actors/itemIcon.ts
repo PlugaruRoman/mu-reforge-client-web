@@ -43,9 +43,12 @@ export function itemIconJob(scene: Scene, item: Item): IconShotJob | null {
   const def = ItemsDatabase.getItem(item.group, item.num);
   if (!def?.szModelName.endsWith('.glb')) return null;
   const key = `${item.group}_${item.num}`;
-  const pose = itemIconPose(item.group, item.num, item.lvl ?? 0, isTwoHanded(item));
+  const stock = itemIconPose(item.group, item.num, item.lvl ?? 0, isTwoHanded(item));
+  // An item file's own model transforms (Mu Reforge's `Pose`, our client's model JSON) over the stock pose.
+  const own = def.Pose?.inventory;
+  const pose = own ? { ...stock, angle: own.angle, anchor: own.anchor } : stock;
   const file = pose.model?.file ?? def.szModelFolder + def.szModelName;
-  const scale = pose.model?.scale ?? ITEM_ICON_SCALE[key] ?? ITEM_ICON_SCALE_DEFAULT;
+  const scale = pose.model?.scale ?? own?.scale ?? ITEM_ICON_SCALE[key] ?? ITEM_ICON_SCALE_DEFAULT;
   const width = (def.X || 1) * SQUARE;
   const height = (def.Y || 1) * SQUARE;
   const unit = ITEM_ICON_UNITS_PER_PIXEL * M;
