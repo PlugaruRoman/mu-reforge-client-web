@@ -29,8 +29,7 @@ function keptCells(attributes: Uint16Array, area: MapArea): Uint8Array | null {
   if (!walkable(attributes, start)) return kept;
   const open = [start];
   kept[start] = 1;
-  while (open.length) {
-    const cell = open.pop()!;
+  for (let cell = open.pop(); cell !== undefined; cell = open.pop()) {
     const x = cell % TERRAIN_SIZE;
     const y = (cell - x) / TERRAIN_SIZE;
     for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {

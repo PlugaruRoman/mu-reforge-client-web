@@ -206,10 +206,8 @@ export const UNLOCKS: readonly { level: number; perk?: Perk; amount?: number; sk
 
 /** The perks a guild of `level` has: a growing perk (cohesion, bank pages) only at its highest step. */
 export function activePerks(level: number): { level: number; perk: Perk; amount?: number }[] {
-  const reached = UNLOCKS.filter(u => u.perk && u.level <= level);
-  return reached
-    .filter(u => !reached.some(o => o.perk === u.perk && o.level > u.level))
-    .map(u => ({ level: u.level, perk: u.perk!, amount: u.amount }));
+  const reached = UNLOCKS.flatMap(u => (u.perk && u.level <= level ? [{ level: u.level, perk: u.perk, amount: u.amount }] : []));
+  return reached.filter(u => !reached.some(o => o.perk === u.perk && o.level > u.level));
 }
 
 export type GuildLevelTab = 'levels' | 'perks' | 'skills';

@@ -50,6 +50,13 @@ function info(head: { level: number; rank: number; exp: number; seals: number },
   return v;
 }
 
+/** The parsed window; a test fails right here when it does not parse. */
+function parsed(view: DataView) {
+  const result = parseGuildLevelInfo(view);
+  if (!result) throw new Error('DC 20 did not parse');
+  return result;
+}
+
 const LEVELS: Level[] = [
   [14, 6, 1, 31_100, 3],
   [15, 7, 0, 37_800, 10],
@@ -74,7 +81,7 @@ describe('guild levels (DC 20-22)', () => {
   });
 
   it('lets the guild master raise the level with his seals, nobody else', () => {
-    const master = parseGuildLevelInfo(info({ level: 14, rank: 2, exp: 38_000, seals: 11 }, LEVELS, []))!;
+    const master = parsed(info({ level: 14, rank: 2, exp: 38_000, seals: 11 }, LEVELS, []));
     expect(sealLevelUpReady(master)?.level).toBe(15);
     expect(sealLevelUpReady({ ...master, sealsInInventory: 9 })).toBeNull();
     expect(sealLevelUpReady({ ...master, rank: 3 })).toBeNull();
@@ -83,7 +90,7 @@ describe('guild levels (DC 20-22)', () => {
   });
 
   it('says why a skill is not ready', () => {
-    const base = parseGuildLevelInfo(info({ level: 14, rank: 2, exp: 0, seals: 0 }, [], [[1, 3, 3, 1, 5, 30, 10_800, 600]]))!;
+    const base = parsed(info({ level: 14, rank: 2, exp: 0, seals: 0 }, [], [[1, 3, 3, 1, 5, 30, 10_800, 600]]));
     const skill = base.skills[0];
     expect(skillState(skill, base, 0)).toBe('cooldown');
     expect(skillState(skill, base, 30)).toBe('seals');
