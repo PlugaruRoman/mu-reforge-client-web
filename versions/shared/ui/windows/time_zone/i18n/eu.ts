@@ -1,0 +1,35 @@
+/** Basque text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Orain sar zaitezke',
+  'timeZone.nextEntry': 'Hurrengo sarrera {time} barru',
+  'timeZone.nextEntryDays': 'Hurrengo sarrera {days}e {time} barru',
+  'timeZone.hintReady': 'Zure taldea batera sartzen da',
+  'timeZone.hintCooldown': 'Egunak 00:00 UTC-tik zenbatzen dira',
+  'timeZone.onCooldown': 'Dagoeneko sartu zara - itxaron hurrengo sarrerara.',
+  'timeZone.zone': '{n}. eremua',
+  'timeZone.zoneLevel': '{level}+ maila',
+  'timeZone.levelLabel': 'Maila',
+  'timeZone.levelFrom': '{level}-tik',
+  'timeZone.levelFromYou': '{level}-tik (zu: {you})',
+  'timeZone.playersLabel': 'Jokalariak',
+  'timeZone.playersUpTo': '{n} arte',
+  'timeZone.durationLabel': 'Iraupena',
+  'timeZone.minutes': '{n} min',
+  'timeZone.cooldownLabel': 'Sarrera',
+  'timeZone.everyDay': 'egunean behin',
+  'timeZone.everyDays': '{n} egunean behin',
+  'timeZone.about': 'Olatu bakoitza urrezko munstroekin amaitzen da - bana bakoitzeko.',
+  'timeZone.enter': 'Sartu',
+  'timeZone.levelRequired': '{level}. maila behar da Time Zone-rako.',
+  'timeZone.hudGathering': 'Time Zone - biltzea',
+  'timeZone.hudWave': 'Time Zone - {wave}/{total} olatua',
+  'timeZone.hudGoldenHunt': 'Time Zone - urrezko ehiza',
+  'timeZone.hudStartsIn': '{time} barru hasiko da',
+  'timeZone.hudWaveEndsIn': 'Olatua {time} barru amaituko da',
+  'timeZone.hudEndsIn': '{time} barru amaituko da',
+  'timeZone.hudInfo': 'Urrezkoak {golden} | Jokalariak {players} | {time} falta',
+} satisfies Partial<Record<keyof typeof en, string>>;

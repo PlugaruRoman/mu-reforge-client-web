@@ -44,6 +44,7 @@ import { teamvsteamLayer } from './teamvsteam';
 import { deepdungeonLayer } from './deepdungeon';
 import { deepdungeonlowerLayer } from './deepdungeonlower';
 import { ignarothnestLayer } from './ignarothnest';
+import { timezoneLayer } from './timezone';
 
 /**
  * Every map the client can load. The only place maps are enumerated: no
@@ -97,4 +98,5 @@ export const MAP_LAYERS: readonly MapLayer[] = [
   deepdungeonLayer,
   deepdungeonlowerLayer,
   ignarothnestLayer,
+  timezoneLayer,
 ];

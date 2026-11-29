@@ -1,0 +1,35 @@
+/** French text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Vous pouvez entrer',
+  'timeZone.nextEntry': 'Prochaine entrée dans {time}',
+  'timeZone.nextEntryDays': 'Prochaine entrée dans {days}j {time}',
+  'timeZone.hintReady': 'Votre groupe entre ensemble',
+  'timeZone.hintCooldown': 'Les jours comptent depuis 00:00 UTC',
+  'timeZone.onCooldown': 'Vous êtes déjà entré - attendez la prochaine entrée.',
+  'timeZone.zone': 'Zone {n}',
+  'timeZone.zoneLevel': 'Nv {level}+',
+  'timeZone.levelLabel': 'Niveau',
+  'timeZone.levelFrom': 'dès {level}',
+  'timeZone.levelFromYou': 'dès {level} (vous : {you})',
+  'timeZone.playersLabel': 'Joueurs',
+  'timeZone.playersUpTo': 'jusqu\'à {n}',
+  'timeZone.durationLabel': 'Durée',
+  'timeZone.minutes': '{n} min',
+  'timeZone.cooldownLabel': 'Entrée',
+  'timeZone.everyDay': 'une fois par jour',
+  'timeZone.everyDays': 'une fois tous les {n} jours',
+  'timeZone.about': 'Chaque vague finit par des monstres dorés - un chacun.',
+  'timeZone.enter': 'Entrer',
+  'timeZone.levelRequired': 'Le niveau {level} est requis pour la Time Zone.',
+  'timeZone.hudGathering': 'Time Zone - rassemblement',
+  'timeZone.hudWave': 'Time Zone - vague {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - chasse dorée',
+  'timeZone.hudStartsIn': 'Début dans {time}',
+  'timeZone.hudWaveEndsIn': 'Fin de vague dans {time}',
+  'timeZone.hudEndsIn': 'Fin dans {time}',
+  'timeZone.hudInfo': 'Dorés {golden} | Joueurs {players} | Reste {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

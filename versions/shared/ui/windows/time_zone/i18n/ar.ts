@@ -1,0 +1,35 @@
+/** Arabic text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'يمكنك الدخول الآن',
+  'timeZone.nextEntry': 'الدخول التالي بعد {time}',
+  'timeZone.nextEntryDays': 'الدخول التالي بعد {days} يوم {time}',
+  'timeZone.hintReady': 'تدخل مجموعتك معًا',
+  'timeZone.hintCooldown': 'تُحسب الأيام من 00:00 UTC',
+  'timeZone.onCooldown': 'لقد دخلت بالفعل - انتظر دخولك التالي.',
+  'timeZone.zone': 'المنطقة {n}',
+  'timeZone.zoneLevel': 'مستوى {level}+',
+  'timeZone.levelLabel': 'المستوى',
+  'timeZone.levelFrom': 'من {level}',
+  'timeZone.levelFromYou': 'من {level} (أنت: {you})',
+  'timeZone.playersLabel': 'اللاعبون',
+  'timeZone.playersUpTo': 'حتى {n}',
+  'timeZone.durationLabel': 'المدة',
+  'timeZone.minutes': '{n} د',
+  'timeZone.cooldownLabel': 'الدخول',
+  'timeZone.everyDay': 'مرة يوميًا',
+  'timeZone.everyDays': 'مرة كل {n} أيام',
+  'timeZone.about': 'كل موجة تنتهي بوحوش ذهبية - واحد لكل لاعب.',
+  'timeZone.enter': 'دخول',
+  'timeZone.levelRequired': 'يلزم المستوى {level} لدخول Time Zone.',
+  'timeZone.hudGathering': 'Time Zone - التجمع',
+  'timeZone.hudWave': 'Time Zone - الموجة {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - الصيد الذهبي',
+  'timeZone.hudStartsIn': 'يبدأ بعد {time}',
+  'timeZone.hudWaveEndsIn': 'تنتهي الموجة بعد {time}',
+  'timeZone.hudEndsIn': 'ينتهي بعد {time}',
+  'timeZone.hudInfo': 'ذهبي {golden} | لاعبون {players} | متبقٍ {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

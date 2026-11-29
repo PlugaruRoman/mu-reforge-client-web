@@ -1,0 +1,35 @@
+/** Russian text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Можно войти сейчас',
+  'timeZone.nextEntry': 'Следующий вход через {time}',
+  'timeZone.nextEntryDays': 'Следующий вход через {days}д {time}',
+  'timeZone.hintReady': 'Ваша группа входит вместе',
+  'timeZone.hintCooldown': 'Дни считаются от 00:00 UTC',
+  'timeZone.onCooldown': 'Вы уже входили - дождитесь следующего входа.',
+  'timeZone.zone': 'Зона {n}',
+  'timeZone.zoneLevel': 'Ур. {level}+',
+  'timeZone.levelLabel': 'Уровень',
+  'timeZone.levelFrom': 'от {level}',
+  'timeZone.levelFromYou': 'от {level} (у вас {you})',
+  'timeZone.playersLabel': 'Игроки',
+  'timeZone.playersUpTo': 'до {n}',
+  'timeZone.durationLabel': 'Длительность',
+  'timeZone.minutes': '{n} мин',
+  'timeZone.cooldownLabel': 'Вход',
+  'timeZone.everyDay': 'раз в день',
+  'timeZone.everyDays': 'раз в {n} дн.',
+  'timeZone.about': 'Каждая волна заканчивается золотыми монстрами - по одному на каждого.',
+  'timeZone.enter': 'Войти',
+  'timeZone.levelRequired': 'Для Time Zone нужен {level} уровень.',
+  'timeZone.hudGathering': 'Time Zone - сбор',
+  'timeZone.hudWave': 'Time Zone - волна {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - золотая охота',
+  'timeZone.hudStartsIn': 'Начало через {time}',
+  'timeZone.hudWaveEndsIn': 'Волна закончится через {time}',
+  'timeZone.hudEndsIn': 'Конец через {time}',
+  'timeZone.hudInfo': 'Золотых {golden} | Игроков {players} | Осталось {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,0 +1,35 @@
+/** Bengali text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'আপনি এখন প্রবেশ করতে পারেন',
+  'timeZone.nextEntry': 'পরবর্তী প্রবেশ {time} পরে',
+  'timeZone.nextEntryDays': 'পরবর্তী প্রবেশ {days} দিন {time} পরে',
+  'timeZone.hintReady': 'আপনার পার্টি একসাথে প্রবেশ করে',
+  'timeZone.hintCooldown': 'দিন গণনা হয় 00:00 UTC থেকে',
+  'timeZone.onCooldown': 'আপনি ইতিমধ্যে প্রবেশ করেছেন - পরবর্তী প্রবেশের অপেক্ষা করুন।',
+  'timeZone.zone': 'জোন {n}',
+  'timeZone.zoneLevel': 'লেভেল {level}+',
+  'timeZone.levelLabel': 'লেভেল',
+  'timeZone.levelFrom': '{level} থেকে',
+  'timeZone.levelFromYou': '{level} থেকে (আপনি: {you})',
+  'timeZone.playersLabel': 'খেলোয়াড়',
+  'timeZone.playersUpTo': 'সর্বোচ্চ {n}',
+  'timeZone.durationLabel': 'সময়কাল',
+  'timeZone.minutes': '{n} মিনিট',
+  'timeZone.cooldownLabel': 'প্রবেশ',
+  'timeZone.everyDay': 'দিনে একবার',
+  'timeZone.everyDays': '{n} দিনে একবার',
+  'timeZone.about': 'প্রতিটি ওয়েভ শেষ হয় সোনালি দানব দিয়ে - প্রত্যেকের জন্য একটি।',
+  'timeZone.enter': 'প্রবেশ',
+  'timeZone.levelRequired': 'Time Zone-এর জন্য লেভেল {level} প্রয়োজন।',
+  'timeZone.hudGathering': 'Time Zone - জমায়েত',
+  'timeZone.hudWave': 'Time Zone - ওয়েভ {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - সোনালি শিকার',
+  'timeZone.hudStartsIn': 'শুরু হবে {time} পরে',
+  'timeZone.hudWaveEndsIn': 'ওয়েভ শেষ হবে {time} পরে',
+  'timeZone.hudEndsIn': 'শেষ হবে {time} পরে',
+  'timeZone.hudInfo': 'সোনালি {golden} | খেলোয়াড় {players} | বাকি {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

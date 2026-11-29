@@ -1,0 +1,159 @@
+@import (reference) '@/controllers/interface/components/mu_text/style.less';
+// The Time Zone: the zone list in the reforge shell (reforge_time_zone.rcss), and the timer inside a run.
+.time-zone {
+  .tz-status {
+    width: 100%;
+    box-sizing: border-box;
+    height: 34px;
+    margin-bottom: 4px;
+    padding-top: 2px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.43);
+    border: 1px solid #5a4a2c;
+  }
+
+  .tz-timer {
+    height: 15px;
+    line-height: 15px;
+    color: #ffbe64;
+    font-weight: bold;
+  }
+
+  .tz-status.ready .tz-timer {
+    color: #96eb96;
+  }
+
+  .tz-hint {
+    height: 14px;
+    line-height: 14px;
+    color: #afafb4;
+  }
+
+  .tz-zones {
+    padding: 1px 0;
+  }
+
+  .tz-zone {
+    height: 20px;
+    line-height: 20px;
+    padding: 0 8px 0 10px;
+    cursor: pointer;
+
+    &:nth-child(even) {
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    &.selected {
+      background: rgba(107, 82, 31, 0.7);
+      outline: 1px solid #f2cc6b;
+      outline-offset: -1px;
+
+      .tz-zone-label {
+        color: #ffeea1;
+      }
+    }
+
+    &:hover .tz-zone-label {
+      color: #fff;
+    }
+
+    &.blocked .tz-zone-label,
+    &.blocked .tz-zone-level {
+      color: #808080;
+    }
+  }
+
+  .tz-zone-label {
+    flex: 1 1 0;
+    min-width: 0;
+    color: #e6e2c8;
+    font-weight: bold;
+  }
+
+  .tz-zone-level {
+    flex: 0 0 70px;
+    text-align: right;
+    color: #82d282;
+  }
+
+  .tz-details {
+    width: 100%;
+    box-sizing: border-box;
+    height: 112px;
+    margin-top: 4px;
+    padding: 3px 8px 0;
+    background: rgba(0, 0, 0, 0.43);
+    border: 1px solid #5a4a2c;
+  }
+
+  .tz-detail-head {
+    height: 16px;
+    line-height: 16px;
+    margin-bottom: 3px;
+    font-weight: bold;
+    color: #ffe196;
+    border-bottom: 1px solid #8a6a36;
+  }
+
+  .tz-detail-row {
+    display: flex;
+    height: 14px;
+    line-height: 14px;
+    white-space: nowrap;
+
+    &.blocked .tz-detail-value {
+      color: #ff7878;
+    }
+  }
+
+  .tz-detail-label {
+    flex: 1 1 0;
+    color: #afafb4;
+    overflow: hidden;
+  }
+
+  .tz-detail-value {
+    color: #e6e2c8;
+  }
+
+  .tz-about {
+    margin-top: 4px;
+    padding-top: 2px;
+    line-height: 13px;
+    text-align: center;
+    color: #e6c878;
+    border-top: 1px solid rgba(230, 194, 112, 0.45);
+  }
+
+  .tz-actions {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .acct-btn.tz-enter {
+    color: #ffeea1;
+    font-weight: bold;
+  }
+}
+
+.tz-hud {
+  position: absolute;
+  transform-origin: top center;
+  pointer-events: none;
+  padding: 3px 12px;
+  background: rgba(0, 0, 0, 0.55);
+  text-align: center;
+  text-shadow: 1px 1px 0 #000;
+
+  .tz-hud-line,
+  .tz-hud-time {
+    display: block;
+  }
+
+  .tz-hud-time {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}

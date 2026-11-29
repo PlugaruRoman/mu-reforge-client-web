@@ -1,0 +1,35 @@
+/** German text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Du kannst jetzt eintreten',
+  'timeZone.nextEntry': 'Nächster Eintritt in {time}',
+  'timeZone.nextEntryDays': 'Nächster Eintritt in {days}T {time}',
+  'timeZone.hintReady': 'Deine Gruppe tritt gemeinsam ein',
+  'timeZone.hintCooldown': 'Die Tage zählen ab 00:00 UTC',
+  'timeZone.onCooldown': 'Du warst schon drin - warte auf den nächsten Eintritt.',
+  'timeZone.zone': 'Zone {n}',
+  'timeZone.zoneLevel': 'Lv {level}+',
+  'timeZone.levelLabel': 'Level',
+  'timeZone.levelFrom': 'ab {level}',
+  'timeZone.levelFromYou': 'ab {level} (du: {you})',
+  'timeZone.playersLabel': 'Spieler',
+  'timeZone.playersUpTo': 'bis {n}',
+  'timeZone.durationLabel': 'Dauer',
+  'timeZone.minutes': '{n} Min.',
+  'timeZone.cooldownLabel': 'Eintritt',
+  'timeZone.everyDay': 'einmal täglich',
+  'timeZone.everyDays': 'alle {n} Tage',
+  'timeZone.about': 'Jede Welle endet mit goldenen Monstern - eins pro Spieler.',
+  'timeZone.enter': 'Eintreten',
+  'timeZone.levelRequired': 'Für die Time Zone ist Level {level} nötig.',
+  'timeZone.hudGathering': 'Time Zone - Sammeln',
+  'timeZone.hudWave': 'Time Zone - Welle {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - Goldjagd',
+  'timeZone.hudStartsIn': 'Beginnt in {time}',
+  'timeZone.hudWaveEndsIn': 'Welle endet in {time}',
+  'timeZone.hudEndsIn': 'Endet in {time}',
+  'timeZone.hudInfo': 'Gold {golden} | Spieler {players} | noch {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,0 +1,35 @@
+/** Urdu text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'آپ اب داخل ہو سکتے ہیں',
+  'timeZone.nextEntry': 'اگلا داخلہ {time} میں',
+  'timeZone.nextEntryDays': 'اگلا داخلہ {days} دن {time} میں',
+  'timeZone.hintReady': 'آپ کی پارٹی ایک ساتھ داخل ہوتی ہے',
+  'timeZone.hintCooldown': 'دن 00:00 UTC سے گنے جاتے ہیں',
+  'timeZone.onCooldown': 'آپ پہلے ہی داخل ہو چکے ہیں - اگلے داخلے کا انتظار کریں۔',
+  'timeZone.zone': 'زون {n}',
+  'timeZone.zoneLevel': 'لیول {level}+',
+  'timeZone.levelLabel': 'لیول',
+  'timeZone.levelFrom': '{level} سے',
+  'timeZone.levelFromYou': '{level} سے (آپ: {you})',
+  'timeZone.playersLabel': 'کھلاڑی',
+  'timeZone.playersUpTo': '{n} تک',
+  'timeZone.durationLabel': 'دورانیہ',
+  'timeZone.minutes': '{n} منٹ',
+  'timeZone.cooldownLabel': 'داخلہ',
+  'timeZone.everyDay': 'دن میں ایک بار',
+  'timeZone.everyDays': '{n} دن میں ایک بار',
+  'timeZone.about': 'ہر لہر سنہری راکشسوں پر ختم ہوتی ہے - ہر ایک کے لیے ایک۔',
+  'timeZone.enter': 'داخل ہوں',
+  'timeZone.levelRequired': 'Time Zone کے لیے لیول {level} درکار ہے۔',
+  'timeZone.hudGathering': 'Time Zone - اجتماع',
+  'timeZone.hudWave': 'Time Zone - لہر {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - سنہری شکار',
+  'timeZone.hudStartsIn': '{time} میں شروع',
+  'timeZone.hudWaveEndsIn': 'لہر {time} میں ختم',
+  'timeZone.hudEndsIn': '{time} میں ختم',
+  'timeZone.hudInfo': 'سنہری {golden} | کھلاڑی {players} | {time} باقی',
+} satisfies Partial<Record<keyof typeof en, string>>;

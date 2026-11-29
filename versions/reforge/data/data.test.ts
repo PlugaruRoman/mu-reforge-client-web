@@ -76,6 +76,15 @@ describe('reforge data', () => {
     expect(maps.layerFor(ENUM_WORLD.WD_63PK_FIELD)?.area).toBeUndefined();
   });
 
+  it("draws the Time Zone from Team vs Team's world, cut to the arena's circle, with no minimap", () => {
+    const zone = ENUM_WORLD.WD_97TIME_ZONE;
+    expect(maps.assetWorldNum(zone)).toBe(88);
+    expect(reforgeData.worlds).toContain(88);
+    expect(maps.tiles(zone)).toEqual(maps.tiles(ENUM_WORLD.WD_87TEAM_VS_TEAM));
+    expect(maps.layerFor(zone)?.area).toEqual({ min: { x: 217, y: 213 }, max: { x: 242, y: 238 }, margin: 3, seed: { x: 229, y: 225 } });
+    expect(maps.layerFor(zone)?.minimap).toBe(false);
+  });
+
   // One 404 rejects the whole terrain download (getTerrainData.ts): every file a world loads exists,
   // spelled the way the loader asks for it.
   it('has every terrain file and tile its worlds load', () => {

@@ -1,0 +1,35 @@
+/** Indonesian text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Kamu bisa masuk sekarang',
+  'timeZone.nextEntry': 'Masuk berikutnya dalam {time}',
+  'timeZone.nextEntryDays': 'Masuk berikutnya dalam {days}h {time}',
+  'timeZone.hintReady': 'Party-mu masuk bersama',
+  'timeZone.hintCooldown': 'Hari dihitung dari 00:00 UTC',
+  'timeZone.onCooldown': 'Kamu sudah masuk - tunggu kesempatan berikutnya.',
+  'timeZone.zone': 'Zona {n}',
+  'timeZone.zoneLevel': 'Lv {level}+',
+  'timeZone.levelLabel': 'Level',
+  'timeZone.levelFrom': 'mulai {level}',
+  'timeZone.levelFromYou': 'mulai {level} (kamu: {you})',
+  'timeZone.playersLabel': 'Pemain',
+  'timeZone.playersUpTo': 'hingga {n}',
+  'timeZone.durationLabel': 'Durasi',
+  'timeZone.minutes': '{n} mnt',
+  'timeZone.cooldownLabel': 'Masuk',
+  'timeZone.everyDay': 'sekali sehari',
+  'timeZone.everyDays': 'sekali tiap {n} hari',
+  'timeZone.about': 'Setiap gelombang berakhir dengan monster emas - satu untuk tiap pemain.',
+  'timeZone.enter': 'Masuk',
+  'timeZone.levelRequired': 'Butuh level {level} untuk Time Zone.',
+  'timeZone.hudGathering': 'Time Zone - berkumpul',
+  'timeZone.hudWave': 'Time Zone - gelombang {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - perburuan emas',
+  'timeZone.hudStartsIn': 'Mulai dalam {time}',
+  'timeZone.hudWaveEndsIn': 'Gelombang selesai dalam {time}',
+  'timeZone.hudEndsIn': 'Selesai dalam {time}',
+  'timeZone.hudInfo': 'Emas {golden} | Pemain {players} | Sisa {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

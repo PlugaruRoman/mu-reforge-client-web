@@ -38,6 +38,7 @@ import eventList from './event_list/module';
 import invasions from './invasions/module';
 import tvt from './tvt/module';
 import deepDungeon from './deep_dungeon/module';
+import timeZone from './time_zone/module';
 import huntLog from './hunt_log/module';
 import xshop from './xshop/module';
 import vip from './vip/module';
@@ -96,6 +97,7 @@ export const MODULES: readonly ModuleDef[] = [
   invasions,
   tvt,
   deepDungeon,
+  timeZone,
   huntLog,
   xshop,
   vip,

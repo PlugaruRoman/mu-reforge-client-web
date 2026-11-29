@@ -1,0 +1,35 @@
+/** Hungarian text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Most beléphetsz',
+  'timeZone.nextEntry': 'Következő belépés: {time}',
+  'timeZone.nextEntryDays': 'Következő belépés: {days}n {time}',
+  'timeZone.hintReady': 'A csapatod együtt lép be',
+  'timeZone.hintCooldown': 'A napok 00:00 UTC-től számítanak',
+  'timeZone.onCooldown': 'Már beléptél - várd meg a következő belépést.',
+  'timeZone.zone': '{n}. zóna',
+  'timeZone.zoneLevel': 'Szint {level}+',
+  'timeZone.levelLabel': 'Szint',
+  'timeZone.levelFrom': '{level}-tól',
+  'timeZone.levelFromYou': '{level}-tól (te: {you})',
+  'timeZone.playersLabel': 'Játékosok',
+  'timeZone.playersUpTo': 'max. {n}',
+  'timeZone.durationLabel': 'Időtartam',
+  'timeZone.minutes': '{n} perc',
+  'timeZone.cooldownLabel': 'Belépés',
+  'timeZone.everyDay': 'naponta egyszer',
+  'timeZone.everyDays': '{n} naponta egyszer',
+  'timeZone.about': 'Minden hullám arany szörnyekkel zárul - mindenkinek egy.',
+  'timeZone.enter': 'Belépés',
+  'timeZone.levelRequired': 'A Time Zone-hoz {level}. szint kell.',
+  'timeZone.hudGathering': 'Time Zone - gyülekezés',
+  'timeZone.hudWave': 'Time Zone - {wave}/{total}. hullám',
+  'timeZone.hudGoldenHunt': 'Time Zone - aranyvadászat',
+  'timeZone.hudStartsIn': 'Kezdés: {time}',
+  'timeZone.hudWaveEndsIn': 'Hullám vége: {time}',
+  'timeZone.hudEndsIn': 'Vége: {time}',
+  'timeZone.hudInfo': 'Arany {golden} | Játékos {players} | Hátra {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

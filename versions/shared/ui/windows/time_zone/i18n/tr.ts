@@ -1,0 +1,35 @@
+/** Turkish text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Şimdi girebilirsin',
+  'timeZone.nextEntry': 'Sonraki giriş: {time}',
+  'timeZone.nextEntryDays': 'Sonraki giriş: {days}g {time}',
+  'timeZone.hintReady': 'Partin birlikte girer',
+  'timeZone.hintCooldown': 'Günler 00:00 UTC\'den sayılır',
+  'timeZone.onCooldown': 'Zaten girdin - sonraki girişi bekle.',
+  'timeZone.zone': 'Bölge {n}',
+  'timeZone.zoneLevel': 'Sv {level}+',
+  'timeZone.levelLabel': 'Seviye',
+  'timeZone.levelFrom': '{level} ve üstü',
+  'timeZone.levelFromYou': '{level} ve üstü (sen: {you})',
+  'timeZone.playersLabel': 'Oyuncular',
+  'timeZone.playersUpTo': 'en fazla {n}',
+  'timeZone.durationLabel': 'Süre',
+  'timeZone.minutes': '{n} dk',
+  'timeZone.cooldownLabel': 'Giriş',
+  'timeZone.everyDay': 'günde bir kez',
+  'timeZone.everyDays': '{n} günde bir kez',
+  'timeZone.about': 'Her dalga altın canavarlarla biter - herkese bir tane.',
+  'timeZone.enter': 'Gir',
+  'timeZone.levelRequired': 'Time Zone için {level}. seviye gerekir.',
+  'timeZone.hudGathering': 'Time Zone - toplanma',
+  'timeZone.hudWave': 'Time Zone - dalga {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - altın avı',
+  'timeZone.hudStartsIn': 'Başlamasına {time}',
+  'timeZone.hudWaveEndsIn': 'Dalganın bitmesine {time}',
+  'timeZone.hudEndsIn': 'Bitmesine {time}',
+  'timeZone.hudInfo': 'Altın {golden} | Oyuncu {players} | Kalan {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

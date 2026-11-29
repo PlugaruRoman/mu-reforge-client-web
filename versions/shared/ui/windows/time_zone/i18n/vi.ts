@@ -1,0 +1,35 @@
+/** Vietnamese text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Bạn có thể vào ngay',
+  'timeZone.nextEntry': 'Lần vào tiếp theo sau {time}',
+  'timeZone.nextEntryDays': 'Lần vào tiếp theo sau {days} ngày {time}',
+  'timeZone.hintReady': 'Tổ đội của bạn vào cùng nhau',
+  'timeZone.hintCooldown': 'Ngày được tính từ 00:00 UTC',
+  'timeZone.onCooldown': 'Bạn đã vào rồi - hãy chờ lần vào tiếp theo.',
+  'timeZone.zone': 'Khu {n}',
+  'timeZone.zoneLevel': 'Lv {level}+',
+  'timeZone.levelLabel': 'Cấp',
+  'timeZone.levelFrom': 'từ {level}',
+  'timeZone.levelFromYou': 'từ {level} (bạn: {you})',
+  'timeZone.playersLabel': 'Người chơi',
+  'timeZone.playersUpTo': 'tối đa {n}',
+  'timeZone.durationLabel': 'Thời lượng',
+  'timeZone.minutes': '{n} phút',
+  'timeZone.cooldownLabel': 'Lượt vào',
+  'timeZone.everyDay': 'mỗi ngày một lần',
+  'timeZone.everyDays': '{n} ngày một lần',
+  'timeZone.about': 'Mỗi đợt kết thúc bằng quái vàng - mỗi người một con.',
+  'timeZone.enter': 'Vào',
+  'timeZone.levelRequired': 'Cần cấp {level} để vào Time Zone.',
+  'timeZone.hudGathering': 'Time Zone - tập trung',
+  'timeZone.hudWave': 'Time Zone - đợt {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - săn vàng',
+  'timeZone.hudStartsIn': 'Bắt đầu sau {time}',
+  'timeZone.hudWaveEndsIn': 'Đợt kết thúc sau {time}',
+  'timeZone.hudEndsIn': 'Kết thúc sau {time}',
+  'timeZone.hudInfo': 'Vàng {golden} | Người chơi {players} | Còn {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

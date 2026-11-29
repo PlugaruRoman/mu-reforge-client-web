@@ -1,0 +1,35 @@
+/** Bulgarian text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Можете да влезете сега',
+  'timeZone.nextEntry': 'Следващо влизане след {time}',
+  'timeZone.nextEntryDays': 'Следващо влизане след {days}д {time}',
+  'timeZone.hintReady': 'Групата ви влиза заедно',
+  'timeZone.hintCooldown': 'Дните се броят от 00:00 UTC',
+  'timeZone.onCooldown': 'Вече сте влизали - изчакайте следващото влизане.',
+  'timeZone.zone': 'Зона {n}',
+  'timeZone.zoneLevel': 'Ниво {level}+',
+  'timeZone.levelLabel': 'Ниво',
+  'timeZone.levelFrom': 'от {level}',
+  'timeZone.levelFromYou': 'от {level} (вие: {you})',
+  'timeZone.playersLabel': 'Играчи',
+  'timeZone.playersUpTo': 'до {n}',
+  'timeZone.durationLabel': 'Времетраене',
+  'timeZone.minutes': '{n} мин',
+  'timeZone.cooldownLabel': 'Влизане',
+  'timeZone.everyDay': 'веднъж на ден',
+  'timeZone.everyDays': 'веднъж на {n} дни',
+  'timeZone.about': 'Всяка вълна завършва със златни чудовища - по едно на всеки.',
+  'timeZone.enter': 'Влез',
+  'timeZone.levelRequired': 'За Time Zone е нужно ниво {level}.',
+  'timeZone.hudGathering': 'Time Zone - събиране',
+  'timeZone.hudWave': 'Time Zone - вълна {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - златен лов',
+  'timeZone.hudStartsIn': 'Започва след {time}',
+  'timeZone.hudWaveEndsIn': 'Вълната свършва след {time}',
+  'timeZone.hudEndsIn': 'Свършва след {time}',
+  'timeZone.hudInfo': 'Златни {golden} | Играчи {players} | Остават {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

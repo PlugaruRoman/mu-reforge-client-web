@@ -1,0 +1,35 @@
+/** Traditional Chinese text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': '現在可以進入',
+  'timeZone.nextEntry': '下次進入：{time}',
+  'timeZone.nextEntryDays': '下次進入：{days}天 {time}',
+  'timeZone.hintReady': '你的隊伍會一起進入',
+  'timeZone.hintCooldown': '天數從 00:00 UTC 起算',
+  'timeZone.onCooldown': '你已進入過 - 請等待下次進入。',
+  'timeZone.zone': '區域 {n}',
+  'timeZone.zoneLevel': 'Lv {level}+',
+  'timeZone.levelLabel': '等級',
+  'timeZone.levelFrom': '{level} 起',
+  'timeZone.levelFromYou': '{level} 起（你：{you}）',
+  'timeZone.playersLabel': '玩家',
+  'timeZone.playersUpTo': '最多 {n}',
+  'timeZone.durationLabel': '持續時間',
+  'timeZone.minutes': '{n} 分鐘',
+  'timeZone.cooldownLabel': '進入',
+  'timeZone.everyDay': '每天一次',
+  'timeZone.everyDays': '每 {n} 天一次',
+  'timeZone.about': '每一波都以黃金怪物結束 - 每人一隻。',
+  'timeZone.enter': '進入',
+  'timeZone.levelRequired': 'Time Zone 需要等級 {level}。',
+  'timeZone.hudGathering': 'Time Zone - 集合中',
+  'timeZone.hudWave': 'Time Zone - 第 {wave}/{total} 波',
+  'timeZone.hudGoldenHunt': 'Time Zone - 黃金狩獵',
+  'timeZone.hudStartsIn': '{time} 後開始',
+  'timeZone.hudWaveEndsIn': '本波 {time} 後結束',
+  'timeZone.hudEndsIn': '{time} 後結束',
+  'timeZone.hudInfo': '黃金 {golden} | 玩家 {players} | 剩餘 {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

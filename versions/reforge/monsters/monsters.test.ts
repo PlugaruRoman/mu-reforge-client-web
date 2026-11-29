@@ -9,17 +9,17 @@ import { reforgeMonsters } from './all';
 const ROOT = resolve(__dirname, '../../..');
 
 /**
- * Our client's table (mu-reforge-client-next, World/Reforge/ReforgeMonsters.cpp): 83 rows, 61 of
+ * Our client's table (mu-reforge-client-next, World/Reforge/ReforgeMonsters.cpp): 84 rows, 61 of
  * them drawn from our own art (`Monster<file>.bmd`, loaded into slot `file - 1`).
  */
 describe('reforge monsters', () => {
   it('has every row of our client table', () => {
     const numbers = reforgeMonsters.map(m => m.Numb).sort((a, b) => a - b);
-    expect(numbers).toHaveLength(83);
+    expect(numbers).toHaveLength(84);
     expect(numbers.slice(0, 4)).toEqual([523, 600, 601, 602]);
     expect(numbers).not.toContain(731);
     expect(numbers).not.toContain(764);
-    expect(numbers.at(-1)).toBe(774);
+    expect(numbers.at(-1)).toBe(775);
   });
 
   it('draws our own art from the converted tree', () => {
@@ -43,7 +43,7 @@ describe('reforge monsters', () => {
 
   it('marks the NPCs talkable and hides the trap', () => {
     const npcs = reforgeMonsters.filter(m => m.npc).map(m => m.Numb).sort((a, b) => a - b);
-    expect(npcs).toEqual([650, 763, 765, 766, 767, 769, 770, 774]);
+    expect(npcs).toEqual([650, 763, 765, 766, 767, 769, 770, 774, 775]);
     expect(monsterRegistry.def(523)?.hidden).toBe(true);
   });
 

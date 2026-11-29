@@ -1,0 +1,35 @@
+/** Polish text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Możesz wejść teraz',
+  'timeZone.nextEntry': 'Następne wejście za {time}',
+  'timeZone.nextEntryDays': 'Następne wejście za {days}d {time}',
+  'timeZone.hintReady': 'Twoja drużyna wchodzi razem',
+  'timeZone.hintCooldown': 'Dni liczą się od 00:00 UTC',
+  'timeZone.onCooldown': 'Już wszedłeś - poczekaj na następne wejście.',
+  'timeZone.zone': 'Strefa {n}',
+  'timeZone.zoneLevel': 'Poz. {level}+',
+  'timeZone.levelLabel': 'Poziom',
+  'timeZone.levelFrom': 'od {level}',
+  'timeZone.levelFromYou': 'od {level} (ty: {you})',
+  'timeZone.playersLabel': 'Gracze',
+  'timeZone.playersUpTo': 'do {n}',
+  'timeZone.durationLabel': 'Czas trwania',
+  'timeZone.minutes': '{n} min',
+  'timeZone.cooldownLabel': 'Wejście',
+  'timeZone.everyDay': 'raz dziennie',
+  'timeZone.everyDays': 'raz na {n} dni',
+  'timeZone.about': 'Każda fala kończy się złotymi potworami - po jednym na gracza.',
+  'timeZone.enter': 'Wejdź',
+  'timeZone.levelRequired': 'Time Zone wymaga poziomu {level}.',
+  'timeZone.hudGathering': 'Time Zone - zbiórka',
+  'timeZone.hudWave': 'Time Zone - fala {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - złote łowy',
+  'timeZone.hudStartsIn': 'Start za {time}',
+  'timeZone.hudWaveEndsIn': 'Fala kończy się za {time}',
+  'timeZone.hudEndsIn': 'Koniec za {time}',
+  'timeZone.hudInfo': 'Złote {golden} | Gracze {players} | Zostało {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

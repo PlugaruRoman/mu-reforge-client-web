@@ -1,0 +1,35 @@
+/** Serbian (Latin) text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Možete ući sada',
+  'timeZone.nextEntry': 'Sledeći ulazak za {time}',
+  'timeZone.nextEntryDays': 'Sledeći ulazak za {days}d {time}',
+  'timeZone.hintReady': 'Vaša grupa ulazi zajedno',
+  'timeZone.hintCooldown': 'Dani se računaju od 00:00 UTC',
+  'timeZone.onCooldown': 'Već ste ušli - sačekajte sledeći ulazak.',
+  'timeZone.zone': 'Zona {n}',
+  'timeZone.zoneLevel': 'Niv. {level}+',
+  'timeZone.levelLabel': 'Nivo',
+  'timeZone.levelFrom': 'od {level}',
+  'timeZone.levelFromYou': 'od {level} (vi: {you})',
+  'timeZone.playersLabel': 'Igrači',
+  'timeZone.playersUpTo': 'do {n}',
+  'timeZone.durationLabel': 'Trajanje',
+  'timeZone.minutes': '{n} min',
+  'timeZone.cooldownLabel': 'Ulazak',
+  'timeZone.everyDay': 'jednom dnevno',
+  'timeZone.everyDays': 'jednom u {n} dana',
+  'timeZone.about': 'Svaki talas se završava zlatnim čudovištima - po jedno za svakoga.',
+  'timeZone.enter': 'Uđi',
+  'timeZone.levelRequired': 'Za Time Zone je potreban nivo {level}.',
+  'timeZone.hudGathering': 'Time Zone - okupljanje',
+  'timeZone.hudWave': 'Time Zone - talas {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - zlatni lov',
+  'timeZone.hudStartsIn': 'Počinje za {time}',
+  'timeZone.hudWaveEndsIn': 'Talas se završava za {time}',
+  'timeZone.hudEndsIn': 'Završava se za {time}',
+  'timeZone.hudInfo': 'Zlatni {golden} | Igrači {players} | Preostalo {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

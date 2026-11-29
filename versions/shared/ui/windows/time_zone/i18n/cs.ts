@@ -1,0 +1,35 @@
+/** Czech text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Nyní můžete vstoupit',
+  'timeZone.nextEntry': 'Další vstup za {time}',
+  'timeZone.nextEntryDays': 'Další vstup za {days}d {time}',
+  'timeZone.hintReady': 'Vaše skupina vstupuje společně',
+  'timeZone.hintCooldown': 'Dny se počítají od 00:00 UTC',
+  'timeZone.onCooldown': 'Už jste vstoupili - počkejte na další vstup.',
+  'timeZone.zone': 'Zóna {n}',
+  'timeZone.zoneLevel': 'Úr. {level}+',
+  'timeZone.levelLabel': 'Úroveň',
+  'timeZone.levelFrom': 'od {level}',
+  'timeZone.levelFromYou': 'od {level} (vy: {you})',
+  'timeZone.playersLabel': 'Hráči',
+  'timeZone.playersUpTo': 'až {n}',
+  'timeZone.durationLabel': 'Trvání',
+  'timeZone.minutes': '{n} min',
+  'timeZone.cooldownLabel': 'Vstup',
+  'timeZone.everyDay': 'jednou denně',
+  'timeZone.everyDays': 'jednou za {n} dní',
+  'timeZone.about': 'Každá vlna končí zlatými monstry - jedno pro každého.',
+  'timeZone.enter': 'Vstoupit',
+  'timeZone.levelRequired': 'Pro Time Zone je nutná úroveň {level}.',
+  'timeZone.hudGathering': 'Time Zone - shromáždění',
+  'timeZone.hudWave': 'Time Zone - vlna {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - zlatý lov',
+  'timeZone.hudStartsIn': 'Začíná za {time}',
+  'timeZone.hudWaveEndsIn': 'Vlna končí za {time}',
+  'timeZone.hudEndsIn': 'Končí za {time}',
+  'timeZone.hudInfo': 'Zlatí {golden} | Hráči {players} | Zbývá {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,0 +1,35 @@
+/** Korean text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': '지금 입장할 수 있습니다',
+  'timeZone.nextEntry': '다음 입장까지 {time}',
+  'timeZone.nextEntryDays': '다음 입장까지 {days}일 {time}',
+  'timeZone.hintReady': '파티가 함께 입장합니다',
+  'timeZone.hintCooldown': '날짜는 00:00 UTC 기준입니다',
+  'timeZone.onCooldown': '이미 입장했습니다 - 다음 입장을 기다리세요.',
+  'timeZone.zone': '구역 {n}',
+  'timeZone.zoneLevel': 'Lv {level}+',
+  'timeZone.levelLabel': '레벨',
+  'timeZone.levelFrom': '{level}부터',
+  'timeZone.levelFromYou': '{level}부터 (현재: {you})',
+  'timeZone.playersLabel': '플레이어',
+  'timeZone.playersUpTo': '최대 {n}',
+  'timeZone.durationLabel': '지속 시간',
+  'timeZone.minutes': '{n}분',
+  'timeZone.cooldownLabel': '입장',
+  'timeZone.everyDay': '하루 1회',
+  'timeZone.everyDays': '{n}일에 1회',
+  'timeZone.about': '각 웨이브는 황금 몬스터로 끝납니다 - 1인당 1마리.',
+  'timeZone.enter': '입장',
+  'timeZone.levelRequired': 'Time Zone은 레벨 {level}이 필요합니다.',
+  'timeZone.hudGathering': 'Time Zone - 집결',
+  'timeZone.hudWave': 'Time Zone - 웨이브 {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - 황금 사냥',
+  'timeZone.hudStartsIn': '시작까지 {time}',
+  'timeZone.hudWaveEndsIn': '웨이브 종료까지 {time}',
+  'timeZone.hudEndsIn': '종료까지 {time}',
+  'timeZone.hudInfo': '황금 {golden} | 플레이어 {players} | 남은 시간 {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

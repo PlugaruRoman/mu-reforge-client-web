@@ -1,0 +1,35 @@
+/** Filipino text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Maaari ka nang pumasok',
+  'timeZone.nextEntry': 'Susunod na pasok sa {time}',
+  'timeZone.nextEntryDays': 'Susunod na pasok sa {days} araw {time}',
+  'timeZone.hintReady': 'Sabay na papasok ang party mo',
+  'timeZone.hintCooldown': 'Binibilang ang araw mula 00:00 UTC',
+  'timeZone.onCooldown': 'Nakapasok ka na - hintayin ang susunod mong pasok.',
+  'timeZone.zone': 'Zone {n}',
+  'timeZone.zoneLevel': 'Lv {level}+',
+  'timeZone.levelLabel': 'Level',
+  'timeZone.levelFrom': 'mula {level}',
+  'timeZone.levelFromYou': 'mula {level} (ikaw: {you})',
+  'timeZone.playersLabel': 'Manlalaro',
+  'timeZone.playersUpTo': 'hanggang {n}',
+  'timeZone.durationLabel': 'Tagal',
+  'timeZone.minutes': '{n} min',
+  'timeZone.cooldownLabel': 'Pasok',
+  'timeZone.everyDay': 'isang beses kada araw',
+  'timeZone.everyDays': 'isang beses kada {n} araw',
+  'timeZone.about': 'Bawat wave ay nagtatapos sa gintong halimaw - isa bawat isa.',
+  'timeZone.enter': 'Pumasok',
+  'timeZone.levelRequired': 'Kailangan ang level {level} para sa Time Zone.',
+  'timeZone.hudGathering': 'Time Zone - pagtitipon',
+  'timeZone.hudWave': 'Time Zone - wave {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - gintong pangangaso',
+  'timeZone.hudStartsIn': 'Magsisimula sa {time}',
+  'timeZone.hudWaveEndsIn': 'Matatapos ang wave sa {time}',
+  'timeZone.hudEndsIn': 'Matatapos sa {time}',
+  'timeZone.hudInfo': 'Ginto {golden} | Manlalaro {players} | {time} na lang',
+} satisfies Partial<Record<keyof typeof en, string>>;

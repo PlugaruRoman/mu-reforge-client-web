@@ -1,0 +1,35 @@
+/** Japanese text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': '今すぐ入場できます',
+  'timeZone.nextEntry': '次の入場まで {time}',
+  'timeZone.nextEntryDays': '次の入場まで {days}日 {time}',
+  'timeZone.hintReady': 'パーティーで一緒に入場します',
+  'timeZone.hintCooldown': '日数は00:00 UTCから数えます',
+  'timeZone.onCooldown': 'すでに入場済みです - 次の入場までお待ちください。',
+  'timeZone.zone': 'ゾーン {n}',
+  'timeZone.zoneLevel': 'Lv {level}+',
+  'timeZone.levelLabel': 'レベル',
+  'timeZone.levelFrom': '{level}から',
+  'timeZone.levelFromYou': '{level}から (あなた: {you})',
+  'timeZone.playersLabel': 'プレイヤー',
+  'timeZone.playersUpTo': '最大 {n}',
+  'timeZone.durationLabel': '時間',
+  'timeZone.minutes': '{n}分',
+  'timeZone.cooldownLabel': '入場',
+  'timeZone.everyDay': '1日1回',
+  'timeZone.everyDays': '{n}日に1回',
+  'timeZone.about': '各ウェーブの最後に黄金モンスターが出現 - 1人1体。',
+  'timeZone.enter': '入場',
+  'timeZone.levelRequired': 'Time Zoneにはレベル{level}が必要です。',
+  'timeZone.hudGathering': 'Time Zone - 集合中',
+  'timeZone.hudWave': 'Time Zone - ウェーブ {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - 黄金ハント',
+  'timeZone.hudStartsIn': '開始まで {time}',
+  'timeZone.hudWaveEndsIn': 'ウェーブ終了まで {time}',
+  'timeZone.hudEndsIn': '終了まで {time}',
+  'timeZone.hudInfo': '黄金 {golden} | プレイヤー {players} | 残り {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

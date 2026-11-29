@@ -1,0 +1,35 @@
+/** Greek text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Μπορείτε να μπείτε τώρα',
+  'timeZone.nextEntry': 'Επόμενη είσοδος σε {time}',
+  'timeZone.nextEntryDays': 'Επόμενη είσοδος σε {days}ημ. {time}',
+  'timeZone.hintReady': 'Η ομάδα σας μπαίνει μαζί',
+  'timeZone.hintCooldown': 'Οι μέρες μετρούν από 00:00 UTC',
+  'timeZone.onCooldown': 'Έχετε ήδη μπει - περιμένετε την επόμενη είσοδο.',
+  'timeZone.zone': 'Ζώνη {n}',
+  'timeZone.zoneLevel': 'Επ. {level}+',
+  'timeZone.levelLabel': 'Επίπεδο',
+  'timeZone.levelFrom': 'από {level}',
+  'timeZone.levelFromYou': 'από {level} (εσείς: {you})',
+  'timeZone.playersLabel': 'Παίκτες',
+  'timeZone.playersUpTo': 'έως {n}',
+  'timeZone.durationLabel': 'Διάρκεια',
+  'timeZone.minutes': '{n} λεπ.',
+  'timeZone.cooldownLabel': 'Είσοδος',
+  'timeZone.everyDay': 'μία φορά τη μέρα',
+  'timeZone.everyDays': 'μία φορά σε {n} μέρες',
+  'timeZone.about': 'Κάθε κύμα τελειώνει με χρυσά τέρατα - ένα για τον καθένα.',
+  'timeZone.enter': 'Είσοδος',
+  'timeZone.levelRequired': 'Για τη Time Zone χρειάζεται επίπεδο {level}.',
+  'timeZone.hudGathering': 'Time Zone - συγκέντρωση',
+  'timeZone.hudWave': 'Time Zone - κύμα {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - χρυσό κυνήγι',
+  'timeZone.hudStartsIn': 'Ξεκινά σε {time}',
+  'timeZone.hudWaveEndsIn': 'Το κύμα λήγει σε {time}',
+  'timeZone.hudEndsIn': 'Λήγει σε {time}',
+  'timeZone.hudInfo': 'Χρυσά {golden} | Παίκτες {players} | Απομένουν {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

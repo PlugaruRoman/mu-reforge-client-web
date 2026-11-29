@@ -1,0 +1,35 @@
+/** Portuguese text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Você já pode entrar',
+  'timeZone.nextEntry': 'Próxima entrada em {time}',
+  'timeZone.nextEntryDays': 'Próxima entrada em {days}d {time}',
+  'timeZone.hintReady': 'Seu grupo entra junto',
+  'timeZone.hintCooldown': 'Os dias contam a partir de 00:00 UTC',
+  'timeZone.onCooldown': 'Você já entrou - aguarde a próxima entrada.',
+  'timeZone.zone': 'Zona {n}',
+  'timeZone.zoneLevel': 'Nv {level}+',
+  'timeZone.levelLabel': 'Nível',
+  'timeZone.levelFrom': 'a partir de {level}',
+  'timeZone.levelFromYou': 'a partir de {level} (você: {you})',
+  'timeZone.playersLabel': 'Jogadores',
+  'timeZone.playersUpTo': 'até {n}',
+  'timeZone.durationLabel': 'Duração',
+  'timeZone.minutes': '{n} min',
+  'timeZone.cooldownLabel': 'Entrada',
+  'timeZone.everyDay': 'uma vez por dia',
+  'timeZone.everyDays': 'uma vez a cada {n} dias',
+  'timeZone.about': 'Cada onda termina com monstros dourados - um para cada.',
+  'timeZone.enter': 'Entrar',
+  'timeZone.levelRequired': 'É preciso nível {level} para a Time Zone.',
+  'timeZone.hudGathering': 'Time Zone - reunião',
+  'timeZone.hudWave': 'Time Zone - onda {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - caça dourada',
+  'timeZone.hudStartsIn': 'Começa em {time}',
+  'timeZone.hudWaveEndsIn': 'A onda termina em {time}',
+  'timeZone.hudEndsIn': 'Termina em {time}',
+  'timeZone.hudInfo': 'Dourados {golden} | Jogadores {players} | Restam {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,0 +1,35 @@
+/** Persian text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'اکنون می‌توانید وارد شوید',
+  'timeZone.nextEntry': 'ورود بعدی تا {time}',
+  'timeZone.nextEntryDays': 'ورود بعدی تا {days} روز {time}',
+  'timeZone.hintReady': 'گروه شما با هم وارد می‌شود',
+  'timeZone.hintCooldown': 'روزها از 00:00 UTC شمرده می‌شوند',
+  'timeZone.onCooldown': 'شما قبلاً وارد شده‌اید - منتظر ورود بعدی بمانید.',
+  'timeZone.zone': 'منطقه {n}',
+  'timeZone.zoneLevel': 'سطح {level}+',
+  'timeZone.levelLabel': 'سطح',
+  'timeZone.levelFrom': 'از {level}',
+  'timeZone.levelFromYou': 'از {level} (شما: {you})',
+  'timeZone.playersLabel': 'بازیکنان',
+  'timeZone.playersUpTo': 'تا {n}',
+  'timeZone.durationLabel': 'مدت',
+  'timeZone.minutes': '{n} دقیقه',
+  'timeZone.cooldownLabel': 'ورود',
+  'timeZone.everyDay': 'روزی یک بار',
+  'timeZone.everyDays': 'هر {n} روز یک بار',
+  'timeZone.about': 'هر موج با هیولاهای طلایی تمام می‌شود - یکی برای هر نفر.',
+  'timeZone.enter': 'ورود',
+  'timeZone.levelRequired': 'برای Time Zone سطح {level} لازم است.',
+  'timeZone.hudGathering': 'Time Zone - تجمع',
+  'timeZone.hudWave': 'Time Zone - موج {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - شکار طلایی',
+  'timeZone.hudStartsIn': 'شروع تا {time}',
+  'timeZone.hudWaveEndsIn': 'پایان موج تا {time}',
+  'timeZone.hudEndsIn': 'پایان تا {time}',
+  'timeZone.hudInfo': 'طلایی {golden} | بازیکنان {players} | {time} مانده',
+} satisfies Partial<Record<keyof typeof en, string>>;

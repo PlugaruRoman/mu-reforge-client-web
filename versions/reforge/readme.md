@@ -94,7 +94,9 @@ plug-ins: the `...Extended` packets and the 5-15 byte `ItemSerializerExtended` i
   `NpcName_Reforge_Eng.txt`) for English.
 - Maps: `versions/shared/maps/teamvsteam` (server map 87, World88) and `deepdungeon` /
   `deepdungeonlower` (maps 90-94, World91-95), `ENUM_WORLD.WD_87TEAM_VS_TEAM` and
-  `WD_90DEEP_DUNGEON1..WD_94DEEP_DUNGEON5`. Our client draws them with no case of its own (default
+  `WD_90DEEP_DUNGEON1..WD_94DEEP_DUNGEON5`. The Time Zone (map 97, `WD_97TIME_ZONE`, `versions/shared/maps/timezone`)
+  draws World88 cut to the arena's circle, no safezone, as Ignaroth's Nest (100) draws Vulcanus; its Time Keeper (775)
+  is the clerk model like the Fortress Herald. Our client draws them with no case of its own (default
   light, sound and fog), so the entries are tile slots and the absent type 79. The Arena (map 6)
   is Season 6's `stadium` with our walk map.
 - `data/` (`reforgeData`): Season 6's trees plus two of ours, borrowing every file they lack.

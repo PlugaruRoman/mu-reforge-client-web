@@ -225,8 +225,12 @@ export type PerWorld<T> = T | ByWorld<T>;
 /** A tile position on the 256×256 grid. */
 export type Spawn = { readonly x: number; readonly y: number };
 
-/** `MapLayer.area`: the walkable cells (inclusive) and how many cells around them stay drawn. */
-export type MapArea = { readonly min: Spawn; readonly max: Spawn; readonly margin: number };
+/**
+ * `MapLayer.area`: the walkable cells (inclusive) and how many cells around them stay drawn. With `seed`, only
+ * the walkable cells of the box connected to it stay walkable, and they lose their safezone (Mu Reforge's Time
+ * Zone, the arena's circle: `ReforgeMaps.cpp` FindTimeZoneCircle).
+ */
+export type MapArea = { readonly min: Spawn; readonly max: Spawn; readonly margin: number; readonly seed?: Spawn };
 
 /** An interior footprint in tiles, with the point its ambience centres on. */
 export type Room = {

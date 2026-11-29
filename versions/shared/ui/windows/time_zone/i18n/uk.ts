@@ -1,0 +1,35 @@
+/** Ukrainian text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Можна увійти зараз',
+  'timeZone.nextEntry': 'Наступний вхід через {time}',
+  'timeZone.nextEntryDays': 'Наступний вхід через {days}д {time}',
+  'timeZone.hintReady': 'Ваша група входить разом',
+  'timeZone.hintCooldown': 'Дні рахуються від 00:00 UTC',
+  'timeZone.onCooldown': 'Ви вже входили - дочекайтеся наступного входу.',
+  'timeZone.zone': 'Зона {n}',
+  'timeZone.zoneLevel': 'Рів. {level}+',
+  'timeZone.levelLabel': 'Рівень',
+  'timeZone.levelFrom': 'від {level}',
+  'timeZone.levelFromYou': 'від {level} (у вас {you})',
+  'timeZone.playersLabel': 'Гравці',
+  'timeZone.playersUpTo': 'до {n}',
+  'timeZone.durationLabel': 'Тривалість',
+  'timeZone.minutes': '{n} хв',
+  'timeZone.cooldownLabel': 'Вхід',
+  'timeZone.everyDay': 'раз на день',
+  'timeZone.everyDays': 'раз на {n} дн.',
+  'timeZone.about': 'Кожна хвиля завершується золотими монстрами - по одному на кожного.',
+  'timeZone.enter': 'Увійти',
+  'timeZone.levelRequired': 'Для Time Zone потрібен {level} рівень.',
+  'timeZone.hudGathering': 'Time Zone - збір',
+  'timeZone.hudWave': 'Time Zone - хвиля {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - золоте полювання',
+  'timeZone.hudStartsIn': 'Початок через {time}',
+  'timeZone.hudWaveEndsIn': 'Хвиля закінчиться через {time}',
+  'timeZone.hudEndsIn': 'Кінець через {time}',
+  'timeZone.hudInfo': 'Золотих {golden} | Гравців {players} | Лишилось {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

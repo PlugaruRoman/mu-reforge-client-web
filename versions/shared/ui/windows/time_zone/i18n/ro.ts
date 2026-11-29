@@ -1,0 +1,35 @@
+/** Romanian text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Poți intra acum',
+  'timeZone.nextEntry': 'Următoarea intrare în {time}',
+  'timeZone.nextEntryDays': 'Următoarea intrare în {days}z {time}',
+  'timeZone.hintReady': 'Grupul tău intră împreună',
+  'timeZone.hintCooldown': 'Zilele se numără de la 00:00 UTC',
+  'timeZone.onCooldown': 'Ai intrat deja - așteaptă următoarea intrare.',
+  'timeZone.zone': 'Zona {n}',
+  'timeZone.zoneLevel': 'Nv {level}+',
+  'timeZone.levelLabel': 'Nivel',
+  'timeZone.levelFrom': 'de la {level}',
+  'timeZone.levelFromYou': 'de la {level} (tu: {you})',
+  'timeZone.playersLabel': 'Jucători',
+  'timeZone.playersUpTo': 'până la {n}',
+  'timeZone.durationLabel': 'Durată',
+  'timeZone.minutes': '{n} min',
+  'timeZone.cooldownLabel': 'Intrare',
+  'timeZone.everyDay': 'o dată pe zi',
+  'timeZone.everyDays': 'o dată la {n} zile',
+  'timeZone.about': 'Fiecare val se încheie cu monștri aurii - câte unul pentru fiecare.',
+  'timeZone.enter': 'Intră',
+  'timeZone.levelRequired': 'Pentru Time Zone e nevoie de nivelul {level}.',
+  'timeZone.hudGathering': 'Time Zone - adunare',
+  'timeZone.hudWave': 'Time Zone - valul {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - vânătoarea de aur',
+  'timeZone.hudStartsIn': 'Începe în {time}',
+  'timeZone.hudWaveEndsIn': 'Valul se încheie în {time}',
+  'timeZone.hudEndsIn': 'Se încheie în {time}',
+  'timeZone.hudInfo': 'Aurii {golden} | Jucători {players} | Rămas {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

@@ -762,4 +762,5 @@ end
 772	1	"Boss Training Dummy"
 773	1	"Ignaroth, the Ashen Wyrm"
 774	1	"Ashen Gate"
+775	1	"Time Keeper"
 end

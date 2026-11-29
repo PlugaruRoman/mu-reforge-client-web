@@ -13,6 +13,7 @@ export const REFORGE_ONLY_MODULES: readonly string[] = [
   'invasions',
   'tvt',
   'deep_dungeon',
+  'time_zone',
   'hunt_log',
   'xshop',
   'vip',

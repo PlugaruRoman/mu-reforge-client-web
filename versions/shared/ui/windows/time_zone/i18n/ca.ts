@@ -1,0 +1,35 @@
+/** Catalan text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'Ja pots entrar',
+  'timeZone.nextEntry': 'Propera entrada en {time}',
+  'timeZone.nextEntryDays': 'Propera entrada en {days}d {time}',
+  'timeZone.hintReady': 'El teu grup entra junt',
+  'timeZone.hintCooldown': 'Els dies compten des de les 00:00 UTC',
+  'timeZone.onCooldown': 'Ja has entrat - espera la propera entrada.',
+  'timeZone.zone': 'Zona {n}',
+  'timeZone.zoneLevel': 'Nv {level}+',
+  'timeZone.levelLabel': 'Nivell',
+  'timeZone.levelFrom': 'des de {level}',
+  'timeZone.levelFromYou': 'des de {level} (tu: {you})',
+  'timeZone.playersLabel': 'Jugadors',
+  'timeZone.playersUpTo': 'fins a {n}',
+  'timeZone.durationLabel': 'Durada',
+  'timeZone.minutes': '{n} min',
+  'timeZone.cooldownLabel': 'Entrada',
+  'timeZone.everyDay': 'un cop al dia',
+  'timeZone.everyDays': 'un cop cada {n} dies',
+  'timeZone.about': 'Cada onada acaba amb monstres daurats - un per cap.',
+  'timeZone.enter': 'Entrar',
+  'timeZone.levelRequired': 'Cal el nivell {level} per a la Time Zone.',
+  'timeZone.hudGathering': 'Time Zone - reunió',
+  'timeZone.hudWave': 'Time Zone - onada {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - cacera daurada',
+  'timeZone.hudStartsIn': 'Comença en {time}',
+  'timeZone.hudWaveEndsIn': 'L\'onada acaba en {time}',
+  'timeZone.hudEndsIn': 'Acaba en {time}',
+  'timeZone.hudInfo': 'Daurats {golden} | Jugadors {players} | Queden {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

@@ -1,0 +1,35 @@
+/** Hindi text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'आप अभी प्रवेश कर सकते हैं',
+  'timeZone.nextEntry': 'अगला प्रवेश {time} में',
+  'timeZone.nextEntryDays': 'अगला प्रवेश {days} दिन {time} में',
+  'timeZone.hintReady': 'आपकी पार्टी साथ में प्रवेश करती है',
+  'timeZone.hintCooldown': 'दिन 00:00 UTC से गिने जाते हैं',
+  'timeZone.onCooldown': 'आप पहले ही प्रवेश कर चुके हैं - अगले प्रवेश की प्रतीक्षा करें।',
+  'timeZone.zone': 'ज़ोन {n}',
+  'timeZone.zoneLevel': 'लेवल {level}+',
+  'timeZone.levelLabel': 'लेवल',
+  'timeZone.levelFrom': '{level} से',
+  'timeZone.levelFromYou': '{level} से (आप: {you})',
+  'timeZone.playersLabel': 'खिलाड़ी',
+  'timeZone.playersUpTo': '{n} तक',
+  'timeZone.durationLabel': 'अवधि',
+  'timeZone.minutes': '{n} मिनट',
+  'timeZone.cooldownLabel': 'प्रवेश',
+  'timeZone.everyDay': 'दिन में एक बार',
+  'timeZone.everyDays': '{n} दिन में एक बार',
+  'timeZone.about': 'हर वेव सुनहरे राक्षसों के साथ खत्म होती है - हर एक के लिए एक।',
+  'timeZone.enter': 'प्रवेश',
+  'timeZone.levelRequired': 'Time Zone के लिए लेवल {level} आवश्यक है।',
+  'timeZone.hudGathering': 'Time Zone - इकट्ठा होना',
+  'timeZone.hudWave': 'Time Zone - वेव {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - सुनहरा शिकार',
+  'timeZone.hudStartsIn': '{time} में शुरू',
+  'timeZone.hudWaveEndsIn': 'वेव {time} में खत्म',
+  'timeZone.hudEndsIn': '{time} में खत्म',
+  'timeZone.hudInfo': 'सुनहरे {golden} | खिलाड़ी {players} | {time} बाकी',
+} satisfies Partial<Record<keyof typeof en, string>>;

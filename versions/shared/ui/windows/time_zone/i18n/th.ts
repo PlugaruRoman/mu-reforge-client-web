@@ -1,0 +1,35 @@
+/** Thai text of the `time_zone` window. */
+
+import type en from './en';
+
+export default {
+  'timeZone.title': 'Time Zone',
+  'timeZone.ready': 'เข้าได้แล้ว',
+  'timeZone.nextEntry': 'เข้าครั้งถัดไปใน {time}',
+  'timeZone.nextEntryDays': 'เข้าครั้งถัดไปใน {days} วัน {time}',
+  'timeZone.hintReady': 'ปาร์ตี้ของคุณเข้าพร้อมกัน',
+  'timeZone.hintCooldown': 'นับวันจาก 00:00 UTC',
+  'timeZone.onCooldown': 'คุณเข้าไปแล้ว - รอการเข้าครั้งถัดไป',
+  'timeZone.zone': 'โซน {n}',
+  'timeZone.zoneLevel': 'Lv {level}+',
+  'timeZone.levelLabel': 'เลเวล',
+  'timeZone.levelFrom': 'ตั้งแต่ {level}',
+  'timeZone.levelFromYou': 'ตั้งแต่ {level} (คุณ: {you})',
+  'timeZone.playersLabel': 'ผู้เล่น',
+  'timeZone.playersUpTo': 'สูงสุด {n}',
+  'timeZone.durationLabel': 'ระยะเวลา',
+  'timeZone.minutes': '{n} นาที',
+  'timeZone.cooldownLabel': 'การเข้า',
+  'timeZone.everyDay': 'วันละครั้ง',
+  'timeZone.everyDays': 'ทุก {n} วันครั้ง',
+  'timeZone.about': 'ทุกเวฟจบด้วยมอนสเตอร์ทองคำ - คนละหนึ่งตัว',
+  'timeZone.enter': 'เข้า',
+  'timeZone.levelRequired': 'ต้องมีเลเวล {level} เพื่อเข้า Time Zone',
+  'timeZone.hudGathering': 'Time Zone - รวมพล',
+  'timeZone.hudWave': 'Time Zone - เวฟ {wave}/{total}',
+  'timeZone.hudGoldenHunt': 'Time Zone - ล่าทองคำ',
+  'timeZone.hudStartsIn': 'เริ่มใน {time}',
+  'timeZone.hudWaveEndsIn': 'เวฟจบใน {time}',
+  'timeZone.hudEndsIn': 'จบใน {time}',
+  'timeZone.hudInfo': 'ทองคำ {golden} | ผู้เล่น {players} | เหลือ {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;
