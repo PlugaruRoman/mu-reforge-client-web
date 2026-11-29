@@ -18,8 +18,8 @@ import { SidePlate } from '../_shared/sidePlates';
  */
 export const guildReforge = (): boolean => moduleOn('guild_bank');
 
-/** guild_info.rcss `#btn_get_position`: the third plate from the bottom of the master's column. */
-const POSITION_PLATE_TOP = 326;
+/** guild_info.rcss `#btn_get_position`: the fifth plate from the bottom of the column, the master's top one. */
+const POSITION_PLATE_TOP = 260;
 
 /** The announcement field and its send plate (guild_info.rcss `#reforge_guild_notice_*`). */
 const NOTICE_INPUT = { x: 15, y: 266, width: 124, height: 20 };

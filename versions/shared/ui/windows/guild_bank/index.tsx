@@ -65,6 +65,7 @@ import {
   GUILD_BUTTON_SPRITE,
   HEAD_CLOSE,
   HINT_Y,
+  LEVEL_PLATE_TOP,
   LOCKED_SPRITE,
   LOCK_X,
   MONEY_HEIGHT,
@@ -77,6 +78,7 @@ import {
   PAGER,
   ROWS,
   SETTINGS_BUTTON,
+  SKILLS_PLATE_TOP,
   TITLE_Y,
   UNLOCKED_SPRITE,
   WITHDRAW_SPRITE,
@@ -84,6 +86,7 @@ import {
   WITHDRAW_X,
 } from './layout';
 import { SidePlate } from '../_shared/sidePlates';
+import { GUILD_LEVEL_WINDOW, GuildLevel, toggleGuildLevel } from '@/modules/guild_level';
 import { playUiSound } from '@/controllers/sound/sfx';
 import { ReforgeShell, RfButton, RfFooter, RfList, RfTableHead } from '../_shared/reforgeShell';
 
@@ -466,7 +469,8 @@ const toggle = (id: string) => MuWindows.setOpen(id, !MuWindows.isOpen(id));
 
 /**
  * Our guild window's parts (UI/Reforge/ReforgeGuildButtons.cpp, guild_info.rml `#reforge_guild_parts`):
- * the guild master's Guild Wars and Guild Alliance plates off the left edge (each toggles its window
+ * every member's Guild Development and Guild Skills plates (guild_level) and the guild master's Guild Wars
+ * and Guild Alliance plates off the left edge (each toggles its window
  * of the guild browser), Settings beside Disband on the Guild tab, and Castle on the exit button's
  * row while the guild owns the castle (DC 0F). Nothing on a world without our guild bank.
  */
@@ -474,8 +478,28 @@ export const GuildReforgeButtons = observer(() => {
   if (!moduleOn('guild_bank') || !Social.myGuild) return null;
   const master = Social.isGuildMaster;
   const browser = master && moduleOn('guild_browser');
+  const levels = moduleOn('guild_level');
+  const levelOpen = MuWindows.isOpen(GUILD_LEVEL_WINDOW);
   return (
     <>
+      {levels && (
+        <>
+          <SidePlate
+            top={LEVEL_PLATE_TOP}
+            file="newui_guildinfo_btn_level.OZT"
+            title={t('guildLevel.title')}
+            active={levelOpen && GuildLevel.tab !== 'skills'}
+            onClick={() => toggleGuildLevel(levelOpen && GuildLevel.tab === 'skills' ? 'levels' : undefined)}
+          />
+          <SidePlate
+            top={SKILLS_PLATE_TOP}
+            file="newui_guildinfo_btn_skills.OZT"
+            title={t('guildLevel.plateSkills')}
+            active={levelOpen && GuildLevel.tab === 'skills'}
+            onClick={() => toggleGuildLevel('skills')}
+          />
+        </>
+      )}
       {browser && (
         <>
           <SidePlate

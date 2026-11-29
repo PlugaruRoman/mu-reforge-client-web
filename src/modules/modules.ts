@@ -34,6 +34,7 @@ import band from './band/module';
 import reforgeMarket from './reforge_market/module';
 import itemCollections from './item_collections/module';
 import guildBank from './guild_bank/module';
+import guildLevel from './guild_level/module';
 import eventList from './event_list/module';
 import invasions from './invasions/module';
 import tvt from './tvt/module';
@@ -93,6 +94,7 @@ export const MODULES: readonly ModuleDef[] = [
   reforgeMarket,
   itemCollections,
   guildBank,
+  guildLevel,
   eventList,
   invasions,
   tvt,

@@ -9,6 +9,7 @@ export const REFORGE_ONLY_MODULES: readonly string[] = [
   'reforge_market',
   'item_collections',
   'guild_bank',
+  'guild_level',
   'event_list',
   'invasions',
   'tvt',
