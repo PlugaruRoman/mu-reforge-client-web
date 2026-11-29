@@ -333,9 +333,8 @@ function wingLines(out: Lines, def: ItemDef, level: number) {
     out.add(t('item.increaseSpeed'));
   } else if (isThirdWing(def)) {
     out.add(t('item.increaseDamage', { value: 39 + level * 2 }));
-    // Cape of Emperor / Overrule absorb less.
-    const absorb = def.index === 40 || def.index === 50 ? 24 : 39;
-    out.add(t('item.absorbDamage', { value: absorb + level * 2 }));
+    // Every third wing absorbs 39 % on the server, Cape of Emperor and Cape of Overrule included.
+    out.add(t('item.absorbDamage', { value: 39 + level * 2 }));
     out.add(t('item.increaseSpeed'));
   } else if (isCapeOfLord(def) || isCapeOfFighter(def)) {
     out.add(t('item.increaseDamage', { value: 20 + level * 2 }));
