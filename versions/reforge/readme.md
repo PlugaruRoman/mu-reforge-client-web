@@ -106,7 +106,8 @@ plug-ins: the `...Extended` packets and the 5-15 byte `ItemSerializerExtended` i
   option on every piece the server grants it, socket sets and Tigris included), the World7/88/91-95
   minimaps, the map name banners `Local/Eng/ImgsMapName/TeamVsTeam.OZT` and `DeepDungeon1-5.OZT`
   (our Spn / Por copies are the same pictures, so the banner's English fallback serves them) and the
-  Hero Cape's cloth texture `Item/Cape_Bronze25_0.OZT`. `worlds` adds 88 and 91-95;
+  Hero Cape's cloth texture `Item/Cape_Bronze25_0.OZT`, and `Interface/newui_statusicon3.OZJ` (our client's
+  sheet scaled back to 200 x 224: Blood Howl, the fortress owners 171-173, the guild buffs 188-195). `worlds` adds 88 and 91-95;
   `tools/assetsIndex.ts` writes `assets-index-reforge.json`; `copy-data` copies `Data-reforge`.
 - Converted with `MU_DATA=<client-next>/src/bin/Data GLB_OUTPUT=public/game-assets-reforge bun
   tools/bmdToGlb.ts Monster/Monster<n>.bmd ... Object88 Object91 ...`, then the object GLBs no

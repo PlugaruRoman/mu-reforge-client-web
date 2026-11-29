@@ -74,6 +74,7 @@ export const REFORGE_DATA_FILES: readonly string[] = [
   'interface/newui_muhelper_btn_offexp.ozt',
   'interface/newui_statusicon.ozj',
   'interface/newui_statusicon2.ozj',
+  'interface/newui_statusicon3.ozj',
   'item/cape_bronze25_0.ozt',
   'local/eng/imgsmapname/deepdungeon1.ozt',
   'local/eng/imgsmapname/deepdungeon2.ozt',

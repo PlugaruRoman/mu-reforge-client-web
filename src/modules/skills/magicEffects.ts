@@ -27,6 +27,15 @@ export const MAGIC_EFFECTS: Record<number, MagicEffectInfo> = {
   130: { nameKey: 'buff.increaseHealth', short: 'HP+', kind: 'buff' },
   131: { nameKey: 'buff.increaseBlock', short: 'BLK', kind: 'buff' },
   132: { nameKey: 'buff.decreaseBlock', short: 'BLK-', kind: 'debuff' },
+  // Mu Reforge's guild levels (S GameLogic/GuildLevels GuildLevelConstants), icons on newui_statusicon3.
+  188: { nameKey: 'buff.guildPerks', short: 'GLD', kind: 'buff' },
+  189: { nameKey: 'buff.guildBattleCry', short: 'CRY', kind: 'buff' },
+  190: { nameKey: 'buff.guildShield', short: 'GSH', kind: 'buff' },
+  191: { nameKey: 'buff.guildHuntingNight', short: 'HNT', kind: 'buff' },
+  192: { nameKey: 'buff.guildBanner', short: 'BNR', kind: 'buff' },
+  193: { nameKey: 'buff.guildWarFury', short: 'WAR', kind: 'buff' },
+  194: { nameKey: 'buff.guildLegendCall', short: 'LGC', kind: 'buff' },
+  195: { nameKey: 'buff.guildLegend', short: 'LGD', kind: 'buff' },
   200: { nameKey: 'buff.shieldSkill', short: 'SHLD', kind: 'buff' },
   201: { nameKey: 'buff.alcohol', short: 'ALE', kind: 'buff' },
 };

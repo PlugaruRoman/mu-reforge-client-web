@@ -112,6 +112,14 @@ describe('reforge items', () => {
     expect(dropLabel({ isMoney: false, item: item(14, 179), group: 14, num: 179 })).toEqual({ colour: '#ffcc19', bold: true, setItem: false });
   });
 
+  // The Guild Seal (S GameLogic/GuildLevels GuildLevelConstants; our client's ReforgeGroundItemLabel.cpp).
+  it('makes the Guild Seal a yellow jewel on its own model', () => {
+    const def = itemDef(14, 180);
+    expect(def && isJewel(def)).toBe(true);
+    expect(ItemsDatabase.getItem(14, 180)).toMatchObject({ ItemName: 'Guild Seal', X: 1, Y: 1, szModelFolder: 'Item/', szModelName: 'GuildSeal.glb' });
+    expect(dropLabel({ isMoney: false, item: item(14, 180), group: 14, num: 180 })).toEqual({ colour: '#ffcc19', bold: true, setItem: false });
+  });
+
   // Our client's Divine Horses (ReforgeDivineHorse.h, GOBoid.cpp; S MuunPets.cs, mix 119).
   it('rides the Divine Horses like the Dark Horse, on their own model', () => {
     expect(ItemsDatabase.getItem(13, 156)).toMatchObject({ ItemName: 'Divine Horse', X: 1, Y: 2, ItemSlot: 8, Skill: 62, DL: 1, 'DK/BK': 0 });

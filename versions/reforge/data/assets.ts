@@ -13,6 +13,7 @@ export const REFORGE_ASSET_FILES: readonly string[] = [
   'item/garudafeather.glb',
   'item/garudaflame.glb',
   'item/heroaxe.glb',
+  'item/guildseal.glb',
   'item/herobow.glb',
   'item/herocape.glb',
   'item/heroclaw.glb',

@@ -52,6 +52,8 @@ export const NEW_ITEMS: readonly string[] = [
   '0/40', '5/24', '6/22',
   // Ignaroth's Ring, the weekly guild boss's reward (S VersionSeasonSix/Items/Jewelery.cs CreateIgnarothRing).
   '13/200',
+  // The Guild Seal, which pays for the guild skills and the last guild levels (S GameLogic/GuildLevels).
+  '14/180',
 ];
 
 /**
@@ -94,7 +96,7 @@ const BONE_GLOWS: Record<string, { color: [number, number, number]; size: number
  * Sea and the Socket Gem.
  */
 const GROUND_LABELS: Readonly<Record<string, string>> = {
-  ...Object.fromEntries([124, 125, 157, 178, 179].map(n => [`14/${n}`, '#ffcc19'])),
+  ...Object.fromEntries([124, 125, 157, 178, 179, 180].map(n => [`14/${n}`, '#ffcc19'])),
   ...Object.fromEntries([164, 165, 166, 167, 168].map(n => [`14/${n}`, '#e58721'])),
   ...Object.fromEntries([176, 177].map(n => [`14/${n}`, '#59d8ff'])),
 };
