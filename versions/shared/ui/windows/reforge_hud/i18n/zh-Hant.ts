@@ -52,4 +52,7 @@ export default {
   'reforgeHud.guest.revokeQuestion': 'Delete the session "{name}"?',
   'reforgeHud.guest.colName': '名稱',
   'reforgeHud.guest.colTimeLeft': '剩餘時間',
+  'reforgeHud.ping': '延遲: {ms} ms',
+  'reforgeHud.pingMeasuring': '延遲: ...',
+  'reforgeHud.pingNoAnswer': '延遲: 無回應',
 } satisfies Partial<Record<keyof typeof en, string>>;

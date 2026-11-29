@@ -256,3 +256,20 @@
     border-color: rgba(255, 210, 60, 0.95);
   }
 }
+
+// $ping: the round trip in the top right corner (ping.rcss).
+.rh-ping {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  padding: 2px 8px;
+  pointer-events: none;
+  color: #96eb96;
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.55);
+  text-shadow: 1px 1px 0 #000;
+
+  &.silent {
+    color: #ff7878;
+  }
+}

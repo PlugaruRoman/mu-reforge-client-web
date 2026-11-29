@@ -50,6 +50,9 @@ const en = {
   'reforgeHud.guest.revokeQuestion': 'Delete the session "{name}"?',
   'reforgeHud.guest.colName': 'Name',
   'reforgeHud.guest.colTimeLeft': 'Time left',
+  'reforgeHud.ping': 'Ping: {ms} ms',
+  'reforgeHud.pingMeasuring': 'Ping: ...',
+  'reforgeHud.pingNoAnswer': 'Ping: no answer',
 };
 
 export default en;

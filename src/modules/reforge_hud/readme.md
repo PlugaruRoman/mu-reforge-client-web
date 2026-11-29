@@ -21,6 +21,10 @@ Mu Reforge only: the small HUD frames of our server and the places our client sh
 - F5 01: the server's chat commands join the `/` completion (`chat/chatCommands.ts`), asked for once a
   login with F5 00.
 
+- `$ping` (`ping.ts`, our client's RoundTripMeter.cpp): the typed line is answered here (`setTypedCommand`),
+  never sent; for five seconds a RoundTripRequest (C1 F5 0C) goes out every second and `PingView` holds the
+  round trip of the newest answer (F5 0D), or "no answer" after three seconds of silence.
+
 ## Packets
 - `PartyMemberBuffs` (hand-written, `versions/reforge/packets/partyMemberBuffs.ts`), `RequestsState`
   (hand-written, `versions/reforge/packets/requestsState.ts`), `PvpFlagState`,
@@ -32,5 +36,6 @@ Mu Reforge only: the small HUD frames of our server and the places our client sh
 - used by: `versions/shared/ui/windows/reforge_hud`, `versions/shared/ui/windows/reforge_menu`, `versions/shared/ui/hud/minimap`.
 
 ## Tests
+- `ping.test.ts`: the meter's schedule, the silence rule and the F5 0C / 0D bytes.
 - `reforgeHud.test.ts`: party buffs, the PvP tint, the chat commands, the mix rate, Guest Access bytes,
   the requests switch.

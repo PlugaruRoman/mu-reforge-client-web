@@ -4,7 +4,7 @@ import { setNameTint } from '@/controllers/interface/nameTags';
 import { Session } from '../session';
 import { Hero } from '../hero';
 import { Economy } from '../economy/economy';
-import { setServerChatCommands, type ChatCommand } from '../chat/chatCommands';
+import { setServerChatCommands, setTypedCommand, type ChatCommand } from '../chat/chatCommands';
 import { ChatCommandListRequestPacket } from '@versions/reforge/packets/ClientToServerPackets';
 import {
   AvailableChatCommandPacket,
@@ -17,6 +17,7 @@ import {
   PvpFlagStatePacket,
 } from '@versions/reforge/packets/ServerToClientPackets';
 import { ReforgeHud } from './state';
+import { SHOW_MS, buildRoundTripRequest, pingMeter, publishPing, roundTripToken } from './ping';
 
 /** `DecodePartyMemberBuffs` (Network/Reforge/HudPackets.cpp): `[memberCount]` at 5, then `[count][ids...]` each. */
 export function readPartyMemberBuffs(view: DataView): number[][] {
@@ -54,7 +55,34 @@ let commandsFor: string | null = null;
 const commands = new Map<number, ChatCommand>();
 
 /** D8 04, EA, D5, D0 01/02/04, E4 01, EC and F5 01 (Network/Reforge/PacketRoutes.cpp, WSclient.cpp). */
+let pingTimer: ReturnType<typeof setInterval> | null = null;
+
+/** `$ping`: measure for SHOW_MS, a request every second (ping.ts); the ticker stops once the reading hides. */
+function startPing(): void {
+  pingMeter.show(performance.now());
+  if (pingTimer) clearInterval(pingTimer);
+  const tick = () => {
+    const now = performance.now();
+    const token = pingMeter.nextRequest(now);
+    if (token !== null && !Session.isOffline) Session.sendToGS(buildRoundTripRequest(token));
+    publishPing(now);
+    if (now > pingStartedAt + SHOW_MS && pingTimer) {
+      clearInterval(pingTimer);
+      pingTimer = null;
+    }
+  };
+  pingStartedAt = performance.now();
+  pingTimer = setInterval(tick, 100);
+  tick();
+}
+let pingStartedAt = 0;
+
 export function installNet(): void {
+  setTypedCommand('$ping', startPing);
+  EventBus.on('RoundTripResponse', packet => {
+    const token = roundTripToken(packet);
+    if (token !== null) pingMeter.answered(token, performance.now());
+  });
   EventBus.on('PartyMemberBuffs', packet => {
     const buffs = readPartyMemberBuffs(packet);
     runInAction(() => ReforgeHud.setPartyBuffs(buffs));

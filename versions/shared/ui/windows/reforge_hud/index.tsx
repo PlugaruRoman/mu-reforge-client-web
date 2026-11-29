@@ -17,6 +17,7 @@ import {
   GUEST_HOURS,
   GUEST_MAX_SESSIONS,
   GUEST_PERMISSIONS,
+  PingView,
   ReforgeHud,
   type GuestSession,
 } from '@/modules/reforge_hud';
@@ -274,6 +275,20 @@ const GuestAccessWindow = observer(() => {
 });
 
 /** Registered by `window.ts`. */
+// ---- $ping ------------------------------------------------------------------
+
+/** `PingOverlay` (UI/Diagnostics/PingOverlay.cpp): the round trip, top right, for five seconds after `$ping`. */
+const PingPanel = observer(() => {
+  const reading = PingView.reading;
+  if (!reading.shown) return null;
+  const text = reading.unanswered
+    ? t('reforgeHud.pingNoAnswer')
+    : reading.ms === null
+      ? t('reforgeHud.pingMeasuring')
+      : t('reforgeHud.ping', { ms: Math.round(reading.ms) });
+  return <div className={`rh-ping${reading.unanswered ? ' silent' : ''}`}>{text}</div>;
+});
+
 export const ReforgeHudWindows = observer(() => {
   useEventBus('keyPressed', key => {
     if (!togglesWindow(GUEST_ACCESS_KEY, key)) return;
@@ -287,6 +302,7 @@ export const ReforgeHudWindows = observer(() => {
   return (
     <>
       <PartyBuffs />
+      <PingPanel />
       {MuWindows.isOpen(GUEST_ACCESS_WINDOW) && !ReforgeHud.isGuest && <GuestAccessWindow />}
     </>
   );

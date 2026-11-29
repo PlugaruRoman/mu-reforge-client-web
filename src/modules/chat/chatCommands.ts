@@ -151,6 +151,21 @@ export function runHandOverCommand(kind: CommandKind): boolean {
   return !!run;
 }
 
+/** Whole typed lines a module answers on this client and never sends (Mu Reforge's `$ping`, modules/reforge_hud). */
+const typedCommands = new Map<string, () => void>();
+
+export function setTypedCommand(line: string, run: (() => void) | null): void {
+  if (run) typedCommands.set(line.toLowerCase(), run);
+  else typedCommands.delete(line.toLowerCase());
+}
+
+/** Runs the module's answer to the typed line; false when no module took it. */
+export function runTypedCommand(text: string): boolean {
+  const run = typedCommands.get(text.trim().toLowerCase());
+  run?.();
+  return !!run;
+}
+
 /** The commands the server listed (Mu Reforge's F5 01, modules/reforge_hud), after the client's own. */
 let serverCommands: readonly ChatCommand[] = [];
 

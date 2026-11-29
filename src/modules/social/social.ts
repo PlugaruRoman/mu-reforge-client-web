@@ -38,7 +38,7 @@ import {
   matchEmojiBubbleWord,
   type EmojiBubbleId,
 } from '../chat/emojiBubbles';
-import { localCommandOf, partyReplyCommand } from '../chat/chatCommands';
+import { localCommandOf, partyReplyCommand, runTypedCommand } from '../chat/chatCommands';
 import {
   chatEmojiAdvance,
   chatEmojiBubbleOf,
@@ -658,6 +658,12 @@ export const Social = new (class _Social {
     const now = performance.now();
     if (now - this.lastChatTime < CHAT_COOLDOWN_MS) return false;
     this.lastChatTime = now;
+
+    // A line a module answers here (`$ping`): never sent, never whispered.
+    if (runTypedCommand(text)) {
+      this.remember(this.chatHistory, text);
+      return true;
+    }
 
     const heroName = Hero.name;
     // A `/command` is never a whisper, whatever the whisper field holds
