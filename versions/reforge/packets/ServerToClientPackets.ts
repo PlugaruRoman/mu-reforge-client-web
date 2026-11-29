@@ -23421,6 +23421,57 @@ export class AvailableChatCommandPacket {
     
     return Parameters;
   }}
+export class RoundTripResponsePacket {
+  buffer!: DataView;
+  static readonly Name = `RoundTripResponse`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `Right after the client sent a RoundTripRequest.`;
+  static readonly CausedReaction = `The client takes the time since it sent the request with this token as the round trip time, e.g. to show the player's ping.`;
+  static readonly Length = 8;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xF5;
+  static readonly SubCode = 0x0D;
+
+  static getRequiredSize(dataSize:number){
+    return RoundTripResponsePacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, RoundTripResponsePacket.HeaderCode);
+    b.setUint8(RoundTripResponsePacket.DataOffset, RoundTripResponsePacket.Code);
+  b.setUint8(RoundTripResponsePacket.DataOffset + 1, RoundTripResponsePacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = RoundTripResponsePacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 8): RoundTripResponsePacket {
+    const p = new RoundTripResponsePacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Token(){
+    return this.buffer.getUint32(4, true);
+  }
+  set Token(value: number){
+    this.buffer.setUint32(4, value, true);
+  }
+}
 export class EventChipRegistrationResultPacket {
   buffer!: DataView;
   static readonly Name = `EventChipRegistrationResult`;
@@ -23484,6 +23535,95 @@ export class EventChipRegistrationResultPacket {
     this.buffer.setUint16(8, value, true);
   }
 }
+export class WarpListExtendedPacket {
+  buffer!: DataView;
+  static readonly Name = `WarpListExtended`;
+  static readonly HeaderType = `C2HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC2;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `After the character entered the game world, when the client is the open source client.`;
+  static readonly CausedReaction = `The client shows these warps in its warp window (and accepts them for the warp chat command) instead of the warp list of its data files. Warps which the client knows keep the name of its data files; others get the name of this message.`;
+  static readonly Length = undefined;
+  static readonly LengthSize = 2;
+  static readonly DataOffset = 3;
+  static readonly Code = 0xF5;
+  static readonly SubCode = 0x09;
+
+  static getRequiredSize(dataSize:number){
+    return WarpListExtendedPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, WarpListExtendedPacket.HeaderCode);
+    b.setUint8(WarpListExtendedPacket.DataOffset, WarpListExtendedPacket.Code);
+  b.setUint8(WarpListExtendedPacket.DataOffset + 1, WarpListExtendedPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = WarpListExtendedPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint16(1, l);
+    return this;
+  }
+
+  private _readString (from :number, to: number): string {
+    return readWireString(this.buffer, from, to);
+  }
+
+  static createPacket(requiredSize: number): WarpListExtendedPacket {
+    const p = new WarpListExtendedPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Count() {
+    return GetByteValue(this.buffer.getUint8(5), 8, 0);
+  }
+  set Count(value: number) {
+    const oldByte = this.buffer.getUint8(5);
+    this.buffer.setUint8(5, SetByteValue(oldByte, value, 8, 0));
+  }
+
+  getWarps(count: number = this.Count): {
+  Index: ShortLittleEndian;
+  MapNumber: ShortLittleEndian;
+  LevelRequirement: ShortLittleEndian;
+  Costs: IntegerLittleEndian;
+  Name: string;
+
+}[]{
+    const b = this.buffer;
+    let bi = 0;
+
+    const Warps_count = count;
+    const Warps: any[] = new Array(Warps_count);
+    
+    let Warps_StartOffset = bi + 6;
+    for (let i = 0; i < Warps_count; i++) {
+      const Index = b.getUint16(Warps_StartOffset + 0, true);
+      const MapNumber = b.getUint16(Warps_StartOffset + 2, true);
+      const LevelRequirement = b.getUint16(Warps_StartOffset + 4, true);
+      const Costs = b.getUint32(Warps_StartOffset + 8, true);
+      const Name = this._readString(Warps_StartOffset + 12, Warps_StartOffset + 12 + 32);
+      Warps[i] = {
+        Index,
+        MapNumber,
+        LevelRequirement,
+        Costs,
+        Name
+      };
+      Warps_StartOffset += 44;
+    }
+    
+    return Warps;
+  }}
 export enum KanturuStateInfoStateTypeEnum {
     None = 0,
 Standby = 1,
@@ -24946,7 +25086,9 @@ export const ServerToClientPackets = [
   CastleSiegeHuntingZoneEnterResultPacket,
   HuntingZoneGuardInfoPacket,
   AvailableChatCommandPacket,
+  RoundTripResponsePacket,
   EventChipRegistrationResultPacket,
+  WarpListExtendedPacket,
   KanturuStateInfoPacket,
   KanturuEnterResultPacket,
   KanturuStateChangePacket,

@@ -12510,6 +12510,57 @@ export class ChatCommandListRequestPacket {
     return p;
   }
 }
+export class RoundTripRequestPacket {
+  buffer!: DataView;
+  static readonly Name = `RoundTripRequest`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ClientToServer';
+  static readonly SentWhen = `The client measures the time a message needs to the server and back, e.g. to show the player's ping.`;
+  static readonly CausedReaction = `The server sends a RoundTripResponse with the same token right away.`;
+  static readonly Length = 8;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xF5;
+  static readonly SubCode = 0x0C;
+
+  static getRequiredSize(dataSize:number){
+    return RoundTripRequestPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, RoundTripRequestPacket.HeaderCode);
+    b.setUint8(RoundTripRequestPacket.DataOffset, RoundTripRequestPacket.Code);
+  b.setUint8(RoundTripRequestPacket.DataOffset + 1, RoundTripRequestPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = RoundTripRequestPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 8): RoundTripRequestPacket {
+    const p = new RoundTripRequestPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Token(){
+    return this.buffer.getUint32(4, true);
+  }
+  set Token(value: number){
+    this.buffer.setUint32(4, value, true);
+  }
+}
 export class MachineIdRequestPacket {
   buffer!: DataView;
   static readonly Name = `MachineIdRequest`;
@@ -13255,6 +13306,7 @@ export const ClientToServerPackets = [
   DuelChannelJoinRequestPacket,
   DuelChannelQuitRequestPacket,
   ChatCommandListRequestPacket,
+  RoundTripRequestPacket,
   MachineIdRequestPacket,
   GuardDetectionReportPacket,
   GuardIntegrityResponsePacket,
