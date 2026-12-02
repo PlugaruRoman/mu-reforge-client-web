@@ -67,6 +67,13 @@ export interface MuHelperConfig {
   darkRavenMode: DarkRavenMode;
   /** Mu Reforge: accept party invitations alone (bit 4 of byte 29, S MuHelperConfigurationFlags). */
   autoAcceptParty: boolean;
+  /**
+   * The bytes of the blob this client does not understand, kept so a save from here does not clear
+   * them. Byte 29's bits 0-3 are the desktop client's own toggles and byte 30 is the MU Helper's
+   * minimum socket count, which the server reads; zeroing them wiped a setting made in the client
+   * the player uses otherwise. Covers blob bytes 29..64.
+   */
+  unknownBytes: number[];
 
   repairItem: boolean;
 
@@ -115,6 +122,7 @@ export function defaultMuHelperConfig(): MuHelperConfig {
     useDarkRaven: false,
     darkRavenMode: 0,
     autoAcceptParty: false,
+    unknownBytes: [],
     repairItem: false,
     obtainRange: 8,
     pickAllItems: false,
@@ -212,8 +220,11 @@ export function encodeMuHelperConfig(config: MuHelperConfig): Uint8Array {
     bit(config.pickSelectedItems, 7);
 
   out[28] = config.darkRavenMode & 0xff;
-  // Our client's `bAutoAcceptParty` (WSclient.h PRECEIVE_MUHELPER_DATA index 33, bit 4).
-  out[29] = bit(config.autoAcceptParty, 4);
+  // Everything this client does not understand goes back as it came; see MuHelperConfig.unknownBytes.
+  for (let i = 0; i < config.unknownBytes.length && 29 + i < 65; i++) out[29 + i] = config.unknownBytes[i] & 0xff;
+  // Our client's `bAutoAcceptParty` (WSclient.h PRECEIVE_MUHELPER_DATA index 33, bit 4); the other
+  // bits of this byte belong to the desktop client and are left as they came.
+  out[29] = (out[29] & ~0x10) | bit(config.autoAcceptParty, 4);
 
   for (let slot = 0; slot < MAX_EXTRA_ITEMS; slot++) {
     const name = config.extraItems[slot];
@@ -297,6 +308,7 @@ export function decodeMuHelperConfig(blob: Uint8Array): MuHelperConfig {
   const raven = blob[28];
   config.darkRavenMode = raven === 1 || raven === 2 ? raven : 0;
   config.autoAcceptParty = (blob[29] & 0x10) !== 0;
+  config.unknownBytes = Array.from(blob.subarray(29, Math.min(65, blob.length)));
 
   config.extraItems = [];
   for (let slot = 0; slot < MAX_EXTRA_ITEMS; slot++) {
