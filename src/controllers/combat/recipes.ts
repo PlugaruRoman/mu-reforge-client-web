@@ -62,6 +62,7 @@ export type ClipPick = (ctx: { readonly world?: ENUM_WORLD }) => PlayerAction;
  */
 export const RIDER_FLY_WORLDS: ReadonlySet<number> = new Set([
   ENUM_WORLD.WD_8TARKAN,
+  ENUM_WORLD.WD_101CRIMSON_ISLE, // Mu Reforge's Crimson Isle is Tarkan (our client's `IsTarkan`)
   ENUM_WORLD.WD_10ICARUS, // the reference calls it WD_10HEAVEN
 ]);
 

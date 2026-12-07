@@ -763,4 +763,5 @@ end
 773	1	"Ignaroth, the Ashen Wyrm"
 774	1	"Ashen Gate"
 775	1	"Time Zone"
+776	1	"Vharzul, the Crimson Tyrant"
 end

@@ -9,22 +9,22 @@ import { reforgeMonsters } from './all';
 const ROOT = resolve(__dirname, '../../..');
 
 /**
- * Our client's table (mu-reforge-client-next, World/Reforge/ReforgeMonsters.cpp): 84 rows, 61 of
+ * Our client's table (mu-reforge-client-next, World/Reforge/ReforgeMonsters.cpp): 85 rows, 62 of
  * them drawn from our own art (`Monster<file>.bmd`, loaded into slot `file - 1`).
  */
 describe('reforge monsters', () => {
   it('has every row of our client table', () => {
     const numbers = reforgeMonsters.map(m => m.Numb).sort((a, b) => a - b);
-    expect(numbers).toHaveLength(84);
+    expect(numbers).toHaveLength(85);
     expect(numbers.slice(0, 4)).toEqual([523, 600, 601, 602]);
     expect(numbers).not.toContain(731);
     expect(numbers).not.toContain(764);
-    expect(numbers.at(-1)).toBe(775);
+    expect(numbers.at(-1)).toBe(776);
   });
 
   it('draws our own art from the converted tree', () => {
     const own = reforgeMonsters.filter(m => m.model && m.model.type >= 217);
-    expect(own).toHaveLength(61);
+    expect(own).toHaveLength(62);
     const missing = own
       .flatMap(m => (m.model ? [monsterModelFile(m.model.type)] : []))
       .filter(file => !existsSync(resolve(ROOT, 'public/game-assets-reforge', file)));
@@ -39,6 +39,7 @@ describe('reforge monsters', () => {
     expect(monsterRegistry.model(770)).toEqual({ type: 349, scale: 0.95 });
     expect(monsterRegistry.model(772)).toEqual({ type: 350, scale: 1.0 });
     expect(monsterRegistry.model(773)).toEqual({ type: 310, scale: 2.8 });
+    expect(monsterRegistry.model(776)).toEqual({ type: 351, scale: 2.7 });
   });
 
   it('marks the NPCs talkable and hides the trap', () => {

@@ -64,6 +64,7 @@ export default {
   'eventTimer.name.centaurBosses': 'Centaur Bosses',
   'eventTimer.name.selupan': 'Selupan',
   'eventTimer.name.ignaroth': 'Ігнарот',
+  'eventTimer.name.vharzul': 'Вхарзул',
   'eventTimer.name.moss': 'Мосс-гравець',
   'eventTimer.where.bloodCastle18': 'Blood Castle 1-8',
   'eventTimer.where.devilSquare17': 'Devil Square 1-7',
@@ -92,6 +93,7 @@ export default {
   'eventTimer.where.raklion': 'Raklion',
   'eventTimer.where.raklionBossRoom': 'Raklion Boss Room',
   'eventTimer.where.ignarothNest': 'Гніздо Ігнарота (Вулканус)',
+  'eventTimer.where.crimsonIsle': 'Багряний острів (Таркан)',
   'eventTimer.where.elbeland': 'Ельбеланд',
   'eventTimer.column.starts': 'Початок',
 } satisfies Partial<Record<keyof typeof en, string>>;

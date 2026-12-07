@@ -194,7 +194,7 @@ export function installCrywolf(): void {
   });
 
   /** `CheckCryWolf1stMVP`: the state pair, and the end-of-war banner. */
-  EventBus.on('CrywolfStateInfo', packet => {
+  EventBus.on('CrywolfInfo', packet => {
     const p = new CrywolfStateInfoPacket(packet);
     const occupation = p.Occupation;
     const next = p.State;
@@ -216,7 +216,7 @@ export function installCrywolf(): void {
   });
 
   /** `CheckCryWolf1stMVPAltarfInfo`: statue shield plus the five altars. */
-  EventBus.on('CrywolfAltarInfo', packet => {
+  EventBus.on('CrywolfStatueAndAltarInfo', packet => {
     const p = new CrywolfAltarInfoPacket(packet);
     runInAction(() => {
       state.statueHp = p.StatueHp;
@@ -261,7 +261,7 @@ export function installCrywolf(): void {
   });
 
   /** `SetPlusChaosRate`: a won event raises mix rates; surface it as a line. */
-  EventBus.on('CrywolfBenefit', packet => {
+  EventBus.on('CrywolfBenefitPlusChaosRate', packet => {
     const p = new CrywolfBenefitPacket(packet);
     if (p.ChaosRatePlus > 0) {
       addNotification(

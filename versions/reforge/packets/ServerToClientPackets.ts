@@ -15801,6 +15801,688 @@ export class SkillStageUpdatePacket {
     this.buffer.setUint8(6, SetByteValue(oldByte, value, 8, 0));
   }
 }
+export enum CrywolfInfoOccupationStateEnum {
+    Peace = 0,
+Occupied = 1,
+War = 2
+  }export enum CrywolfInfoCrywolfStateEnum {
+    None = 0,
+Notify1 = 1,
+Notify2 = 2,
+Ready = 3,
+Start = 4,
+End = 5,
+EndCycle = 6
+  }export class CrywolfInfoPacket {
+  buffer!: DataView;
+  static readonly Name = `CrywolfInfo`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The state of the crywolf event changed, or the player entered the crywolf map. It should only be sent to players on the crywolf map, because the client loads the terrain of the occupation state for its current map.`;
+  static readonly CausedReaction = `The client shows the event window in the states Ready, Start and End, plays the intro in the state Notify2, shows the result in the state End, and loads the terrain and light of the occupation state.`;
+  static readonly Length = 6;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xBD;
+  static readonly SubCode = 0x00;
+
+  static getRequiredSize(dataSize:number){
+    return CrywolfInfoPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CrywolfInfoPacket.HeaderCode);
+    b.setUint8(CrywolfInfoPacket.DataOffset, CrywolfInfoPacket.Code);
+  b.setUint8(CrywolfInfoPacket.DataOffset + 1, CrywolfInfoPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CrywolfInfoPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 6): CrywolfInfoPacket {
+    const p = new CrywolfInfoPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Occupation():CrywolfInfoOccupationStateEnum{
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Occupation(value: CrywolfInfoOccupationStateEnum){
+    const oldValue = this.Occupation;
+    this.buffer.setUint8(4, SetByteValue(oldValue, value, 8, 0));
+  }
+  get State():CrywolfInfoCrywolfStateEnum{
+    return GetByteValue(this.buffer.getUint8(5), 8, 0);
+  }
+  set State(value: CrywolfInfoCrywolfStateEnum){
+    const oldValue = this.State;
+    this.buffer.setUint8(5, SetByteValue(oldValue, value, 8, 0));
+  }
+}
+export class CrywolfStatueAndAltarInfoPacket {
+  buffer!: DataView;
+  static readonly Name = `CrywolfStatueAndAltarInfo`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `Every two seconds while the altars can be contracted and during the battle.`;
+  static readonly CausedReaction = `The client shows the shield of the statue and the states of the altars.`;
+  static readonly Length = 13;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xBD;
+  static readonly SubCode = 0x02;
+
+  static getRequiredSize(dataSize:number){
+    return CrywolfStatueAndAltarInfoPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CrywolfStatueAndAltarInfoPacket.HeaderCode);
+    b.setUint8(CrywolfStatueAndAltarInfoPacket.DataOffset, CrywolfStatueAndAltarInfoPacket.Code);
+  b.setUint8(CrywolfStatueAndAltarInfoPacket.DataOffset + 1, CrywolfStatueAndAltarInfoPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CrywolfStatueAndAltarInfoPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 13): CrywolfStatueAndAltarInfoPacket {
+    const p = new CrywolfStatueAndAltarInfoPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get StatueHealthPercent(){
+    return this.buffer.getUint32(4, true);
+  }
+  set StatueHealthPercent(value: number){
+    this.buffer.setUint32(4, value, true);
+  }
+  get Altar1State() {
+    return GetByteValue(this.buffer.getUint8(8), 8, 0);
+  }
+  set Altar1State(value: number) {
+    const oldByte = this.buffer.getUint8(8);
+    this.buffer.setUint8(8, SetByteValue(oldByte, value, 8, 0));
+  }
+  get Altar2State() {
+    return GetByteValue(this.buffer.getUint8(9), 8, 0);
+  }
+  set Altar2State(value: number) {
+    const oldByte = this.buffer.getUint8(9);
+    this.buffer.setUint8(9, SetByteValue(oldByte, value, 8, 0));
+  }
+  get Altar3State() {
+    return GetByteValue(this.buffer.getUint8(10), 8, 0);
+  }
+  set Altar3State(value: number) {
+    const oldByte = this.buffer.getUint8(10);
+    this.buffer.setUint8(10, SetByteValue(oldByte, value, 8, 0));
+  }
+  get Altar4State() {
+    return GetByteValue(this.buffer.getUint8(11), 8, 0);
+  }
+  set Altar4State(value: number) {
+    const oldByte = this.buffer.getUint8(11);
+    this.buffer.setUint8(11, SetByteValue(oldByte, value, 8, 0));
+  }
+  get Altar5State() {
+    return GetByteValue(this.buffer.getUint8(12), 8, 0);
+  }
+  set Altar5State(value: number) {
+    const oldByte = this.buffer.getUint8(12);
+    this.buffer.setUint8(12, SetByteValue(oldByte, value, 8, 0));
+  }
+}
+export class CrywolfContractResultPacket {
+  buffer!: DataView;
+  static readonly Name = `CrywolfContractResult`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The player requested to contract an altar.`;
+  static readonly CausedReaction = `On success, the client shows that the player is a guardian of the altar, and lets the character pray. Otherwise, it shows why the contract failed.`;
+  static readonly Length = 8;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xBD;
+  static readonly SubCode = 0x03;
+
+  static getRequiredSize(dataSize:number){
+    return CrywolfContractResultPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CrywolfContractResultPacket.HeaderCode);
+    b.setUint8(CrywolfContractResultPacket.DataOffset, CrywolfContractResultPacket.Code);
+  b.setUint8(CrywolfContractResultPacket.DataOffset + 1, CrywolfContractResultPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CrywolfContractResultPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 8): CrywolfContractResultPacket {
+    const p = new CrywolfContractResultPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Result() {
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Result(value: number) {
+    const oldByte = this.buffer.getUint8(4);
+    this.buffer.setUint8(4, SetByteValue(oldByte, value, 8, 0));
+  }
+  get AltarState() {
+    return GetByteValue(this.buffer.getUint8(5), 8, 0);
+  }
+  set AltarState(value: number) {
+    const oldByte = this.buffer.getUint8(5);
+    this.buffer.setUint8(5, SetByteValue(oldByte, value, 8, 0));
+  }
+  get AltarKey(){
+    return this.buffer.getUint16(6, false);
+  }
+  set AltarKey(value: number){
+    this.buffer.setUint16(6, value, false);
+  }
+}
+export class CrywolfLeftTimePacket {
+  buffer!: DataView;
+  static readonly Name = `CrywolfLeftTime`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `Every 20 seconds during the battle.`;
+  static readonly CausedReaction = `The client shows the remaining minutes and counts down the seconds by itself. It expects this packet every 20 seconds: when the minute is the same as before, it assumes that 40 or 20 seconds of the minute are left.`;
+  static readonly Length = 6;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xBD;
+  static readonly SubCode = 0x04;
+
+  static getRequiredSize(dataSize:number){
+    return CrywolfLeftTimePacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CrywolfLeftTimePacket.HeaderCode);
+    b.setUint8(CrywolfLeftTimePacket.DataOffset, CrywolfLeftTimePacket.Code);
+  b.setUint8(CrywolfLeftTimePacket.DataOffset + 1, CrywolfLeftTimePacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CrywolfLeftTimePacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 6): CrywolfLeftTimePacket {
+    const p = new CrywolfLeftTimePacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Hours() {
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Hours(value: number) {
+    const oldByte = this.buffer.getUint8(4);
+    this.buffer.setUint8(4, SetByteValue(oldByte, value, 8, 0));
+  }
+  get Minutes() {
+    return GetByteValue(this.buffer.getUint8(5), 8, 0);
+  }
+  set Minutes(value: number) {
+    const oldByte = this.buffer.getUint8(5);
+    this.buffer.setUint8(5, SetByteValue(oldByte, value, 8, 0));
+  }
+}
+export class CrywolfBossMonsterInfoPacket {
+  buffer!: DataView;
+  static readonly Name = `CrywolfBossMonsterInfo`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `Every five seconds during the battle.`;
+  static readonly CausedReaction = `The client shows the health of Balgass and the number of Dark Elves.`;
+  static readonly Length = 9;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xBD;
+  static readonly SubCode = 0x05;
+
+  static getRequiredSize(dataSize:number){
+    return CrywolfBossMonsterInfoPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CrywolfBossMonsterInfoPacket.HeaderCode);
+    b.setUint8(CrywolfBossMonsterInfoPacket.DataOffset, CrywolfBossMonsterInfoPacket.Code);
+  b.setUint8(CrywolfBossMonsterInfoPacket.DataOffset + 1, CrywolfBossMonsterInfoPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CrywolfBossMonsterInfoPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 9): CrywolfBossMonsterInfoPacket {
+    const p = new CrywolfBossMonsterInfoPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get BalgassHealthPercent(){
+    return this.buffer.getUint32(4, true);
+  }
+  set BalgassHealthPercent(value: number){
+    this.buffer.setUint32(4, value, true);
+  }
+  get DarkElfCount() {
+    return GetByteValue(this.buffer.getUint8(8), 8, 0);
+  }
+  set DarkElfCount(value: number) {
+    const oldByte = this.buffer.getUint8(8);
+    this.buffer.setUint8(8, SetByteValue(oldByte, value, 8, 0));
+  }
+}
+export enum CrywolfPersonalRankCrywolfRankEnum {
+    D = 0,
+C = 1,
+B = 2,
+A = 3,
+S = 4
+  }export class CrywolfPersonalRankPacket {
+  buffer!: DataView;
+  static readonly Name = `CrywolfPersonalRank`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The crywolf event ended, after the CrywolfInfo with the state End.`;
+  static readonly CausedReaction = `The client shows the rank and the experience of the player in the result.`;
+  static readonly Length = 9;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xBD;
+  static readonly SubCode = 0x07;
+
+  static getRequiredSize(dataSize:number){
+    return CrywolfPersonalRankPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CrywolfPersonalRankPacket.HeaderCode);
+    b.setUint8(CrywolfPersonalRankPacket.DataOffset, CrywolfPersonalRankPacket.Code);
+  b.setUint8(CrywolfPersonalRankPacket.DataOffset + 1, CrywolfPersonalRankPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CrywolfPersonalRankPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 9): CrywolfPersonalRankPacket {
+    const p = new CrywolfPersonalRankPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get Rank():CrywolfPersonalRankCrywolfRankEnum{
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set Rank(value: CrywolfPersonalRankCrywolfRankEnum){
+    const oldValue = this.Rank;
+    this.buffer.setUint8(4, SetByteValue(oldValue, value, 8, 0));
+  }
+  get Experience(){
+    return this.buffer.getUint32(5, true);
+  }
+  set Experience(value: number){
+    this.buffer.setUint32(5, value, true);
+  }
+}
+export class CrywolfHeroListPacket {
+  buffer!: DataView;
+  static readonly Name = `CrywolfHeroList`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The crywolf event ended, after the CrywolfInfo with the state End.`;
+  static readonly CausedReaction = `The client shows the heroes with the highest scores in the result.`;
+  static readonly Length = undefined;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xBD;
+  static readonly SubCode = 0x08;
+
+  static getRequiredSize(dataSize:number){
+    return CrywolfHeroListPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CrywolfHeroListPacket.HeaderCode);
+    b.setUint8(CrywolfHeroListPacket.DataOffset, CrywolfHeroListPacket.Code);
+  b.setUint8(CrywolfHeroListPacket.DataOffset + 1, CrywolfHeroListPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CrywolfHeroListPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  private _readString (from :number, to: number): string {
+    return readWireString(this.buffer, from, to);
+  }
+
+  static createPacket(requiredSize: number): CrywolfHeroListPacket {
+    const p = new CrywolfHeroListPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get HeroCount() {
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set HeroCount(value: number) {
+    const oldByte = this.buffer.getUint8(4);
+    this.buffer.setUint8(4, SetByteValue(oldByte, value, 8, 0));
+  }
+
+  getHeroes(count: number = this.HeroCount): {
+  Rank: Byte;
+  Name: string;
+  Score: IntegerLittleEndian;
+  CharacterClass: Byte;
+
+}[]{
+    const b = this.buffer;
+    let bi = 0;
+
+    const Heroes_count = count;
+    const Heroes: any[] = new Array(Heroes_count);
+    
+    let Heroes_StartOffset = bi + 5;
+    for (let i = 0; i < Heroes_count; i++) {
+      const Rank = b.getUint8(Heroes_StartOffset + 0);
+      const Name = this._readString(Heroes_StartOffset + 1, Heroes_StartOffset + 1 + 10);
+      const Score = b.getUint32(Heroes_StartOffset + 11, true);
+      const CharacterClass = b.getUint8(Heroes_StartOffset + 15);
+      Heroes[i] = {
+        Rank,
+        Name,
+        Score,
+        CharacterClass
+      };
+      Heroes_StartOffset += 16;
+    }
+    
+    return Heroes;
+  }}
+export class CrywolfBenefitPlusChaosRatePacket {
+  buffer!: DataView;
+  static readonly Name = `CrywolfBenefitPlusChaosRate`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `The player opened a crafting dialog and requested the chaos rate benefit of the crywolf event.`;
+  static readonly CausedReaction = `The client shows the additional success rate of the crafting.`;
+  static readonly Length = 5;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xBD;
+  static readonly SubCode = 0x09;
+
+  static getRequiredSize(dataSize:number){
+    return CrywolfBenefitPlusChaosRatePacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CrywolfBenefitPlusChaosRatePacket.HeaderCode);
+    b.setUint8(CrywolfBenefitPlusChaosRatePacket.DataOffset, CrywolfBenefitPlusChaosRatePacket.Code);
+  b.setUint8(CrywolfBenefitPlusChaosRatePacket.DataOffset + 1, CrywolfBenefitPlusChaosRatePacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CrywolfBenefitPlusChaosRatePacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 5): CrywolfBenefitPlusChaosRatePacket {
+    const p = new CrywolfBenefitPlusChaosRatePacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get PlusChaosRate() {
+    return GetByteValue(this.buffer.getUint8(4), 8, 0);
+  }
+  set PlusChaosRate(value: number) {
+    const oldByte = this.buffer.getUint8(4);
+    this.buffer.setUint8(4, SetByteValue(oldByte, value, 8, 0));
+  }
+}
+export class CrywolfRegionMonsterAttackPacket {
+  buffer!: DataView;
+  static readonly Name = `CrywolfRegionMonsterAttack`;
+  static readonly HeaderType = `C1HeaderWithSubCode`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `A ballista of the crywolf event attacks an area.`;
+  static readonly CausedReaction = `The client shows an arrow which hits the target point. The direction of the arrow depends on the x coordinate of the ballista.`;
+  static readonly Length = 10;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xBD;
+  static readonly SubCode = 0x0C;
+
+  static getRequiredSize(dataSize:number){
+    return CrywolfRegionMonsterAttackPacket.DataOffset + 1 + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, CrywolfRegionMonsterAttackPacket.HeaderCode);
+    b.setUint8(CrywolfRegionMonsterAttackPacket.DataOffset, CrywolfRegionMonsterAttackPacket.Code);
+  b.setUint8(CrywolfRegionMonsterAttackPacket.DataOffset + 1, CrywolfRegionMonsterAttackPacket.SubCode);
+    return this;
+  }
+
+  writeLength(l: number|undefined = CrywolfRegionMonsterAttackPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 10): CrywolfRegionMonsterAttackPacket {
+    const p = new CrywolfRegionMonsterAttackPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get MonsterNumber(){
+    return this.buffer.getUint16(4, false);
+  }
+  set MonsterNumber(value: number){
+    this.buffer.setUint16(4, value, false);
+  }
+  get SourceX() {
+    return GetByteValue(this.buffer.getUint8(6), 8, 0);
+  }
+  set SourceX(value: number) {
+    const oldByte = this.buffer.getUint8(6);
+    this.buffer.setUint8(6, SetByteValue(oldByte, value, 8, 0));
+  }
+  get SourceY() {
+    return GetByteValue(this.buffer.getUint8(7), 8, 0);
+  }
+  set SourceY(value: number) {
+    const oldByte = this.buffer.getUint8(7);
+    this.buffer.setUint8(7, SetByteValue(oldByte, value, 8, 0));
+  }
+  get TargetX() {
+    return GetByteValue(this.buffer.getUint8(8), 8, 0);
+  }
+  set TargetX(value: number) {
+    const oldByte = this.buffer.getUint8(8);
+    this.buffer.setUint8(8, SetByteValue(oldByte, value, 8, 0));
+  }
+  get TargetY() {
+    return GetByteValue(this.buffer.getUint8(9), 8, 0);
+  }
+  set TargetY(value: number) {
+    const oldByte = this.buffer.getUint8(9);
+    this.buffer.setUint8(9, SetByteValue(oldByte, value, 8, 0));
+  }
+}
+export class MonsterSkillAnimationPacket {
+  buffer!: DataView;
+  static readonly Name = `MonsterSkillAnimation`;
+  static readonly HeaderType = `C1Header`;
+  static readonly HeaderCode = 0xC1;
+  static readonly Direction = 'ServerToClient';
+  static readonly SentWhen = `A monster performs a special skill, e.g. a monster of the army of Balgass in the crywolf event.`;
+  static readonly CausedReaction = `The client shows the animation of the monster skill.`;
+  static readonly Length = 10;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0x69;
+
+  static getRequiredSize(dataSize:number){
+    return MonsterSkillAnimationPacket.DataOffset + 1 + dataSize;
+  }
+
+  constructor(buffer?: DataView){
+    buffer && (this.buffer = buffer);
+  }
+
+  writeHeader(){
+    const b = this.buffer;
+    b.setUint8(0, MonsterSkillAnimationPacket.HeaderCode);
+    b.setUint8(MonsterSkillAnimationPacket.DataOffset, MonsterSkillAnimationPacket.Code);
+  
+    return this;
+  }
+
+  writeLength(l: number|undefined = MonsterSkillAnimationPacket.Length){
+    const b = this.buffer;
+    l = l ?? b.byteLength;
+    b.setUint8(1, l);
+    return this;
+  }
+
+  static createPacket(requiredSize: number = 10): MonsterSkillAnimationPacket {
+    const p = new MonsterSkillAnimationPacket();
+    p.buffer = new DataView(new ArrayBuffer(requiredSize));
+    p.writeHeader();
+    p.writeLength();
+    return p;
+  }
+  get SkillNumber(){
+    return this.buffer.getUint16(3, false);
+  }
+  set SkillNumber(value: number){
+    this.buffer.setUint16(3, value, false);
+  }
+  get AttackerId(){
+    return this.buffer.getUint16(6, true);
+  }
+  set AttackerId(value: number){
+    this.buffer.setUint16(6, value, true);
+  }
+  get TargetId(){
+    return this.buffer.getUint16(8, true);
+  }
+  set TargetId(value: number){
+    this.buffer.setUint16(8, value, true);
+  }
+}
 export class IllusionTempleEnterResultPacket {
   buffer!: DataView;
   static readonly Name = `IllusionTempleEnterResult`;
@@ -24986,6 +25668,16 @@ export const ServerToClientPackets = [
   DuelSpectatorListPacket,
   DuelFinishedPacket,
   SkillStageUpdatePacket,
+  CrywolfInfoPacket,
+  CrywolfStatueAndAltarInfoPacket,
+  CrywolfContractResultPacket,
+  CrywolfLeftTimePacket,
+  CrywolfBossMonsterInfoPacket,
+  CrywolfPersonalRankPacket,
+  CrywolfHeroListPacket,
+  CrywolfBenefitPlusChaosRatePacket,
+  CrywolfRegionMonsterAttackPacket,
+  MonsterSkillAnimationPacket,
   IllusionTempleEnterResultPacket,
   IllusionTempleStatePacket,
   IllusionTempleSkillUsageResultPacket,

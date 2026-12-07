@@ -90,9 +90,10 @@ export const GM_MAPS: readonly GmMap[] = [
   { number: 70, name: 'Imperial Guardian 2', kind: 'event' },
   { number: 71, name: 'Imperial Guardian 3', kind: 'event' },
   { number: 72, name: 'Imperial Guardian 4', kind: 'event' },
-  // Mu Reforge's instances: the Time Zone (S TimeZoneConstants) and Ignaroth's Nest (S IgnarothConstants).
+  // Mu Reforge's instances: the Time Zone (S TimeZoneConstants), Ignaroth's Nest (S IgnarothConstants) and Vharzul's Crimson Isle (S VharzulConstants).
   { number: 97, name: 'Time Zone', kind: 'event' },
   { number: 100, name: "Ignaroth's Nest", kind: 'event' },
+  { number: 101, name: 'Crimson Isle', kind: 'event' },
 
   { number: 40, name: 'GM Area', kind: 'other' },
 ];

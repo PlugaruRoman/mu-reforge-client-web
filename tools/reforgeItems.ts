@@ -54,6 +54,8 @@ export const NEW_ITEMS: readonly string[] = [
   '13/70',
   // Ignaroth's Ring, the weekly guild boss's reward (S VersionSeasonSix/Items/Jewelery.cs CreateIgnarothRing).
   '13/200',
+  // Vharzul's pendants, the second weekly boss's rewards (S VersionSeasonSix/Items/Jewelery.cs CreateVharzulPendants).
+  '13/201', '13/202',
   // The Guild Seal, which pays for the guild skills and the last guild levels (S GameLogic/GuildLevels).
   '14/180',
 ];
@@ -114,13 +116,18 @@ const MUUN_PET_SCALE = 0.9;
  * Our items that follow a stock item's rules where the original names items by number (`ItemRecord.Like`): Ignaroth's
  * Ring is a Ring of Fire (`IgnarothRing` in GameLogic/Reforge/ReforgeItemTypes.h, CalcExcellentOptions, CSItemOption.cpp).
  */
-const LIKE: Readonly<Record<string, number>> = { '13/200': 21 };
+const LIKE: Readonly<Record<string, number>> = {
+  '13/200': 21,
+  // Vharzul's pendants: Wrath a Pendant of Fire (physical), Sorcery a Pendant of Ice (wizardry, `VharzulSorceryPendant`).
+  '13/201': 13,
+  '13/202': 25,
+};
 
 /**
  * Our items whose own model is drawn with the model JSON's `inventory` / `ground` transforms (`ItemRecord.Pose`): the
  * stock pose of the item they are `Like` is sized for another model. Ignaroth's Ring is about five times the Ring of Fire.
  */
-const OWN_POSES: ReadonlySet<string> = new Set(['13/200']);
+const OWN_POSES: ReadonlySet<string> = new Set(['13/200', '13/201', '13/202']);
 
 /**
  * The Divine Horses (`IsDivineHorse`, GameLogic/Reforge/ReforgeItemTypes.h; `ReforgeDivineHorse.h`): ridden by the

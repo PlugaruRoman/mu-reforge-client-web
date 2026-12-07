@@ -16,9 +16,10 @@ export const isReforgeJewel = (item: Item) => item.group === 14 && REFORGE_JEWEL
 
 /**
  * The rings and pendants the Jewel of Sea raises (`IsUpgradeableJewelery`), up to +9, and Ignaroth's Ring 200,
- * a Ring of Fire with its own model (S Items/JeweleryUpgrade.cs `RingNumbers`).
+ * a Ring of Fire with its own model (S Items/JeweleryUpgrade.cs `RingNumbers`), and Vharzul's pendants 201-202
+ * (`JeweleryUpgrade.ApplyToPendant`).
  */
-export const UPGRADEABLE_JEWELRY: ReadonlySet<number> = new Set([8, 9, 12, 13, 21, 22, 23, 24, 25, 26, 27, 28, 200]);
+export const UPGRADEABLE_JEWELRY: ReadonlySet<number> = new Set([8, 9, 12, 13, 21, 22, 23, 24, 25, 26, 27, 28, 200, 201, 202]);
 const MAX_JEWELRY_LEVEL = 9;
 /** `MAX_SOCKETS`. */
 const MAX_SOCKETS = 5;

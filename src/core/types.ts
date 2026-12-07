@@ -166,6 +166,8 @@ export enum ENUM_WORLD {
   WD_97TIME_ZONE = 97,
   /** Mu Reforge only: Ignaroth's Nest (server map 100), drawn from Vulcanus' World64 - versions/shared/maps/ignarothnest. */
   WD_100IGNAROTH_NEST = 100,
+  /** Mu Reforge only: the Crimson Isle (server map 101), drawn from Tarkan's World9 - versions/shared/maps/crimsonisle. */
+  WD_101CRIMSON_ISLE = 101,
   NUM_WD,
 }
 

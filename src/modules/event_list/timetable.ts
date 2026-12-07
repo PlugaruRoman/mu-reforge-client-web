@@ -62,6 +62,7 @@ const weekly = (day: number, times: readonly number[], duration: number, alsoDay
 
 const SUNDAY = 0;
 const TUESDAY = 2;
+const WEDNESDAY = 3;
 const FRIDAY = 5;
 const SATURDAY = 6;
 
@@ -114,6 +115,9 @@ export const TIMER_ENTRIES: readonly TimerEntry[] = [
   // The weekly guild boss (S GameLogic/Ignaroth): Friday 22:00 in Moldova, 20:00 UTC in winter (the table has no
   // summer time). The Ashen Gate is open up to 25 minutes, then the dragon is awake for two hours.
   row('ignaroth', 'ignarothNest', 'invasions', weekly(FRIDAY, [at(20, 0)], 145)),
+  // The second weekly boss (S GameLogic/Vharzul): Wednesday 20:00 UTC (no summer time). The Crimson Portal in Tarkan is
+  // open for as long as Vharzul lives, two hours at most.
+  row('vharzul', 'crimsonIsle', 'invasions', weekly(WEDNESDAY, [at(20, 0)], 120)),
 ];
 
 /** A moment on the UTC clock, as far as a timetable cares. */

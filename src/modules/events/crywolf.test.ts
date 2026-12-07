@@ -18,7 +18,7 @@ function send(state: number) {
   const p = P.CrywolfStateInfoPacket.createPacket();
   p.Occupation = P.CrywolfStateInfoOccupationStateEnum.War;
   p.State = state as never;
-  EventBus.emit('CrywolfStateInfo', p.buffer);
+  EventBus.emit('CrywolfInfo', p.buffer);
 }
 
 // CheckCryWolf1stMVP (GMCrywolf1st.cpp:108-123): a change to START sets Dark_Elf_Check, which the first Dark Elf to
