@@ -144,6 +144,11 @@ export const EVENT_TEXT = textTable({
   cwContractRefused: 'event.cwContractRefused',
   /** Ours: the original folds the rate into the mix window's percentages. */
   cwBenefit: 'event.cwBenefit',
+  /** Ours: the original flies a ballista arrow at the point (`DoTankerFireFixStartPosition`). */
+  cwBallista: 'event.cwBallista',
+  /** The hero list's Class and Score columns (CryWolf.cpp:280, `I18N::Game::Class` / `Score`). */
+  cwHeroClass: 'event.cwHeroClass',
+  cwHeroScore: 'event.cwHeroScore',
 
   // ---- Kanturu (NewUIKanturuEvent.cpp) ------------------------------------
   /** GlobalText[2179] / [2147] / [2148]: the window and its two buttons. */

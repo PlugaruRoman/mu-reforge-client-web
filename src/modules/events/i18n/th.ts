@@ -99,6 +99,9 @@ export default {
   'event.cwContractMade':
     'คุณได้ลงทะเบียนเป็นผู้พิทักษ์เพื่อปกป้องหมาป่าแล้ว',
   'event.cwContractRefused': 'คุณไม่ผ่านเงื่อนไขของสัญญา',
+  'event.cwBallista': 'บัลลิสต้าของศัตรูกำลังระดมยิงพื้นที่นี้!',
+  'event.cwHeroClass': 'อาชีพ',
+  'event.cwHeroScore': 'คะแนน',
   'event.cwBenefit': 'อัตราสำเร็จของเครื่องเคออส +%d%% (โบนัสครายวูล์ฟ)',
   'event.ktTitle': 'Refinery Tower',
   'event.ktEnter': 'เข้า',

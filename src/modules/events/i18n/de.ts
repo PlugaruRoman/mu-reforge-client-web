@@ -101,6 +101,9 @@ export default {
   'event.cwContractMade':
     'Du bist als Wächter zum Schutz des Wolfes eingetragen.',
   'event.cwContractRefused': 'Du erfüllst die Bedingung des Vertrags nicht.',
+  'event.cwBallista': 'Feindliche Ballisten beschießen die Gegend!',
+  'event.cwHeroClass': 'Klasse',
+  'event.cwHeroScore': 'Punkte',
   'event.cwBenefit': 'Erfolgsrate der Chaos Machine +%d%% (Crywolf-Bonus).',
   'event.ktTitle': 'Refinery Tower',
   'event.ktEnter': 'Betreten',

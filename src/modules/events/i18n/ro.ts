@@ -101,6 +101,9 @@ export default {
   'event.cwContractMade':
     'Ai fost înregistrat ca păzitor pentru a proteja lupul.',
   'event.cwContractRefused': 'Nu îndeplinești condiția contractului.',
+  'event.cwBallista': 'Balistele inamice bombardează zona!',
+  'event.cwHeroClass': 'Clasă',
+  'event.cwHeroScore': 'Scor',
   'event.cwBenefit':
     'Rata de succes a Chaos Machine +%d%% (beneficiu Crywolf).',
   'event.ktTitle': 'Refinery Tower',

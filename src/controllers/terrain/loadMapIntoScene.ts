@@ -374,6 +374,7 @@ async function runLoad(
       IsWalkable,
       RequestTerrainFlag,
       SetTerrainFlags,
+      ReloadTerrain,
       DetachGround,
       GetTerrainTile,
       GetTerrainLayers,
@@ -384,6 +385,7 @@ async function runLoad(
     world.isWalkable = IsWalkable;
     world.getTerrainFlag = RequestTerrainFlag;
     world.setTerrainFlags = SetTerrainFlags;
+    world.reloadTerrain = ReloadTerrain;
     world.detachGround = DetachGround;
     world.getTerrainTile = GetTerrainTile;
     world.getTerrainLayers = GetTerrainLayers;

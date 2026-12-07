@@ -31,9 +31,11 @@ import {
 import { ENUM_WORLD } from '@/core/types';
 import {
   createOZJTexture,
+  downloadDataBytesBuffer,
   isFlagInBinaryMask,
   readOJZBufferAsJPEGBuffer,
 } from '../assets/download';
+import { parseTerrainAttribute } from './parseTerrainAttribute';
 import { consumeTerrainFile, terrainFilesFor } from '../assets/prefetchWorld';
 import { reportLoadFailure } from '../assets';
 import { unpackTerrainLight } from './unpackTerrainLight';
@@ -56,6 +58,7 @@ import {
 } from './consts';
 import {
   initTerrainDynamicLight,
+  replaceBakedTerrainLight,
   packBakedTerrainLight,
   requestBodyTerrainLight,
   requestTerrainLight,
@@ -462,6 +465,22 @@ export async function getTerrainData(
     flag: number,
     set: boolean
   ) {
+    RewriteTerrain(x, y, w, h, before => (set ? before | flag : before & ~flag), true);
+  }
+
+  /**
+   * Writes `next(before, index)` over a block of tiles and keeps the ground and
+   * the pathfinder in step. `everyTile` patches the pathfinder for unchanged
+   * tiles too (the flag writes always did); a whole-map reload patches only the changed ones.
+   */
+  function RewriteTerrain(
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    next: (before: number, index: number) => number,
+    everyTile: boolean
+  ) {
     const openedIds: number[] = [];
     const closedIds: number[] = [];
     let groundChanged = false;
@@ -472,7 +491,8 @@ export async function getTerrainData(
         if (xi < 0 || xi >= TERRAIN_SIZE) continue;
         const i = GetTerrainIndex(xi, yi);
         const before = terrainAttrs[i];
-        terrainAttrs[i] = set ? before | flag : before & ~flag;
+        terrainAttrs[i] = next(before, i);
+        if (!everyTile && before === terrainAttrs[i]) continue;
 
         // The ground is drawn only where there is ground: the Chaos Castle
         // floor goes with its ring, the Blood Castle bridge deck comes in
@@ -511,6 +531,47 @@ export async function getTerrainData(
     if (closedIds.length > 0) {
       world.pathfinder.applyClosedPatch(closedIds);
     }
+  }
+
+  /**
+   * `World.reloadTerrain`: `OpenTerrainAttribute` + `OpenTerrainLight` over the
+   * standing map (Crywolf's occupation, GMCrywolf1st.cpp:153-189). The walk map
+   * goes through `RewriteTerrain`; the light map is re-baked into the ground's
+   * vertex colours and the lightmap the bodies sample. A map left meanwhile is not touched.
+   */
+  async function ReloadTerrain(attFile: string, lightFile: string) {
+    const [attBytes, lightBytes] = await Promise.all([
+      downloadDataBytesBuffer(attFile),
+      downloadDataBytesBuffer(lightFile),
+    ]);
+    if (terrain.isDisposed()) return;
+
+    const attrs = await parseTerrainAttribute(attBytes, map);
+    if (lightBytes.length < 24) {
+      throw new Error(`The file ${lightFile} is too small to be as a OZJ`);
+    }
+    const lightPacked = await parseTerrainLightJpegOffThread(
+      lightBytes.slice(24),
+      terrainHeight,
+      lightingTier() !== null
+    );
+    const relit = await buildGroundOffThread(
+      terrainHeight,
+      attrs,
+      terrainMapping.layer1,
+      terrainMapping.layer2,
+      terrainMapping.alpha,
+      lightPacked,
+      TERRAIN_AMBIENT
+    );
+    if (terrain.isDisposed()) return;
+
+    RewriteTerrain(0, 0, TERRAIN_SIZE, TERRAIN_SIZE, (_, i) => attrs[i], false);
+    terrain.updateVerticesData(VertexBuffer.ColorKind, relit.colors);
+    terrain.updateVerticesData(VertexBuffer.MatricesWeightsKind, relit.alphaColors);
+    const light = unpackTerrainLight(lightPacked);
+    for (let i = 0; i < light.length; i++) terrainLight[i] = light[i];
+    replaceBakedTerrainLight(packBakedTerrainLight(terrainLight, TERRAIN_AMBIENT));
   }
 
   /** `World.detachGround`: the tiles over `rects` that still have ground, as their own mesh. */
@@ -662,6 +723,7 @@ const xd = xf - xi;
     IsWalkable,
     RequestTerrainFlag,
     SetTerrainFlags,
+    ReloadTerrain,
     DetachGround,
     GetTerrainTile,
     GetTerrainLayers,

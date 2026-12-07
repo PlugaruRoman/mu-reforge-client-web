@@ -104,6 +104,9 @@ export default {
     'Vous êtes enregistré comme gardien pour protéger le loup.',
   'event.cwContractRefused':
     'Vous ne remplissez pas la condition du contrat.',
+  'event.cwBallista': 'Les balistes ennemies bombardent la zone !',
+  'event.cwHeroClass': 'Classe',
+  'event.cwHeroScore': 'Score',
   'event.cwBenefit':
     'Taux de réussite de la Chaos Machine +%d%% (bonus de Crywolf).',
   'event.ktTitle': 'Refinery Tower',

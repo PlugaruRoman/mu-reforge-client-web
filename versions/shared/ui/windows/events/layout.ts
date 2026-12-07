@@ -160,7 +160,15 @@ export const CW_SPRITES = {
   timePanel: 't_main-New.OZT',
   success: 'icon_success.OZT',
   failure: 'icon_failure.OZT',
+  rankTable: 'icon_Rank_table.OZT',
+  rankLabel: 'icon_Rank_rank.OZT',
+  expLabel: 'icon_Rank_exp.OZT',
+  /** `icon_Rank_D` .. `icon_Rank_S` for ranks 0..4. */
+  rankLetters: ['icon_Rank_D.OZT', 'icon_Rank_C.OZT', 'icon_Rank_B.OZT', 'icon_Rank_A.OZT', 'icon_Rank_S.OZT'],
 } as const;
+
+/** `icon_Rank_0` .. `icon_Rank_9`: the experience's digits. */
+export const cwExpDigit = (digit: string): string => `icon_Rank_${digit}.OZT`;
 
 export const CW_MAIN = { x: 518, y: 278, width: 120, height: 118 };
 /** The five altar number slots along the bar's arc. */
@@ -193,6 +201,16 @@ export const CW_CLOCK_COLOR = 'rgb(255,255,255)';
 export const CW_CLOCK_COLOR_BALGASS = 'rgb(255,77,77)';
 /** The success / failure banner crop, parked at its slide-in rest point. */
 export const CW_RESULT = { x: 150, y: 50, width: 328, height: 93 };
+/** `RenderRank` (our client's crywolf.rcss): the rank table under the banner, the label parked at rest. */
+export const CW_RANK_TABLE = { x: 230, y: 150, width: 195, height: 140 };
+export const CW_RANK_LABEL = { x: 250, y: 188, width: 110, height: 27 };
+export const CW_RANK_LETTER = { x: 370, y: 188, width: 29, height: 27 };
+export const CW_EXP_LABEL = { x: 229, y: 235, width: 60, height: 19 };
+/** Nine digits, 15 apart from x 289. */
+export const CW_EXP_DIGIT = { x: 289, y: 235, width: 15, height: 19 };
+/** The hero list's columns (CryWolf.cpp:280-289: rank, character, class, score). */
+export const CW_HERO_COLUMNS = [10, 40, 115, 190] as const;
+export const CW_HERO_WIDTH = 250;
 
 // ---- the schedule rows (ours) ----------------------------------------------
 

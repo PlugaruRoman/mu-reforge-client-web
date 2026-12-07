@@ -19,6 +19,11 @@ import {
   CrywolfStateInfoEventStateEnum as CrywolfState,
   CrywolfStateInfoOccupationStateEnum as Occupation,
 } from '@versions/shared/packets/ServerToClientPackets';
+import {
+  CrywolfHeroListPacket,
+  CrywolfPersonalRankPacket,
+} from '@versions/reforge/packets/ServerToClientPackets';
+import { reportLoadFailure } from '../../controllers/assets';
 import type { EventLayer } from './layer';
 import { EVENT_TEXT, formatText } from './recipes';
 
@@ -37,9 +42,11 @@ export {
  *
  * Driven by: `warpCompleted` (the info request, WSclient.cpp:789) and the
  * `CrywolfStateInfo` / `CrywolfAltarInfo` / `CrywolfContractResult` /
- * `CrywolfLeftTime` / `CrywolfBossMonsterInfo` / `CrywolfBenefit` packets.
- * Read by: `CrywolfBar` in `versions/shared/ui/windows/events` and the
- * staging classes in `versions/shared/maps/crywolf`.
+ * `CrywolfLeftTime` / `CrywolfBossMonsterInfo` / `CrywolfBenefit` /
+ * `CrywolfPersonalRank` / `CrywolfHeroList` / `CrywolfRegionMonsterAttack`
+ * packets. An occupation change reloads the walk and light maps.
+ * Read by: `CrywolfBar` and `CrywolfHeroes` in `versions/shared/ui/windows/events`
+ * and the staging classes in `versions/shared/maps/crywolf`.
  */
 
 // ---- 1. tuning -------------------------------------------------------------
@@ -61,7 +68,23 @@ const NOTICE_PAGES = 4;
 
 const MESSAGE_MS = 5000;
 
+/** How long the hero list stays once the banner is gone (ours: the original's dialog waits for OK). */
+const HEROES_SECONDS = 20;
+
+/** Ours: a ballista fires every few seconds; one line per this many ms is enough. */
+const BALLISTA_NOTICE_MS = 10_000;
+
+/** `CheckCryWolf1stMVP` (GMCrywolf1st.cpp:153-189): `EncTerrain35<n>.att` and `TerrainLight<n>` by occupation. */
+const TERRAIN_FILES: Record<Occupation, readonly [att: string, light: string]> = {
+  [Occupation.Peace]: ['World35/EncTerrain35.att', 'World35/TerrainLight.OZJ'],
+  [Occupation.Occupied]: ['World35/EncTerrain351.att', 'World35/TerrainLight1.OZJ'],
+  [Occupation.War]: ['World35/EncTerrain352.att', 'World35/TerrainLight2.OZJ'],
+};
+
 // ---- 2. state + readers ----------------------------------------------------
+
+/** `Set_WorldRank`: one of the five heroes (rank 0 is the first). */
+export type CrywolfHero = { rank: number; name: string; score: number; cls: number };
 
 type CrywolfHud = {
   occupation: Occupation;
@@ -90,6 +113,12 @@ const state = observable(
     /** `Suc_Or_Fail`: the end-of-war banner, or null. */
     result: null as boolean | null,
     noticePage: 0,
+    /** `Set_MyRank`: the rank letter (0 D .. 4 S) and the experience, or null. */
+    rank: null as { rank: number; exp: number } | null,
+    heroes: [] as readonly CrywolfHero[],
+    /** `View_Suc_Or_Fail`: the last end held the fortress (true) or lost it. */
+    won: false,
+    heroesShown: false,
   },
   {},
   { deep: false }
@@ -97,6 +126,8 @@ const state = observable(
 
 let resultLeft = 0;
 let noticeLeft = NOTICE_PAGE_SECONDS;
+let heroesLeft = 0;
+let lastBallistaNotice = -Infinity;
 
 /** Everything the interface bar draws. */
 export function crywolfHud(): CrywolfHud {
@@ -115,6 +146,16 @@ export function crywolfBarVisible(map: ENUM_WORLD): boolean {
 /** The end banner: true success, false failure, null none. */
 export function crywolfResult(): boolean | null {
   return state.result;
+}
+
+/** The rank letter and experience the end banner shows (`RenderRank`), or null. */
+export function crywolfRank(): { rank: number; exp: number } | null {
+  return state.rank;
+}
+
+/** The hero list after the banner (CryWolf.cpp:278-300), or null. */
+export function crywolfHeroes(): { won: boolean; heroes: readonly CrywolfHero[] } | null {
+  return state.heroesShown ? { won: state.won, heroes: state.heroes } : null;
 }
 
 /** `RenderNoticesCryWolf`: which four-line notice page is up (READY only). */
@@ -149,6 +190,16 @@ function update(map: ENUM_WORLD, dt: number): void {
     if (resultLeft <= 0) {
       runInAction(() => {
         state.result = null;
+        if (state.heroes.length > 0) showHeroes();
+      });
+    }
+  }
+
+  if (state.heroesShown) {
+    heroesLeft -= dt;
+    if (heroesLeft <= 0) {
+      runInAction(() => {
+        state.heroesShown = false;
       });
     }
   }
@@ -164,10 +215,24 @@ function update(map: ENUM_WORLD, dt: number): void {
   }
 }
 
+function showHeroes(): void {
+  heroesLeft = HEROES_SECONDS;
+  state.heroesShown = true;
+}
+
+/** The occupation's walk and light maps over the loaded Crywolf (a warp loads the peace ones). */
+function loadOccupationTerrain(occupation: Occupation): void {
+  const world = Ecs.world;
+  const files = TERRAIN_FILES[occupation];
+  if (!world || !MAPS.has(world.mapIndex) || !files) return;
+  world.reloadTerrain(...files).catch(reportLoadFailure('Crywolf terrain'));
+}
+
 /** `CryWolfMVPInit` (WSclient.cpp:688): every warp drops the tracked event. */
 function reset(): void {
   cueLook('crywolfStart', false);
   resultLeft = 0;
+  heroesLeft = 0;
   noticeLeft = NOTICE_PAGE_SECONDS;
   runInAction(() => {
     state.occupation = Occupation.Peace;
@@ -180,6 +245,10 @@ function reset(): void {
     state.timeRunning = false;
     state.result = null;
     state.noticePage = 0;
+    state.rank = null;
+    state.heroes = [];
+    state.won = false;
+    state.heroesShown = false;
   });
 }
 
@@ -205,11 +274,19 @@ export function installCrywolf(): void {
       // says whether the defence held (peace) or the fortress fell (occupied).
       if (next === CrywolfState.Ended && occupation !== Occupation.War) {
         state.result = occupation === Occupation.Peace;
+        state.won = state.result;
         resultLeft = RESULT_SECONDS;
+      }
+      // `HeroScore[i] = -1`: a new end drops the last one's list.
+      if (next === CrywolfState.Ended) {
+        state.rank = null;
+        state.heroes = [];
+        state.heroesShown = false;
       }
       if (next !== CrywolfState.Started) state.balgassHp = 0;
       // `Dark_Elf_Check`: the first Dark Elf to move takes it (GMCrywolf1st.cpp:120-123, :846-848).
       else cueLook('crywolfStart');
+      if (occupation !== state.occupation) loadOccupationTerrain(occupation);
       state.occupation = occupation;
       state.state = next;
     });
@@ -258,6 +335,36 @@ export function installCrywolf(): void {
       state.darkElves = p.DarkElfCount;
       state.balgassHp = Math.max(0, p.BossHp | 0);
     });
+  });
+
+  /** `Set_MyRank` (WSclient.cpp:12215): the end banner's rank letter and experience. */
+  EventBus.on('CrywolfPersonalRank', packet => {
+    const p = new CrywolfPersonalRankPacket(packet);
+    runInAction(() => {
+      state.rank = { rank: p.Rank, exp: p.Experience };
+    });
+  });
+
+  /** `Set_WorldRank` per hero (WSclient.cpp:12222); listed once the banner is gone. */
+  EventBus.on('CrywolfHeroList', packet => {
+    const heroes = new CrywolfHeroListPacket(packet)
+      .getHeroes()
+      .map(h => ({ rank: h.Rank, name: h.Name, score: h.Score, cls: h.CharacterClass }));
+    runInAction(() => {
+      state.heroes = heroes;
+      if (state.result === null) showHeroes();
+    });
+  });
+
+  /**
+   * `DoTankerFireFixStartPosition` (WSclient.cpp:12194): the original flies a ballista arrow
+   * (`MODEL_ARROW_TANKER_HIT`) at the point; this client has no such effect, so it says so instead.
+   */
+  EventBus.on('CrywolfRegionMonsterAttack', () => {
+    const now = Date.now();
+    if (now - lastBallistaNotice < BALLISTA_NOTICE_MS) return;
+    lastBallistaNotice = now;
+    addNotification(EVENT_TEXT.cwBallista, 'info', MESSAGE_MS);
   });
 
   /** `SetPlusChaosRate`: a won event raises mix rates; surface it as a line. */

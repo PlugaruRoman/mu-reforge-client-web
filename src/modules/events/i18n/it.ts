@@ -102,6 +102,9 @@ export default {
   'event.cwContractMade':
     'Sei stato registrato come guardiano per proteggere il lupo.',
   'event.cwContractRefused': 'Non soddisfi il requisito del contratto.',
+  'event.cwBallista': 'Le baliste nemiche bombardano la zona!',
+  'event.cwHeroClass': 'Classe',
+  'event.cwHeroScore': 'Punteggio',
   'event.cwBenefit':
     'Tasso di successo della Chaos Machine +%d%% (bonus di Crywolf).',
   'event.ktTitle': 'Refinery Tower',

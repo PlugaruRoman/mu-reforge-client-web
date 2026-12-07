@@ -692,6 +692,13 @@ export class World extends ECSWorld<Entity> {
   ): void {}
 
   /**
+   * `OpenTerrainAttribute` + `OpenTerrainLight` on the loaded map: the `Data/` walk map `att`
+   * and light map `light` (an OZJ) replace the current ones. Crywolf's occupation states use it.
+   * Bound by `loadMapIntoScene`; a no-op until a map is loaded.
+   */
+  async reloadTerrain(_att: string, _light: string): Promise<void> {}
+
+  /**
    * A copy of the ground still standing over `rects` (`x, y, w, h` tile
    * blocks), as a mesh of its own on the terrain's material, for a caller to
    * animate and dispose. Null when none of those tiles has ground, or until

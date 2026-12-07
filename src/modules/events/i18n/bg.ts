@@ -100,6 +100,9 @@ export default {
   'event.cwBalgass': 'Balgass',
   'event.cwContractMade': 'Вписан си като пазител, който да защити вълка.',
   'event.cwContractRefused': 'Не отговаряш на условието на договора.',
+  'event.cwBallista': 'Вражеските балисти обстрелват района!',
+  'event.cwHeroClass': 'Клас',
+  'event.cwHeroScore': 'Точки',
   'event.cwBenefit':
     'Шанс за успех на Chaos Machine +%d%% (бонус от Crywolf).',
   'event.ktTitle': 'Refinery Tower',

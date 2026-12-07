@@ -556,6 +556,13 @@ function bilinearChannel(
   return left + (right - left) * xd;
 }
 
+/** A new bake over the standing map (Crywolf's light maps); the emitters stay, the next frame re-adds them. */
+export function replaceBakedTerrainLight(liftedBaked: Float32Array): void {
+  if (!baked || !primary) return;
+  baked.set(liftedBaked);
+  primary.set(liftedBaked);
+}
+
 export function packBakedTerrainLight(
   light: readonly IVector3Like[],
   lift: number

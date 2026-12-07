@@ -58,8 +58,13 @@ event is one entry file with its own MobX state and packet handlers, behind the 
 - `chaosCastle.ts`: `MiniGameOpeningState` (game 4, entry prompt), `ChaosCastleEnterResult`,
   `BloodCastleState`, `MiniGameScoreTable`. Also the pillars' thunder on the castle maps.
 - `crywolf.ts`: `warpCompleted` (sends `CrywolfInfoRequest`), `CrywolfStateInfo`, `CrywolfAltarInfo`,
-  `CrywolfContractResult`, `CrywolfLeftTime`, `CrywolfBossMonsterInfo`, `CrywolfBenefit`. A change to START cues
-  `crywolfStart` (`Dark_Elf_Check`) with the monsters controller; `reset` drops it.
+  `CrywolfContractResult`, `CrywolfLeftTime`, `CrywolfBossMonsterInfo`, `CrywolfBenefit`, `CrywolfPersonalRank`,
+  `CrywolfHeroList`, `CrywolfRegionMonsterAttack`. A change to START cues `crywolfStart` (`Dark_Elf_Check`) with the
+  monsters controller; `reset` drops it. An occupation change on the map loads that state's walk and light maps
+  (`EncTerrain35/351/352.att`, `TerrainLight/1/2.OZJ`, `world.reloadTerrain`), as `CheckCryWolf1stMVP` does: the
+  server walks map 34 by the same three states. The rank letter and experience (`Set_MyRank`) show under the end
+  banner; the hero list (`Set_WorldRank`) follows it for 20 s (the original's dialog waits for OK). The ballista's
+  arrow (`DoTankerFireFixStartPosition`) has no effect here: a line in the system log, at most every 10 s.
 - `duel.ts`: `DuelStartRequest`, `DuelStartResult`, `DuelInit`, `DuelHealthBarInit`, `DuelScore`,
   `DuelHealthUpdate`, `DuelEnd`, `DuelFinished`, `DuelStatus`, `DuelSpectatorAdded` / `Removed` / `List`, `wsClosed`.
 - `goldenArcher.ts`: `EventChipRegistrationResult` (opens or refreshes the Rena dialog).

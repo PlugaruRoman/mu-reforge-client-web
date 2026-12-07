@@ -25,10 +25,13 @@ import { doppelgangerWindow } from '@/modules/events/doppelganger';
 import {
   CrywolfState,
   crywolfBarVisible,
+  crywolfHeroes,
   crywolfHud,
   crywolfNoticePage,
+  crywolfRank,
   crywolfResult,
 } from '@/modules/events/crywolf';
+import { getClassName } from '@/modules/hero/characterStats';
 import {
   CRYWOLF_NOTICE_KEYS,
   DEVIL_SQUARE_INTRO_KEYS,
@@ -78,14 +81,22 @@ import {
   CW_CLOCK_COLOR_BALGASS,
   CW_DARK_ELF_ICON,
   CW_DARK_ELF_TEXT,
+  CW_EXP_DIGIT,
+  CW_EXP_LABEL,
+  CW_HERO_COLUMNS,
+  CW_HERO_WIDTH,
   CW_ICON_SIZE,
   CW_MAIN,
   CW_NOTICE,
   CW_NOTICE_BACKGROUND,
   CW_NOTICE_COLOR,
   CW_NOTICE_HEAD_COLOR,
+  CW_RANK_LABEL,
+  CW_RANK_LETTER,
+  CW_RANK_TABLE,
   CW_RESULT,
   CW_SPRITES,
+  cwExpDigit,
   CW_STATUE_BAR,
   CW_TEXT_COLOR,
   CW_TIME_PANEL,
@@ -744,6 +755,76 @@ function altarSprite(packed: number): string | null {
  * notices and the end-of-war banner. No window state: everything reads
  * `modules/events/crywolf.ts`.
  */
+/** A Crywolf sprite at its 640x480 spot. */
+const CwSprite = observer(({ file, at }: { file: string; at: { x: number; y: number; width: number; height: number } }) => (
+  <MuSpriteFrame
+    file={file}
+    width={at.width}
+    height={at.height}
+    style={{ position: 'absolute', left: at.x, top: at.y }}
+  />
+));
+
+/** `RenderRank` (CryWolf.cpp:309-340): the rank letter and the experience's last nine digits under the banner. */
+const CrywolfRank = observer(() => {
+  const mine = crywolfRank();
+  if (!mine) return null;
+  const letter = CW_SPRITES.rankLetters[mine.rank];
+  const digits = String(mine.exp % 1e9).padStart(9, '0');
+  return (
+    <>
+      <CwSprite file={CW_SPRITES.rankTable} at={CW_RANK_TABLE} />
+      <CwSprite file={CW_SPRITES.rankLabel} at={CW_RANK_LABEL} />
+      {letter && <CwSprite file={letter} at={CW_RANK_LETTER} />}
+      <CwSprite file={CW_SPRITES.expLabel} at={CW_EXP_LABEL} />
+      {[...digits].map((d, i) => (
+        <CwSprite key={i} file={cwExpDigit(d)} at={{ ...CW_EXP_DIGIT, x: CW_EXP_DIGIT.x + i * CW_EXP_DIGIT.width }} />
+      ))}
+    </>
+  );
+});
+
+/**
+ * The hero list the original opens after the banner (CryWolf.cpp:278-300): rank, character,
+ * class and score of the five best, then what the end brings. Ours closes by itself.
+ */
+const CrywolfHeroes = observer(() => {
+  const stage = useStage();
+  const list = crywolfHeroes();
+  if (!list) return null;
+  const cell = (i: number, value: string | number) => (
+    <span key={i} className="event-result-cell" style={{ left: CW_HERO_COLUMNS[i] }}>
+      {value}
+    </span>
+  );
+  // The success reparation's two lines or the failure penalty's first (`View_Suc_Or_Fail`).
+  const outcome = list.won ? CRYWOLF_NOTICE_KEYS[2].slice(1, 3) : CRYWOLF_NOTICE_KEYS[3].slice(1, 2);
+  return (
+    <div className="event-result" style={{ ...stage.at(RESULT.x, RESULT.y), width: CW_HERO_WIDTH, paddingTop: RESULT_TOP }}>
+      <div className="event-result-line" style={{ color: RESULT_HEAD_COLOR }}>
+        {cell(0, RANK_HEADERS.rank)}
+        {cell(1, RANK_HEADERS.character)}
+        {cell(2, EVENT_TEXT.cwHeroClass)}
+        {cell(3, EVENT_TEXT.cwHeroScore)}
+      </div>
+      {list.heroes.map(h => (
+        <div key={h.rank} className="event-result-line" style={{ color: h.name === Hero.name ? RESULT_MINE_COLOR : undefined }}>
+          {cell(0, h.rank + 1)}
+          {cell(1, h.name)}
+          {cell(2, getClassName(h.cls))}
+          {cell(3, h.score)}
+        </div>
+      ))}
+      <div className="event-result-line" style={{ height: RESULT_HEAD_GAP }} />
+      {outcome.map(key => (
+        <div key={key} className="event-result-line">
+          {cell(0, formatText(text(key)))}
+        </div>
+      ))}
+    </div>
+  );
+});
+
 const CrywolfBar = observer(() => {
   const hud = crywolfHud();
   const result = crywolfResult();
@@ -866,12 +947,10 @@ const CrywolfBar = observer(() => {
       ))}
 
       {result !== null && (
-        <MuSpriteFrame
-          file={result ? CW_SPRITES.success : CW_SPRITES.failure}
-          width={CW_RESULT.width}
-          height={CW_RESULT.height}
-          style={{ position: 'absolute', left: CW_RESULT.x, top: CW_RESULT.y }}
-        />
+        <>
+          <CwSprite file={result ? CW_SPRITES.success : CW_SPRITES.failure} at={CW_RESULT} />
+          <CrywolfRank />
+        </>
       )}
     </div>
   );
@@ -892,6 +971,7 @@ export const EventWindows = observer(() => (
     <EventTimers />
     <EventTimer />
     <CrywolfBar />
+    <CrywolfHeroes />
     <EventCountdown />
     <BloodCastleResult />
     <EventRankTable />

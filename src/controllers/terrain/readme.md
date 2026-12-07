@@ -17,7 +17,7 @@ water, ground picks, minimap data and the base class for map objects. There is n
   stands on the new map (both set once by `app/boot.tsx`; the hero puts its gear back on);
   `reloadMapObjects()` rebuilds the map's objects after the batching option changes.
 - World accessors set on each load (`getTerrainData.ts`): `world.getTerrainHeight`, `isWalkable`,
-  `getTerrainFlag`, `setTerrainFlags`, `detachGround`, `getTerrainTile`, `getTerrainLayers`,
+  `getTerrainFlag`, `setTerrainFlags`, `reloadTerrain`, `detachGround`, `getTerrainTile`, `getTerrainLayers`,
   `getTerrainLight`. Picks: `pickGround(world, x, y)` and `TerrainPicker` (`terrainPick.ts`).
 - `MapTileObject` (`mapTileObject.ts`): the `ModelObject` every map object extends.
 - `consts.ts`: `TERRAIN_SIZE`, `TILE_CM`, `cmToTiles`, the `TW_*` / `TWFlags` attribute bits, and the
@@ -61,6 +61,10 @@ water, ground picks, minimap data and the base class for map objects. There is n
 - `setTerrainFlags` (`AddTerrainAttributeRange`) patches the pathfinder and re-lays `NoGround`
   tiles (`refreshGroundTile`; the original tests it per draw, ZzzLodTerrain.cpp:1623). The server's
   `ChangeTerrainAttributes` (`ReceiveSetAttribute`, WSclient.cpp:8320-8345) goes through it.
+- `reloadTerrain(att, light)` (`OpenTerrainAttribute` + `OpenTerrainLight` on the standing map, Crywolf's
+  occupation states): the new walk map goes through the same writer (only changed tiles patch the pathfinder),
+  the light map is re-baked into the ground's vertex colours and the bodies' lightmap
+  (`replaceBakedTerrainLight`). The world edge and the grass keep the light they were built with.
 - Wall leans (`restWalls.ts`, Enhanced `restAnyWall`): a map object is a wall by its box (on the ground,
   at least 0.9 tiles high and long, 2.5 times longer than thick, at most 2.5 thick), measured once per
   type when its model or batch loads. The terrain attribute alone cannot tell a fence from a house or a

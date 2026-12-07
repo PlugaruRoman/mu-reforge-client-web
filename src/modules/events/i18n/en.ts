@@ -104,6 +104,9 @@ const en = {
   'event.cwContractMade':
     'You have been registered to be a guardian to protect the wolf.',
   'event.cwContractRefused': 'Disqualified for the contract requirement.',
+  'event.cwBallista': 'Enemy ballistas are bombarding the area!',
+  'event.cwHeroClass': 'Class',
+  'event.cwHeroScore': 'Score',
   'event.cwBenefit': 'Chaos machine success rate +%d%% (Crywolf benefit).',
 
   'event.ktTitle': 'Refinery Tower',

@@ -102,6 +102,9 @@ export default {
   'event.cwContractMade':
     'Has quedado registrado como guardián para proteger al lobo.',
   'event.cwContractRefused': 'No cumples el requisito del contrato.',
+  'event.cwBallista': '¡Las balistas enemigas bombardean la zona!',
+  'event.cwHeroClass': 'Clase',
+  'event.cwHeroScore': 'Puntuación',
   'event.cwBenefit':
     'Tasa de éxito de la Chaos Machine +%d%% (beneficio de Crywolf).',
   'event.ktTitle': 'Refinery Tower',
