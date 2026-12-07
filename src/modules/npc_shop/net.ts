@@ -2,6 +2,7 @@ import { CloseNpcRequestPacket } from '@versions/shared/packets/ClientToServerPa
 import { Economy } from '../economy/economy';
 import { EventBus } from '@/core/eventBus';
 import { CastleSiegeTaxRateNotificationPacket, CastleSiegeTaxTypeEnum, ItemBoughtPacket, NpcItemSellResultPacket, NpcWindowResponseNpcWindowEnum, NpcWindowResponsePacket, StoreItemListItemWindowEnum, StoreItemListPacket } from '@versions/shared/packets/ServerToClientPackets';
+import { NpcWindowResponseNpcWindowEnum as ReforgeNpcWindow } from '@versions/reforge/packets/ServerToClientPackets';
 import { readItemData, readItemList } from '@/controllers/item_rules';
 import { Merchant } from './state';
 import { MuWindows } from '@/controllers/interface';
@@ -17,6 +18,12 @@ import { ImperialGuardian } from '../imperial_guardian';
 import { runInAction } from 'mobx';
 import { t } from '@/i18n';
 import { closeJulia, forgetJulia, openJulia } from './julia';
+
+/**
+ * Moss the Gambler's window (0x22, our server's NPC 492): the shared enum predates it. WSclient.cpp ReceiveTalk 0x22:
+ * `GambleSystem::SetGambleShop` + the merchant window.
+ */
+const MOSS_MERCHANT_WINDOW: number = ReforgeNpcWindow.MossMerchant;
 
 /** Registers this module's packet listeners (see ../module.ts). */
 export function installNet(): void {
@@ -38,6 +45,12 @@ export function installNet(): void {
     // ReceiveTalk ends every case with SOUND_CLICK01 + SOUND_INTERFACE01
     // (WSclient.cpp:6563-6564); the legacy quest window chimes on its own.
     playUiSound('click');
+    if (p.Window === MOSS_MERCHANT_WINDOW) {
+      // The stock (C2 31) follows; a click on it asks first (economy prompt `npc-gamble`).
+      Merchant.openNpcShop(true);
+      playUiSound('window');
+      return;
+    }
     switch (p.Window) {
       case NpcWindowResponseNpcWindowEnum.Merchant:
       case NpcWindowResponseNpcWindowEnum.Merchant1:

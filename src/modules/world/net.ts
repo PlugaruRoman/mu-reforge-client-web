@@ -35,6 +35,11 @@ const FANFARE_EFFECT = 2;
 // name routes here on byte 4.
 /** `ReceiveServerCommand` case 1: `CreateOkMessageBox(GlobalText[...])`. */
 const SERVER_MESSAGE_BOX = 1;
+/**
+ * `ReceiveServerCommand` case 61: the Talisman of Mobility's saved place is gone (after a return, or a refused save);
+ * the original forgets its copy (`g_PortalMgr.ResetPortalPosition`). The server keeps the place, this client none.
+ */
+const TALISMAN_PLACE_CLEARED = 61;
 
 function routeServerCommand(packet: DataView) {
   const effectType = packet.getUint8(4);
@@ -67,6 +72,7 @@ function routeServerCommand(packet: DataView) {
       // numbered boxes (type 1) an event has the text of.
       const p = new ServerCommandPacket(packet);
       if (p.CommandType === SERVER_MESSAGE_BOX && events.serverMessageBox(p.Parameter1)) return;
+      if (p.CommandType === TALISMAN_PLACE_CLEARED) return;
       console.warn(
         `unhandled ServerCommand ${p.CommandType} (${p.Parameter1}, ${p.Parameter2})`
       );

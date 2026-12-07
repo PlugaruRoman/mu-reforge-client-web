@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Objektu hau',
   'prompt.itemGone': 'Objektu hau jada ez dago.',
   'prompt.buyHowMany': 'Zenbat unitate ({name})? {price} unitateko.',
+  'prompt.talismanSave': 'Leku hau gorde? Talismanak hona itzuliko zaitu.',
+  'prompt.talismanReturn': 'Gordetako lekura itzuli?',
   'prompt.quantity': 'Kopurua',
   'prompt.carrying': 'Daramazuna: {amount}.',
   'prompt.vaultHolds': 'Biltegian dagoena: {amount}.',

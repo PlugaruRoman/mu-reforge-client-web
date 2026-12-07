@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Vật phẩm này',
   'prompt.itemGone': 'Vật phẩm này không còn nữa.',
   'prompt.buyHowMany': 'Mua bao nhiêu {name}? {price} mỗi cái.',
+  'prompt.talismanSave': 'Lưu địa điểm này? Bùa hộ mệnh sẽ đưa bạn trở lại đây.',
+  'prompt.talismanReturn': 'Quay về địa điểm đã lưu?',
   'prompt.quantity': 'Số lượng',
   'prompt.carrying': 'Bạn đang mang {amount}.',
   'prompt.vaultHolds': 'Nhà kho đang chứa {amount}.',

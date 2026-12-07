@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Dieser Gegenstand',
   'prompt.itemGone': 'Dieser Gegenstand ist weg.',
   'prompt.buyHowMany': 'Wie viele {name}? Je {price}.',
+  'prompt.talismanSave': 'Diesen Ort speichern? Der Talisman bringt dich hierher zurück.',
+  'prompt.talismanReturn': 'Zum gespeicherten Ort zurückkehren?',
   'prompt.quantity': 'Anzahl',
   'prompt.carrying': 'Du trägst {amount}.',
   'prompt.vaultHolds': 'Im Lager liegen {amount}.',

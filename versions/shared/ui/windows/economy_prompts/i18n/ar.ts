@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'هذا الغرض',
   'prompt.itemGone': 'لم يعد هذا الغرض موجودا.',
   'prompt.buyHowMany': 'كم قطعة من {name}؟ سعر القطعة {price}.',
+  'prompt.talismanSave': 'حفظ هذا المكان؟ ستعيدك التعويذة إليه.',
+  'prompt.talismanReturn': 'العودة إلى المكان المحفوظ؟',
   'prompt.quantity': 'الكمية',
   'prompt.carrying': 'تحمل معك {amount}.',
   'prompt.vaultHolds': 'في الخزنة {amount}.',

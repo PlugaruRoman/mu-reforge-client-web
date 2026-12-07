@@ -50,6 +50,8 @@ export const NEW_ITEMS: readonly string[] = [
   // The Imperial socket items: the Rage Fighter's claw, the Summoner's book, the Dark Lord's shield
   // (S Items/Weapons.cs CreateImperialWeapons, Items/Armors.cs CreateImperialShield).
   '0/40', '5/24', '6/22',
+  // The Talisman of Mobility, which saves a place and returns to it (S Updates/AddTalismanOfMobilityUpdateSeason6.cs).
+  '13/70',
   // Ignaroth's Ring, the weekly guild boss's reward (S VersionSeasonSix/Items/Jewelery.cs CreateIgnarothRing).
   '13/200',
   // The Guild Seal, which pays for the guild skills and the last guild levels (S GameLogic/GuildLevels).

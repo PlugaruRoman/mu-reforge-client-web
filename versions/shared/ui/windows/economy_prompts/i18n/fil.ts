@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Ang item na ito',
   'prompt.itemGone': 'Wala na ang item na ito.',
   'prompt.buyHowMany': 'Ilan ang {name}? {price} bawat isa.',
+  'prompt.talismanSave': 'I-save ang lugar na ito? Ibabalik ka rito ng talisman.',
+  'prompt.talismanReturn': 'Bumalik sa na-save na lugar?',
   'prompt.quantity': 'Dami',
   'prompt.carrying': 'May dala kang {amount}.',
   'prompt.vaultHolds': 'May laman ang bodega na {amount}.',

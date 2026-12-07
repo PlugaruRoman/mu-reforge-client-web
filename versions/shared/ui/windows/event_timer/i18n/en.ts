@@ -62,6 +62,7 @@ const en = {
   'eventTimer.name.centaurBosses': 'Centaur Bosses',
   'eventTimer.name.selupan': 'Selupan',
   'eventTimer.name.ignaroth': 'Ignaroth',
+  'eventTimer.name.moss': 'Moss the Gambler',
   'eventTimer.where.bloodCastle18': 'Blood Castle 1-8',
   'eventTimer.where.devilSquare17': 'Devil Square 1-7',
   'eventTimer.where.chaosCastle17': 'Chaos Castle 1-7',
@@ -89,6 +90,7 @@ const en = {
   'eventTimer.where.raklion': 'Raklion',
   'eventTimer.where.raklionBossRoom': 'Raklion Boss Room',
   'eventTimer.where.ignarothNest': "Ignaroth's Nest (Vulcanus)",
+  'eventTimer.where.elbeland': 'Elbeland',
   'eventTimer.column.starts': 'Starts',
 };
 

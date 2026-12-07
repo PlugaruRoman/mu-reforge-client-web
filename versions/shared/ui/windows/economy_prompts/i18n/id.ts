@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Item ini',
   'prompt.itemGone': 'Item ini sudah tidak ada.',
   'prompt.buyHowMany': 'Berapa banyak {name}? {price} per buah.',
+  'prompt.talismanSave': 'Simpan tempat ini? Jimat akan membawamu kembali ke sini.',
+  'prompt.talismanReturn': 'Kembali ke tempat yang disimpan?',
   'prompt.quantity': 'Jumlah',
   'prompt.carrying': 'Kamu membawa {amount}.',
   'prompt.vaultHolds': 'Gudang berisi {amount}.',

@@ -17,6 +17,8 @@ const en = {
   'prompt.thisItem': 'This item',
   'prompt.itemGone': 'This item is gone.',
   'prompt.buyHowMany': 'How many {name}? {price} each.',
+  'prompt.talismanSave': 'Save this place? The talisman brings you back to it.',
+  'prompt.talismanReturn': 'Return to the saved place?',
   'prompt.quantity': 'Quantity',
   'prompt.carrying': 'You are carrying {amount}.',
   'prompt.vaultHolds': 'The vault holds {amount}.',

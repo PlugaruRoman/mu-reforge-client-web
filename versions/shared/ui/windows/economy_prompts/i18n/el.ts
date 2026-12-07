@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Αυτό το αντικείμενο',
   'prompt.itemGone': 'Αυτό το αντικείμενο δεν υπάρχει πια.',
   'prompt.buyHowMany': '{name}: πόσα τεμάχια; {price} το ένα.',
+  'prompt.talismanSave': 'Αποθήκευση αυτού του σημείου; Το φυλαχτό θα σας επιστρέψει εδώ.',
+  'prompt.talismanReturn': 'Επιστροφή στο αποθηκευμένο σημείο;',
   'prompt.quantity': 'Ποσότητα',
   'prompt.carrying': 'Έχετε μαζί σας {amount}.',
   'prompt.vaultHolds': 'Η αποθήκη περιέχει {amount}.',

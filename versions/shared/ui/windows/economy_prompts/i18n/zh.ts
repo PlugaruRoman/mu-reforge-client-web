@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': '这件物品',
   'prompt.itemGone': '这件物品已经没有了。',
   'prompt.buyHowMany': '要买多少个{name}？每个 {price}。',
+  'prompt.talismanSave': '保存此地点？护符会将你带回这里。',
+  'prompt.talismanReturn': '返回已保存的地点？',
   'prompt.quantity': '数量',
   'prompt.carrying': '你身上有 {amount}。',
   'prompt.vaultHolds': '仓库中有 {amount}。',

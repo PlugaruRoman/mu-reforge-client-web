@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'このアイテム',
   'prompt.itemGone': 'このアイテムはもうありません。',
   'prompt.buyHowMany': '{name} をいくつ買いますか？1個 {price}。',
+  'prompt.talismanSave': 'この場所を記録しますか？タリスマンでここへ戻れます。',
+  'prompt.talismanReturn': '記録した場所へ戻りますか？',
   'prompt.quantity': '数量',
   'prompt.carrying': '所持金は {amount} です。',
   'prompt.vaultHolds': '倉庫には {amount} があります。',

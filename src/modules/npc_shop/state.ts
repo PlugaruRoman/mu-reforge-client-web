@@ -52,6 +52,8 @@ export type NpcShop = {
   name: string;
   npcType: number;
   repairShop: boolean;
+  /** Moss the Gambler's window (NPC window 0x22): a click asks first, and buys an item the server rolls. */
+  gamble: boolean;
   taxRate: number;
   items: (Item | null)[];
 };
@@ -218,8 +220,8 @@ export const Merchant = new (class {
     Session.sendToGS(packet.buffer);
   }
 
-  /** NpcWindowResponse(Merchant): the shop opens, with the inventory beside it. */
-  openNpcShop(): void {
+  /** NpcWindowResponse(Merchant, or MossMerchant with `gamble`): the shop opens, with the inventory beside it. */
+  openNpcShop(gamble = false): void {
     const npc = this.pendingNpcTalk;
     this.pendingNpcTalk = null;
 
@@ -229,6 +231,7 @@ export const Merchant = new (class {
         name: npc?.name ?? 'Merchant',
         npcType: npc?.npcType ?? 0,
         repairShop: npc ? REPAIR_NPC_TYPES.has(npc.npcType) : false,
+        gamble,
         taxRate: this.storeTaxRate,
         items: new Array<Item | null>(SHOP_SLOTS).fill(null),
       };

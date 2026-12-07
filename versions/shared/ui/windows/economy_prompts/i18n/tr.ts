@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Bu eşya',
   'prompt.itemGone': 'Bu eşya artık yok.',
   'prompt.buyHowMany': 'Kaç adet {name}? Tanesi {price}.',
+  'prompt.talismanSave': 'Bu yer kaydedilsin mi? Tılsım seni buraya geri getirir.',
+  'prompt.talismanReturn': 'Kaydedilen yere dönülsün mü?',
   'prompt.quantity': 'Miktar',
   'prompt.carrying': 'Üzerinde {amount} var.',
   'prompt.vaultHolds': 'Depoda {amount} var.',

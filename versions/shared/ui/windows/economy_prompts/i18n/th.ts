@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'ไอเทมนี้',
   'prompt.itemGone': 'ไอเทมนี้ไม่อยู่แล้ว',
   'prompt.buyHowMany': 'ต้องการ {name} กี่ชิ้น? ชิ้นละ {price}',
+  'prompt.talismanSave': 'บันทึกสถานที่นี้หรือไม่? เครื่องรางจะพาคุณกลับมาที่นี่',
+  'prompt.talismanReturn': 'กลับไปยังสถานที่ที่บันทึกไว้หรือไม่?',
   'prompt.quantity': 'จำนวน',
   'prompt.carrying': 'คุณพกอยู่ {amount}',
   'prompt.vaultHolds': 'ในคลังมี {amount}',

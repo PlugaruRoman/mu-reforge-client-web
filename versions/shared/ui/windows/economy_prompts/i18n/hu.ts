@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Ez a tárgy',
   'prompt.itemGone': 'Ez a tárgy már nincs meg.',
   'prompt.buyHowMany': 'Hány darabot veszel ebből: {name}? Darabja {price}.',
+  'prompt.talismanSave': 'Elmented ezt a helyet? A talizmán ide hoz vissza.',
+  'prompt.talismanReturn': 'Visszatérsz a mentett helyre?',
   'prompt.quantity': 'Mennyiség',
   'prompt.carrying': 'Nálad van: {amount}.',
   'prompt.vaultHolds': 'A raktárban: {amount}.',

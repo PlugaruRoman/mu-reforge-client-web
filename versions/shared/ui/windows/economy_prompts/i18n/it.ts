@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Questo oggetto',
   'prompt.itemGone': 'Questo oggetto non c’è più.',
   'prompt.buyHowMany': 'Quante unità di {name}? {price} per unità.',
+  'prompt.talismanSave': 'Salvare questo luogo? Il talismano ti riporterà qui.',
+  'prompt.talismanReturn': 'Tornare al luogo salvato?',
   'prompt.quantity': 'Quantità',
   'prompt.carrying': 'Hai con te {amount}.',
   'prompt.vaultHolds': 'Il deposito contiene {amount}.',

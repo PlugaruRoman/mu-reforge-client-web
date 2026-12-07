@@ -33,7 +33,7 @@ import {
   canRegisterItemHotkey,
 } from '@/modules/inventory/itemHotkeys';
 import { isUpgradeJewel } from '@/modules/inventory/jewelUpgrade';
-import { isRightClickConsumable } from '@/modules/inventory/itemUse';
+import { isRightClickConsumable, isTalismanOfMobility } from '@/modules/inventory/itemUse';
 import { InventorySort } from '@/modules/inventory/inventorySort';
 import { QuickItemActions } from '@/modules/inventory/quickItemActions';
 import { StorageKind } from '@/modules/inventory/itemStorage';
@@ -520,6 +520,12 @@ export const Inventory = observer(() => {
     // (NewUIMyInventory.cpp:1865): the skill is learned when the hero
     // qualifies, otherwise the reason is said.
     if (Bag.learnSkillItem(entry.slot)) return;
+
+    // The Talisman of Mobility asks before it saves the place or returns to it (CUsePortalCharmMsgBoxLayout).
+    if (isTalismanOfMobility(entry.item)) {
+      Economy.openPrompt({ kind: 'talisman', slot: entry.slot, save: (entry.item.durability ?? 2) >= 2 });
+      return;
+    }
 
     // Potions, buff scrolls, our Magic Backpack... (`TryConsumeItem`, modules/inventory/itemUse.ts).
     if (isRightClickConsumable(entry.item)) {

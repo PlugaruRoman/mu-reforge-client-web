@@ -154,6 +154,10 @@ export function itemValue(item: Item, goldType: GoldType): number {
   } else if (group === ItemGroup.Helper && index === 20) {
     // Wizard's Ring: OpenMU's price (ItemPriceCalculator), so the merchant line shows what the sale pays
     gold = level === 0 ? 30000 : 0;
+  } else if (group === ItemGroup.Helper && index >= 71 && index <= 75) {
+    // Moss the Gambler's items: OpenMU's price (S MossMerchantConfiguration), the window adds the store tax; the
+    // original's 2,000,000 (ZzzInfomation.cpp) is not what the server charges
+    gold = 1000000;
   } else if (group === ItemGroup.Helper && index >= 150 && index <= 161) {
     // Mu Reforge's muun pets (150-155) and Divine Horses (156-161): OpenMU's price (S ItemPriceCalculator, the Horn of
     // Fenrir's 150,000), not 100 + 300³

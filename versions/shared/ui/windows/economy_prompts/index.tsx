@@ -10,10 +10,11 @@ import {
 } from 'react';
 import { Merchant } from '@/modules/npc_shop';
 import { Hero } from '@/modules/hero';
+import { Bag } from '@/modules/inventory';
 import { Economy, type EconomyPrompt } from '@/modules/economy/economy';
 import { JEWELS, JewelMix } from '@/modules/chaos_mix/jewelMix';
 import { itemDisplayName } from '@/controllers/interface/itemTooltip';
-import { itemValue } from '@/controllers/item_rules';
+import { itemValue, withTax } from '@/controllers/item_rules';
 import { QuickItemActions } from '@/modules/inventory/quickItemActions';
 import { MAX_BULK_BUY } from '@/modules/inventory/quickItemRules';
 import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
@@ -164,6 +165,23 @@ function specOf(prompt: EconomyPrompt): Spec {
         amountLabel: t('prompt.quantity'),
       };
     }
+    case 'npc-gamble': {
+      const shop = Merchant.npcShop;
+      const item = shop?.items[prompt.slot] ?? null;
+      return {
+        title: t('prompt.buy'),
+        hint: item && shop
+          ? t('prompt.itemCosts', { name: itemDisplayName(item), price: zen(withTax(itemValue(item, 0), shop.taxRate)) })
+          : t('prompt.itemGone'),
+        field: 'none',
+      };
+    }
+    case 'talisman':
+      return {
+        title: itemDisplayName({ group: 13, num: 70 }),
+        hint: t(prompt.save ? 'prompt.talismanSave' : 'prompt.talismanReturn'),
+        field: 'none',
+      };
     case 'jewel-bundle':
     case 'jewel-unbundle': {
       const [group, num] = JEWELS[prompt.jewel].single;
@@ -376,6 +394,13 @@ export const EconomyPrompts = observer(() => {
         break;
       case 'npc-buy-many':
         QuickItemActions.startBuyRun(prompt.slot, value);
+        break;
+      case 'npc-gamble':
+        Merchant.buyItemFromNpc(prompt.slot);
+        break;
+      case 'talisman':
+        // Still the talisman the box was opened for (the bag may have moved meanwhile).
+        if (Hero.items[prompt.slot]?.group === 13 && Hero.items[prompt.slot]?.num === 70) Bag.consumeItemRequest(prompt.slot);
         break;
       case 'jewel-bundle':
         JewelMix.bundle(prompt.jewel, prompt.size);

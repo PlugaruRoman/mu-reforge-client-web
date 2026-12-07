@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': '이 아이템',
   'prompt.itemGone': '이 아이템은 이미 없습니다.',
   'prompt.buyHowMany': '{name} 을(를) 몇 개 살까요? 개당 {price}.',
+  'prompt.talismanSave': '이 장소를 저장하시겠습니까? 부적이 이곳으로 돌려보내 줍니다.',
+  'prompt.talismanReturn': '저장된 장소로 돌아가시겠습니까?',
   'prompt.quantity': '수량',
   'prompt.carrying': '소지 중인 금액은 {amount}입니다.',
   'prompt.vaultHolds': '창고에는 {amount}이(가) 있습니다.',

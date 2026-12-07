@@ -4,6 +4,7 @@ import { t } from '@/i18n';
 import { observer } from 'mobx-react-lite';
 import { useMemo, useRef, useState } from 'react';
 import { Merchant } from '@/modules/npc_shop';
+import { Economy } from '@/modules/economy/economy';
 import { Bag } from '@/modules/inventory';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { ItemSearchBox, useItemSearch } from '@/controllers/interface/components/item_search';
@@ -168,6 +169,12 @@ export const NpcShop = observer(() => {
 
     const entry = squares[square];
     if (!entry) return;
+
+    // Moss the Gambler: every buy is confirmed with its price, one at a time (CNewUINPCShop, CGambleBuyMsgBoxLayout).
+    if (Merchant.npcShop?.gamble) {
+      if (!Merchant.shopBuyPending) Economy.openPrompt({ kind: 'npc-gamble', slot: entry.slot });
+      return;
+    }
 
     if (event.ctrlKey) {
       QuickItemActions.promptBuy(entry.slot);

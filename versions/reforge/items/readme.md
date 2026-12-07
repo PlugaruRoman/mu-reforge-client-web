@@ -16,9 +16,9 @@ all.ts                finds them and adds them to versions/shared/items' registr
 - The source is our C++ client's item tables (`mu-reforge-client-next/src/bin/Data/Items/GroupNN_*.json`
   and `Items/Models/*.json`); the new client has no `Item_eng.bmd`. `tools/reforgeItems.ts` fills each
   group's column layout (the stock files' Item.txt header) from those rows.
-- New items (100): the Olympiad Hero weapons, wings and capes (and their stage 1), the 4th wings, the
+- New items (101): the Olympiad Hero weapons, wings and capes (and their stage 1), the 4th wings, the
   Tigris set (104 in groups 7, 8, 9, 11), the socket spheres 12/71-74, the shop's small wings
-  12/130-135, event tickets 13/46-48 and 13/125, and group 14's shop, flower event, wing craft, zen box,
+  12/130-135, event tickets 13/46-48 and 13/125, the Talisman of Mobility 13/70 (stock model `Item/PartCharge5/potalcharm.glb`), and group 14's shop, flower event, wing craft, zen box,
   jewel and socket gem items, the Ancient Soul Stone 14/178 (S `AncientSmith.cs`, `Item/AncientGem.glb`), the muun
   pets 13/150-155 (`Item/Muun/*.glb`) and the Jewel of Nightmare 14/179 (`Item/JewelOfNightmare.glb`, S `MuunPets.cs`),
   and the Divine Horses 13/156-161 (one model, `Item/DivineHorse/Divine_Horse.glb`: our client's

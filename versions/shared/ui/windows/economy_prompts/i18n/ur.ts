@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'یہ آئٹم',
   'prompt.itemGone': 'یہ آئٹم اب موجود نہیں۔',
   'prompt.buyHowMany': 'آئٹم {name} کتنے؟ فی عدد {price}۔',
+  'prompt.talismanSave': 'یہ جگہ محفوظ کریں؟ تعویذ آپ کو یہاں واپس لائے گا۔',
+  'prompt.talismanReturn': 'محفوظ جگہ پر واپس جائیں؟',
   'prompt.quantity': 'تعداد',
   'prompt.carrying': 'آپ کے پاس {amount} ہے۔',
   'prompt.vaultHolds': 'تجوری میں {amount} ہے۔',

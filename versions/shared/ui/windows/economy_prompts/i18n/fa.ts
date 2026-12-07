@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'این آیتم',
   'prompt.itemGone': 'این آیتم دیگر نیست.',
   'prompt.buyHowMany': 'چند عدد {name}؟ هر عدد {price}.',
+  'prompt.talismanSave': 'این مکان ذخیره شود؟ طلسم شما را به اینجا برمی‌گرداند.',
+  'prompt.talismanReturn': 'بازگشت به مکان ذخیره‌شده؟',
   'prompt.quantity': 'تعداد',
   'prompt.carrying': 'همراه شما: {amount}.',
   'prompt.vaultHolds': 'موجودی انبار: {amount}.',

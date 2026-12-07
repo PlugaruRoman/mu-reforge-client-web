@@ -64,6 +64,7 @@ export default {
   'eventTimer.name.centaurBosses': 'Centaur Bosses',
   'eventTimer.name.selupan': 'Selupan',
   'eventTimer.name.ignaroth': 'Ignaroth',
+  'eventTimer.name.moss': "Moss l'Azzardoso",
   'eventTimer.where.bloodCastle18': 'Blood Castle 1-8',
   'eventTimer.where.devilSquare17': 'Devil Square 1-7',
   'eventTimer.where.chaosCastle17': 'Chaos Castle 1-7',
@@ -91,5 +92,6 @@ export default {
   'eventTimer.where.raklion': 'Raklion',
   'eventTimer.where.raklionBossRoom': 'Raklion Boss Room',
   'eventTimer.where.ignarothNest': 'Nido di Ignaroth (Vulcanus)',
+  'eventTimer.where.elbeland': 'Elbeland',
   'eventTimer.column.starts': 'Inizio',
 } satisfies Partial<Record<keyof typeof en, string>>;

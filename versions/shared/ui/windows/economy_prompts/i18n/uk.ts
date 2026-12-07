@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Цей предмет',
   'prompt.itemGone': 'Цього предмета вже немає.',
   'prompt.buyHowMany': '{name}: скільки купити? По {price} за штуку.',
+  'prompt.talismanSave': 'Запам’ятати це місце? Талісман поверне вас сюди.',
+  'prompt.talismanReturn': 'Повернутися до збереженого місця?',
   'prompt.quantity': 'Кількість',
   'prompt.carrying': 'У вас із собою {amount}.',
   'prompt.vaultHolds': 'У сховищі {amount}.',

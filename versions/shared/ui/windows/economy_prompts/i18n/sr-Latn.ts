@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Ovaj predmet',
   'prompt.itemGone': 'Ovog predmeta više nema.',
   'prompt.buyHowMany': 'Koliko komada: {name}? Cena po komadu: {price}.',
+  'prompt.talismanSave': 'Sačuvati ovo mesto? Talisman će vas vratiti ovde.',
+  'prompt.talismanReturn': 'Vratiti se na sačuvano mesto?',
   'prompt.quantity': 'Količina',
   'prompt.carrying': 'Kod sebe imaš {amount}.',
   'prompt.vaultHolds': 'U skladištu je {amount}.',

@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Този предмет',
   'prompt.itemGone': 'Този предмет вече го няма.',
   'prompt.buyHowMany': 'Колко {name}? По {price}.',
+  'prompt.talismanSave': 'Да запазя ли това място? Талисманът ще ви върне тук.',
+  'prompt.talismanReturn': 'Връщане към запазеното място?',
   'prompt.quantity': 'Количество',
   'prompt.carrying': 'Носиш {amount}.',
   'prompt.vaultHolds': 'В трезора има {amount}.',

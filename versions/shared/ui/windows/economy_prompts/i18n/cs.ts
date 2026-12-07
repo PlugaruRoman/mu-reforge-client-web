@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Tento předmět',
   'prompt.itemGone': 'Tento předmět už tu není.',
   'prompt.buyHowMany': '{name}: kolik kusů? {price} za kus.',
+  'prompt.talismanSave': 'Uložit toto místo? Talisman vás sem vrátí.',
+  'prompt.talismanReturn': 'Vrátit se na uložené místo?',
   'prompt.quantity': 'Množství',
   'prompt.carrying': 'U sebe máš {amount}.',
   'prompt.vaultHolds': 'Ve skladu je {amount}.',

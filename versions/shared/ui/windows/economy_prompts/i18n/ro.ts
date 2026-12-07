@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Acest obiect',
   'prompt.itemGone': 'Acest obiect nu mai este.',
   'prompt.buyHowMany': 'Câte bucăți de {name}? {price} bucata.',
+  'prompt.talismanSave': 'Salvezi acest loc? Talismanul te va aduce înapoi aici.',
+  'prompt.talismanReturn': 'Te întorci la locul salvat?',
   'prompt.quantity': 'Cantitate',
   'prompt.carrying': 'Ai la tine {amount}.',
   'prompt.vaultHolds': 'Seiful conține {amount}.',

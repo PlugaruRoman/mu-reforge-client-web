@@ -91,6 +91,8 @@ export const TIMER_ENTRIES: readonly TimerEntry[] = [
   row('castleSiege', 'valleyOfLoren', 'events', weekly(SUNDAY, [at(15, 0)], 60)),
   row('olympiad', 'lorencia', 'events', weekly(SATURDAY, [at(16, 0)], 180)),
   row('fortSiege', 'fortSiegeWhere', 'events', weekly(TUESDAY, [at(16, 0)], 60, 1 << FRIDAY)),
+  // Moss the Gambler (S MossMerchantConfiguration): 30 minutes in Elbeland, four times a day.
+  row('moss', 'elbeland', 'events', dailyAt([at(2, 15), at(8, 15), at(14, 15), at(20, 15)], 30)),
   // The bosses come in waves, a few minutes apart by tier, so one party cannot take them all.
   row('icarusOverlord', 'icarus', 'invasions', every(240, at(0, 35), 60), 5),
   row('skeletonKing', 'dungeon', 'invasions', every(180, at(0, 37), 40), 1),

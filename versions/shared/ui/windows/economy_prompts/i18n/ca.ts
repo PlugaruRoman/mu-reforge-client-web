@@ -19,6 +19,8 @@ export default {
   'prompt.thisItem': 'Aquest objecte',
   'prompt.itemGone': 'Aquest objecte ja no hi és.',
   'prompt.buyHowMany': '{name}: quantes unitats? {price} cadascuna.',
+  'prompt.talismanSave': "Desar aquest lloc? El talismà t'hi tornarà.",
+  'prompt.talismanReturn': 'Tornar al lloc desat?',
   'prompt.quantity': 'Quantitat',
   'prompt.carrying': 'Portes {amount}.',
   'prompt.vaultHolds': 'El magatzem conté {amount}.',
