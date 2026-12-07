@@ -138,9 +138,9 @@ const Gauge = ({
 const ConsumableItem = observer(({ index, hotKey }: { index: number; hotKey: string }) => {
   const items = Hero.items;
   const hotkey = Bag.itemHotkeys[index];
-  const slot = findHotkeyItem(items, index, hotkey);
+  const slot = findHotkeyItem(items, index, hotkey, Hero.inventoryExtensions);
   const icon: Item | null = slot >= 0 ? items[slot] : null;
-  const count = slot >= 0 ? countHotkeyItems(items, index, hotkey) : 0;
+  const count = slot >= 0 ? countHotkeyItems(items, index, hotkey, Hero.inventoryExtensions) : 0;
   const picked = Bag.pickedItem;
   const canBind =
     !!picked &&

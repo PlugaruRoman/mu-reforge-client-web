@@ -36,6 +36,7 @@ type CharacterInformationView = Pick<
   | 'MaxFruitPoints'
   | 'UsedNegativeFruitPoints'
   | 'MaxNegativeFruitPoints'
+  | 'InventoryExtensions'
   | 'CurrentHealth'
   | 'MaximumHealth'
   | 'CurrentMana'
@@ -94,6 +95,7 @@ function applyCharacterInformation(p: CharacterInformationView) {
     playerData.maxFruitPoints = p.MaxFruitPoints;
     playerData.usedNegativeFruitPoints = p.UsedNegativeFruitPoints;
     playerData.maxNegativeFruitPoints = p.MaxNegativeFruitPoints;
+    playerData.inventoryExtensions = p.InventoryExtensions;
 
     playerData.currentHP = p.CurrentHealth;
     playerData.maxHP = p.MaximumHealth;

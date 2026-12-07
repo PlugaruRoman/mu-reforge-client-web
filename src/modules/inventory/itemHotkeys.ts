@@ -104,28 +104,45 @@ function searchRange(slot: number, hotkey: ItemHotkey): [number, number] {
 
 const GRID_START = InventoryConstants.LastEquippableItemSlotIndex + 1;
 const GRID_END = InventoryConstants.FirstExtensionItemSlotIndex;
+const EXTENSION_SIZE = InventoryConstants.RowsOfOneExtension * InventoryConstants.RowSize;
+
+/** `[start, end)` of the main grid, then of each extension, in search order (ItemHotKey.cpp:166-169). */
+const GRIDS: readonly (readonly [number, number])[] = [
+  [GRID_START, GRID_END],
+  ...Array.from({ length: InventoryConstants.MaximumNumberOfExtensions }, (_, e) =>
+    [GRID_END + e * EXTENSION_SIZE, GRID_END + (e + 1) * EXTENSION_SIZE] as const),
+];
+
+/** The main grid plus the `extensions` the character unlocked. */
+const gridCount = (extensions: number) =>
+  1 + Math.max(0, Math.min(extensions, InventoryConstants.MaximumNumberOfExtensions));
 
 /** Items with a level of their own, where the level must match to count. */
 const levelMatters = (n: number) => n === SIEGE || n === TOWN_PORTAL || n === FRUIT;
 
 /**
  * `GetHotKeyItemIndex(iType)`: the inventory slot the key would consume, or
- * -1. Best potion kind first; within a kind the last grid slot, as
- * `FindItemReverseIndex` does.
+ * -1. Best potion kind first; within a kind the main grid, then the unlocked
+ * extensions, each from its last slot, as `FindItemReverseIndex` does.
  */
 export function findHotkeyItem(
   items: (Item | null)[],
   slot: number,
-  hotkey: ItemHotkey
+  hotkey: ItemHotkey,
+  extensions = 0
 ): number {
   const [start, end] = searchRange(slot, hotkey);
+  const grids = gridCount(extensions);
 
   for (let n = start; n >= end; n--) {
-    for (let i = GRID_END - 1; i >= GRID_START; i--) {
-      const item = items[i];
-      if (!item || item.group !== POTION_GROUP || item.num !== n) continue;
-      if (levelMatters(n) && (item.lvl ?? 0) !== hotkey.level) continue;
-      return i;
+    for (let g = 0; g < grids; g++) {
+      const [from, to] = GRIDS[g];
+      for (let i = to - 1; i >= from; i--) {
+        const item = items[i];
+        if (!item || item.group !== POTION_GROUP || item.num !== n) continue;
+        if (levelMatters(n) && (item.lvl ?? 0) !== hotkey.level) continue;
+        return i;
+      }
     }
   }
 
@@ -136,13 +153,15 @@ export function findHotkeyItem(
 export function countHotkeyItems(
   items: (Item | null)[],
   slot: number,
-  hotkey: ItemHotkey
+  hotkey: ItemHotkey,
+  extensions = 0
 ): number {
   const [start, end] = searchRange(slot, hotkey);
+  const last = GRIDS[gridCount(extensions) - 1][1];
   let count = 0;
 
   for (let n = start; n >= end; n--) {
-    for (let i = GRID_START; i < GRID_END; i++) {
+    for (let i = GRID_START; i < last; i++) {
       const item = items[i];
       if (!item || item.group !== POTION_GROUP || item.num !== n) continue;
       if (!isHealing(n) && levelMatters(n) && (item.lvl ?? 0) !== hotkey.level) {

@@ -46,6 +46,8 @@ items themselves are the hero's (`Hero.items`, `Hero.money`).
   the yes/no needs `GameOptions.confirmValuableItems`.
 - Jewels: `jewelTargetError` mirrors `ApplyJewels` (NewUIMyInventory.cpp:1546); the server has the last word.
 - Hotkeys: a slot holds an item kind, not an item (`CNewUIItemHotKey`, NewUIMainFrameWindow.cpp:929-1320).
+  Q/W/E/R look in the main grid, then in the bags the character unlocked (`Hero.inventoryExtensions`, from
+  `CharacterInformation`), best kind first, as our client does (ItemHotKey.cpp:166-169).
 - Automatic mana potion (`autoMana.ts`, ours): where the world's `server.json` sets `autoManaPotion`
   and the player's option of that name is on, mana under a tenth drinks the potion the unbound W
   key would (`findHotkeyItem`, the same `consumeItemRequest`), at most once a second, alive and in
@@ -102,7 +104,7 @@ items themselves are the hero's (`Hero.items`, `Hero.money`).
 - `inventoryLayout.test.ts`: `planLayout` packs into the top-left, no overlaps, leaves a packed grid alone.
 - `quickItemRules.test.ts`: Ctrl-click target, `isValuableItem`, when a bulk buy stops.
 - `itemStorage.test.ts`: `storageBan` returns a translated refusal per storage.
-- `itemHotkeys.test.ts`: which slots a version lets Ctrl+key or a drop bind.
+- `itemHotkeys.test.ts`: which slots a version lets Ctrl+key or a drop bind, and the grids a key searches.
 - `net.test.ts`: `CharacterInventory` empties the bag and the stall before filling them.
 - `jewelUpgrade.test.ts`: a ring or pendant takes Bless, Soul and Life only with `jewelryUpgrade` on a world that allows it; our four jewels' targets.
 - `itemUse.test.ts`: which items a right click uses.

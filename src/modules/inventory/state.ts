@@ -353,7 +353,7 @@ export const Bag = new (class {
 
   /** The inventory slot the Q/W/E/R key would consume right now, or -1. */
   hotkeyItemSlot(hotkey: number): number {
-    return findHotkeyItem(Hero.items, hotkey, this.itemHotkeys[hotkey]);
+    return findHotkeyItem(Hero.items, hotkey, this.itemHotkeys[hotkey], Hero.inventoryExtensions);
   }
 
   /** Q/W/E/R pressed or the bar slot right-clicked (`CNewUIItemHotKey::UpdateKeyEvent`). */

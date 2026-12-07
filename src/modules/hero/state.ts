@@ -43,6 +43,9 @@ class HeroState {
   usedNegativeFruitPoints = 0;
   maxNegativeFruitPoints = 0;
 
+  /** The inventory bags the character unlocked (`CharacterAttribute->InventoryExtensions`), 0..4. */
+  inventoryExtensions = 0;
+
   tileFlag = 0;
 
 
@@ -205,6 +208,7 @@ class HeroState {
       maxFruitPoints: observable,
       usedNegativeFruitPoints: observable,
       maxNegativeFruitPoints: observable,
+      inventoryExtensions: observable,
       level: observable,
       points: observable,
       isGameMaster: observable,
