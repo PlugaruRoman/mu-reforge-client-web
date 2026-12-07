@@ -65,6 +65,7 @@ export default {
   'eventTimer.name.selupan': 'Selupan',
   'eventTimer.name.ignaroth': 'Игнарот',
   'eventTimer.name.vharzul': 'Вхарзул',
+  'eventTimer.name.crywolfBattle': 'Битката за Крайвулф',
   'eventTimer.name.moss': 'Мос Комарджията',
   'eventTimer.where.bloodCastle18': 'Blood Castle 1-8',
   'eventTimer.where.devilSquare17': 'Devil Square 1-7',

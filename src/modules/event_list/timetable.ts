@@ -118,6 +118,9 @@ export const TIMER_ENTRIES: readonly TimerEntry[] = [
   // The second weekly boss (S GameLogic/Vharzul): Wednesday 20:00 UTC (no summer time). The Crimson Portal in Tarkan is
   // open for as long as Vharzul lives, two hours at most.
   row('vharzul', 'crimsonIsle', 'invasions', weekly(WEDNESDAY, [at(20, 0)], 120)),
+  // Balgass attacks the fortress (S GameLogic/Crywolf/CrywolfEventDefinition): Saturday 18:00 UTC, notices 15 min,
+  // the altars' 2.5 min, the battle 15 min and the end 25 s.
+  row('crywolfBattle', 'crywolf', 'events', weekly(SATURDAY, [at(18, 0)], 33)),
 ];
 
 /** A moment on the UTC clock, as far as a timetable cares. */

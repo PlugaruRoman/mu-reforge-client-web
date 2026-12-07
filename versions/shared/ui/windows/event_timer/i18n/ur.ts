@@ -65,6 +65,7 @@ export default {
   'eventTimer.name.selupan': 'Selupan',
   'eventTimer.name.ignaroth': 'Ignaroth',
   'eventTimer.name.vharzul': 'Vharzul',
+  'eventTimer.name.crywolfBattle': 'Crywolf کی جنگ',
   'eventTimer.name.moss': 'جواری ماس',
   'eventTimer.where.bloodCastle18': 'Blood Castle 1-8',
   'eventTimer.where.devilSquare17': 'Devil Square 1-7',

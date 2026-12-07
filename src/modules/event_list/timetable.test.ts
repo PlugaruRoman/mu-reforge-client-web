@@ -45,6 +45,16 @@ describe('the Event Timer timetable (EventTimerEntries.cpp)', () => {
     expect(stateAt(TVT_TIMETABLE, utcMomentOf(at(9, 0))).secondsToStart).toBe(3600);
   });
 
+  it('runs the Crywolf battle on Saturday 18:00 for 33 minutes (S CrywolfEventDefinition)', () => {
+    const crywolf = entry('crywolfBattle');
+    expect([crywolf.tab, crywolf.where]).toEqual(['events', 'crywolf']);
+    // From Wednesday 18:00, Saturday 18:00 is three days off.
+    expect(stateAt(crywolf.timetable, utcMomentOf(at(18, 0))).secondsToStart).toBe(3 * 86_400);
+    // Notices 15 min, ready 2.5 min, battle 15 min, end 25 s: still on at 18:32, over at 18:33.
+    expect(stateAt(crywolf.timetable, { dayOfWeek: 6, secondOfDay: 18 * 3600 + 32 * 60 })).toMatchObject({ running: true, secondsToEnd: 60 });
+    expect(stateAt(crywolf.timetable, { dayOfWeek: 6, secondOfDay: 18 * 3600 + 33 * 60 }).running).toBe(false);
+  });
+
   it('lets the server event list win for a mini-game row', () => {
     const now = at(1, 0);
     setEventList([{ type: 2, state: 1, secondsUntilStart: 0, currentPlayers: 0, maxPlayers: 15, usedEntries: 0, entryLimit: 0 }], now);
