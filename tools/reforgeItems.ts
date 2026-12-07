@@ -70,6 +70,8 @@ export const RENAMED: readonly string[] = [
   '5/18', '5/19', '5/20',
   // The Archangel weapons, about 5 % below the top weapons (S ArchangelWeaponsBelowTopGearUpdateSeason6).
   '0/19', '2/13', '4/18', '5/10', '5/36',
+  // Scroll of Soul Barrier for the Soul Master, where Season 6 has the DW's Mana Shield (S Items/Scrolls.cs).
+  '15/15',
 ];
 
 /** `slot` in our JSON -> `ItemSlot` (item_rules/equipSlots.ts). */

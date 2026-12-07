@@ -24,6 +24,10 @@ describe('reforge items', () => {
     expect(ItemsDatabase.getItem(8, 104)?.szModelFolder).toBe('Player/');
     // A stock item we do not name stays Season 6's.
     expect(ItemsDatabase.getItem(12, 36)?.ItemName).toBe('Wing of Storm');
+    // 15/15 is the Soul Master's Soul Barrier (S Items/Scrolls.cs), not Season 6's DW Mana Shield.
+    expect(ItemsDatabase.getItem(15, 15)).toMatchObject({
+      ItemName: 'Scroll of Soul Barrier', Lvl: 77, Energy: 126, Zen: 135000, 'DW/SM': 2, MG: 0,
+    });
   });
 
   it('draws the 4th and Hero wings on the back bone, the cloaks turned, with their bone glow', () => {
