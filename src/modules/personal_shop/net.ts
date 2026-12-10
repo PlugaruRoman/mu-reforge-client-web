@@ -1,4 +1,4 @@
-import { ClosePlayerShopDialogPacket, PlayerShopBuyResultExtendedPacket, PlayerShopBuyResultPacket, PlayerShopBuyResultResultKindEnum, PlayerShopClosedPacket, PlayerShopItemListExtendedPacket, PlayerShopItemListPacket, PlayerShopItemSoldToPlayerPacket, PlayerShopOpenSuccessfulPacket, PlayerShopSetItemPriceResponseItemPriceSetResultEnum, PlayerShopSetItemPriceResponsePacket, PlayerShopsPacket } from '@versions/shared/packets/ServerToClientPackets';
+import { ClosePlayerShopDialogPacket, PlayerShopBuyResultExtendedPacket, PlayerShopBuyResultPacket, PlayerShopBuyResultResultKindEnum, PlayerShopClosedPacket, PlayerShopItemListExtendedActionKindEnum, PlayerShopItemListExtendedPacket, PlayerShopItemListActionKindEnum, PlayerShopItemListPacket, PlayerShopItemSoldToPlayerPacket, PlayerShopOpenSuccessfulPacket, PlayerShopSetItemPriceResponseItemPriceSetResultEnum, PlayerShopSetItemPriceResponsePacket, PlayerShopsPacket } from '@versions/shared/packets/ServerToClientPackets';
 import { Economy, type ShopStock } from '../economy/economy';
 import { EventBus } from '@/core/eventBus';
 import { ItemSerializer, readItemData, readItemList } from '@/controllers/item_rules';
@@ -141,6 +141,14 @@ export function installNet(): void {
 
   EventBus.on('PlayerShopItemList', packet => {
     const p = new PlayerShopItemListPacket(packet);
+    // An update after a sale is only for the stall still open here: it must not reopen a closed one
+    // or replace another, and the seller's own stall list is not a browsed stall.
+    if (
+      p.Action === PlayerShopItemListActionKindEnum.UpdateAfterItemChange &&
+      Economy.browsing?.playerId !== (p.PlayerId & 0x7fff)
+    ) {
+      return;
+    }
     showShop(p, p.getItems().map(entry => ({
       slot: entry.ItemSlot,
       item: ItemSerializer.DeserializeItem(new Uint8Array(entry.ItemData.buffer)),
@@ -154,6 +162,12 @@ export function installNet(): void {
   // writes none yet (the plug-in's "todo"), so only the zen price reaches the tooltip.
   EventBus.on('PlayerShopItemListExtended', packet => {
     const p = new PlayerShopItemListExtendedPacket(packet);
+    if (
+      p.Action === PlayerShopItemListExtendedActionKindEnum.UpdateAfterItemChange &&
+      Economy.browsing?.playerId !== (p.PlayerId & 0x7fff)
+    ) {
+      return;
+    }
     showShop(p, readItemList(packet, 55, p.ItemCount, 9).map(({ at, item }) => readShopEntry(packet, at, item)));
   });
 

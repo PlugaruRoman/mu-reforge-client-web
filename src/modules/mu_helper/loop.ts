@@ -18,6 +18,7 @@ import { ensureMuHelperWatching, MuHelperState, MuHelper } from './state';
 import type { MuHelperConfig } from './config';
 import { matchesFilteredItem } from './itemFilters';
 import { GameOptions } from '@/controllers/settings';
+import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 
 /**
  * The MU Helper automation loop, ported from `CMuHelper` (MuHelper.cpp). It
@@ -86,6 +87,10 @@ let buffIndex = 0;
 let buffPartyIndex = 0;
 let comboState = 0;
 let currentTarget: Entity | null = null;
+let currentTargetId: number | undefined = undefined;
+let currentTargetSince = 0;
+/** Seconds the loop has been running since it was last reset, to time how long a target is kept. */
+let clock = 0;
 let petActivated = false;
 let timerBuffOngoing = false;
 let lastTimerBuffSecond = -1;
@@ -103,6 +108,9 @@ function resetRuntime(): void {
   buffPartyIndex = 0;
   comboState = 0;
   currentTarget = null;
+  currentTargetId = undefined;
+  currentTargetSince = 0;
+  clock = 0;
   petActivated = false;
   timerBuffOngoing = false;
   lastTimerBuffSecond = -1;
@@ -448,6 +456,8 @@ function regroup(world: World, hero: Entity, config: MuHelperConfig): boolean {
   secondsAway = 0;
   comboState = 0;
   currentTarget = null;
+  currentTargetId = undefined;
+  currentTargetSince = 0;
   return true;
 }
 
@@ -492,6 +502,8 @@ function attack(world: World, hero: Entity, config: MuHelperConfig): void {
   }
   if (!currentTarget) currentTarget = nearestTarget(world, hero, huntDistance);
   if (!currentTarget) {
+    currentTargetId = undefined;
+    currentTargetSince = 0;
     comboState = 0;
     return;
   }
@@ -504,6 +516,24 @@ function attack(world: World, hero: Entity, config: MuHelperConfig): void {
     skillNum = selectAttackSkill(world, hero, config);
   }
   if (skillNum <= 0) return;
+
+  // A target the hero has not reached in 3 s (blocked, or kiting) gives way to one standing next to it.
+  // A target already inside the skill's reach is being hit, so a ranged hero keeps it.
+  if (currentTarget.netId !== currentTargetId) {
+    currentTargetId = currentTarget.netId;
+    currentTargetSince = clock;
+  } else if (clock - currentTargetSince >= 3) {
+    const distance = tileDistance(heroTile(hero), entityTile(currentTarget));
+    const reach = Math.max(skillDefinition(skillNum)?.distance ?? 0, 2);
+    if (distance >= 3 && distance > reach) {
+      const closer = nearestTarget(world, hero, huntDistance);
+      if (closer && closer !== currentTarget && tileDistance(heroTile(hero), entityTile(closer)) <= 2) {
+        currentTarget = closer;
+        currentTargetId = closer.netId;
+        currentTargetSince = clock;
+      }
+    }
+  }
 
   castSkill(world, skillNum, currentTarget);
 }
@@ -583,6 +613,7 @@ export function updateMuHelperLoop(world: World, dt: number): void {
     originMap = world.mapIndex;
     secondsAway = 0;
     currentTarget = null;
+    currentTargetId = undefined;
   }
 
   repairCooldown -= dt;
@@ -598,6 +629,7 @@ export function updateMuHelperLoop(world: World, dt: number): void {
     return;
   }
 
+  clock += dt;
   tickAccum += dt;
   if (tickAccum < TICK_SECONDS) return;
   tickAccum = Math.min(tickAccum - TICK_SECONDS, TICK_SECONDS);
