@@ -53,10 +53,10 @@ describe('the stats worn items add', () => {
     expect(wornStatBonus([null, null, { ...piece(7), ancientBonusLevel: 2, durability: 0 }], TABLES)).toEqual(NO_STATS);
   });
 
-  it("meets the set pieces' requirements with those stats (CheckItemSetOptions :836-861)", () => {
+  it('keeps the set options of worn pieces whose requirements the stats no longer meet (a reset)', () => {
     const worn = [null, null, piece(7), piece(8), piece(9)];
     const need = Math.max(...worn.map(p => (p ? itemStats(p)?.reqStr ?? 0 : 0)));
-    expect(activeSetOptions(worn, { ...HERO, str: need - 10 }, TABLES)).toHaveLength(3);
-    expect(activeSetOptions(worn, { ...HERO, str: need - 11 }, TABLES)).not.toHaveLength(3);
+    expect(activeSetOptions(worn, { ...HERO, str: need }, TABLES)).toHaveLength(3);
+    expect(activeSetOptions(worn, { ...HERO, str: 0, level: 1 }, TABLES)).toHaveLength(3);
   });
 });

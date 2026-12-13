@@ -706,10 +706,10 @@ describe.skipIf(NO_DATA)('the character window with ancient sets and sockets', (
     expect(hyon.defense - worn({ 2: piece(7, 1, 0), 5: piece(10, 1, 0) }).defense).toBe(25);
   });
 
-  it('skips a set the hero cannot wear (CheckItemSetOptions requirements)', () => {
+  it('keeps a worn set whose requirements a reset left unmet (the server checks them only on equip)', () => {
     const weak = (items: Record<number, Item>) =>
       deriveCharacterStats({ charClass: CharacterClassNumber.DarkKnight, level: 1, strength: 20, agility: 20, vitality: 20, energy: 20, leadership: 0, items: Object.assign(new Array(12).fill(null), items), sets, options });
-    expect(weak({ 2: piece(7, 6, 2), 3: piece(8, 6, 2) }).damageMax).toBe(weak({ 2: piece(7, 6, 0), 3: piece(8, 6, 0) }).damageMax);
+    expect(weak({ 2: piece(7, 6, 2), 3: piece(8, 6, 2) }).damageMax - weak({ 2: piece(7, 6, 0), 3: piece(8, 6, 0) }).damageMax).toBe(10);
   });
 
   it('adds the socket damage, defense, attack rate and block rate', () => {

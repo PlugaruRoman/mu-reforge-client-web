@@ -25,7 +25,7 @@ export function ancientSetOf(item: Item, tables?: ItemSetTables | null): ItemSet
 }
 
 /**
- * How many pieces of `set` the hero wears with durability left and its requirements met
+ * How many pieces of `set` the hero wears with durability left and of the hero's class
  * (`CheckItemSetOptions`, CSItemOption.cpp:836-878); `hero` null counts by durability alone (its first pass, :796-833).
  */
 export function wornSetPieces(set: ItemSet, worn: readonly (Item | null)[], hero: HeroStats | null, tables: ItemSetTables | null = itemSetTables()): number {
@@ -42,7 +42,8 @@ export function wornSetPieces(set: ItemSet, worn: readonly (Item | null)[], hero
     }
     const stats = itemStats(item);
     if (!stats || !classCanUse(stats.def, hero)) continue;
-    if (stats.reqLvl > hero.level || stats.reqStr > hero.str || stats.reqAgi > hero.agi || stats.reqEne > hero.ene || stats.reqCmd > hero.cmd) continue;
+    // The level and stat requirements are not checked again: the server checks them only when a piece is equipped,
+    // so a worn piece keeps counting when a reset drops the level or the stats below them (MuMain #1305).
     pieces++;
   }
   return pieces;
