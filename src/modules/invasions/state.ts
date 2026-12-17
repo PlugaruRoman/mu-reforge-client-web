@@ -104,15 +104,24 @@ export type RunState = { running: boolean; secondsToStart: number; secondsToEnd:
 /** The server's part of a row: beaten, alive / total, or the other server it runs on. */
 export type ServerRowState = { run: RunState; defeated: boolean; alive: number; total: number; otherServer: number };
 
+/** The server starts a run a few seconds after the timetable says so: an idle report from before that says nothing about it. */
+const START_GRACE_SECONDS = 15;
+
 /**
  * `ApplyTo`: fills the server's part of a row. A run the server reports outside the timetable
- * (started by a game master, caught up late) counts as running until the reported end.
+ * (started by a game master, caught up late) counts as running until the reported end; one it
+ * reports as not going (ended early) does not. `secondsSinceStart`: how long the timetable's run is on.
  */
-export function applyInvasionStatus(id: number, nowMs: number, run: RunState): ServerRowState {
+export function applyInvasionStatus(id: number, nowMs: number, run: RunState, secondsSinceStart = 0): ServerRowState {
   const row: ServerRowState = { run: { ...run }, defeated: false, alive: 0, total: 0, otherServer: 0 };
   const kept = Invasions.statuses.get(id);
   if (kept && kept.phase === InvasionPhase.OtherServer) {
     row.otherServer = kept.hostServer > 0 ? kept.hostServer : 1;
+    return row;
+  }
+  if (kept && kept.phase === InvasionPhase.Idle && run.running && secondsSinceStart - ageSeconds(kept, nowMs) >= START_GRACE_SECONDS) {
+    row.run.running = false;
+    row.run.secondsToEnd = 0;
     return row;
   }
   const s = findRunning(id, nowMs);

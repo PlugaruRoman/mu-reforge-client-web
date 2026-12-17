@@ -79,6 +79,22 @@ describe('the Event Timer timetable (EventTimerEntries.cpp)', () => {
     expect(live.invasions).toBe(true);
   });
 
+  it('has the morning runs of Kanturu, Selupan and the centaurs (S update 410)', () => {
+    expect(entry('kanturu').timetable.times).toEqual([4 * 60, 20 * 60]);
+    expect(entry('selupan').timetable.times).toEqual([7 * 60 + 31, 17 * 60 + 31, 23 * 60 + 31]);
+    expect(entry('centaurBosses').timetable.times).toEqual([10 * 60 + 31, 15 * 60 + 31, 21 * 60 + 31]);
+  });
+
+  it('does not show a run as live which the server reports as not going', () => {
+    const idle = { id: 5, phase: 0, alive: 0, total: 0, secondsToEnd: 0, secondsSinceDefeat: 0xffffffff, killer: '', hostServer: 0 };
+    // Ten minutes into the Icarus Overlord's run (00:35): a game master ended it.
+    setInvasionStatuses([idle], at(0, 45));
+    expect(timerRowState(entry('icarusOverlord'), at(0, 45)).run).toEqual({ running: false, secondsToStart: 230 * 60, secondsToEnd: 0 });
+    // A report from before the start says nothing about the run.
+    setInvasionStatuses([idle], at(0, 34, 59));
+    expect(timerRowState(entry('icarusOverlord'), at(0, 35, 4)).run.running).toBe(true);
+  });
+
   it('prints the countdown as our client does', () => {
     expect(countdownText(3725)).toBe('01:02:05');
     expect(countdownText(2 * 86_400 + 3 * 3600)).toBe('2d 03h');

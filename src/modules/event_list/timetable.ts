@@ -85,7 +85,7 @@ export const TIMER_ENTRIES: readonly TimerEntry[] = [
   row('illusionTemple', 'illusionTemple', 'events', every(120, at(1, 10), 5), 0, MiniGameType.IllusionTemple),
   row('happyHour', 'everywhere', 'events', every(360, at(0, 5), 60)),
   row('flowerEvent', 'towns', 'events', every(240, at(3, 50), 30), 23),
-  row('kanturu', 'kanturuRuins', 'events', dailyAt([at(20, 0)], 3)),
+  row('kanturu', 'kanturuRuins', 'events', dailyAt([at(4, 0), at(20, 0)], 3)),
   row('tvt', 'tvtArena', 'events', TVT_TIMETABLE),
   // Not the full hour, where Kanturu, TvT and the Olympiad open and build their world at once.
   row('deepDungeon', 'deepDungeon15', 'events', dailyAt([at(6, 55), at(18, 55)], 30)),
@@ -110,8 +110,8 @@ export const TIMER_ENTRIES: readonly TimerEntry[] = [
   row('karmaije', 'vulcanus', 'invasions', every(360, at(5, 33), 90), 9),
   row('whiteWizard', 'towns', 'invasions', every(120, at(12, 40), 30, at(23, 0)), 22),
   row('lordOfKundun', 'swampOfPeace', 'invasions', dailyAt([at(12, 31), at(19, 31)], 120), 13),
-  row('centaurBosses', 'raklion', 'invasions', dailyAt([at(15, 31), at(21, 31)], 120), 12),
-  row('selupan', 'raklionBossRoom', 'invasions', dailyAt([at(17, 31), at(23, 31)], 120), 14),
+  row('centaurBosses', 'raklion', 'invasions', dailyAt([at(10, 31), at(15, 31), at(21, 31)], 120), 12),
+  row('selupan', 'raklionBossRoom', 'invasions', dailyAt([at(7, 31), at(17, 31), at(23, 31)], 120), 14),
   // The weekly guild boss (S GameLogic/Ignaroth): Friday 22:00 in Moldova, 20:00 UTC in winter (the table has no
   // summer time). The Ashen Gate is open up to 25 minutes, then the dragon is awake for two hours.
   row('ignaroth', 'ignarothNest', 'invasions', weekly(FRIDAY, [at(20, 0)], 145)),
@@ -213,8 +213,9 @@ function applyEventList(entry: TimerEntry, nowMs: number, run: RunState): { run:
 export function timerRowState(entry: TimerEntry, nowMs: number): TimerRowState {
   const table = stateAt(entry.timetable, utcMomentOf(nowMs));
   const { run, fromServer } = applyEventList(entry, nowMs, table);
+  const sinceStart = run.running ? entry.timetable.durationMinutes * SECONDS_PER_MINUTE - run.secondsToEnd : 0;
   const server = entry.statusId > 0
-    ? applyInvasionStatus(entry.statusId, nowMs, run)
+    ? applyInvasionStatus(entry.statusId, nowMs, run, sinceStart)
     : { run, defeated: false, alive: 0, total: 0, otherServer: 0 };
   return { ...server, fromServer };
 }
