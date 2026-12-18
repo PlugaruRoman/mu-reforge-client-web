@@ -13,6 +13,7 @@ import { hasSkillClip, skillClip, type CastContext } from '@/controllers/combat/
 import { castTarget } from '@/controllers/combat/castTargets';
 import { skillStepIn } from '@/controllers/combat/skillMovement';
 import { SKILL_DELAY_MS } from '@/controllers/combat';
+import { GameOptions } from '@/controllers/settings';
 import { skillDefinition } from './skillsDatabase';
 import './skillVisuals';
 
@@ -48,8 +49,11 @@ describe('skill tables golden', () => {
   let scene: Scene;
   let lights: unknown[] = [];
   const realRandom = Math.random;
+  const lightingQuality = GameOptions.lightingQuality;
 
   beforeAll(() => {
+    // The tables were recorded with the Enhanced lights; Classic, the default, has none of them.
+    GameOptions.lightingQuality = 1;
     engine = new NullEngine();
     scene = new Scene(engine);
     vi.spyOn(LightSource, 'attach').mockImplementation(((_s: Scene, recipe: unknown, anchor: { travel?: { onArrive?: () => void } }) => {
@@ -61,6 +65,7 @@ describe('skill tables golden', () => {
 
   afterAll(() => {
     Math.random = realRandom;
+    GameOptions.lightingQuality = lightingQuality;
     vi.restoreAllMocks();
     scene.dispose();
     engine.dispose();
