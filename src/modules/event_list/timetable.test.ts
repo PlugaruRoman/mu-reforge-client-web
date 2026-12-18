@@ -32,10 +32,10 @@ describe('the Event Timer timetable (EventTimerEntries.cpp)', () => {
   });
 
   it('keeps a run going across midnight', () => {
-    // Selupan at 23:31 for 120 minutes is still running at 00:10.
-    const s = stateAt(entry('selupan').timetable, utcMomentOf(at(0, 10)));
+    // The Blue Alien at 23:35 for 60 minutes is still running at 00:10.
+    const s = stateAt(entry('blueAlien').timetable, utcMomentOf(at(0, 10)));
     expect(s.running).toBe(true);
-    expect(s.secondsToEnd).toBe(81 * 60);
+    expect(s.secondsToEnd).toBe(25 * 60);
   });
 
   it('runs a weekly timetable on its days only', () => {
@@ -64,35 +64,35 @@ describe('the Event Timer timetable (EventTimerEntries.cpp)', () => {
   });
 
   it('lays a beaten invasion over its row and sorts it after the live ones', () => {
-    const now = at(0, 40);
-    setInvasionStatuses([{ id: 5, phase: 2, alive: 0, total: 1, secondsToEnd: 1800, secondsSinceDefeat: 60, killer: 'Hero', hostServer: 0 }], now);
+    const now = at(17, 40);
+    setInvasionStatuses([{ id: 7, phase: 2, alive: 0, total: 1, secondsToEnd: 1800, secondsSinceDefeat: 60, killer: 'Hero', hostServer: 0 }], now);
     const { rows, live } = timerRows('invasions', now);
-    const icarus = rows.find(r => r.entry.id === 'icarusOverlord');
-    if (!icarus) throw new Error('no icarusOverlord row');
-    expect(icarus.state.defeated).toBe(true);
-    // The live rows first, ending soonest on top: Karmaije (23:33 + 90 min) ends at 01:03, Skeleton
-    // King (00:37 + 40) at 01:17, Anubis at 01:19; the beaten Icarus Overlord comes after them.
-    expect(rows.slice(0, 3).map(r => r.entry.id)).toEqual(['karmaije', 'skeletonKing', 'anubis']);
+    const roshan = rows.find(r => r.entry.id === 'roshan');
+    if (!roshan) throw new Error('no roshan row');
+    expect(roshan.state.defeated).toBe(true);
+    // The live rows first, ending soonest on top: Malgruth (17:37 + 40 min) ends at 18:17, Karmaije
+    // (17:33 + 90) at 19:03, Selupan (17:31 + 120) at 19:31; the beaten Roshan comes after them.
+    expect(rows.slice(0, 3).map(r => r.entry.id)).toEqual(['malgruth', 'karmaije', 'selupan']);
     const firstBeaten = rows.findIndex(r => r.state.defeated);
     expect(rows.slice(0, firstBeaten).every(r => r.state.run.running)).toBe(true);
-    expect(rows[firstBeaten].entry.id).toBe('icarusOverlord');
+    expect(rows[firstBeaten].entry.id).toBe('roshan');
     expect(live.invasions).toBe(true);
   });
 
-  it('has the morning runs of Kanturu, Selupan and the centaurs (S update 410)', () => {
+  it('has the boss times of S update 439 and both Kanturu runs', () => {
     expect(entry('kanturu').timetable.times).toEqual([4 * 60, 20 * 60]);
-    expect(entry('selupan').timetable.times).toEqual([7 * 60 + 31, 17 * 60 + 31, 23 * 60 + 31]);
-    expect(entry('centaurBosses').timetable.times).toEqual([10 * 60 + 31, 15 * 60 + 31, 21 * 60 + 31]);
+    expect(entry('selupan').timetable.times).toEqual([10 * 60 + 31, 17 * 60 + 31]);
+    expect(entry('centaurBosses').timetable.times).toEqual([14 * 60 + 31, 21 * 60 + 31]);
   });
 
   it('does not show a run as live which the server reports as not going', () => {
     const idle = { id: 5, phase: 0, alive: 0, total: 0, secondsToEnd: 0, secondsSinceDefeat: 0xffffffff, killer: '', hostServer: 0 };
-    // Ten minutes into the Icarus Overlord's run (00:35): a game master ended it.
-    setInvasionStatuses([idle], at(0, 45));
-    expect(timerRowState(entry('icarusOverlord'), at(0, 45)).run).toEqual({ running: false, secondsToStart: 230 * 60, secondsToEnd: 0 });
+    // Ten minutes into the Icarus Overlord's run (05:35): a game master ended it.
+    setInvasionStatuses([idle], at(5, 45));
+    expect(timerRowState(entry('icarusOverlord'), at(5, 45)).run).toEqual({ running: false, secondsToStart: 290 * 60, secondsToEnd: 0 });
     // A report from before the start says nothing about the run.
-    setInvasionStatuses([idle], at(0, 34, 59));
-    expect(timerRowState(entry('icarusOverlord'), at(0, 35, 4)).run.running).toBe(true);
+    setInvasionStatuses([idle], at(5, 34, 59));
+    expect(timerRowState(entry('icarusOverlord'), at(5, 35, 4)).run.running).toBe(true);
   });
 
   it('prints the countdown as our client does', () => {
