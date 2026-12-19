@@ -553,9 +553,9 @@
 // PKÇÊµå ¸ó½ºÅÍ NPC Ãß°¡			
 479	1	"Doorkeeper Titus"	
 480	1	"Zombie Fighter"	
-481	1	"Zombie Fighter"	
+481	1	"Elite Zombie Fighter"	
 482	1	"Resurrected Gladiator"	
-483	1	"Resurrected Gladiator"	
+483	1	"Elite Resurrected Gladiator"	
 484	1	"Ash Slaughterer"	
 485	1	"Ash Slaughterer"	
 486	1	"Blood Assassin"	
@@ -563,7 +563,7 @@
 488	1	"Cruel Blood Assassin"	
 489	1	"Burning Lava Giant"	
 490	1	"Ruthless Lava Giant"	
-491	1	"Ruthless Lava Giant"	
+491	1	"Elite Ruthless Lava Giant"	
 // °×ºí NPC Ãß°¡			
 492	1	"Moss"	
 // È²±Ý±º´ÜÀÌº¥Æ®(ÀÏº»)			
