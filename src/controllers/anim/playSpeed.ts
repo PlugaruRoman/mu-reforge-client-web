@@ -18,8 +18,8 @@ export const PLAY_SPEED_TO_RATIO = REFERENCE_FPS / BMD_KEYS_PER_SECOND;
  * multiplier is the cap - there is no clamp on the result.
  */
 function attackSpeedFactor(attackSpeed: number): number {
-  if (attackSpeed >= 509 && attackSpeed <= 549) return attackSpeed * 0.0026;
-  if (attackSpeed >= 550 && attackSpeed <= 750) return attackSpeed * 0.0017;
+  // Mu Reforge 2026-12-22: one straight line, like our C++ clients - the RGZ bands (509-750 slower than
+  // 300) are gone, so the speed the character window shows is the speed the swing plays at.
   return attackSpeed * 0.004;
 }
 
@@ -43,7 +43,8 @@ const MAGIC_SPEED_STEPS: readonly (readonly [number, number, number])[] = [
 
 /** Magic-speed multiplier used by most spells (`MagicSpeed2`): 0.002 outside the steps. */
 export function magicSpeedFactor(magicSpeed: number): number {
-  for (const [from, to, factor] of MAGIC_SPEED_STEPS) if (magicSpeed >= from && magicSpeed <= to) return magicSpeed * factor;
+  // Mu Reforge 2026-12-22: the steps are not used any more (see attackSpeedFactor).
+  void MAGIC_SPEED_STEPS;
   return magicSpeed * 0.002;
 }
 

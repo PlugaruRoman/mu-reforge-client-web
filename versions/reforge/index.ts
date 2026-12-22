@@ -55,16 +55,16 @@ export const gameVersion: GameVersion = {
     loginPacket: 'long',
     // Server list groups of 20 ids, like our C++ client: Molten 0-19, Inferno 20-39 (contract.ts).
     serverGroupSize: 20,
-    // Our classes' attack speed ceilings (S Persistence/Initialization/Updates/
-    // AlignCharacterClassesWithInitializationUpdateSeason6.cs SpeedValues(_, max)), by BaseClass.
+    // Our classes' attack speed ceilings, by BaseClass: none since 2026-12-22 (update 453) - the
+    // attribute's maximum is 65535 and the speed comes from agility on a curve without a ceiling.
     attackSpeedCaps: {
-      [BaseClass.Wizard]: 252,
-      [BaseClass.Knight]: 255,
-      [BaseClass.Elf]: 246,
-      [BaseClass.MagicGladiator]: 262,
-      [BaseClass.DarkLord]: 258,
-      [BaseClass.Summoner]: 245,
-      [BaseClass.RageFighter]: 254,
+      [BaseClass.Wizard]: 65535,
+      [BaseClass.Knight]: 65535,
+      [BaseClass.Elf]: 65535,
+      [BaseClass.MagicGladiator]: 65535,
+      [BaseClass.DarkLord]: 65535,
+      [BaseClass.Summoner]: 65535,
+      [BaseClass.RageFighter]: 65535,
     },
   },
   // `marketplace` sends Babylon's escrow request, C1 E7 01, which our server reads as its
