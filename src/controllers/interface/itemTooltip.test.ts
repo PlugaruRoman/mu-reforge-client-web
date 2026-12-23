@@ -286,6 +286,9 @@ describe('a wing tooltip', () => {
     const text = lines({ group: 12, num: 37, durability: 200, wingOptions: 0x02 | 0x08 }).map(l => l.text);
     expect(text).toContain("Returns the enemy's attack power in 5%");
     expect(text).toContain('Complete recovery of Mana in 5% rate');
+    expect(text).not.toContain('Against players: at most once every 15 seconds');
+    const life = lines({ group: 12, num: 37, durability: 200, wingOptions: 0x04 }).map(l => l.text);
+    expect(life).toEqual(expect.arrayContaining(['Complete recovery of life in 5% rate', 'Against players: at most once every 15 seconds']));
   });
 });
 
@@ -302,10 +305,16 @@ describe('the Horn of Fenrir tooltip', () => {
 
   it('lists the skill, the variant lines and the summon line', () => {
     const black = fenrir(0x01).map(l => l.text);
-    expect(black).toEqual(expect.arrayContaining(['Plasma storm skill (Mana:50)', 'Increase final damage 10%', 'Increase speed', 'Can summon the Fenrir when equipped.']));
-    expect(fenrir(0x02).map(l => l.text)).toContain('Absorb final damage 10%');
+    expect(black).toEqual(expect.arrayContaining(['Plasma storm skill (Mana:50)', 'Increase final damage 40%', 'Increase speed', 'Can summon the Fenrir when equipped.']));
+    expect(black).not.toContain('Absorb final damage 25%');
+    expect(fenrir(0x02).map(l => l.text)).toContain('Absorb final damage 25%');
     const gold = fenrir(0x04);
-    expect(gold.map(l => l.text)).toEqual(expect.arrayContaining(['Added 200 of Life', 'Added 200 of Mana', 'Added 33 Attack', 'Added 16 Wizardry']));
+    expect(gold.map(l => l.text)).toEqual(expect.arrayContaining(['Increase final damage 40%', 'Absorb final damage 25%', 'Added 200 of Life', 'Added 200 of Mana', 'Added 33 Attack', 'Added 16 Wizardry']));
+  });
+
+  it('scales the gold bonuses with the level plus the master level, as the server does', () => {
+    const gold = lines({ group: 13, num: 37, durability: 255, excellentFlags: 0x04 }, { worn: [], equipped: false, masterLevel: 200 }).map(l => l.text);
+    expect(gold).toEqual(expect.arrayContaining(['Added 300 of Life', 'Added 300 of Mana', 'Added 50 Attack', 'Added 24 Wizardry']));
     expect(gold.find(l => l.text === 'Golden Fenrir')?.color).toBe('green');
     expect(fenrir(0).map(l => l.text)).toContain('Skills will improve through upgrading.');
   });

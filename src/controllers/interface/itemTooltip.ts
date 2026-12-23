@@ -539,6 +539,7 @@ export function buildItemTooltip(
   const cut = requirementCut(item, hero, extras);
   petLines(out, def);
   equipmentLines(out, item, stats, have, worn, cut);
+  fenrirLines(out, def, item, hero.level + (extras?.masterLevel ?? 0));
   setOptionBlock(out, item, hero, extras);
   socketLines(out, item, hero, extras);
 
@@ -705,7 +706,11 @@ function equipmentLines(
   ancientBonusLines(out, def, item);
 
   // `CalcWingOptions` fills the specials before the skill and luck (ZzzInfomation.cpp:1078).
-  for (const { option, value } of wingOpts) out.add(t(WING_OPTION_TEXT[option], { value }), 'blue');
+  for (const { option, value } of wingOpts) {
+    out.add(t(WING_OPTION_TEXT[option], { value }), 'blue');
+    // Against players the server refills the health this way at most once every 15 s (Player.PvpFullRecoverCooldown).
+    if (option === 'fullLife') out.add(t('item.wing.fullLifePvp', { value: PVP_FULL_RECOVER_COOLDOWN_SECONDS }), 'blue');
+  }
 
   if (item.hasSkill) {
     const skill = skillDisplayName(def.skill);
@@ -730,9 +735,10 @@ function equipmentLines(
   if (excellentFlags > 0) {
     excellentLines(out, def, excellentFlags);
   }
-
-  fenrirLines(out, def, item, hero);
 }
+
+/** How often the server lets a hit from a player refill the health fully (Player.PvpFullRecoverCooldown). */
+const PVP_FULL_RECOVER_COOLDOWN_SECONDS = 15;
 
 /** `GetSpecialOptionText` for the wing options (ZzzInventory.cpp:1975-2023). */
 const WING_OPTION_TEXT: Readonly<Record<WingOption, TextKey>> = {
@@ -767,19 +773,29 @@ const MG_SWORDS: readonly number[] = [21, 23, 25, 28, 31];
 /** `AT_SKILL_PLASMA_STORM_FENRIR`. */
 const PLASMA_STORM = 76;
 
-/** The Horn of Fenrir's own block (ZzzInventory.cpp:5160-5222). */
-function fenrirLines(out: Lines, def: ItemDef, item: Item, hero: HeroStats) {
+/** What our server's Fenrir options grant (Pets.BlackFenrirAttackDamageIncrease 1.4, BlueFenrirDamageReceiveDecrement 0.75). */
+const FENRIR_DAMAGE_INCREASE_PERCENT = 40;
+const FENRIR_DAMAGE_ABSORB_PERCENT = 25;
+
+/**
+ * The Horn of Fenrir's own block (ZzzInventory.cpp:5160-5222), with the values of our server: the gold one carries
+ * the black and the blue bonus too, and its four own bonuses grow with `totalLevel`, the level plus the master
+ * level (Stats.TotalLevel). The original's 10 % and level-only numbers had nothing to do with what is applied.
+ */
+function fenrirLines(out: Lines, def: ItemDef, item: Item, totalLevel: number) {
   if (!isFenrir(def)) return;
   const flags = item.excellentFlags ?? 0;
   out.add(t('item.fenrir.skill', { mana: skillMana(PLASMA_STORM) }), 'blue');
-  if (flags === 0x01 || flags === 0x02) {
-    out.add(t(flags === 0x01 ? 'item.fenrir.finalDamage' : 'item.fenrir.absorbFinal', { value: 10 }), 'blue');
+  if (flags === 0x01 || flags === 0x02 || flags === 0x04) {
+    if (flags !== 0x02) out.add(t('item.fenrir.finalDamage', { value: FENRIR_DAMAGE_INCREASE_PERCENT }), 'blue');
+    if (flags !== 0x01) out.add(t('item.fenrir.absorbFinal', { value: FENRIR_DAMAGE_ABSORB_PERCENT }), 'blue');
     out.add(t('item.increaseSpeed'), 'blue');
-  } else if (flags === 0x04) {
-    out.add(t('item.fenrir.life', { value: Math.trunc(hero.level / 2) }), 'blue');
-    out.add(t('item.fenrir.mana', { value: Math.trunc(hero.level / 2) }), 'blue');
-    out.add(t('item.fenrir.attack', { value: Math.trunc(hero.level / 12) }), 'blue');
-    out.add(t('item.fenrir.wizardry', { value: Math.trunc(hero.level / 25) }), 'blue');
+  }
+  if (flags === 0x04) {
+    out.add(t('item.fenrir.life', { value: Math.trunc(totalLevel / 2) }), 'blue');
+    out.add(t('item.fenrir.mana', { value: Math.trunc(totalLevel / 2) }), 'blue');
+    out.add(t('item.fenrir.attack', { value: Math.trunc(totalLevel / 12) }), 'blue');
+    out.add(t('item.fenrir.wizardry', { value: Math.trunc(totalLevel / 25) }), 'blue');
     out.blank();
     out.add(t('item.fenrir.golden'), 'green');
     out.add(t('item.fenrir.heroes'), 'green');

@@ -214,6 +214,7 @@ export default {
   'item.wing.maxAg': 'Макс. AG +{value}',
   'item.wing.returnDamage': 'Возврат атаки врага на {value}%',
   'item.wing.fullLife': 'Полное восстановление жизни с шансом {value}%',
+  'item.wing.fullLifePvp': 'Против игроков: не чаще раза в {value} секунд',
   'item.wing.fullMana': 'Полное восстановление маны с шансом {value}%',
   'item.fenrir.destroy': '+Разрушение',
   'item.fenrir.protect': '+Защита',

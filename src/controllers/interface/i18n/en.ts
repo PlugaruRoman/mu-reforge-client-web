@@ -215,6 +215,7 @@ const en = {
   'item.wing.maxAg': 'Max AG +{value} increased',
   'item.wing.returnDamage': "Returns the enemy's attack power in {value}%",
   'item.wing.fullLife': 'Complete recovery of life in {value}% rate',
+  'item.wing.fullLifePvp': 'Against players: at most once every {value} seconds',
   'item.wing.fullMana': 'Complete recovery of Mana in {value}% rate',
   'item.fenrir.destroy': '+Destroy',
   'item.fenrir.protect': '+Protect',

@@ -214,6 +214,7 @@ export default {
   'item.wing.maxAg': 'AG max. +{value}',
   'item.wing.returnDamage': 'Întoarce atacul inamicului cu {value}%',
   'item.wing.fullLife': 'Refacere completă a vieții cu șansă de {value}%',
+  'item.wing.fullLifePvp': 'Împotriva jucătorilor: cel mult o dată la {value} secunde',
   'item.wing.fullMana': 'Refacere completă a manei cu șansă de {value}%',
   'item.fenrir.destroy': '+Distrugere',
   'item.fenrir.protect': '+Protecție',
