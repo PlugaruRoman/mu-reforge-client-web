@@ -245,8 +245,20 @@ function windowAttackRates(rates: { attackRate: number; attackRatePvp: number },
   return { attackRate, attackRatePvp };
 }
 
-/** eBuff_SwellOfMagicPower (_enum.h): a fifth of Energy / 9 on the wizardry minimum (ZzzInfomation.cpp:3027-3031). */
+/** eBuff_SwellOfMagicPower (_enum.h): Expansion of Wizardry's wizardry minimum. */
 const SWELL_OF_MAGIC_POWER = 82;
+
+/**
+ * What the server's Expansion of Wizardry adds to the wizardry minimum (WizardryEnhanceEffectInitializer): total energy
+ * x 0.2 / 9 on the buff's curve - its maximum of 100 is no wall, unchanged up to 75, then ever slower towards 115, half
+ * of that 430 above 75 (SoftCap.Apply with AttributeSystemExtensions.CurvedBuffHalfAt). The canon took a fifth of the
+ * base energy / 9 without an end.
+ */
+export function wizardryEnhanceMinimum(energy: number): number {
+  const raw = Math.max(0, energy) * (0.2 / 9);
+  const excess = raw - 75;
+  return Math.trunc(excess <= 0 ? raw : 75 + (40 * excess) / (excess + 430));
+}
 
 /** The window's party buff blocking (NewUICharacterInfoWindow.cpp:966-975): the rate times 10 + (Energy - 80) / 10 percent, at most 100. */
 function buffBlocking(input: CharacterStatsInput, rate: number): number {
@@ -991,7 +1003,7 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   // CalculateMagicDamage (ZzzInfomation.cpp:3005-3035).
   const magic = calculateWizardry(input);
   const magicBonus = setByStat(lines, SET.magicByEne, input.energy) + itemBuffs(input, 'wizardry') + socket.skillDamage + socket.magicPower;
-  const swell = bare.buffs?.includes(SWELL_OF_MAGIC_POWER) ? Math.trunc(Math.fround(Math.trunc(bare.energy / 9) * Math.fround(0.2))) : 0;
+  const swell = bare.buffs?.includes(SWELL_OF_MAGIC_POWER) ? wizardryEnhanceMinimum(input.energy) : 0;
   // The window's line reads the selected skill's damage (NewUICharacterInfoWindow.cpp:1226-1230).
   const skilled = magicSkillDamage({ min: magic.min + magicBonus + swell, max: magic.max + magicBonus }, input.magicSkill, lines);
   const wizardry = windowBuffs(withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', level), input, bare, 'magic');

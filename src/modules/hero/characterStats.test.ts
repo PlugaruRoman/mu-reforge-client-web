@@ -4,7 +4,7 @@ import type { Item } from '@/ecs/world';
 import { CharacterClassNumber } from '@/core/types';
 import { itemOptionTables, itemSetTables, loadItemOptionTables, loadItemSetTables, type ItemOptionTables } from '@/controllers/assets';
 import { itemStats } from '@/controllers/item_rules';
-import { deriveCharacterStats, windowAttackSpeed } from './characterStats';
+import { deriveCharacterStats, windowAttackSpeed, wizardryEnhanceMinimum } from './characterStats';
 
 type AddOptions = ItemOptionTables['addOptions'][number][];
 
@@ -281,6 +281,8 @@ describe('the character window under item buffs', () => {
     const plain = wizard([]);
     for (const [buff, value] of [[47, 23], [36, 21], [80, 22], [94, 30]]) expect([wizard([buff]).wizardryMin, wizard([buff]).wizardryMax]).toEqual([plain.wizardryMin + value, plain.wizardryMax + value]);
     expect([wizard([82]).wizardryMin, wizard([82]).wizardryMax]).toEqual([plain.wizardryMin + 10, plain.wizardryMax]);
+    // The server's curve: unchanged up to 75 (3.375 energy), then ever slower towards 115.
+    expect([wizardryEnhanceMinimum(4500), wizardryEnhanceMinimum(10000), wizardryEnhanceMinimum(32767)]).toEqual([77, 85, 99]);
     const summoner = wizard([], CharacterClassNumber.Summoner);
     expect(wizard([94], CharacterClassNumber.Summoner).curseMax).toBe(summoner.curseMax + 30);
     expect(wizard([47], CharacterClassNumber.Summoner).curseMax).toBe(summoner.curseMax);
