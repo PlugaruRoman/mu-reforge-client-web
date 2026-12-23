@@ -20,7 +20,9 @@ const ICONS_PER_LINE = 8;
 const TICK_MS = 500;
 
 /** The value kinds this client has a label for (`buff.value.<kind>`, the server's MagicEffectValuesPacket.ValueKind). */
-const LAST_VALUE_KIND = 30;
+const LAST_VALUE_KIND = 31;
+/** "Damage taken" (Innovation, Fire Slash, Beast Uppercut): a loss although it is positive. */
+const DAMAGE_TAKEN_KIND = 31;
 
 function formatRemaining(seconds: number): string {
   const s = Math.ceil(seconds);
@@ -61,7 +63,7 @@ const BuffTip = ({ buff, x, y }: { buff: ActiveBuff; x: number; y: number }) => 
       {skills.buffValues(buff.id).map((value, i) => {
         const text = formatValue(value);
         return text === null ? null : (
-          <div key={i} className={value.amount < 0 ? 'buff-tip-loss' : 'buff-tip-gain'}>
+          <div key={i} className={value.amount < 0 || value.kind === DAMAGE_TAKEN_KIND ? 'buff-tip-loss' : 'buff-tip-gain'}>
             {text}
           </div>
         );

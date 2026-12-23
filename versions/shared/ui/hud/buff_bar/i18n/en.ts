@@ -37,6 +37,7 @@ const en = {
   'buff.value.28': 'Ice resistance',
   'buff.value.29': 'Lightning resistance',
   'buff.value.30': 'Curse damage',
+  'buff.value.31': 'Damage taken',
 };
 
 export default en;
