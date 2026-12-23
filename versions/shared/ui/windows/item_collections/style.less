@@ -1,6 +1,7 @@
 @import (reference) '@/controllers/interface/components/mu_text/style.less';
-// Our client's reforge_item_collections window (546 x 404 stage units): the message box plate in the
-// item table frame. Row and slot coordinates live in the component; this is the look and the places.
+// Our client's reforge_item_collections window (776 x 468 stage units, themes/classic/reforge_item_collections.rcss):
+// the message box plate in the item table frame. The block positions live in the component; this is the
+// look and the places inside the blocks.
 .item-collections {
   .mu-font();
   position: absolute;
@@ -37,11 +38,11 @@
     white-space: nowrap;
   }
 
-  // The exit plate on the bottom border at (16, 359).
+  // The exit plate on the bottom border.
   .ic-close {
     position: absolute;
     left: 16px;
-    top: 359px;
+    bottom: 16px;
     cursor: pointer;
 
     &:hover {
@@ -49,13 +50,9 @@
     }
   }
 
-  // The category tabs at (16, 34), 330 wide.
+  // The tabs over the list; one with a collection an inventory item fits now is green.
   .ic-tabs {
     position: absolute;
-    left: 16px;
-    top: 34px;
-    width: 330px;
-    height: 22px;
     display: flex;
     gap: 2px;
   }
@@ -81,24 +78,130 @@
       color: #fff;
     }
 
+    &.has-ready {
+      color: rgb(179, 230, 77);
+    }
+
     &.active {
       color: #ffd927;
       background: linear-gradient(#5a4520, #2a200e);
       border-color: #c9a55a;
     }
+
+    &.with-badge {
+      position: relative;
+      padding-right: 26px;
+    }
   }
 
-  // The statistics right of the tabs at (356, 33), two lines right-aligned.
-  .ic-stats {
+  // Ready to Add's friendly "+N": every slot an inventory item fits now.
+  .ic-tab-badge {
     position: absolute;
-    left: 356px;
-    top: 33px;
-    width: 174px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    right: 4px;
+    top: 2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    line-height: 14px;
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    color: #fff;
+    background: rgb(46, 140, 60);
+    border: 1px solid rgb(150, 230, 150);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  // The collection level over the list: the badge, the level and what the next one costs, the bar, the score.
+  .ic-level {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .ic-level-badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 36px;
+    height: 36px;
+    line-height: 34px;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    color: rgb(255, 185, 10);
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgb(150, 120, 60);
+  }
+
+  .ic-level-title {
+    position: absolute;
+    left: 44px;
+    top: 1px;
+    height: 16px;
+    line-height: 16px;
+    font-weight: bold;
     white-space: nowrap;
-    color: rgb(200, 200, 205);
+    color: rgb(255, 185, 10);
+  }
+
+  .ic-level-next {
+    position: absolute;
+    left: 44px;
+    top: 19px;
+    width: 152px;
+    height: 14px;
+    line-height: 14px;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(170, 160, 145);
+  }
+
+  .ic-level-score {
+    position: absolute;
+    right: 0;
+    top: 1px;
+    height: 16px;
+    line-height: 16px;
+    text-align: right;
+    white-space: nowrap;
+    color: rgb(230, 220, 200);
+  }
+
+  .ic-bar {
+    position: absolute;
+    left: 200px;
+    top: 20px;
+    width: 312px;
+    height: 12px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgb(106, 97, 88);
+  }
+
+  .ic-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 10px;
+    background: rgb(200, 150, 40);
+  }
+
+  .ic-bar-text {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 10px;
+    line-height: 10px;
+    font-size: 9px;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
   }
 
   .ic-well {
@@ -126,9 +229,6 @@
 
   .ic-empty {
     position: absolute;
-    left: 16px;
-    width: 512px;
-    top: 162px;
     text-align: center;
     color: rgb(150, 150, 162);
   }
@@ -146,10 +246,6 @@
 
       .ic-name-text {
         color: rgb(130, 230, 130);
-      }
-
-      .ic-bonuses {
-        color: rgb(140, 200, 255);
       }
     }
 
@@ -193,7 +289,7 @@
     box-sizing: border-box;
     overflow: hidden;
     cursor: pointer;
-    border: 1px solid rgb(77, 77, 82);
+    border: 1px solid rgb(60, 60, 64);
 
     img,
     .item-icon {
@@ -206,7 +302,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(8, 8, 10, 0.66);
+      background: rgba(8, 8, 10, 0.75);
       pointer-events: none;
     }
 
@@ -214,12 +310,14 @@
       border-color: rgb(89, 217, 89);
 
       &::after {
-        background: rgba(8, 8, 10, 0.4);
+        background: rgba(8, 8, 10, 0.35);
       }
     }
 
+    // Registered: washed and framed gold.
     &.filled {
       border-color: rgb(242, 191, 77);
+      background: rgba(242, 191, 77, 0.16);
 
       &::after {
         display: none;
@@ -238,21 +336,27 @@
         border: 1px solid rgb(255, 209, 77);
       }
 
-      .ic-level {
-        color: rgb(255, 215, 100);
+      .ic-level-tag {
+        color: rgb(242, 191, 77);
+        font-weight: bold;
       }
     }
 
-    &.ancient .ic-level {
+    &.ancient .ic-level-tag {
       color: rgb(90, 170, 210);
     }
 
-    &:hover {
+    &:hover,
+    &.selected {
       border-color: #fff;
+    }
+
+    &.selected {
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
     }
   }
 
-  .ic-level {
+  .ic-level-tag {
     position: absolute;
     right: 1px;
     bottom: 0;
@@ -262,22 +366,530 @@
     color: rgb(110, 190, 110);
   }
 
-  .ic-bonuses {
+  // "+N": the row's open slots an inventory item fits.
+  .ic-ready {
     position: absolute;
     top: 2px;
-    width: 130px;
-    font-size: 9px;
-    line-height: 10px;
+    width: 128px;
+    height: 30px;
+    line-height: 30px;
+    text-align: right;
+    font-weight: bold;
     white-space: nowrap;
-    overflow: hidden;
-    color: rgb(190, 190, 200);
+    pointer-events: none;
+    color: rgb(179, 230, 77);
   }
 
-  // The pager on the bottom border at (430, 362), 100 x 22.
+  // Level Rewards right of the list: the points left, a row per stat (name, value, points / cap, + and +5),
+  // the answer line and Apply / Undo / Reset.
+  .ic-rewards {
+    position: absolute;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgb(106, 97, 88);
+  }
+
+  .ic-rw-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    font-weight: bold;
+    white-space: nowrap;
+    color: rgb(255, 185, 10);
+    border-bottom: 1px solid rgb(106, 97, 88);
+  }
+
+  .ic-rw-points {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 24px;
+    height: 16px;
+    line-height: 16px;
+    text-align: center;
+    white-space: nowrap;
+    color: rgb(170, 160, 145);
+
+    &.has-points {
+      color: rgb(179, 230, 77);
+      font-weight: bold;
+    }
+  }
+
+  .ic-rw-list {
+    position: absolute;
+    left: 2px;
+    top: 44px;
+    width: 216px;
+    height: 262px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .ic-stat-row {
+    position: relative;
+    width: 100%;
+    height: 20px;
+
+    &:nth-child(odd) {
+      background: rgba(0, 0, 0, 0.24);
+    }
+
+    &.invested {
+      .ic-sname {
+        color: #fff;
+      }
+
+      .ic-svalue {
+        color: rgb(140, 200, 255);
+      }
+    }
+
+    &.pending {
+      .ic-svalue,
+      .ic-spoints {
+        color: rgb(179, 230, 77);
+      }
+    }
+
+    &.maxed .ic-spoints {
+      color: rgb(255, 185, 10);
+    }
+  }
+
+  .ic-sname,
+  .ic-svalue,
+  .ic-spoints {
+    position: absolute;
+    top: 0;
+    height: 20px;
+    line-height: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    color: rgb(170, 160, 145);
+  }
+
+  .ic-sname {
+    left: 4px;
+    width: 92px;
+    color: rgb(230, 220, 200);
+  }
+
+  .ic-svalue {
+    left: 96px;
+    width: 44px;
+    text-align: right;
+  }
+
+  .ic-spoints {
+    left: 140px;
+    width: 34px;
+    text-align: center;
+    font-size: 10px;
+  }
+
+  .ic-sadd {
+    position: absolute;
+    left: 176px;
+    top: 2px;
+    width: 17px;
+    height: 16px;
+    line-height: 14px;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    color: rgb(255, 185, 10);
+    background: linear-gradient(#3a2f1c, #1c160c);
+    border: 1px solid #7a6334;
+
+    &.ic-sadd5 {
+      left: 195px;
+      width: 20px;
+    }
+
+    &:hover {
+      color: #fff;
+      border-color: #c9a55a;
+    }
+
+    // Still clickable: a refused + says why (no point left, the cap reached).
+    &.disabled {
+      opacity: 0.35;
+    }
+  }
+
+  .ic-rw-empty {
+    padding: 40px 8px 0;
+    text-align: center;
+    color: rgb(170, 160, 145);
+  }
+
+  .ic-rw-message {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 308px;
+    height: 16px;
+    line-height: 16px;
+    text-align: center;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(230, 100, 80);
+
+    &.good {
+      color: rgb(179, 230, 77);
+    }
+  }
+
+  .ic-rw-buttons {
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    top: 327px;
+    height: 29px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  // Labels centred in their plates (Register / Apply / Undo / Reset, the dialog's two).
+  .ic-rw-buttons,
+  .ic-footer,
+  .ic-md-buttons {
+    .acct-btn.rf-btn {
+      padding: 0;
+      text-align: center;
+    }
+  }
+
+  // The selected item's card, where Level Rewards was (`#ic_detail`).
+  .ic-detail {
+    position: absolute;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.43);
+    border: 1px solid rgb(80, 70, 50);
+
+    &.exc .ic-dt-title {
+      color: rgb(130, 230, 130);
+    }
+
+    &.anc .ic-dt-title {
+      color: rgb(120, 180, 255);
+    }
+  }
+
+  .ic-dt-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 24px;
+    line-height: 24px;
+    padding: 0 4px;
+    text-align: center;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(242, 191, 77);
+    border-bottom: 1px solid rgb(80, 70, 50);
+  }
+
+  // The item large in a frame: green while it can be registered, gold once registered.
+  .ic-dt-frame,
+  .ic-md-frame {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.67);
+    border: 2px solid rgb(80, 70, 50);
+
+    img,
+    .item-icon {
+      width: 88%;
+      height: 88%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+  }
+
+  .ic-dt-frame {
+    left: 60px;
+    top: 32px;
+    width: 100px;
+    height: 100px;
+
+    &.ready {
+      border-color: rgb(130, 230, 130);
+    }
+
+    &.done {
+      border-color: rgb(242, 191, 77);
+    }
+  }
+
+  .ic-dt-sub {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 140px;
+    height: 16px;
+    line-height: 16px;
+    text-align: center;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(150, 150, 160);
+  }
+
+  .ic-dt-req-title {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 166px;
+    height: 18px;
+    line-height: 18px;
+    font-weight: bold;
+    color: rgb(255, 225, 150);
+    border-bottom: 1px solid rgb(80, 70, 50);
+  }
+
+  .ic-dt-reqs {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 188px;
+    height: 126px;
+    overflow: hidden;
+  }
+
+  .ic-req {
+    position: relative;
+    height: 18px;
+    line-height: 18px;
+    padding-left: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(200, 200, 205);
+
+    &:nth-child(odd) {
+      background: rgba(0, 0, 0, 0.24);
+    }
+  }
+
+  .ic-req-dot {
+    position: absolute;
+    left: 5px;
+    top: 6px;
+    width: 6px;
+    height: 6px;
+    background: rgb(242, 191, 77);
+  }
+
+  .ic-dt-state {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 326px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(150, 150, 160);
+
+    &.ready {
+      color: rgb(242, 191, 77);
+    }
+
+    &.done {
+      color: rgb(130, 230, 130);
+    }
+
+    &.none {
+      color: rgb(230, 110, 100);
+      font-weight: normal;
+    }
+  }
+
+  .ic-dt-hint {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 150px;
+    text-align: center;
+    color: rgb(150, 150, 160);
+  }
+
+  // Under the right panel: Level Rewards and Register (`#ic_footer`).
+  .ic-footer {
+    position: absolute;
+
+    .acct-btn.rf-btn {
+      position: absolute;
+      top: 0;
+      width: 108px;
+    }
+
+    .ic-rewards-btn {
+      left: 0;
+    }
+
+    .ic-register-btn {
+      left: 114px;
+      font-weight: bold;
+      color: rgb(130, 230, 130);
+
+      &.disabled {
+        font-weight: normal;
+        color: rgb(119, 119, 119);
+      }
+    }
+  }
+
+  // The register dialog (`#ic_modal`): the whole window veiled, a box in its middle.
+  .ic-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.65);
+    pointer-events: auto;
+  }
+
+  .ic-modal-box {
+    position: relative;
+    width: 320px;
+    height: 284px;
+    box-sizing: border-box;
+    background: rgba(10, 8, 6, 0.96);
+    border: 2px solid rgb(138, 106, 54);
+  }
+
+  .ic-md-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    font-weight: bold;
+    color: rgb(255, 238, 161);
+    border-bottom: 1px solid rgb(80, 70, 50);
+  }
+
+  .ic-md-hint,
+  .ic-md-name,
+  .ic-md-point,
+  .ic-md-warning {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ic-md-hint {
+    top: 37px;
+    font-size: 10px;
+    color: rgb(150, 150, 160);
+  }
+
+  .ic-md-frame {
+    left: 106px;
+    top: 60px;
+    width: 104px;
+    height: 104px;
+    border-color: rgb(130, 230, 130);
+  }
+
+  .ic-md-name {
+    top: 170px;
+    font-weight: bold;
+    color: rgb(242, 191, 77);
+
+    &.exc {
+      color: rgb(130, 230, 130);
+    }
+
+    &.anc {
+      color: rgb(120, 180, 255);
+    }
+  }
+
+  .ic-md-rule {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    top: 194px;
+    height: 1px;
+    background: rgb(80, 70, 50);
+  }
+
+  .ic-md-point {
+    top: 200px;
+    font-weight: bold;
+    color: rgb(242, 191, 77);
+  }
+
+  .ic-md-warning {
+    top: 220px;
+    font-size: 10px;
+    color: rgb(230, 110, 100);
+  }
+
+  .ic-md-buttons {
+    position: absolute;
+    left: 44px;
+    top: 246px;
+    width: 228px;
+    height: 29px;
+
+    .acct-btn.rf-btn {
+      position: absolute;
+      top: 0;
+      width: 108px;
+    }
+
+    .ic-md-ok {
+      left: 0;
+      font-weight: bold;
+      color: rgb(130, 230, 130);
+    }
+
+    .ic-md-cancel {
+      left: 120px;
+    }
+  }
+
+  // The pager on the bottom border, under the list's right end.
   .ic-pager {
     position: absolute;
     left: 430px;
-    top: 362px;
+    bottom: 20px;
     width: 100px;
     height: 22px;
     display: flex;
@@ -291,24 +903,13 @@
     }
   }
 
-  .ic-page-btn {
+  .acct-btn.ic-page-btn {
     flex: 0 0 18px;
+    min-width: 0;
     height: 22px;
-    line-height: 20px;
+    line-height: 18px;
+    padding: 0;
     box-sizing: border-box;
-    text-align: center;
-    cursor: pointer;
-    background: rgba(0, 0, 0, 0.47);
-    border: 1px solid rgb(110, 90, 50);
-
-    &:hover {
-      background: rgba(217, 158, 51, 0.27);
-    }
-
-    &.disabled {
-      opacity: 0.35;
-      cursor: default;
-    }
   }
 
   .ic-tooltip {
@@ -349,56 +950,13 @@
     color: #999;
   }
 
-  .ic-confirm-shade {
-    position: absolute;
-    inset: 0;
+  // The shared confirm box (accountWidgets), wider here: a stat line or a price with its unit.
+  .acct-confirm {
     z-index: 3;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
 
-  .ic-confirm {
-    width: 300px;
-    padding: 10px;
-    background: rgba(0, 0, 0, 0.95);
-    border: 1px solid rgba(180, 140, 60, 0.9);
-    text-align: center;
-    line-height: 16px;
-  }
-
-  .ic-confirm-title {
-    color: rgb(255, 204, 26);
-    font-weight: bold;
-    margin-bottom: 4px;
-  }
-
-  .ic-confirm-item {
-    font-weight: bold;
-  }
-
-  .ic-confirm-warning {
-    color: rgb(255, 90, 80);
-    font-weight: bold;
-  }
-
-  .ic-confirm-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 8px;
-  }
-
-  .ic-button {
-    min-width: 70px;
-    height: 18px;
-    line-height: 18px;
-    cursor: pointer;
-    background: rgba(60, 50, 30, 0.9);
-    border: 1px solid rgba(160, 130, 70, 0.9);
-    &:hover {
-      color: rgb(255, 204, 26);
+    .acct-confirm-box {
+      width: 280px;
+      line-height: 15px;
     }
   }
 }

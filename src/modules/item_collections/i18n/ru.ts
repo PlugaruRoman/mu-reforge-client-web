@@ -11,4 +11,10 @@ export default {
   'itemCollections.result.notAllowed': 'Этот предмет нельзя сдать.',
   'itemCollections.result.ancientRequired': 'Нужен предмет Ancient сета.',
   'itemCollections.result.optionsMissing': 'У предмета нет нужной опции.',
+  'itemCollections.reset.done': 'Очки коллекции снова свободны.',
+  'itemCollections.reset.nothing': 'Очки не вложены.',
+  'itemCollections.reset.noWCoinC': 'Недостаточно W Coin (C).',
+  'itemCollections.reset.noWCoinP': 'Недостаточно W Coin (P).',
+  'itemCollections.reset.noBless': 'Недостаточно камней Блесс.',
+  'itemCollections.reset.unknownPayment': 'Неизвестный способ оплаты.',
 } satisfies Partial<Record<keyof typeof en, string>>;

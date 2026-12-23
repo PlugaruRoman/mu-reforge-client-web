@@ -1,17 +1,25 @@
 // Public API of the item_collections module: windows import from here.
-export { ItemCollections } from './state';
+export { ItemCollections, resetAnswerText, type PlanRefusal } from './state';
 export {
-  CATEGORY_COUNT,
+  CATEGORIES,
+  Category,
+  PAYMENT_COUNT,
+  ResetPayment,
+  ResetResult,
   SlotFlag,
   bonusFormat,
   canRegister,
   filledCount,
   formatHundredths,
   has,
+  hasRegistrable,
   isComplete,
-  summarize,
+  levelProgress,
+  registrableCount,
+  tabHasReady,
   visibleIndexes,
   type Collection,
-  type CollectionBonus,
   type CollectionSlot,
+  type LevelStat,
+  type LevelState,
 } from './catalog';

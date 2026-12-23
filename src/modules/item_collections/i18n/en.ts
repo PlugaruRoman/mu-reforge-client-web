@@ -9,6 +9,12 @@ const en = {
   'itemCollections.result.notAllowed': 'This item cannot be registered.',
   'itemCollections.result.ancientRequired': 'An Ancient set item is required.',
   'itemCollections.result.optionsMissing': 'The item lacks a required option.',
+  'itemCollections.reset.done': 'Your collection points are free again.',
+  'itemCollections.reset.nothing': 'No points are invested.',
+  'itemCollections.reset.noWCoinC': 'Not enough W Coin (C).',
+  'itemCollections.reset.noWCoinP': 'Not enough W Coin (P).',
+  'itemCollections.reset.noBless': 'Not enough Jewels of Bless.',
+  'itemCollections.reset.unknownPayment': 'Unknown payment method.',
 };
 
 export default en;
