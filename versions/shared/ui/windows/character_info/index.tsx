@@ -450,6 +450,10 @@ export const CharacterInfo = observer(() => {
     maxMana: playerData.maxMP,
     magicSkill: { number: HeroSkills.currentSkill, damage: skillDefinition(HeroSkills.currentSkill)?.damage ?? 0 },
     buffs,
+    serverBuffs: {
+      damage: skills.buffValues(1).filter(v => v.kind === 1 && !v.percent).reduce((sum, v) => sum + v.amount, 0),
+      defense: skills.buffValues(2).filter(v => v.kind === 2 && !v.percent).reduce((sum, v) => sum + v.amount, 0),
+    },
     partySize: Social.partyMembers.length,
     classDamageFactor: playerData.classDamageFactor,
     picked: held?.fromStorage === StorageKind.Inventory ? { slot: held.fromSlot, item: held.item } : null,

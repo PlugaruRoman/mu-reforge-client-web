@@ -147,6 +147,11 @@ type CharacterStatsInput = {
   magicSkill?: { number: number; damage: number } | null;
   /** The hero's buff ids (`eBuffState`). */
   buffs?: readonly number[];
+  /**
+   * What the hero's own Greater Damage (1) and Greater Defense (2) add, as our server computed them (C1 ED 02): the
+   * server adds the damage flat to every hit and the defense to the final defense, from the caster's energy.
+   */
+  serverBuffs?: { damage: number; defense: number };
   /** The item on the cursor and the equipment slot it was lifted from (`PickItem`, `SrcInventoryIndex`). */
   picked?: { slot: number; item: Item } | null;
   /** `PartyNumber`, the party list's count (WSclient.cpp:7375). */
@@ -220,6 +225,10 @@ function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, bare
     min += Math.trunc(input.level / 10) + 15;
     max += Math.trunc(input.level / 10) + 15;
   }
+  // Greater Damage: on every hit, wizardry and curse included (AttackableExtensions.CalculateDamageAsync).
+  const greaterDamage = input.serverBuffs?.damage ?? 0;
+  min += greaterDamage;
+  max += greaterDamage;
   if (input.buffs?.includes(BERSERKER)) {
     const source = kind === 'damage' ? input.strength + input.agility : input.energy;
     min = floatAdd(min, Math.trunc(source / (kind === 'damage' ? 7 : 9)), berserkRate(bare));
@@ -231,6 +240,8 @@ function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, bare
 /** The window's buffs on defense (:908-925): the NPC buff adds level / 8 + 20 (our server), Berserker takes agility / 3 times 40 - Energy / 60 percent, 10% at least. */
 function windowDefense(defense: number, input: CharacterStatsInput, bare: CharacterStatsInput): number {
   if (input.buffs?.includes(HELP_NPC)) defense += Math.trunc(input.level / 8) + 20;
+  // Greater Defense adds final defense, half the base defense this window shows: one point is two shown points.
+  defense += (input.serverBuffs?.defense ?? 0) * 2;
   if (!input.buffs?.includes(BERSERKER)) return defense;
   const rate = Math.max(Math.fround((40 - Math.trunc(bare.energy / 60)) / 100), Math.fround(0.1));
   return floatAdd(defense, -Math.trunc(input.agility / 3), rate);
