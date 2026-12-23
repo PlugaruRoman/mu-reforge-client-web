@@ -275,14 +275,36 @@ const SWELL_OF_MAGIC_POWER = 82;
 
 /**
  * What the server's Expansion of Wizardry adds to the wizardry minimum (WizardryEnhanceEffectInitializer): total energy
- * x 0.2 / 9 on the buff's curve - its maximum of 100 is no wall, unchanged up to 75, then ever slower towards 115, half
- * of that 430 above 75 (SoftCap.Apply with AttributeSystemExtensions.CurvedBuffHalfAt). The canon took a fifth of the
+ * x 0.2 / 9 on the buff's curve - its maximum of 100 is no wall, knee 75, ever slower towards 115, half of that 430
+ * above 75, entered smoothly without a corner (SoftCap.Apply with AttributeSystemExtensions.CurvedBuffHalfAt, softCurve). The canon took a fifth of the
  * base energy / 9 without an end.
  */
 export function wizardryEnhanceMinimum(energy: number): number {
-  const raw = Math.max(0, energy) * (0.2 / 9);
-  const excess = raw - 75;
-  return Math.trunc(excess <= 0 ? raw : 75 + (40 * excess) / (excess + 430));
+  return Math.trunc(softCurve(Math.max(0, energy) * (0.2 / 9), 75, 40, 430));
+}
+
+/**
+ * The server's SoftCap.Apply(value, knee, span, halfAt) (src/AttributeSystem/SoftCap.cs, 2026-12-23): unchanged up to a
+ * little below the knee, then the slope falls smoothly - by the same share per point, no corner - until it joins the
+ * hyperbola knee + span x excess / (excess + halfAt) at an excess of 0.5 x span x (1 - span / halfAt); from there on it
+ * is that hyperbola, approaching knee + span without reaching it.
+ */
+export function softCurve(value: number, knee: number, span: number, halfAt: number): number {
+  if (span <= 0) return Math.min(value, knee);
+  const excess = value - knee;
+  if (halfAt > span * 1.001) {
+    const joinExcess = 0.5 * span * (1 - span / halfAt);
+    const joinGain = (span * joinExcess) / (joinExcess + halfAt);
+    const joinSlope = (span * halfAt) / ((joinExcess + halfAt) * (joinExcess + halfAt));
+    const steepness = -Math.log(joinSlope);
+    const width = (joinExcess - joinGain) / (1 - (1 - joinSlope) / steepness);
+    const entryExcess = joinExcess - width;
+    if (excess <= entryExcess) return value;
+    if (excess < joinExcess) return knee + entryExcess + (width / steepness) * (1 - Math.exp((-steepness * (excess - entryExcess)) / width));
+  } else if (excess <= 0) {
+    return value;
+  }
+  return knee + (span * excess) / (excess + halfAt);
 }
 
 /** The window's party buff blocking (NewUICharacterInfoWindow.cpp:966-975): the rate times 10 + (Energy - 80) / 10 percent, at most 100. */

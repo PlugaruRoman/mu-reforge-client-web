@@ -281,8 +281,9 @@ describe('the character window under item buffs', () => {
     const plain = wizard([]);
     for (const [buff, value] of [[47, 23], [36, 21], [80, 22], [94, 30]]) expect([wizard([buff]).wizardryMin, wizard([buff]).wizardryMax]).toEqual([plain.wizardryMin + value, plain.wizardryMax + value]);
     expect([wizard([82]).wizardryMin, wizard([82]).wizardryMax]).toEqual([plain.wizardryMin + 10, plain.wizardryMax]);
-    // The server's curve: unchanged up to 75 (3.375 energy), then ever slower towards 115.
+    // The server's curve: knee 75 (3.375 energy), ever slower towards 115, entered smoothly from about 67 (no corner).
     expect([wizardryEnhanceMinimum(4500), wizardryEnhanceMinimum(10000), wizardryEnhanceMinimum(32767)]).toEqual([77, 85, 99]);
+    expect([wizardryEnhanceMinimum(3000), wizardryEnhanceMinimum(3375), wizardryEnhanceMinimum(3900)]).toEqual([66, 72, 75]);
     const summoner = wizard([], CharacterClassNumber.Summoner);
     expect(wizard([94], CharacterClassNumber.Summoner).curseMax).toBe(summoner.curseMax + 30);
     expect(wizard([47], CharacterClassNumber.Summoner).curseMax).toBe(summoner.curseMax);
