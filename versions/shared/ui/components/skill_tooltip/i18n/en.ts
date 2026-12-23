@@ -18,6 +18,8 @@ const en = {
   'skills.ag': 'AG: {value}',
   'skills.readyIn': 'Ready in {seconds} s',
   'skills.delay': 'Delay: {seconds} s',
+  'skills.poisonTick': "Poison: {percent}% of the target's current HP every {seconds} seconds",
+  'skills.poisonMonsterCap': 'Against monsters: at most your maximum base damage per tick',
 };
 
 export default en;

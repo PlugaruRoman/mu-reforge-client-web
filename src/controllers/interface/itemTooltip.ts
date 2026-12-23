@@ -345,13 +345,26 @@ function wingLines(out: Lines, def: ItemDef, level: number) {
 
 type PetLine = readonly [TextKey, TooltipColor];
 
-/** The pets' lines right under the name (ZzzInventory.cpp:3060-3135), by helper index. */
+/**
+ * The pets' lines right under the name (ZzzInventory.cpp:3060-3135), by helper index. Mu Reforge: the cash-shop pets and
+ * rings with what the server grants (S Pets.cs, Jewelery.cs, RebalanceCashShopRingsUpdateSeason6): the Pet Skeleton x1.05
+ * damage, +5 attack speed and +3 % experience, the Pet Panda +3 % experience and +30 defense (Jewelery.CashShopExpRate),
+ * both rings +10 damage, wizardry and curse, the Skeleton ring +3 % experience more with a Pet Skeleton.
+ */
 const PET_LINES: Readonly<Record<number, readonly PetLine[]>> = {
   64: [['item.pet.demon', 'blue'], ['item.pet.attackSpeed10', 'purple']],
   65: [['item.pet.guardianDamage', 'blue'], ['item.pet.guardianLife', 'purple']],
   67: [['item.pet.zenCollect', 'blue']],
-  123: [['item.pet.zenCollect', 'blue'], ['item.pet.skeletonDamage', 'blue'], ['item.pet.attackSpeed10', 'blue'], ['item.pet.skeletonExp', 'blue']],
-  80: [['item.pet.autoZen', 'blue'], ['item.pet.exp50', 'blue'], ['item.pet.defense50', 'blue']],
+  123: [
+    ['item.pet.zenCollect', 'blue'],
+    ['item.pet.cashDamage5', 'blue'],
+    ['item.pet.attackSpeed5', 'blue'],
+    ['item.pet.cashExp3', 'blue'],
+    ['item.pet.withSkeletonRing', 'blue'],
+  ],
+  80: [['item.pet.autoZen', 'blue'], ['item.pet.cashExp3', 'blue'], ['item.pet.defense30', 'blue']],
+  76: [['item.pet.zen50', 'blue'], ['item.ring.cashDamage10', 'blue']],
+  122: [['item.ring.cashDamage10', 'blue'], ['item.ring.withPetSkeleton', 'blue']],
   106: [['item.pet.autoZen', 'blue'], ['item.pet.zen50', 'blue'], ['item.pet.defense50', 'blue']],
 };
 
@@ -650,6 +663,8 @@ function equipmentLines(
       );
     }
   });
+  // Mu Reforge: the server takes the highest resistance of the worn items for each element (AggregateType.Maximum).
+  if (def.resistances.some(value => value)) out.add(t('item.resistanceNoStack'));
 
   requirementLine(out, 'common.level', stats.reqLvl, hero.level, worn?.reqLvl);
   requirementLine(out, 'stat.strength', stats.reqStr, hero.str, worn?.reqStr, cut.str);

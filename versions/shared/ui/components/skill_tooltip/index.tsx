@@ -31,6 +31,15 @@ const BLOCK_TEXT: Record<SkillBlock, (req: { level: number; energy: number; mana
   safezone: () => t('skills.tooltip.safezone'),
 };
 
+/**
+ * Mu Reforge: the skills whose hit poisons (S SkillsInitializerBase, the poison element): Poison, Decay, their
+ * strengtheners and the Magic Gladiator's Fire Slash strengthener (490) and mastery (493).
+ */
+const POISON_SKILLS: ReadonlySet<number> = new Set([1, 38, 384, 387, 490, 493]);
+/** S PoisonDamageMultiplier (0.03 for every class) and PoisonMagicEffect's timer. */
+const POISON_HEALTH_PERCENT = 3;
+const POISON_TICK_SECONDS = 3;
+
 /** The server's DamageType of a skill (C2 ED 04, `Hero.skillDamage`): wizardry and curse have lines of their own. */
 const WIZARDRY_DAMAGE = 1;
 const CURSE_DAMAGE = 2;
@@ -94,6 +103,13 @@ export function buildSkillTooltip(number: number, level = 0): Line[] {
   lines.push({ text: t('skills.mana', { value: def.mana }), color: 'white' });
   if (def.ag > 0) {
     lines.push({ text: t('skills.ag', { value: def.ag }), color: 'white' });
+  }
+
+  // Mu Reforge: what the server's poison does (S PoisonMagicEffect): 3 % of the target's current health every 3 seconds,
+  // against a monster at most the caster's highest maximum base damage a tick.
+  if (POISON_SKILLS.has(number)) {
+    lines.push({ text: t('skills.poisonTick', { percent: POISON_HEALTH_PERCENT, seconds: POISON_TICK_SECONDS }), color: 'blue' });
+    lines.push({ text: t('skills.poisonMonsterCap'), color: 'blue' });
   }
 
   const delay = skillDelaySeconds(number);

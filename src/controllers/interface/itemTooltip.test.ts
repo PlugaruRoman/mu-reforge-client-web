@@ -109,14 +109,28 @@ describe('a pet tooltip', () => {
 
   it('names the zen pets', () => {
     expect(pet(67)[0]).toMatchObject({ text: 'Surrounding Zens are automatically collected.', color: 'blue' });
-    expect(pet(123).slice(0, 4).map(l => l.text)).toEqual([
+    // Mu Reforge: the cash-shop pets with the server's values (S Pets.cs, Jewelery.CashShopExpRate)
+    expect(pet(123).slice(0, 5).map(l => l.text)).toEqual([
       'Surrounding Zens are automatically collected.',
-      'increases Damage, Wizardry and Curse by 20%',
-      'Increases Attack Speed by 10',
-      'and EXP by 30%.',
+      'Increases Damage, Wizardry and Curse by 5%',
+      'Increases Attack Speed by 5',
+      'Experience rate is increased 3%',
+      'With a Skeleton Transformation Ring: experience rate +3% more',
     ]);
-    expect(pet(80).slice(0, 3).map(l => l.text)).toEqual(['Auto-collects zen around you.', 'EXP rate 50% increase', 'Increase Defensive Skill +50']);
+    expect(pet(80).slice(0, 3).map(l => l.text)).toEqual(['Auto-collects zen around you.', 'Experience rate is increased 3%', 'Increase Defensive Skill +30']);
     expect(pet(106).slice(0, 3).map(l => l.text)).toEqual(['Auto-collects zen around you.', 'Zen increase 50%', 'Increase Defensive Skill +50']);
+  });
+
+  it('names what the Panda and Skeleton Transformation Rings give on the server', () => {
+    expect(pet(76).slice(0, 2).map(l => l.text)).toEqual(['Zen increase 50%', 'Damage, Wizardry and Curse +10']);
+    expect(pet(122).slice(0, 2).map(l => l.text)).toEqual(['Damage, Wizardry and Curse +10', 'With a Pet Skeleton: experience rate +3%']);
+  });
+
+  it('says under a resistance that it does not stack (S AggregateType.Maximum)', () => {
+    const text = lines({ group: 13, num: 8, lvl: 2, durability: 50 }).map(l => l.text);
+    const resistance = text.findIndex(l => l.startsWith('Resistance to'));
+    expect(resistance).toBeGreaterThan(-1);
+    expect(text[resistance + 1]).toBe('Does not stack: only your best item of each element counts');
   });
 
   it('names the Guardian Angel, the Imp and the Horn of Dinorant in white', () => {
