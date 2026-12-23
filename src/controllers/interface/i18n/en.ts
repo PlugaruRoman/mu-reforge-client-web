@@ -106,6 +106,7 @@ const en = {
   'item.curseIncrease': 'Curse damage increase',
   'item.wizardryIncrease': 'Wizardry increase',
   'item.percentBonus': '{label} +{value}%',
+  'item.weaponDamageRise': 'Weapon damage rise {value}%',
   'item.petAttackIncrease': 'Pet attack power increase +{value}%',
   'item.skillNamed': 'Skill: {skill}',
   'item.skill': 'Skill',

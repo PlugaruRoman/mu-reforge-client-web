@@ -105,6 +105,7 @@ export default {
   'item.curseIncrease': 'Увеличение урона проклятия',
   'item.wizardryIncrease': 'Увеличение магического урона',
   'item.percentBonus': '{label} +{value}%',
+  'item.weaponDamageRise': 'Рост урона оружия {value}%',
   'item.petAttackIncrease': 'Атака питомца +{value}%',
   'item.skillNamed': 'Умение: {skill}',
   'item.skill': 'Умение',

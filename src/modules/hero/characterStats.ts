@@ -161,6 +161,12 @@ type CharacterStatsInput = {
    * after the item, pet and buff bonuses, so it multiplies the finished damage, wizardry and curse lines. 1 if absent.
    */
   classDamageFactor?: number;
+  /**
+   * The physical factor of C1 ED 03 (`Hero.physicalDamageFactor`): Stats.ClassDamageFactor times the weapon damage rise
+   * of the weapons held (a physical weapon raises the physical damage by its average damage / 9 percent). The damage
+   * line only, on top of the class factor. 1 if absent.
+   */
+  physicalDamageFactor?: number;
 };
 
 /** eBuff_Def_up_Ourforces (_enum.h:4020). */
@@ -1071,12 +1077,14 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   const factor = bare.classDamageFactor ?? 1;
   const shown = (value: number) => Math.trunc(value * factor);
   const shownOrNull = (value: number | null) => (value === null ? null : shown(value));
+  const physicalFactor = bare.physicalDamageFactor ?? 1;
+  const shownPhysical = (value: number) => Math.trunc(value * factor * physicalFactor);
 
   return {
     attackSpeed: attackSpeedOf(bare.charClass, bare.agility),
     magicSpeed: magicSpeedOf(bare.charClass, bare.agility),
-    damageMin: shown(damage.min + harmony.min),
-    damageMax: shown(damage.max + harmony.max),
+    damageMin: shownPhysical(damage.min + harmony.min),
+    damageMax: shownPhysical(damage.max + harmony.max),
     damageBlue: damage.blue,
     petEvent: petEvent(pet, input),
     ...rates,

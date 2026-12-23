@@ -456,6 +456,7 @@ export const CharacterInfo = observer(() => {
     },
     partySize: Social.partyMembers.length,
     classDamageFactor: playerData.classDamageFactor,
+    physicalDamageFactor: playerData.physicalDamageFactor,
     picked: held?.fromStorage === StorageKind.Inventory ? { slot: held.fromSlot, item: held.item } : null,
   });
 

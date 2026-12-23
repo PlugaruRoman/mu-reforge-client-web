@@ -707,6 +707,17 @@ function equipmentLines(
     );
   }
 
+  // The weapon damage rise of a physical weapon (S ItemPowerUpFactory.GetWeaponRise): its average damage with the
+  // excellent bonus (minimum x 25 / drop level + 5 on both ends, as the server adds it), without the + level, ancient
+  // set and option, divided by 9 - the percentage it raises the physical damage of stats and skill by, as the staff
+  // rise does for the wizardry. Two weapons wielded double average. Arrows and bolts have no damage.
+  if (def.group < ItemGroup.Staff && def.damageMin + def.damageMax > 0) {
+    let averageDamage = (def.damageMin + def.damageMax) / 2;
+    if (item.isExcellent === true && def.level > 0) averageDamage += Math.trunc((def.damageMin * 25) / def.level) + 5;
+    out.blank();
+    out.add(t('item.weaponDamageRise', { value: (averageDamage / 9).toFixed(1) }), 'blue', true);
+  }
+
   // Options (`RenderDefaultOptionText`), skill, luck, excellent.
   const optionLevel = item.optionLevel ?? 0;
   const excellentFlags = isFenrir(def) ? 0 : item.excellentFlags ?? 0;
