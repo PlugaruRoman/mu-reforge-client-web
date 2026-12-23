@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { skillDisplayName } from '@/controllers/assets';
 import { skills, type SkillBlock } from '@/modules/skills';
+import { Hero } from '@/modules/hero';
 import { skillDelaySeconds } from '@/modules/skills/cooldowns';
 
 export type TipLine = {
@@ -29,6 +30,30 @@ const BLOCK_TEXT: Record<SkillBlock, (req: { level: number; energy: number; mana
   cooldown: () => t('skills.tooltip.cooldown'),
   safezone: () => t('skills.tooltip.safezone'),
 };
+
+/** The server's DamageType of a skill (C2 ED 04, `Hero.skillDamage`): wizardry and curse have lines of their own. */
+const WIZARDRY_DAMAGE = 1;
+const CURSE_DAMAGE = 2;
+
+/**
+ * Mu Reforge: the server's damage of one hit of the skill on a target without defense (C2 ED 04), in the line of its
+ * damage type, then against a player; null without one (an older server), so the skill's own damage is shown.
+ */
+function serverDamageLines(number: number): Line[] | null {
+  const damage = Hero.skillDamage[number];
+  if (!damage) return null;
+  const range = { min: damage.pveMin, max: damage.pveMax };
+  const text =
+    damage.damageType === CURSE_DAMAGE
+      ? t('charInfo.curseSpell', range).trim()
+      : damage.damageType === WIZARDRY_DAMAGE
+        ? t('charInfo.wizardry', range)
+        : t('charInfo.dmg', range);
+  return [
+    { text, color: 'white' },
+    { text: t('item.damageRange', { label: 'PvP', min: damage.pvpMin, max: damage.pvpMax }), color: 'white' },
+  ];
+}
 
 /**
  * The lines of `RenderSkillInfo` (ZzzInventory.cpp:6024) for one hotbar
@@ -57,7 +82,10 @@ export function buildSkillTooltip(number: number, level = 0): Line[] {
     { text: '', color: 'white', blank: true },
   ];
 
-  if (def.damage > 0) {
+  const serverDamage = serverDamageLines(number);
+  if (serverDamage) {
+    lines.push(...serverDamage);
+  } else if (def.damage > 0) {
     lines.push({ text: t('skills.damage', { value: def.damage }), color: 'white' });
   }
   if (def.distance > 0) {

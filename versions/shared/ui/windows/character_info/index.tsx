@@ -521,6 +521,12 @@ export const CharacterInfo = observer(() => {
     });
   }
 
+  // Mu Reforge: the server's damage of one hit of the selected skill (C2 ED 04), the staff or book rise, the signature,
+  // the skill multiplier and the master skills included; the wizardry and curse lines show it for a skill of their type.
+  const serverSkill = playerData.skillDamage[HeroSkills.currentSkill];
+  const serverWizardry = serverSkill?.damageType === 1 ? serverSkill : undefined;
+  const serverCurse = serverSkill?.damageType === 2 ? serverSkill : undefined;
+
   const energyDetails: DetailLine[] = [
     {
       color: eventColour('mana', buffs),
@@ -540,7 +546,9 @@ export const CharacterInfo = observer(() => {
       color: eventColour('wizardry', buffs),
       text:
         // A staff or a magic sword always shows its rate, "(+0)" included (NewUICharacterInfoWindow.cpp:1336-1353).
-        stats.staffRate !== null
+        serverWizardry
+          ? t('charInfo.wizardry', { min: serverWizardry.pveMin, max: serverWizardry.pveMax })
+          : stats.staffRate !== null
           ? t('charInfo.wizardryRate', {
               min: stats.wizardryMin,
               max: stats.wizardryMax,
@@ -556,7 +564,9 @@ export const CharacterInfo = observer(() => {
   if (base === BaseClass.Summoner) {
     energyDetails.push({
       text:
-        stats.curseRate !== null
+        serverCurse
+          ? t('charInfo.curseSpell', { min: serverCurse.pveMin, max: serverCurse.pveMax })
+          : stats.curseRate !== null
           ? t('charInfo.curseSpellRate', { min: stats.curseMin, max: stats.curseMax, rate: stats.curseRate })
           : t('charInfo.curseSpell', { min: stats.curseMin, max: stats.curseMax }),
     });

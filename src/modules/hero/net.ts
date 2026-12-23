@@ -9,7 +9,7 @@ import { SessionResume } from '../session/sessionResume';
 import { Social } from '../social/social';
 import { StatType, masterExperienceActive } from './characterStats';
 import { Hero } from './state';
-import { readClassDamageFactors } from '@versions/reforge/packets/buffValues';
+import { readClassDamageFactors, readSkillDamage } from '@versions/reforge/packets/buffValues';
 import { addNotification } from '@/modules/chat';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { Ecs } from '@/ecs/current';
@@ -305,6 +305,15 @@ export function installNet(): void {
     runInAction(() => {
       Hero.classDamageFactor = factors.classFactor;
       Hero.pvpDamageFactor = factors.pvpFactor;
+    });
+  });
+
+  // C2 ED 04 (Mu Reforge, hand-written): the damage of one hit of each attack skill, the whole list each time.
+  EventBus.on('SkillDamage', packet => {
+    const damage = readSkillDamage(packet);
+    if (!damage) return;
+    runInAction(() => {
+      Hero.skillDamage = damage;
     });
   });
 
