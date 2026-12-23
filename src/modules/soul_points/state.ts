@@ -53,7 +53,8 @@ export const SOUL_DEFINITIONS: readonly SoulDefinition[] = [
   pct(0.15, [0.02, 0.03, 0.05], true),
   pct(0.1, [0.08, 0.16, 0.25], false),
   pct(0.1, [0.08, 0.16, 0.25], false),
-  { cap: 60, thresholds: [20, 40, 60], flat: false, primaryMax: 0.04, milestones: [0.01, 0.02, 0.03], reduction: false, multiplies: false },
+  // Attack speed again since 2026-12-23 (a double hit chance while the speed had a ceiling): +45, milestones 5/10/15.
+  { cap: 60, thresholds: [20, 40, 60], flat: true, primaryMax: 45, milestones: [5, 10, 15], reduction: false, multiplies: false },
   pct(0.15, [0.05, 0.1, 0.15], true),
   pct(0.04, [0.005, 0.01, 0.02], false),
   pct(0.2, [0.06, 0.12, 0.2], true),
