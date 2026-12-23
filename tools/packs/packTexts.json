@@ -49205,7 +49205,7 @@
   "urd": "درجہ %d، سکل لیول: %d/20"
  },
  "master/277/1": {
-  "en": "Increases HP stat by %0.2f.",
+  "en": "Increases vitality stat by %0.2f.",
   "pol": "Zwiększa Witalność o %0.2f.",
   "vie": "Tăng %0.2f Thể lực.",
   "ger": "Vitalität steigt um %0.2f.",
