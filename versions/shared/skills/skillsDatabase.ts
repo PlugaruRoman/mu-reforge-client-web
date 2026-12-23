@@ -360,8 +360,8 @@ export const SKILL_DEFINITIONS: readonly SkillDefinition[] = [
   {"num":518,"name":"Fire Scream Stren","classes":"LordEmperor","damageType":"Physical","damage":22,"distance":6,"ag":11,"mana":45,"level":102,"energy":32,"type":"DirectHit","target":"Explicit","range":0},
   {"num":519,"name":"Electric Spark Streng","classes":"LordEmperor","damageType":"Physical","damage":3,"distance":10,"ag":150,"mana":0,"level":92,"energy":29,"type":"AreaSkillAutomaticHits","target":"Explicit","range":0},
   {"num":520,"name":"Fire Scream Mastery","classes":"LordEmperor","damageType":"Physical","damage":5,"distance":6,"ag":12,"mana":49,"level":102,"energy":32,"type":"DirectHit","target":"Explicit","range":0},
-  {"num":521,"name":"Iron Defense","classes":"LordEmperor","damageType":"None","damage":28,"distance":0,"ag":29,"mana":64,"level":0,"energy":0,"type":"DirectHit","target":"Explicit","range":0},
-  {"num":522,"name":"Critical Damage Inc M","classes":"LordEmperor","damageType":"None","damage":1,"distance":0,"ag":110,"mana":110,"level":82,"energy":25,"type":"DirectHit","target":"Explicit","range":0},
+  {"num":521,"name":"Iron Defense","classes":"LordEmperor","damageType":"None","damage":28,"distance":0,"ag":29,"mana":64,"level":0,"energy":0,"type":"Buff","target":"ImplicitPlayer","range":0},
+  {"num":522,"name":"Critical Damage Inc M","classes":"LordEmperor","damageType":"None","damage":1,"distance":0,"ag":110,"mana":110,"level":82,"energy":25,"type":"PassiveBoost","target":"Explicit","range":0},
   {"num":523,"name":"Chaotic Diseier Str","classes":"LordEmperor","damageType":"Physical","damage":22,"distance":6,"ag":22,"mana":75,"level":100,"energy":16,"type":"AreaSkillAutomaticHits","target":"Explicit","range":0},
   {"num":524,"name":"Iron Defense Str","classes":"LordEmperor","damageType":"None","damage":3,"distance":0,"ag":31,"mana":70,"level":0,"energy":0,"type":"DirectHit","target":"Explicit","range":0},
   {"num":526,"name":"Dark Spirit Str","classes":"LordEmperor","damageType":"None","damage":3,"distance":0,"ag":0,"mana":0,"level":0,"energy":0,"type":"PassiveBoost","target":"Explicit","range":0},
@@ -437,7 +437,8 @@ export const MASTER_REPLACES: Readonly<Record<number, number>> = {
   404: 403, 406: 404, 497: 495, 411: 235, 413: 26, 414: 24, 416: 52, 417: 27, 418: 414, 420: 28, 422: 420, 423: 417, 424: 51, 431: 411,
   441: 77, 454: 219,
   455: 215, 456: 230, 458: 214, 469: 218, 470: 469, 479: 22, 480: 3, 481: 41, 482: 56, 483: 5, 484: 13, 486: 14,
-  487: 9, 489: 7, 490: 55, 491: 489, 492: 236, 493: 490, 494: 492, 496: 237, 497: 495, 508: 61, 509: 66, 511: 64, 512: 62, 514: 508, 515: 511, 516: 512, 517: 515, 518: 78,
+  487: 9, 489: 7, 490: 55, 491: 489, 492: 236, 493: 490, 494: 492, 496: 237, 508: 61, 509: 66, 511: 64, 512: 62, 514: 508, 515: 511, 516: 512, 517: 515, 518: 78,
+  519: 65, 520: 518, 523: 238, 524: 521,
   551: 260, 552: 261, 554: 551, 555: 552, 558: 262, 559: 263, 560: 264, 569: 268, 572: 569, 573: 267,
 };
 

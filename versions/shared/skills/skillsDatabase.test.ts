@@ -35,6 +35,18 @@ describe('master skills cast as the skill they replace', () => {
     expect(skillDefinition(431)?.damage).toBe(40);
   });
 
+  it('casts the Lord Emperor\'s rank 6+ strengtheners as their base skill', () => {
+    // Fire Scream Mastery went out as a targeted skill (its own row says DirectHit), Electric Spark and
+    // Chaotic Diseier Strengthener showed 3 and 22 damage instead of 250 and 190.
+    expect(shape(520)).toEqual(shape(78));
+    expect(shape(520)?.type).toBe('AreaSkillAutomaticHits');
+    expect(skillDefinition(519)?.damage).toBe(raw(65)?.damage);
+    expect(skillDefinition(523)?.damage).toBe(raw(238)?.damage);
+    // Iron Defense and its strengthener are self buffs on the server, not attacks on the selection.
+    expect(skillDefinition(521)?.type).toBe('Buff');
+    expect(skillDefinition(524)?.type).toBe('Buff');
+  });
+
   it('leaves the passive tree entries and the replaced skills alone', () => {
     expect(skillDefinition(334)).toBe(raw(334));
     expect(skillDefinition(41)).toBe(raw(41));
