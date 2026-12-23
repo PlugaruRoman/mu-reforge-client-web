@@ -192,11 +192,18 @@ const ITEM_BUFFS = {
   defense: [[45, 73], [37, 48]],
 } as const;
 
+/**
+ * Our server's buff scrolls (CharacterBuffEffects), by ITEM_POTION + n, where ItemAddOption.bmd still has the stock
+ * 60 / 30 / 30: Defense +150 final defense (300 on this window's base defense), Wrath +150 physical damage only,
+ * Wizardry +150 wizardry.
+ */
+const REFORGE_SCROLLS: Partial<Record<number, number>> = { 73: 300, 74: 150, 75: 150 };
+
 /** What the item, Christmas (91) and Santa (94 strength, 95 defense) buffs add to a line (ZzzInfomation.cpp:2785-2830, :3009-3042, :3097-3103, :3337-3358). */
 function itemBuffs(input: CharacterStatsInput, kind: keyof typeof ITEM_BUFFS): number {
   const has = (buff: number) => input.buffs?.includes(buff) ?? false;
   let sum = 0;
-  for (const [buff, num] of ITEM_BUFFS[kind]) if (has(buff)) sum += potionValue(input, num);
+  for (const [buff, num] of ITEM_BUFFS[kind]) if (has(buff)) sum += REFORGE_SCROLLS[num] ?? potionValue(input, num);
   if (has(91) && kind === 'damage') sum += Math.trunc(input.level / 3) + 45;
   if (has(91) && kind === 'defense') sum += Math.trunc(input.level / 5) + 50;
   if (has(kind === 'defense' ? 95 : 94)) sum += kind === 'defense' ? 100 : 30;
@@ -221,7 +228,8 @@ const berserkRate = (bare: CharacterStatsInput) => Math.fround(Math.trunc(bare.e
  */
 function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, bare: CharacterStatsInput, kind: 'damage' | 'magic'): T {
   let { min, max } = range;
-  if (kind === 'damage' && input.buffs?.includes(HELP_NPC)) {
+  // Our server adds the Elf Soldier's damage (GreaterDamageBonus) to every hit: wizardry and curse as well.
+  if (input.buffs?.includes(HELP_NPC)) {
     min += Math.trunc(input.level / 10) + 15;
     max += Math.trunc(input.level / 10) + 15;
   }
@@ -239,7 +247,8 @@ function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, bare
 
 /** The window's buffs on defense (:908-925): the NPC buff adds level / 8 + 20 (our server), Berserker takes agility / 3 times 40 - Energy / 60 percent, 10% at least. */
 function windowDefense(defense: number, input: CharacterStatsInput, bare: CharacterStatsInput): number {
-  if (input.buffs?.includes(HELP_NPC)) defense += Math.trunc(input.level / 8) + 20;
+  // The NPC buff adds final defense, half the base defense this window shows: one point is two shown points.
+  if (input.buffs?.includes(HELP_NPC)) defense += (Math.trunc(input.level / 8) + 20) * 2;
   // Greater Defense adds final defense, half the base defense this window shows: one point is two shown points.
   defense += (input.serverBuffs?.defense ?? 0) * 2;
   if (!input.buffs?.includes(BERSERKER)) return defense;
