@@ -134,6 +134,9 @@ async function readWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> {
     return null;
   }
 
+  // MU Reforge's sanctuaries (102/103) borrow the Icarus / Karutan 2 picture but none of their NPCs or gates:
+  // the source map's markers would show a portal that leads nowhere.
+  if (map === 102 || map === 103) return { image, markers: [] };
   return { image, markers: await readMarkers(worldNum) };
 }
 

@@ -22,6 +22,7 @@ const POTIONS: ReadonlySet<number> = new Set([
   133, // elite SD potion
   162, // Mu Reforge: Magic Backpack (MagicBackpackConsumeHandlerPlugIn)
   163, // Mu Reforge: Vault Expansion Certificate (VaultExpansionConsumeHandlerPlugIn)
+  181, // Mu Reforge: Sanctuary Ticket (SanctuaryTicketConsumeHandlerPlugIn: 2 more hours in the sanctuaries)
 ]);
 
 /** Group 13. */

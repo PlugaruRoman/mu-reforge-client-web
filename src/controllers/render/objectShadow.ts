@@ -365,6 +365,7 @@ export function getShadowMaterial(scene: Scene, slot: number): CustomMaterial {
  */
 const SHADOWLESS_WORLDS: ReadonlySet<ENUM_WORLD> = new Set([
   ENUM_WORLD.WD_10ICARUS,
+  ENUM_WORLD.WD_102ICARUS_SANCTUARY, // Mu Reforge's copy of Icarus
   ...Array.from({ length: ENUM_WORLD.WD_24HELLAS_END - ENUM_WORLD.WD_24HELLAS + 1 }, (_, i) => ENUM_WORLD.WD_24HELLAS + i),
   ENUM_WORLD.WD_24HELLAS_7,
 ]);

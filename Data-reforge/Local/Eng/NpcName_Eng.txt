@@ -764,4 +764,5 @@ end
 774	1	"Ashen Gate"
 775	1	"Time Zone"
 776	1	"Vharzul, the Crimson Tyrant"
+778	1	"Sanctuary Keeper"
 end

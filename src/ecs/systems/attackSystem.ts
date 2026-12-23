@@ -39,6 +39,7 @@ import { GameOptions } from '../../controllers/settings';
 import { monsterRegistry } from '../../controllers/monsters';
 import { isOn } from '../../controllers/fidelity';
 import { isSliding } from './positionSlideSystem';
+import { isSanctuaryMap } from '../../modules/sanctuary';
 
 /**
  * Left-click basic attack (`Action()` MOVEMENT_ATTACK, ZzzInterface.cpp:3283-3356):
@@ -185,6 +186,8 @@ export function canAttackPlayer(
   e: Entity,
   ctrl: boolean
 ): boolean {
+  // MU Reforge: no player can be hurt in a sanctuary (server AttackableExtensions), so no swing starts there.
+  if (isSanctuaryMap(world.mapIndex)) return false;
   return (
     isAttackablePlayer(world, e) &&
     isHostilePlayer(e, {

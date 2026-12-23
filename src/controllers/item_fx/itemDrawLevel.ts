@@ -29,6 +29,9 @@ set(0, 13, 30, 50, 52, 53);
 // Group 14: jewels 8 (the Heart's three models too), Christmas Star 13, Devil Square tickets, stones 0.
 set(8, 14, 12, 13, 14, 16, 22, 25, 26, 31);
 set(13, 14, 51);
+// Mu Reforge's Sanctuary Ticket: the Town Portal Scroll's model, always shining like +13 (our client's
+// Items/Models/Group14_Potion.json `glow.level`).
+set(13, 14, 181);
 set(devilTicket, 14, 17, 18, 19);
 set(9, 14, 20);
 set(0, 14, 41, 42, 43, 44, 64);

@@ -1,7 +1,7 @@
 /**
  * Our server's hand-written event frames (no XML): the invasion status (C2 CC 01), Team vs Team
- * (C1 E2 01 / 02), the Deep Dungeon (C1 E3 01 / 03), the Time Zone (C1 E3 10 / 12) and the hunting log
- * (C1 DA 01). The modules `invasions`, `tvt`, `deep_dungeon`, `time_zone` and `hunt_log` read the bytes; these classes only let the
+ * (C1 E2 01 / 02), the Deep Dungeon (C1 E3 01 / 03), the Time Zone (C1 E3 10 / 12), the sanctuaries (C1 E3 20 / 22)
+ * and the hunting log (C1 DA 01). The modules `invasions`, `tvt`, `deep_dungeon`, `time_zone`, `sanctuary` and `hunt_log` read the bytes; these classes only let the
  * dispatcher name each frame. Layouts: the S GameServer/RemoteView file cited on each class.
  */
 const SERVER = 'ServerToClient' as const;
@@ -125,6 +125,40 @@ export class TimeZoneStatePacket {
   }
 }
 
+/** S RemoteView/Sanctuary/SanctuaryViewPlugIn.cs `ShowWindowAsync`: `[C1][len][E3][20]` + 13 bytes + count x 4 bytes. */
+export class SanctuaryWindowPacket {
+  buffer!: DataView;
+  static readonly Name = 'SanctuaryWindow';
+  static readonly HeaderType = 'C1HeaderWithSubCode';
+  static readonly HeaderCode = 0xc1;
+  static readonly Direction = SERVER;
+  static readonly Length = undefined;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xe3;
+  static readonly SubCode = 0x20;
+  constructor(buffer?: DataView) {
+    if (buffer) this.buffer = buffer;
+  }
+}
+
+/** S RemoteView/Sanctuary/SanctuaryViewPlugIn.cs `UpdateTimeLeftAsync`: `[C1][0A][E3][22][map][0][seconds u32 LE]`. */
+export class SanctuaryTimeLeftPacket {
+  buffer!: DataView;
+  static readonly Name = 'SanctuaryTimeLeft';
+  static readonly HeaderType = 'C1HeaderWithSubCode';
+  static readonly HeaderCode = 0xc1;
+  static readonly Direction = SERVER;
+  static readonly Length = 10;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xe3;
+  static readonly SubCode = 0x22;
+  constructor(buffer?: DataView) {
+    if (buffer) this.buffer = buffer;
+  }
+}
+
 /** S RemoteView/Hunt/HuntLogViewPlugIn.cs: 80 bytes, every number little endian. */
 export class HuntLogInfoPacket {
   buffer!: DataView;
@@ -151,5 +185,7 @@ export const EVENT_PACKETS = [
   DeepDungeonCountdownPacket,
   TimeZoneListPacket,
   TimeZoneStatePacket,
+  SanctuaryWindowPacket,
+  SanctuaryTimeLeftPacket,
   HuntLogInfoPacket,
 ] as const;

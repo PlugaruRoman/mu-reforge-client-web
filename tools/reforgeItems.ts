@@ -58,6 +58,8 @@ export const NEW_ITEMS: readonly string[] = [
   '13/201', '13/202',
   // The Guild Seal, which pays for the guild skills and the last guild levels (S GameLogic/GuildLevels).
   '14/180',
+  // The Sanctuary Ticket, 2 more hours in the sanctuaries (S GameLogic/Sanctuary, SanctuaryConstants.TicketNumber).
+  '14/181',
 ];
 
 /**
@@ -98,11 +100,11 @@ const BONE_GLOWS: Record<string, { color: [number, number, number]; size: number
 
 /**
  * Our ground name colours (`UI/Reforge/ReforgeGroundItemLabel.cpp` `LabelColor`, drawn bold): the jewel yellow of
- * our jewels and the Ancient Soul Stone, the material orange of the wing craft stones, the upgrade cyan of the Jewel of
+ * our jewels, the Ancient Soul Stone and the Sanctuary Ticket, the material orange of the wing craft stones, the upgrade cyan of the Jewel of
  * Sea and the Socket Gem.
  */
 const GROUND_LABELS: Readonly<Record<string, string>> = {
-  ...Object.fromEntries([124, 125, 157, 178, 179, 180].map(n => [`14/${n}`, '#ffcc19'])),
+  ...Object.fromEntries([124, 125, 157, 178, 179, 180, 181].map(n => [`14/${n}`, '#ffcc19'])),
   ...Object.fromEntries([164, 165, 166, 167, 168].map(n => [`14/${n}`, '#e58721'])),
   ...Object.fromEntries([176, 177].map(n => [`14/${n}`, '#59d8ff'])),
 };

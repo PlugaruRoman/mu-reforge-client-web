@@ -419,6 +419,9 @@ function jewelLines(out: Lines, def: ItemDef, item: Item) {
   }
 }
 
+/** Mu Reforge's Sanctuary Ticket, 14/181 (S SanctuaryConstants.TicketNumber): 2 more hours in the sanctuaries. */
+const SANCTUARY_TICKET = 181;
+
 /** Potions, scrolls and orbs: one line of what they do. */
 function consumableLines(out: Lines, def: ItemDef, item: Item) {
   if (def.group === ItemGroup.Potion) {
@@ -430,6 +433,12 @@ function consumableLines(out: Lines, def: ItemDef, item: Item) {
     else if (def.index === 10) out.add(t('item.townScroll', { count }));
     // The SD and complex potions (ZzzInventory.cpp:4556-4559).
     else if (def.index >= 35 && def.index <= 40) out.add(t('item.count', { count }));
+    // Mu Reforge's Sanctuary Ticket (our client's UI/Reforge/ReforgeItemTooltip.cpp): white, then green.
+    else if (def.index === SANCTUARY_TICKET) {
+      out.add(t('item.sanctuaryTicket'));
+      out.add(t('item.sanctuaryTicketKept'), 'green');
+      out.add(t('item.sanctuaryTicketUse'), 'green');
+    }
     return;
   }
   // Orbs, scrolls and crystals name the skill they teach.

@@ -1,0 +1,18 @@
+/** Greek text of the `sanctuary` window. */
+
+import type en from './en';
+
+export default {
+  'sanctuary.title': 'Φύλακας των ιερών',
+  'sanctuary.about': 'Περιοχές κυνηγιού χωρίς PvP: 80% εμπειρία, zen και αντικείμενα.',
+  'sanctuary.timeLeft': 'Χρόνος που απομένει: {time}',
+  'sanctuary.timeLeftTickets': 'Χρόνος που απομένει: {time} (εισιτήρια: {tickets})',
+  'sanctuary.daily': 'Ημερήσιος χρόνος: {time} ({normal}, {vip} με VIP). Ανανεώνεται στις 00:00 UTC.',
+  'sanctuary.icarus': 'Ιερό του Icarus',
+  'sanctuary.karutan': 'Ιερό του Karutan',
+  'sanctuary.zone': 'Ιερό {n}',
+  'sanctuary.level': 'Επίπεδο {level}+',
+  'sanctuary.enter': 'Είσοδος',
+  'sanctuary.levelRequired': 'Για αυτό το ιερό χρειάζεται επίπεδο {level}.',
+  'sanctuary.hud': 'Ιερό: {time}',
+} satisfies Partial<Record<keyof typeof en, string>>;

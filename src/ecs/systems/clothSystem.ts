@@ -103,7 +103,9 @@ function clothSystem(world: World) {
       const castle = inChaosCastle(world.mapIndex);
       wearer.chaosCastle = castle;
       // Neither Icarus nor Kalima runs the character shadow pass (ZzzCharacter.cpp:8592-8593).
-      const shadowWorld = world.mapIndex !== ENUM_WORLD.WD_10ICARUS && !inHellas(world.mapIndex);
+      // Mu Reforge's Icarus Sanctuary is Icarus.
+      const shadowWorld =
+        world.mapIndex !== ENUM_WORLD.WD_10ICARUS && world.mapIndex !== ENUM_WORLD.WD_102ICARUS_SANCTUARY && !inHellas(world.mapIndex);
       for (const e of characters) {
         const model = e.modelObject;
         const set = clothOf(model);

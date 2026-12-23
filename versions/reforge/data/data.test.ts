@@ -85,6 +85,21 @@ describe('reforge data', () => {
     expect(maps.layerFor(zone)?.minimap).toBe(false);
   });
 
+  it('draws the sanctuaries from all of Icarus and Karutan 2, with their minimaps', () => {
+    const icarus = ENUM_WORLD.WD_102ICARUS_SANCTUARY;
+    const karutan = ENUM_WORLD.WD_103KARUTAN_SANCTUARY;
+    expect(maps.assetWorldNum(icarus)).toBe(11);
+    expect(maps.assetWorldNum(karutan)).toBe(82);
+    expect(reforgeData.worlds).toContain(11);
+    expect(reforgeData.worlds).toContain(82);
+    expect(maps.tiles(icarus)).toEqual(maps.tiles(ENUM_WORLD.WD_10ICARUS));
+    expect(maps.tiles(karutan)).toEqual(maps.tiles(ENUM_WORLD.WD_81KARUTAN2));
+    for (const world of [icarus, karutan]) {
+      expect(maps.layerFor(world)?.area).toBeUndefined();
+      expect(maps.layerFor(world)?.minimap).toBeUndefined();
+    }
+  });
+
   // One 404 rejects the whole terrain download (getTerrainData.ts): every file a world loads exists,
   // spelled the way the loader asks for it.
   it('has every terrain file and tile its worlds load', () => {

@@ -26,8 +26,8 @@ const GRAVITY_CM = 6;
  */
 const TUMBLE_DEG_PER_CM = 10;
 
-/** Maps whose drops bob. */
-const BOB_MAPS: ReadonlySet<ENUM_WORLD> = new Set([ENUM_WORLD.WD_10ICARUS]);
+/** Maps whose drops bob: Icarus, and Mu Reforge's Icarus Sanctuary. */
+const BOB_MAPS: ReadonlySet<ENUM_WORLD> = new Set([ENUM_WORLD.WD_10ICARUS, ENUM_WORLD.WD_102ICARUS_SANCTUARY]);
 /** `10 × sin(…)` cm. */
 const BOB_CM = 10;
 /** `WorldTime × 0.002` with WorldTime in ms: radians per second. */

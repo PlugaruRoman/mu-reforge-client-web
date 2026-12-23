@@ -11,6 +11,7 @@ import { Economy } from '@/modules/economy/economy';
 import { GuildBank } from '@/modules/guild_bank';
 import { JewelMix } from '@/modules/chaos_mix/jewelMix';
 import { events } from '@/modules/events';
+import { SANCTUARY_WINDOW, closeSanctuary } from '@/modules/sanctuary';
 import { ItemIcon } from '@/controllers/interface/components/item_icon';
 import { ItemTooltip } from '../../components/item_tooltip';
 import { useHoverRelease } from '../../components/item_grid/hoverRelease';
@@ -530,6 +531,8 @@ export const Inventory = observer(() => {
     // Potions, buff scrolls, our Magic Backpack... (`TryConsumeItem`, modules/inventory/itemUse.ts).
     if (isRightClickConsumable(entry.item)) {
       Bag.consumeItemRequest(entry.slot);
+      // The Sanctuary Keeper's window would keep the time before the ticket: talking to him again shows the new one.
+      if (entry.item.group === 14 && entry.item.num === 181 && MuWindows.isOpen(SANCTUARY_WINDOW)) closeSanctuary();
       return;
     }
 

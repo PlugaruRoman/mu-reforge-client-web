@@ -21,7 +21,9 @@ const cmRand = (n: number) => (Math.floor(Math.random() * n) - n / 2) / 100;
 export const runningSparks = (bone: number): HeldEmitter => ({
   bone,
   emit(scene, at, wearer, dt) {
-    if (wearer.action !== PlayerAction.PLAYER_RUN_TWO_HAND_SWORD_TWO || wearer.map === ENUM_WORLD.WD_10ICARUS) return;
+    if (wearer.action !== PlayerAction.PLAYER_RUN_TWO_HAND_SWORD_TWO) return;
+    // Mu Reforge's Icarus Sanctuary is Icarus.
+    if (wearer.map === ENUM_WORLD.WD_10ICARUS || wearer.map === ENUM_WORLD.WD_102ICARUS_SANCTUARY) return;
     if (Math.random() * 2 >= dt * 25) return;
     sparkAt.set(at.x + cmRand(30), at.y + 0.2, at.z + cmRand(30));
     for (let i = 0; i < 4; i++) {

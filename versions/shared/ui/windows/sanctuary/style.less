@@ -1,0 +1,107 @@
+@import (reference) '@/controllers/interface/components/mu_text/style.less';
+// The Sanctuary Keeper's window in the reforge shell, the Time Zone's look; and the time left inside a sanctuary.
+.sanctuary {
+  .sn-about {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 4px;
+    padding: 2px 4px;
+    line-height: 13px;
+    text-align: center;
+    color: #e6c878;
+  }
+
+  .sn-status {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 4px;
+    padding: 2px 4px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.43);
+    border: 1px solid #5a4a2c;
+  }
+
+  .sn-timer {
+    height: 15px;
+    line-height: 15px;
+    color: #ffbe64;
+    font-weight: bold;
+  }
+
+  .sn-status.ready .sn-timer {
+    color: #96eb96;
+  }
+
+  .sn-hint {
+    line-height: 14px;
+    color: #afafb4;
+  }
+
+  .sn-zones {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1px 0;
+    background: rgba(0, 0, 0, 0.43);
+    border: 1px solid #5a4a2c;
+  }
+
+  .sn-zone {
+    display: flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 4px 0 8px;
+
+    &:nth-child(even) {
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    &.blocked .sn-zone-name,
+    &.blocked .sn-zone-level {
+      color: #808080;
+    }
+  }
+
+  .sn-zone-name {
+    flex: 1 1 0;
+    min-width: 0;
+    color: #e6e2c8;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .sn-zone-level {
+    flex: 0 0 64px;
+    margin-right: 4px;
+    text-align: right;
+    color: #82d282;
+  }
+
+  .acct-btn.sn-enter {
+    color: #ffeea1;
+    font-weight: bold;
+  }
+
+  .sn-actions {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 6px;
+  }
+}
+
+.sn-hud {
+  position: absolute;
+  transform-origin: top center;
+  pointer-events: none;
+  padding: 3px 12px;
+  background: rgba(0, 0, 0, 0.55);
+  text-align: center;
+  text-shadow: 1px 1px 0 #000;
+
+  .sn-hud-time {
+    display: block;
+    font-size: 14px;
+    line-height: 18px;
+  }
+}

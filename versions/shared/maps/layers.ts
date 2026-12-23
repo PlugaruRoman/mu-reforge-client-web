@@ -46,6 +46,8 @@ import { deepdungeonlowerLayer } from './deepdungeonlower';
 import { ignarothnestLayer } from './ignarothnest';
 import { timezoneLayer } from './timezone';
 import { crimsonisleLayer } from './crimsonisle';
+import { icarussanctuaryLayer } from './icarussanctuary';
+import { karutansanctuaryLayer } from './karutansanctuary';
 
 /**
  * Every map the client can load. The only place maps are enumerated: no
@@ -101,4 +103,6 @@ export const MAP_LAYERS: readonly MapLayer[] = [
   ignarothnestLayer,
   timezoneLayer,
   crimsonisleLayer,
+  icarussanctuaryLayer,
+  karutansanctuaryLayer,
 ];

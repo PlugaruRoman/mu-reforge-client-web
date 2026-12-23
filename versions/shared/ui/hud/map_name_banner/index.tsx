@@ -86,7 +86,9 @@ function bannerImage(map: number): string | null {
   if (map >= 45 && map <= 50) return 'IllusionTemple.OZT';
   if (map >= 65 && map <= 68) return 'Doppelganger.OZT';
   if (map >= 69 && map <= 72) return 'EmpireGuardian.OZT';
-  if (map === 80 || map === 81) return 'mapname_karutan.ozt';
+  // MU Reforge's sanctuaries show their source map's picture (desktop MapIcons.json).
+  if (map === 80 || map === 81 || map === 103) return 'mapname_karutan.ozt';
+  if (map === 102) return 'Icarus.OZT';
   // Mu Reforge's Deep Dungeon floors 1-5, one picture each (`ReforgeMaps.cpp`).
   if (map >= 90 && map <= 94) return `DeepDungeon${map - 89}.OZT`;
   return MAP_IMAGES[map] ?? null;

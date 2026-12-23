@@ -168,6 +168,10 @@ export enum ENUM_WORLD {
   WD_100IGNAROTH_NEST = 100,
   /** Mu Reforge only: the Crimson Isle (server map 101), drawn from Tarkan's World9 - versions/shared/maps/crimsonisle. */
   WD_101CRIMSON_ISLE = 101,
+  /** Mu Reforge only: the Icarus Sanctuary (server map 102), all of Icarus' World11 - versions/shared/maps/icarussanctuary. */
+  WD_102ICARUS_SANCTUARY = 102,
+  /** Mu Reforge only: the Karutan Sanctuary (server map 103), all of Karutan 2's World82 - versions/shared/maps/karutansanctuary. */
+  WD_103KARUTAN_SANCTUARY = 103,
   NUM_WD,
 }
 

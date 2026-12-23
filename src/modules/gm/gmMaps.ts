@@ -94,6 +94,9 @@ export const GM_MAPS: readonly GmMap[] = [
   { number: 97, name: 'Time Zone', kind: 'event' },
   { number: 100, name: "Ignaroth's Nest", kind: 'event' },
   { number: 101, name: 'Crimson Isle', kind: 'event' },
+  // Mu Reforge's sanctuaries (S SanctuaryConstants): copies of Icarus and Karutan 2 without PvP.
+  { number: 102, name: 'Icarus Sanctuary', kind: 'field' },
+  { number: 103, name: 'Karutan Sanctuary', kind: 'field' },
 
   { number: 40, name: 'GM Area', kind: 'other' },
 ];
