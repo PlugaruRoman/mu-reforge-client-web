@@ -47,6 +47,20 @@ describe('master skills cast as the skill they replace', () => {
     expect(skillDefinition(524)?.type).toBe('Buff');
   });
 
+  it('casts the High Elf\'s rank 6+ skills as the server defines them', () => {
+    // Cure, Party Healing, Bless and Summon Satyros had the DirectHit / Explicit rows of the raw table: without a
+    // selection they were refused, with a monster selected they went at the monster. On the server they are party
+    // buffs, party heals and a summon on the caster.
+    expect(shape(425)).toMatchObject({ type: 'Buff', target: 'ImplicitParty' });
+    expect(shape(426)).toMatchObject({ type: 'Regeneration', target: 'ImplicitParty' });
+    expect(shape(430)).toMatchObject({ type: 'Buff', target: 'ImplicitParty' });
+    expect(shape(432)).toMatchObject({ type: 'SummonMonster', target: 'ImplicitPlayer' });
+    // Their strengtheners replace them, and Poison Arrow Strengthener deals Poison Arrow's 27 like the server.
+    expect(shape(429)).toEqual(shape(426));
+    expect(shape(433)).toEqual(shape(430));
+    expect(skillDefinition(434)?.damage).toBe(raw(427)?.damage);
+  });
+
   it('leaves the passive tree entries and the replaced skills alone', () => {
     expect(skillDefinition(334)).toBe(raw(334));
     expect(skillDefinition(41)).toBe(raw(41));

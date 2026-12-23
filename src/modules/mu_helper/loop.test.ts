@@ -84,7 +84,16 @@ describe('updateMuHelperLoop', () => {
   });
 
   it('never casts a skill BuffTarget does not list', () => {
-    expect(buffTick(422, [])).toBe(false);
+    expect(buffTick(24, [])).toBe(false);
+  });
+
+  it('casts the elf\'s master buffs: Attack Increase Mastery and Bless (MuHelper.cpp, ReforgeMuHelper FindBuffRule)', () => {
+    expect(buffTick(422, [1])).toBe(false);
+    expect(buffTick(422, [])).toBe(true);
+    expect(buffTick(430, [142])).toBe(false);
+    expect(buffTick(430, [])).toBe(true);
+    expect(buffTick(433, [161])).toBe(false);
+    expect(buffTick(433, [])).toBe(true);
   });
 
   /** One helper tick with a drop next to the hero: what it sends the hero to pick up. */
