@@ -14,7 +14,7 @@ import {
   TargetedSkillPacket,
   TeleportTargetPacket,
 } from '@versions/shared/packets/ClientToServerPackets';
-import { skillDefinition, type SkillDefinition } from '@versions/shared/skills/skillsDatabase';
+import { masterRoot, skillDefinition, type SkillDefinition } from '@versions/shared/skills/skillsDatabase';
 import {
   advancesSwordCount,
   chooseSkillAction,
@@ -615,7 +615,9 @@ export const SkillCastSystem: ISystemFactory = world => {
       }
 
       // ---- Nova: the press starts the charge on the hero, no target needed.
-      if (def.num === combat.novaSkill) {
+      // Nova Strengthener (392) takes the slot of Nova and is charged like it; the server picks the
+      // strengthener itself for the release (NovaSkillStartPlugin: GetConfiguredSkill).
+      if (masterRoot(def.num) === combat.novaSkill) {
         const beginDef = skillDefinition(combat.novaBeginSkill) ?? def;
         if (!castable(def.num) || !combat.beginNova()) {
           world.castRequest = null;
