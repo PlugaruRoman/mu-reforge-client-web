@@ -451,6 +451,7 @@ export const CharacterInfo = observer(() => {
     magicSkill: { number: HeroSkills.currentSkill, damage: skillDefinition(HeroSkills.currentSkill)?.damage ?? 0 },
     buffs,
     partySize: Social.partyMembers.length,
+    classDamageFactor: playerData.classDamageFactor,
     picked: held?.fromStorage === StorageKind.Inventory ? { slot: held.fromSlot, item: held.item } : null,
   });
 

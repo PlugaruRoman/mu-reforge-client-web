@@ -9,6 +9,7 @@ import { SessionResume } from '../session/sessionResume';
 import { Social } from '../social/social';
 import { StatType, masterExperienceActive } from './characterStats';
 import { Hero } from './state';
+import { readClassDamageFactors } from '@versions/reforge/packets/buffValues';
 import { addNotification } from '@/modules/chat';
 import { AppState, UIState } from '@/controllers/interface/uiState';
 import { Ecs } from '@/ecs/current';
@@ -296,6 +297,16 @@ export function installNet(): void {
   EventBus.on('CharacterInformationExtended', packet =>
     applyCharacterInformation(new CharacterInformationExtendedPacket(packet))
   );
+
+  // C1 ED 03 (Mu Reforge, hand-written): the class damage factor, right after the character information.
+  EventBus.on('ClassDamageFactor', packet => {
+    const factors = readClassDamageFactors(packet);
+    if (!factors) return;
+    runInAction(() => {
+      Hero.classDamageFactor = factors.classFactor;
+      Hero.pvpDamageFactor = factors.pvpFactor;
+    });
+  });
 
   EventBus.on('CurrentHealthAndShield', packet => {
     const p = new CurrentHealthAndShieldPacket(packet);

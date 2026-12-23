@@ -81,6 +81,13 @@ class HeroState {
   attackSpeed: number | null = null;
   magicSpeed: number | null = null;
 
+  /**
+   * The server's class damage factor and PvP factor (C1 ED 03, `readClassDamageFactors`): the server multiplies every
+   * hit with the first, so the character window multiplies the damage it shows. 1 until the server sent one.
+   */
+  classDamageFactor = 1;
+  pvpDamageFactor = 1;
+
   /** CharacterHeroState byte (the original's `Hero->PK`); 3 is Normal. */
   heroState = 3;
 
@@ -225,6 +232,8 @@ class HeroState {
       level: observable,
       points: observable,
       isGameMaster: observable,
+      classDamageFactor: observable,
+      pvpDamageFactor: observable,
       items: observable,
       leftHandSlot: computed,
       rightHandSlot: computed,

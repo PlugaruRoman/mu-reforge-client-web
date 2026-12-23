@@ -151,6 +151,11 @@ type CharacterStatsInput = {
   picked?: { slot: number; item: Item } | null;
   /** `PartyNumber`, the party list's count (WSclient.cpp:7375). */
   partySize?: number;
+  /**
+   * The server's class damage factor (C1 ED 03, `Hero.classDamageFactor`): the server multiplies every hit with it,
+   * after the item, pet and buff bonuses, so it multiplies the finished damage, wizardry and curse lines. 1 if absent.
+   */
+  classDamageFactor?: number;
 };
 
 /** eBuff_Def_up_Ourforces (_enum.h:4020). */
@@ -1021,11 +1026,15 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     return ring?.group === GROUP_HELPER && ring.num === ELITE_SKELETON_RING;
   });
 
+  const factor = bare.classDamageFactor ?? 1;
+  const shown = (value: number) => Math.trunc(value * factor);
+  const shownOrNull = (value: number | null) => (value === null ? null : shown(value));
+
   return {
     attackSpeed: attackSpeedOf(bare.charClass, bare.agility),
     magicSpeed: magicSpeedOf(bare.charClass, bare.agility),
-    damageMin: damage.min + harmony.min,
-    damageMax: damage.max + harmony.max,
+    damageMin: shown(damage.min + harmony.min),
+    damageMax: shown(damage.max + harmony.max),
     damageBlue: damage.blue,
     petEvent: petEvent(pet, input),
     ...rates,
@@ -1036,13 +1045,13 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     blockingBuff: buffBlocking(bare, defenseRate),
     defenseRatePvp: calculateDefenseRatePvp(input, base),
     defenseRatePvpBonus: harmony.defenseRate,
-    wizardryMin: wizardry.min + maxMg,
-    wizardryMax: wizardry.max + maxMg,
+    wizardryMin: shown(wizardry.min + maxMg),
+    wizardryMax: shown(wizardry.max + maxMg),
     // (int)((iMagicDamageMaxInitial + maxMg) * magicPercent) (:1352).
-    staffRate: magic.percent === null ? null : Math.trunc(Math.fround((skilled.max + maxMg) * magic.percent)),
-    curseMin: curse.min,
-    curseMax: curse.max,
-    curseRate: curseRate(input, curse.max),
+    staffRate: magic.percent === null ? null : shown(Math.trunc(Math.fround((skilled.max + maxMg) * magic.percent))),
+    curseMin: shown(curse.min),
+    curseMax: shown(curse.max),
+    curseRate: shownOrNull(curseRate(input, curse.max)),
     totals: { str: input.strength, agi: input.agility, vit: input.vitality, ene: input.energy, cmd: input.leadership },
     added: { str: add.str, agi: add.agi, vit: add.vit, ene: add.ene, cmd: add.cmd },
   };
