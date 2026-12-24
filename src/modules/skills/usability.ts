@@ -139,6 +139,11 @@ const POWER_SLASH = 56;
 const HORN_MOUNTS: readonly number[] = [2, 3, 37];
 const FENRIR = 37;
 
+/** Earthshake (62): the Dark Horse's attack, refused while the horse in the pet slot is worn out - the desktop
+ * clients' `t_DarkLife` (ClassAttack.cpp), and the server's AreaSkillAttackAction since 2026-12-24 (A3DL). */
+const EARTHSHAKE = 62;
+const DARK_HORSE = 4;
+
 /** The horn mount in the pet slot (its item number), or -1 on foot. */
 function hornMount(): number {
   const pet = Hero.petSlot;
@@ -153,6 +158,11 @@ function hornMount(): number {
  */
 export function mountAllows(num: number): boolean {
   const root = masterRoot(num);
+  if (root === EARTHSHAKE) {
+    const pet = Hero.petSlot;
+    return !!pet && pet.group === 13 && pet.num === DARK_HORSE && (pet.durability ?? 1) > 0;
+  }
+
   const mount = hornMount();
   if (root === IMPALE) {
     const spear = Hero.leftHandSlot?.group === 3 || Hero.rightHandSlot?.group === 3;
