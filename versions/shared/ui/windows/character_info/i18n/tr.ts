@@ -16,6 +16,7 @@ export default {
   'charInfo.defense': 'Savunma: {defense}',
   'charInfo.defenseRatePvp': 'Savunma oranı: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'Alınan PvP hasarı ×{value}',
   'charInfo.meleeDamage': 'Yakın Dövüş Hasarı: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Büyü Hasarı: {min}~{max} (+{rate})',

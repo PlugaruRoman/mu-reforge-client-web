@@ -16,6 +16,7 @@ export default {
   'charInfo.defense': 'Pertahanan: {defense}',
   'charInfo.defenseRatePvp': 'Tingkat Pertahanan: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'Kerusakan PvP yang diterima ×{value}',
   'charInfo.meleeDamage': 'Damage Jarak Dekat: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Damage Sihir: {min}~{max} (+{rate})',

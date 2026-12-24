@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvp': 'Tasso di difesa: {value}',
   'charInfo.defenseRatePvpBonus': 'Tasso di difesa: {value} (+{bonus})',
   'charInfo.hp': 'PV: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'Danni subiti in PvP ×{value}',
   'charInfo.meleeDamage': 'Danno in mischia: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Danno magico: {min}~{max} (+{rate})',

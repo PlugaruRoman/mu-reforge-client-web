@@ -16,6 +16,7 @@ export default {
   'charInfo.defense': 'रक्षा: {defense}',
   'charInfo.defenseRatePvp': 'रक्षा दर: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'PvP में मिलने वाला नुकसान ×{value}',
   'charInfo.meleeDamage': 'नज़दीकी हमले का नुकसान: {value}%',
   'charInfo.mana': 'माना: {current} / {max}',
   'charInfo.wizardryRate': 'जादुई नुकसान: {min}~{max} (+{rate})',

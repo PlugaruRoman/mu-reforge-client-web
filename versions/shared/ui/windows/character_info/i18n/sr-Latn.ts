@@ -16,6 +16,7 @@ export default {
   'charInfo.defense': 'Odbrana: {defense}',
   'charInfo.defenseRatePvp': 'Stopa odbrane: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'Primljena PvP šteta ×{value}',
   'charInfo.meleeDamage': 'Šteta izbliza: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Magijska šteta: {min}~{max} (+{rate})',

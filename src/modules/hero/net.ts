@@ -306,6 +306,7 @@ export function installNet(): void {
       Hero.classDamageFactor = factors.classFactor;
       Hero.pvpDamageFactor = factors.pvpFactor;
       Hero.physicalDamageFactor = factors.physicalFactor;
+      Hero.pvpDamageTakenFactor = factors.pvpDamageTakenFactor;
     });
   });
 

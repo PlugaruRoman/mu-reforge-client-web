@@ -16,6 +16,7 @@ export default {
   'charInfo.defense': 'Védelem: {defense}',
   'charInfo.defenseRatePvp': 'Védési arány: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'Elszenvedett PvP sebzés ×{value}',
   'charInfo.meleeDamage': 'Közelharci sebzés: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Varázssebzés: {min}~{max} (+{rate})',

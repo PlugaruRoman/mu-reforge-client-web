@@ -17,6 +17,7 @@ const en = {
   'charInfo.defenseRatePvp': 'Defense rate: {value}',
   'charInfo.defenseRatePvpBonus': 'Defense rate: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'PvP damage taken ×{value}',
   'charInfo.meleeDamage': 'Melee Damage: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Wizardry Dmg: {min}~{max} (+{rate})',

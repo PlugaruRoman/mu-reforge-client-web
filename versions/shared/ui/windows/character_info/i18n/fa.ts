@@ -19,6 +19,7 @@ export default {
   'charInfo.defenseRatePvp': 'نرخ دفاع: {value}',
   'charInfo.defenseRatePvpBonus': 'نرخ دفاع: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'آسیب دریافتی در PvP ×{value}',
   'charInfo.meleeDamage': 'آسیب نبرد نزدیک: {value}%',
   'charInfo.mana': 'مانا: {current} / {max}',
   'charInfo.wizardryRate': 'آسیب جادو: {min}~{max} (+{rate})',

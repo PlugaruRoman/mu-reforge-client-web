@@ -16,6 +16,7 @@ export default {
   'charInfo.defense': 'الدفاع: {defense}',
   'charInfo.defenseRatePvp': 'نسبة نجاح الدفاع: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'الضرر المتلقى في PvP ×{value}',
   'charInfo.meleeDamage': 'ضرر القتال القريب: {value}%',
   'charInfo.mana': 'المانا: {current} / {max}',
   'charInfo.wizardryRate': 'الضرر السحري: {min}~{max} (+{rate})',

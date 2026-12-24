@@ -90,6 +90,8 @@ class HeroState {
   pvpDamageFactor = 1;
   /** The physical factor of C1 ED 03: the class damage factor times the weapon damage rise of the weapons held. */
   physicalDamageFactor = 1;
+  /** Stats.PvpDamageTakenFactor of C1 ED 03 (since 2026-12-24): the factor on the damage the hero takes from another player. */
+  pvpDamageTakenFactor = 1;
 
   /**
    * The server's damage of one hit of each attack skill of the hero by skill number (C2 ED 04, `readSkillDamage`), on a
@@ -245,6 +247,7 @@ class HeroState {
       classDamageFactor: observable,
       pvpDamageFactor: observable,
       physicalDamageFactor: observable,
+      pvpDamageTakenFactor: observable,
       skillDamage: observable.ref,
       items: observable,
       leftHandSlot: computed,

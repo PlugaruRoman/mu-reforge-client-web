@@ -49,7 +49,9 @@ export function readBuffValues(view: DataView): { effect: number; seconds: numbe
  * on our server (S GameServer/RemoteView/Character/ClassDamageFactorPacket.cs): `[C1][0C][ED][03][classFactor u32 LE]
  * [pvpFactor u32 LE]`, both in 1/10000; later fields may be appended. Since 2026-12-23 the frame is `[C1][10]` and
  * `[physicalFactor u32 LE]` follows: Stats.ClassDamageFactor times the weapon damage rise of the weapons held, which
- * multiplies the physical damage only. The class factor is the server's
+ * multiplies the physical damage only. Since 2026-12-24 the frame is `[C1][14]` and `[pvpDamageTakenFactor u32 LE]`
+ * follows: Stats.PvpDamageTakenFactor, the factor on the damage the hero takes from another player (shown in the
+ * character window only). The class factor is the server's
  * Stats.AttackDamageIncrease without its item and buff multipliers, which multiplies every hit (physical, wizardry and
  * curse); the PvP factor multiplies a hit on a player on top of it. Our client reads it in
  * Network/Reforge/BuffValuePackets.cpp. Read by `src/modules/hero/net.ts`.
@@ -70,15 +72,21 @@ export class ClassDamageFactorPacket {
 const CLASS_DAMAGE_FACTOR_LENGTH = 12;
 const CLASS_DAMAGE_FACTOR_SCALE = 10000;
 
-/** The factors, 0 read as the neutral 1, the physical one 1 from an older server; null when the frame is too short. */
-export function readClassDamageFactors(view: DataView): { classFactor: number; pvpFactor: number; physicalFactor: number } | null {
+/**
+ * The factors, 0 read as the neutral 1, the physical and the PvP damage taken one 1 from an older server; null when
+ * the frame is too short.
+ */
+export function readClassDamageFactors(
+  view: DataView
+): { classFactor: number; pvpFactor: number; physicalFactor: number; pvpDamageTakenFactor: number } | null {
   if (view.byteLength < CLASS_DAMAGE_FACTOR_LENGTH) return null;
   const factor = (at: number) => {
     const value = view.getUint32(at, true);
     return value > 0 ? value / CLASS_DAMAGE_FACTOR_SCALE : 1;
   };
   const physicalFactor = view.byteLength >= CLASS_DAMAGE_FACTOR_LENGTH + 4 ? factor(12) : 1;
-  return { classFactor: factor(4), pvpFactor: factor(8), physicalFactor };
+  const pvpDamageTakenFactor = view.byteLength >= CLASS_DAMAGE_FACTOR_LENGTH + 8 ? factor(16) : 1;
+  return { classFactor: factor(4), pvpFactor: factor(8), physicalFactor, pvpDamageTakenFactor };
 }
 
 /**

@@ -535,13 +535,13 @@ export const CharacterInfo = observer(() => {
     },
   ];
 
-  if (base === BaseClass.RageFighter) {
-    vitalityDetails.push({
-      text: t('charInfo.meleeDamage', {
-        value: 50 + Math.trunc(stats.totals.vit / 10),
-      }),
-    });
-  }
+  // Mu Reforge: no "melee damage" line, as on the desktop and legacy clients: the server's Rage Fighter vitality is
+  // already in the base damage. Its row holds the toughness of the hero's progression against players instead
+  // (C1 ED 03, Stats.PvpDamageTakenFactor); white of its own, not the HP line's event colour.
+  vitalityDetails.push({
+    color: TEXT_COLOR.white,
+    text: t('charInfo.pvpDamageTaken', { value: playerData.pvpDamageTakenFactor.toFixed(2) }),
+  });
 
   // Mu Reforge: the server's damage of one hit of the selected skill (C2 ED 04), the staff or book rise, the signature,
   // the skill multiplier and the master skills included; the wizardry and curse lines show it for a skill of their type.

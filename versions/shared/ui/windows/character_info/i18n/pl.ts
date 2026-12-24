@@ -19,6 +19,7 @@ export default {
   'charInfo.defenseRatePvp': 'Skuteczność obrony: {value}',
   'charInfo.defenseRatePvpBonus': 'Skuteczność obrony: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'Otrzymywane obrażenia PvP ×{value}',
   'charInfo.meleeDamage': 'Obrażenia wręcz: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Obrażenia magiczne: {min}~{max} (+{rate})',
