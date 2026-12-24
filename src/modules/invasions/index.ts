@@ -9,3 +9,11 @@ export {
   type ServerRowState,
 } from './state';
 export { requestInvasionStatus } from './net';
+export {
+  GoldenInvasion,
+  goldenInvasionRuns,
+  goldenSecondsLeft,
+  goldenSum,
+  setGoldenPanelClosed,
+  setGoldenRun,
+} from './golden';

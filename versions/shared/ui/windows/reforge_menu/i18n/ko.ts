@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': '계정에 제한된 로그인 빌려주기',
   'reforgeMenu.desc.eventList': '진행 중인 이벤트와 인원 현황',
   'reforgeMenu.desc.huntLog': '이번 사냥의 경험치, 처치 수, 드롭',
+  'reforgeMenu.desc.goldenInvasion': '침공 중 살아 있는 황금 몬스터가 있는 맵',
   'reforgeMenu.desc.market': '열려 있는 모든 개인 상점 검색',
   'reforgeMenu.desc.itemCollections': '아이템을 컬렉션에 등록해 영구 계정 보너스',
   'reforgeMenu.desc.options': '디스플레이, 그래픽, 사운드, 게임플레이, 인터페이스',

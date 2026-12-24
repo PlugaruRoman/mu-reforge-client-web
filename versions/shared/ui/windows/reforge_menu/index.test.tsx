@@ -48,6 +48,7 @@ describe('the Mu Reforge menu', () => {
       ['guest_access', 'L'],
       ['event_list', 'B'],
       ['hunt_log', ''],
+      ['golden_invasion', ''],
       ['reforge_market', ''],
       ['item_collections', ';'],
       ['options', 'O'],

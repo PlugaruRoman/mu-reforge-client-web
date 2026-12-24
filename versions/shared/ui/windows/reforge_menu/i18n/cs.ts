@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Půjčte omezené přihlášení ke svému účtu',
   'reforgeMenu.desc.eventList': 'Právě běžící události a jejich obsazenost',
   'reforgeMenu.desc.huntLog': 'Zkušenosti, zabití a kořist tohoto lovu',
+  'reforgeMenu.desc.goldenInvasion': 'Mapy s živými zlatými monstry, během invaze',
   'reforgeMenu.desc.market': 'Hledání ve všech otevřených obchodech hráčů',
   'reforgeMenu.desc.itemCollections': 'Vkládejte předměty do sbírek za trvalé bonusy účtu',
   'reforgeMenu.desc.options': 'Obraz, grafika, zvuk, hra a rozhraní',

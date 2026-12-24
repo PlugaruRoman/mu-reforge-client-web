@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Δανείστε περιορισμένη σύνδεση στον λογαριασμό σας',
   'reforgeMenu.desc.eventList': 'Τα γεγονότα που τρέχουν τώρα και πόσο γεμάτα είναι',
   'reforgeMenu.desc.huntLog': 'Εμπειρία, σκοτωμοί και λάφυρα αυτού του κυνηγιού',
+  'reforgeMenu.desc.goldenInvasion': 'Οι χάρτες με ζωντανά χρυσά τέρατα, κατά την εισβολή',
   'reforgeMenu.desc.market': 'Αναζήτηση σε όλα τα ανοιχτά καταστήματα παικτών',
   'reforgeMenu.desc.itemCollections': 'Καταχωρίστε αντικείμενα σε συλλογές για μόνιμα μπόνους λογαριασμού',
   'reforgeMenu.desc.options': 'Οθόνη, γραφικά, ήχος, παιχνίδι και διεπαφή',

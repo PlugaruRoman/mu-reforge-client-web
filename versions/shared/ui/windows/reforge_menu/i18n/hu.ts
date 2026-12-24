@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Korlátozott belépés kölcsönzése a fiókodhoz',
   'reforgeMenu.desc.eventList': 'A most futó események és telítettségük',
   'reforgeMenu.desc.huntLog': 'E vadászat tapasztalata, ölései és zsákmánya',
+  'reforgeMenu.desc.goldenInvasion': 'Az élő arany szörnyek térképei, az invázió alatt',
   'reforgeMenu.desc.market': 'Keresés minden nyitott játékosboltban',
   'reforgeMenu.desc.itemCollections': 'Tárgyak regisztrálása gyűjteményekbe állandó fiókbónuszokért',
   'reforgeMenu.desc.options': 'Kijelző, grafika, hang, játékmenet és felület',

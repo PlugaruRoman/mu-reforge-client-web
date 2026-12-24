@@ -1,6 +1,7 @@
 import { EventBus } from '@/core/eventBus';
 import { serverNow } from '@/controllers/net/serverTime';
 import { Session } from '../session';
+import { parseGoldenRun, setGoldenRun } from './golden';
 import { forgetInvasionStatuses, parseInvasionStatus, setInvasionStatuses } from './state';
 
 /**
@@ -22,6 +23,14 @@ export function installNet(): void {
   // The answer to the request, and the push to every player when a run is beaten
   // (S BaseInvasionPlugIn.OnRunDefeated).
   EventBus.on('InvasionStatus', view => setInvasionStatuses(parseInvasionStatus(view), serverNow()));
+  // The maps of the golden invasion: pushed on every change and when the hero enters a map.
+  EventBus.on('InvasionMapStatus', view => {
+    const run = parseGoldenRun(view);
+    if (run) setGoldenRun(run, serverNow());
+  });
   // Another game server's report must not survive a reconnect.
-  EventBus.on('wsClosed', () => forgetInvasionStatuses());
+  EventBus.on('wsClosed', () => {
+    forgetInvasionStatuses();
+    setGoldenRun(null, serverNow());
+  });
 }

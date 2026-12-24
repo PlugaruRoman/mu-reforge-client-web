@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Deixa un accés limitat al teu compte',
   'reforgeMenu.desc.eventList': 'Els esdeveniments en curs i com de plens estan',
   'reforgeMenu.desc.huntLog': "Experiència, morts i botí d'aquesta cacera",
+  'reforgeMenu.desc.goldenInvasion': 'Els mapes amb monstres daurats vius, durant la invasió',
   'reforgeMenu.desc.market': 'Cerca a totes les botigues obertes de jugadors',
   'reforgeMenu.desc.itemCollections': 'Registra objectes en col·leccions per a bonificacions permanents del compte',
   'reforgeMenu.desc.options': 'Pantalla, gràfics, so, joc i interfície',

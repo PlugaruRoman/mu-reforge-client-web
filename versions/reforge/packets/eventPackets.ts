@@ -23,6 +23,23 @@ export class InvasionStatusPacket {
   }
 }
 
+/** S RemoteView/Invasions/InvasionMapStatusViewPlugIn.cs: 11 bytes + 6 per map. */
+export class InvasionMapStatusPacket {
+  buffer!: DataView;
+  static readonly Name = 'InvasionMapStatus';
+  static readonly HeaderType = 'C2HeaderWithSubCode';
+  static readonly HeaderCode = 0xc2;
+  static readonly Direction = SERVER;
+  static readonly Length = undefined;
+  static readonly LengthSize = 2;
+  static readonly DataOffset = 3;
+  static readonly Code = 0xcc;
+  static readonly SubCode = 0x02;
+  constructor(buffer?: DataView) {
+    if (buffer) this.buffer = buffer;
+  }
+}
+
 /** S RemoteView/Tvt/TvtScoreViewPlugIn.cs `ShowTvtScoreAsync`: 13 bytes + 3 per fighter. */
 export class TvtScorePacket {
   buffer!: DataView;
@@ -179,6 +196,7 @@ export class HuntLogInfoPacket {
 /** Every frame above, for the reforge server list (`./index.ts`). */
 export const EVENT_PACKETS = [
   InvasionStatusPacket,
+  InvasionMapStatusPacket,
   TvtScorePacket,
   TvtRegistrationPacket,
   DeepDungeonFloorSelectionPacket,

@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'अपने खाते का सीमित लॉगिन उधार दें',
   'reforgeMenu.desc.eventList': 'अभी चल रहे इवेंट और वे कितने भरे हैं',
   'reforgeMenu.desc.huntLog': 'इस शिकार का अनुभव, मारे गए और लूट',
+  'reforgeMenu.desc.goldenInvasion': 'आक्रमण के दौरान जीवित सुनहरे राक्षसों वाले मैप',
   'reforgeMenu.desc.market': 'खिलाड़ियों की सभी खुली दुकानों में खोजें',
   'reforgeMenu.desc.itemCollections': 'स्थायी खाता बोनस के लिए वस्तुएँ संग्रह में दर्ज करें',
   'reforgeMenu.desc.options': 'डिस्प्ले, ग्राफ़िक्स, ध्वनि, गेमप्ले और इंटरफ़ेस',

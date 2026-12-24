@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': '借出账号的受限登录',
   'reforgeMenu.desc.eventList': '正在进行的活动及其人数',
   'reforgeMenu.desc.huntLog': '本次狩猎的经验、击杀和掉落',
+  'reforgeMenu.desc.goldenInvasion': '入侵期间仍有黄金怪物存活的地图',
   'reforgeMenu.desc.market': '搜索所有开放的玩家商店',
   'reforgeMenu.desc.itemCollections': '将物品登记到收藏以获得永久账号加成',
   'reforgeMenu.desc.options': '显示、画面、声音、玩法和界面',

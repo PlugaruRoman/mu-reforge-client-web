@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Udostępnij ograniczone logowanie do konta',
   'reforgeMenu.desc.eventList': 'Trwające wydarzenia i ich zapełnienie',
   'reforgeMenu.desc.huntLog': 'Doświadczenie, zabójstwa i łupy z tego polowania',
+  'reforgeMenu.desc.goldenInvasion': 'Mapy z żywymi złotymi potworami, podczas inwazji',
   'reforgeMenu.desc.market': 'Szukaj we wszystkich otwartych sklepach graczy',
   'reforgeMenu.desc.itemCollections': 'Rejestruj przedmioty w kolekcjach za stałe bonusy konta',
   'reforgeMenu.desc.options': 'Ekran, grafika, dźwięk, rozgrywka i interfejs',

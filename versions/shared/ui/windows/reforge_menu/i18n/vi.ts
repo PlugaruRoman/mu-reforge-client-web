@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Cho mượn quyền đăng nhập giới hạn vào tài khoản',
   'reforgeMenu.desc.eventList': 'Các sự kiện đang diễn ra và độ đông',
   'reforgeMenu.desc.huntLog': 'Kinh nghiệm, số hạ gục và vật phẩm của lượt săn này',
+  'reforgeMenu.desc.goldenInvasion': 'Các bản đồ còn quái vật vàng sống, trong cuộc xâm lăng',
   'reforgeMenu.desc.market': 'Tìm trong mọi cửa hàng người chơi đang mở',
   'reforgeMenu.desc.itemCollections': 'Đăng ký vật phẩm vào bộ sưu tập để nhận thưởng tài khoản vĩnh viễn',
   'reforgeMenu.desc.options': 'Hiển thị, đồ họa, âm thanh, lối chơi và giao diện',

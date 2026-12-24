@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Hesabına sınırlı bir giriş ödünç ver',
   'reforgeMenu.desc.eventList': 'Şu an süren etkinlikler ve doluluk durumları',
   'reforgeMenu.desc.huntLog': 'Bu avın deneyimi, öldürmeleri ve ganimeti',
+  'reforgeMenu.desc.goldenInvasion': 'İstila sırasında yaşayan altın canavarların olduğu haritalar',
   'reforgeMenu.desc.market': 'Tüm açık oyuncu dükkânlarında ara',
   'reforgeMenu.desc.itemCollections': 'Kalıcı hesap bonusları için eşyaları koleksiyonlara kaydet',
   'reforgeMenu.desc.options': 'Ekran, grafik, ses, oynanış ve arayüz',

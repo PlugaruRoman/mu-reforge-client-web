@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'আপনার অ্যাকাউন্টে সীমিত লগইন ধার দিন',
   'reforgeMenu.desc.eventList': 'এখন চলমান ইভেন্ট ও সেগুলো কতটা ভরা',
   'reforgeMenu.desc.huntLog': 'এই শিকারের অভিজ্ঞতা, হত্যা ও লুট',
+  'reforgeMenu.desc.goldenInvasion': 'আক্রমণের সময় জীবিত সোনালি দানব থাকা মানচিত্র',
   'reforgeMenu.desc.market': 'খেলোয়াড়দের সব খোলা দোকানে খুঁজুন',
   'reforgeMenu.desc.itemCollections': 'স্থায়ী অ্যাকাউন্ট বোনাসের জন্য আইটেম সংগ্রহে নিবন্ধন করুন',
   'reforgeMenu.desc.options': 'ডিসপ্লে, গ্রাফিক্স, শব্দ, গেমপ্লে ও ইন্টারফেস',

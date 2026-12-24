@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Einen eingeschränkten Zugang zu deinem Konto verleihen',
   'reforgeMenu.desc.eventList': 'Die laufenden Events und wie voll sie sind',
   'reforgeMenu.desc.huntLog': 'Erfahrung, Kills und Beute dieser Jagd',
+  'reforgeMenu.desc.goldenInvasion': 'Die Karten mit lebenden goldenen Monstern, während der Invasion',
   'reforgeMenu.desc.market': 'Alle offenen Spielerläden durchsuchen',
   'reforgeMenu.desc.itemCollections': 'Gegenstände in Sammlungen eintragen für dauerhafte Kontoboni',
   'reforgeMenu.desc.options': 'Anzeige, Grafik, Ton, Spiel und Oberfläche',

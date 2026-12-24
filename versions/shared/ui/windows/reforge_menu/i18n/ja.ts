@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'アカウントに制限付きログインを貸す',
   'reforgeMenu.desc.eventList': '開催中のイベントと混雑状況',
   'reforgeMenu.desc.huntLog': 'この狩りの経験値、討伐数、ドロップ',
+  'reforgeMenu.desc.goldenInvasion': '侵攻中、生きている黄金モンスターがいるマップ',
   'reforgeMenu.desc.market': '開いているすべての個人商店を検索',
   'reforgeMenu.desc.itemCollections': 'アイテムをコレクションに登録して永続アカウントボーナス',
   'reforgeMenu.desc.options': '表示、グラフィック、サウンド、ゲーム、インターフェース',

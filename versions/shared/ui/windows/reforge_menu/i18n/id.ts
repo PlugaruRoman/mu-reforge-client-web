@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Pinjamkan login terbatas ke akunmu',
   'reforgeMenu.desc.eventList': 'Event yang berjalan sekarang dan seberapa penuh',
   'reforgeMenu.desc.huntLog': 'Pengalaman, kill, dan jarahan perburuan ini',
+  'reforgeMenu.desc.goldenInvasion': 'Peta dengan monster emas yang masih hidup, selama invasi',
   'reforgeMenu.desc.market': 'Cari di semua toko pemain yang buka',
   'reforgeMenu.desc.itemCollections': 'Daftarkan item ke koleksi untuk bonus akun permanen',
   'reforgeMenu.desc.options': 'Layar, grafis, suara, permainan, dan antarmuka',

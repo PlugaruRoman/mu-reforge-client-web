@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'اپنے اکاؤنٹ کا محدود لاگ اِن دیں',
   'reforgeMenu.desc.eventList': 'جاری ایونٹس اور وہ کتنے بھرے ہیں',
   'reforgeMenu.desc.huntLog': 'اس شکار کا تجربہ، شکار اور لوٹ',
+  'reforgeMenu.desc.goldenInvasion': 'حملے کے دوران زندہ سنہری مونسٹرز والے نقشے',
   'reforgeMenu.desc.market': 'کھلی تمام کھلاڑی دکانوں میں تلاش کریں',
   'reforgeMenu.desc.itemCollections': 'مستقل اکاؤنٹ بونس کے لیے اشیاء کلیکشن میں درج کریں',
   'reforgeMenu.desc.options': 'ڈسپلے، گرافکس، آواز، گیم پلے اور انٹرفیس',

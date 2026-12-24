@@ -1,0 +1,93 @@
+@import (reference) '@/controllers/interface/components/mu_text/style.less';
+// The Golden Invasion panel (our client's reforge_golden_invasion.rcss): the hunting log's small translucent
+// box at the stage's left edge, the title in gold.
+.golden-invasion {
+  .mu-font();
+  position: absolute;
+  box-sizing: border-box;
+  transform-origin: top left;
+  pointer-events: auto;
+  user-select: none;
+  padding: 2px 4px 3px;
+  background: rgba(0, 0, 0, 0.67);
+  border: 1px solid #5a5040;
+  font-size: 9px;
+  color: #e2e2e2;
+  text-shadow: 1px 1px 0 #000;
+
+  .golden-invasion-title {
+    height: 11px;
+    line-height: 11px;
+    margin-right: 20px;
+    color: #ffe196;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &.draggable {
+      cursor: move;
+      touch-action: none;
+    }
+  }
+
+  .golden-invasion-fold,
+  .golden-invasion-close {
+    position: absolute;
+    top: 2px;
+    width: 10px;
+    height: 11px;
+    line-height: 10px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    color: #dcc8c8;
+  }
+
+  .golden-invasion-fold {
+    right: 13px;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .golden-invasion-close {
+    right: 2px;
+
+    &:hover {
+      color: #ff5a5a;
+    }
+  }
+
+  .golden-invasion-row {
+    display: flex;
+    justify-content: space-between;
+    height: 10px;
+    line-height: 10px;
+    white-space: nowrap;
+
+    &.sum {
+      font-weight: bold;
+
+      .golden-invasion-count {
+        color: #ffe196;
+      }
+    }
+
+    &.cleared {
+      color: #777;
+    }
+  }
+
+  .golden-invasion-map {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .golden-invasion-count {
+    flex-shrink: 0;
+    padding-left: 4px;
+  }
+}

@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Empreste um acesso limitado à sua conta',
   'reforgeMenu.desc.eventList': 'Os eventos em andamento e quão cheios estão',
   'reforgeMenu.desc.huntLog': 'Experiência, abates e saque desta caçada',
+  'reforgeMenu.desc.goldenInvasion': 'Os mapas com monstros dourados vivos, durante a invasão',
   'reforgeMenu.desc.market': 'Busque em todas as lojas abertas de jogadores',
   'reforgeMenu.desc.itemCollections': 'Registre itens em coleções para bônus permanentes da conta',
   'reforgeMenu.desc.options': 'Tela, gráficos, som, jogo e interface',

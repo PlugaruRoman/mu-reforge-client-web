@@ -31,6 +31,7 @@ const en = {
   'reforgeMenu.desc.guestAccess': 'Lend your account a limited login',
   'reforgeMenu.desc.eventList': 'The events running now and how full they are',
   'reforgeMenu.desc.huntLog': 'Experience, kills and drops of this hunt',
+  'reforgeMenu.desc.goldenInvasion': 'The maps with living golden monsters, during the invasion',
   'reforgeMenu.desc.market': 'Search every open player store',
   'reforgeMenu.desc.itemCollections': 'Register items into collections for permanent account bonuses',
   'reforgeMenu.desc.options': 'Display, graphics, sound, gameplay and interface settings',

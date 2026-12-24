@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'ให้ยืมการเข้าสู่ระบบแบบจำกัดของบัญชี',
   'reforgeMenu.desc.eventList': 'อีเวนต์ที่กำลังดำเนินอยู่และความเต็ม',
   'reforgeMenu.desc.huntLog': 'ค่าประสบการณ์ การล่า และของดรอปของการล่านี้',
+  'reforgeMenu.desc.goldenInvasion': 'แผนที่ที่ยังมีมอนสเตอร์ทองคำมีชีวิต ระหว่างการบุก',
   'reforgeMenu.desc.market': 'ค้นหาในร้านค้าผู้เล่นที่เปิดอยู่ทั้งหมด',
   'reforgeMenu.desc.itemCollections': 'ลงทะเบียนไอเทมในคอลเลกชันเพื่อโบนัสบัญชีถาวร',
   'reforgeMenu.desc.options': 'การแสดงผล กราฟิก เสียง การเล่น และอินเทอร์เฟซ',

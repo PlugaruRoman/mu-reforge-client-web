@@ -11,6 +11,8 @@ import { SOUL_WINDOW } from '@/modules/soul_points';
 import { DEATH_RECORDS_WINDOW } from '@/modules/olympiad';
 import { GUEST_ACCESS_WINDOW, ReforgeHud } from '@/modules/reforge_hud';
 import { huntLogShown, toggleHuntLog } from '@/modules/hunt_log';
+import { GoldenInvasion, goldenInvasionRuns, setGoldenPanelClosed } from '@/modules/invasions';
+import { serverNow } from '@/controllers/net/serverTime';
 import { MuHelper } from '@/modules/mu_helper';
 import { ReforgeMarket } from '@/modules/reforge_market';
 import { EVENT_TIMER_WINDOW } from '../event_timer';
@@ -105,6 +107,18 @@ export const MENU_ENTRIES: readonly MenuEntry[] = [
     module: 'hunt_log',
     isOn: () => huntLogShown(MuHelper.active),
     toggle: () => toggleHuntLog(MuHelper.active),
+  },
+  {
+    id: 'golden_invasion',
+    labelKey: 'goldenInvasion.title',
+    descKey: 'reforgeMenu.desc.goldenInvasion',
+    key: '',
+    icon: 'eventtimer',
+    kind: 'window',
+    module: 'invasions',
+    available: () => goldenInvasionRuns(serverNow()),
+    isOn: () => !GoldenInvasion.closed && goldenInvasionRuns(serverNow()),
+    toggle: () => setGoldenPanelClosed(!GoldenInvasion.closed),
   },
   {
     id: 'reforge_market',

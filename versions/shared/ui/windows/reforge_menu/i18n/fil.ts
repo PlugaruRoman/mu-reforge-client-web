@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Magpahiram ng limitadong login sa account mo',
   'reforgeMenu.desc.eventList': 'Ang mga event na tumatakbo ngayon at gaano kapuno',
   'reforgeMenu.desc.huntLog': 'Experience, kills at drops ng hunt na ito',
+  'reforgeMenu.desc.goldenInvasion': 'Mga mapang may buhay na gintong halimaw, habang may pagsalakay',
   'reforgeMenu.desc.market': 'Maghanap sa lahat ng bukas na tindahan ng players',
   'reforgeMenu.desc.itemCollections': 'Irehistro ang items sa collections para sa permanenteng bonus ng account',
   'reforgeMenu.desc.options': 'Display, graphics, tunog, gameplay at interface',

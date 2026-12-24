@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Дать ограниченный вход в ваш аккаунт',
   'reforgeMenu.desc.eventList': 'Идущие сейчас события и их заполненность',
   'reforgeMenu.desc.huntLog': 'Опыт, убийства и добыча этой охоты',
+  'reforgeMenu.desc.goldenInvasion': 'Карты с живыми золотыми монстрами, во время нашествия',
   'reforgeMenu.desc.market': 'Поиск по всем открытым лавкам игроков',
   'reforgeMenu.desc.itemCollections': 'Сдавайте предметы в коллекции ради постоянных бонусов аккаунта',
   'reforgeMenu.desc.options': 'Экран, графика, звук, игра и интерфейс',

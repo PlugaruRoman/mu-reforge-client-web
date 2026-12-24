@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Împrumutați un acces limitat la cont',
   'reforgeMenu.desc.eventList': 'Evenimentele în curs și cât de pline sunt',
   'reforgeMenu.desc.huntLog': 'Experiența, uciderile și prada acestei vânători',
+  'reforgeMenu.desc.goldenInvasion': 'Hărțile cu monștri aurii în viață, în timpul invaziei',
   'reforgeMenu.desc.market': 'Căutați în toate magazinele deschise ale jucătorilor',
   'reforgeMenu.desc.itemCollections': 'Înregistrați obiecte în colecții pentru bonusuri permanente de cont',
   'reforgeMenu.desc.options': 'Afișaj, grafică, sunet, joc și interfață',

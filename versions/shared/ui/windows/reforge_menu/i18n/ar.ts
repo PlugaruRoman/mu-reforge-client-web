@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'امنح دخولًا محدودًا إلى حسابك',
   'reforgeMenu.desc.eventList': 'الأحداث الجارية الآن ومدى امتلائها',
   'reforgeMenu.desc.huntLog': 'خبرة هذا الصيد وقتلاه وغنائمه',
+  'reforgeMenu.desc.goldenInvasion': 'الخرائط التي فيها وحوش ذهبية حية، أثناء الغزو',
   'reforgeMenu.desc.market': 'ابحث في كل متاجر اللاعبين المفتوحة',
   'reforgeMenu.desc.itemCollections': 'سجّل العناصر في المجموعات لمكافآت دائمة للحساب',
   'reforgeMenu.desc.options': 'العرض والرسومات والصوت واللعب والواجهة',

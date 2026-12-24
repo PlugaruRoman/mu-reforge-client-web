@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Pozajmite ograničenu prijavu na nalog',
   'reforgeMenu.desc.eventList': 'Događaji koji traju i koliko su popunjeni',
   'reforgeMenu.desc.huntLog': 'Iskustvo, ubistva i plen ovog lova',
+  'reforgeMenu.desc.goldenInvasion': 'Mape sa živim zlatnim čudovištima, tokom invazije',
   'reforgeMenu.desc.market': 'Pretraga svih otvorenih prodavnica igrača',
   'reforgeMenu.desc.itemCollections': 'Upisujte predmete u kolekcije za trajne bonuse naloga',
   'reforgeMenu.desc.options': 'Ekran, grafika, zvuk, igra i interfejs',

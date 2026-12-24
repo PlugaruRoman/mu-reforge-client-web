@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Дайте ограничен вход в акаунта си',
   'reforgeMenu.desc.eventList': 'Събитията в момента и колко са пълни',
   'reforgeMenu.desc.huntLog': 'Опит, убийства и плячка от този лов',
+  'reforgeMenu.desc.goldenInvasion': 'Картите с живи златни чудовища, по време на нашествието',
   'reforgeMenu.desc.market': 'Търсене във всички отворени магазини на играчи',
   'reforgeMenu.desc.itemCollections': 'Регистрирайте предмети в колекции за постоянни бонуси на акаунта',
   'reforgeMenu.desc.options': 'Екран, графика, звук, игра и интерфейс',

@@ -33,6 +33,7 @@ export default {
   'reforgeMenu.desc.guestAccess': 'Utzi zure konturako sarbide mugatu bat',
   'reforgeMenu.desc.eventList': 'Orain martxan dauden gertaerak eta zein beteta dauden',
   'reforgeMenu.desc.huntLog': 'Ehiza honen esperientzia, hilketak eta harrapakina',
+  'reforgeMenu.desc.goldenInvasion': 'Urrezko munstro bizidunak dituzten mapak, inbasioan zehar',
   'reforgeMenu.desc.market': 'Bilatu jokalarien denda ireki guztietan',
   'reforgeMenu.desc.itemCollections': 'Erregistratu objektuak bildumetan kontuaren hobari iraunkorrengatik',
   'reforgeMenu.desc.options': 'Pantaila, grafikoak, soinua, jokoa eta interfazea',
