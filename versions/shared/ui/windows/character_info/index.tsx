@@ -399,6 +399,10 @@ function stageStatPoints(): (() => void) | undefined {
   return () => EventBus.off('warpCompleted', begin);
 }
 
+/** The Summoner's Berserker master skills (the server's SkillNumber): Strengthener raises curse, Proficiency wizardry. */
+const BERSERKER_STRENGTHENER = 469;
+const BERSERKER_PROFICIENCY = 470;
+
 export const CharacterInfo = observer(() => {
   const playerData = Hero;
   const run = StatAllocation.run;
@@ -419,6 +423,8 @@ export const CharacterInfo = observer(() => {
     // OpenningProcess (NewUICharacterInfoWindow.cpp:1636-1644).
     if (open) {
       quests.clientAction(CHARACTER_WINDOW_QUEST);
+      // The master tree tables find the learned nodes of MasterSkillList by number (the Berserker master skills below).
+      skills.loadMasterTree().catch(err => console.warn('character window: master tree tables', err));
       return;
     }
     StatAllocation.cancel();
@@ -455,6 +461,10 @@ export const CharacterInfo = observer(() => {
     serverBuffs: {
       damage: skills.buffValues(1).filter(v => v.kind === 1 && !v.percent).reduce((sum, v) => sum + v.amount, 0),
       defense: skills.buffValues(2).filter(v => v.kind === 2 && !v.percent).reduce((sum, v) => sum + v.amount, 0),
+    },
+    berserkerMasters: {
+      proficiency: skills.masterSkillValue(BERSERKER_PROFICIENCY),
+      strengthener: skills.masterSkillValue(BERSERKER_STRENGTHENER),
     },
     partySize: Social.partyMembers.length,
     classDamageFactor: playerData.classDamageFactor,

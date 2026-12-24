@@ -233,7 +233,8 @@ describe('the character window damage with options', () => {
 });
 
 // CalculateDefense (ZzzInfomation.cpp:3251-3322): the left hand to the wing, unbroken, with the option, worn by
-// durability; then 5% to 30% for a whole +10 to +15 set (CheckFullSet, ZzzCharacter.cpp:5386-5470).
+// durability; then 5% to 30% for a whole +10 to +15 set (CheckFullSet, ZzzCharacter.cpp:5386-5470). All of it is base
+// defense; the window shows the server's final defense, half of it (Stats.DefenseFinal).
 describe('the character window defense with items', () => {
   const knight = (pieces: Record<number, Item>, charClass = CharacterClassNumber.DarkKnight) => {
     const items: (Item | null)[] = new Array(12).fill(null);
@@ -248,26 +249,27 @@ describe('the character window defense with items', () => {
     expect(knight({ 1: { group: 6, num: 0, durability: 255 } })).toBeGreaterThan(bare);
   });
 
-  it("adds the option's +4 per level, nothing from a broken piece", () => {
-    expect(knight({ 2: piece(2, { optionLevel: 2 }) })).toBe(knight({ 2: piece(2) }) + 8);
+  it("adds the option's +4 per level, half of it on the final defense, nothing from a broken piece", () => {
+    expect(knight({ 2: piece(2, { optionLevel: 2 }) })).toBe(knight({ 2: piece(2) }) + 4);
     expect(knight({ 2: piece(2, { durability: 0 }) })).toBe(bare);
   });
 
   // CalcDefense (ZzzInfomation.cpp:635-711): a level above 9 adds level - 6, the third wings and the Cape of Overrule
   // add 4 a level.
   it("reads the item's own defense by level as the item rules do", () => {
-    expect(knight({ 2: piece(2, { lvl: 12 }) }) - knight({ 2: piece(2, { lvl: 9 }) })).toBe(6);
+    expect(knight({ 2: piece(2, { lvl: 12 }) }) - knight({ 2: piece(2, { lvl: 9 }) })).toBe(3);
     const cape = (lvl: number) => knight({ 7: { group: 12, num: 50, lvl, durability: 255 } }, CharacterClassNumber.RageFighter);
-    expect(cape(5) - cape(0)).toBe(20);
+    expect(cape(5) - cape(0)).toBe(10);
   });
 
   it('adds 5% for a whole +10 set, nothing with one piece at +9', () => {
     const set = (level: number, boots = level) => ({ 2: piece(2, { lvl: level }), 3: piece(3, { lvl: level }), 4: piece(4, { lvl: level }), 5: piece(5, { lvl: level }), 6: piece(6, { lvl: boots }) });
     const { 6: _boots, ...four } = set(10);
+    // On the final defense the halves of the pieces may each lose a half point: within one point.
     const items = knight(four) - bare + knight({ 6: piece(6, { lvl: 10 }) }) - bare;
-    expect(knight(set(10))).toBe(bare + items + Math.trunc(Math.fround((bare + items) * Math.fround(0.05))));
+    expect(Math.abs(knight(set(10)) - (bare + items + Math.trunc((bare + items) * 0.05)))).toBeLessThanOrEqual(1);
     const nine = knight({ 6: piece(6, { lvl: 9 }) }) - bare;
-    expect(knight(set(10, 9))).toBe(bare + knight(four) - bare + nine);
+    expect(Math.abs(knight(set(10, 9)) - (knight(four) + nine))).toBeLessThanOrEqual(1);
   });
 });
 
@@ -289,7 +291,8 @@ describe('the character window under item buffs', () => {
   });
 
   it('adds the damage buffs to damage', () => {
-    for (const [buff, value] of [[46, 20], [36, 21], [80, 22], [91, 240 / 3 + 45], [94, 30]]) {
+    // The Scroll of Wrath is our server's +150, not the bmd's value.
+    for (const [buff, value] of [[46, 150], [36, 21], [80, 22], [91, 240 / 3 + 45], [94, 30]]) {
       expect(knight([buff]).damageMin).toBe(bare.damageMin + value);
       expect(knight([buff]).damageMax).toBe(bare.damageMax + value);
     }
@@ -301,7 +304,7 @@ describe('the character window under item buffs', () => {
     const wizard = (buffs: number[], charClass = CharacterClassNumber.DarkWizard) =>
       deriveCharacterStats({ charClass, level: 240, strength: 100, agility: 100, vitality: 100, energy: 450, leadership: 0, items: [], options, buffs });
     const plain = wizard([]);
-    for (const [buff, value] of [[47, 23], [36, 21], [80, 22], [94, 30]]) expect([wizard([buff]).wizardryMin, wizard([buff]).wizardryMax]).toEqual([plain.wizardryMin + value, plain.wizardryMax + value]);
+    for (const [buff, value] of [[47, 150], [36, 21], [80, 22], [94, 30]]) expect([wizard([buff]).wizardryMin, wizard([buff]).wizardryMax]).toEqual([plain.wizardryMin + value, plain.wizardryMax + value]);
     expect([wizard([82]).wizardryMin, wizard([82]).wizardryMax]).toEqual([plain.wizardryMin + 10, plain.wizardryMax]);
     // The server's curve: knee 75 (3.375 energy), ever slower towards 115, entered smoothly from about 67 (no corner).
     expect([wizardryEnhanceMinimum(4500), wizardryEnhanceMinimum(10000), wizardryEnhanceMinimum(32767)]).toEqual([77, 85, 99]);
@@ -312,7 +315,8 @@ describe('the character window under item buffs', () => {
   });
 
   it('adds the defense buffs to defense', () => {
-    for (const [buff, value] of [[45, 30], [37, 31], [91, 240 / 5 + 50], [95, 100]]) expect(knight([buff]).defense).toBe(bare.defense + value);
+    // Base defense, half of it on the final defense: the Scroll of Defense is our server's +150 final defense.
+    for (const [buff, value] of [[45, 150], [37, 16], [91, 49], [95, 50]]) expect(knight([buff]).defense).toBe(bare.defense + value);
   });
 });
 
@@ -336,8 +340,8 @@ describe('the character window under the window buffs', () => {
     // Energy 450: the multiplier 450 / 3000 = 0.15; (140 + 900 / 50) x 0.15 = 23, (160 + 900 / 30) x 0.15 = 28.
     expect(hero([81]).damageMin).toBe(bare.damageMin + 23);
     expect(hero([81]).damageMax).toBe(bare.damageMax + 28);
-    // -40 % + 450 / 6000 = 32.5 % of agility / 3 = 32 final defense, 64 on this window's base defense.
-    expect(hero([81]).defense).toBe(bare.defense - 64);
+    // -40 % + 450 / 6000 = 32.5 % of agility / 3 = 32 final defense, taken once from the final defense.
+    expect(hero([81]).defense).toBe(bare.defense - 32);
   });
 
   it('adds the Berserker share of the summoner stat spell damage to wizardry and curse', () => {
@@ -345,6 +349,17 @@ describe('the character window under the window buffs', () => {
     const summoner = hero([], 0, CharacterClassNumber.Summoner);
     expect(hero([81], 0, CharacterClassNumber.Summoner).wizardryMax).toBe(summoner.wizardryMax + 30);
     expect(hero([81], 0, CharacterClassNumber.Summoner).curseMin).toBe(summoner.curseMin + 18);
+  });
+
+  it('adds Berserker Proficiency to the wizardry multiplier and Berserker Strengthener to the curse one', () => {
+    const summoner = (buffs: number[]) =>
+      deriveCharacterStats({ charClass: CharacterClassNumber.Summoner, level: 240, strength: 600, agility: 300, vitality: 100, energy: 450, leadership: 0, items: [], buffs, berserkerMasters: { proficiency: 10, strengthener: 20 } });
+    const plain = summoner([]);
+    // Wizardry: 0.15 + 10 % = 0.25 of 200; curse: 0.15 + 20 % = 0.35 of 123.
+    expect(summoner([81]).wizardryMax).toBe(plain.wizardryMax + 50);
+    expect(summoner([81]).curseMin).toBe(plain.curseMin + 43);
+    // Without the buff the master skills add nothing.
+    expect(plain.wizardryMax).toBe(hero([], 0, CharacterClassNumber.Summoner).wizardryMax);
   });
 
   it('shrinks the Berserker defense loss towards 5 % with energy, the original stopped at 10 %', () => {
@@ -687,7 +702,8 @@ describe('the character window with harmony and 380 options', () => {
 
   it("adds the armour's harmony defense to the defense line and keeps it apart for the full set's (+N)", () => {
     const lit = knight({ 0: kris(), 1: kris(), 3: armour({ socketBonus: 0x14 }) });
-    expect(lit).toMatchObject({ defense: plain.defense + 64, harmonyDefense: 64 });
+    // The harmony defense is base defense (an AddFinal on DefenseBase): half of its 64 on the final defense.
+    expect(lit).toMatchObject({ defense: plain.defense + 32, harmonyDefense: 32 });
     expect(plain.harmonyDefense).toBe(0);
   });
 
@@ -740,7 +756,8 @@ describe.skipIf(NO_DATA)('the character window with ancient sets and sockets', (
     const eplete = worn({ 2: piece(7, 6, 1), 3: piece(8, 6, 1), 4: piece(9, 6, 1) });
     expect(eplete.attackRate).toBe(bare.attackRate + 50);
     const hyon = worn({ 2: piece(7, 1, 1), 5: piece(10, 1, 1) });
-    expect(hyon.defense - worn({ 2: piece(7, 1, 0), 5: piece(10, 1, 0) }).defense).toBe(25);
+    // Hyon's 25 base defense: 12 or 13 on the final defense, by the half point of the rest.
+    expect(hyon.defense - worn({ 2: piece(7, 1, 0), 5: piece(10, 1, 0) }).defense).toBe(12);
   });
 
   it('keeps a worn set whose requirements a reset left unmet (the server checks them only on equip)', () => {
@@ -762,8 +779,8 @@ describe.skipIf(NO_DATA)('the character window with ancient sets and sockets', (
     expect(rated.damageMin - plain.damageMin).toBe(11);
     const armor = (seeds: number[], bonus = 0xff) => ({ group: 8, num: 45, durability: 60, sockets: seeds, socketCount: seeds.length, socketBonus: bonus });
     const empty = worn({ 3: armor([0xfe]) });
-    // Seed 11 (defense +30), the mix bonus 4 (defense +24), seed 10 (block rate +10%).
-    expect(worn({ 3: armor([11], 4) }).defense - empty.defense).toBe(54);
+    // Seed 11 (defense +30), the mix bonus 4 (defense +24): 54 base defense, 27 final; seed 10 (block rate +10%).
+    expect(worn({ 3: armor([11], 4) }).defense - empty.defense).toBe(27);
     expect(worn({ 3: armor([10]) }).defenseRate).toBe(Math.trunc(empty.defenseRate * 1.1));
   });
 

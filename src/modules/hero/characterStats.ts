@@ -152,6 +152,12 @@ type CharacterStatsInput = {
    * server adds the damage flat to every hit and the defense to the final defense, from the caster's energy.
    */
   serverBuffs?: { damage: number; defense: number };
+  /**
+   * The server's values of the Summoner's Berserker Proficiency (470) and Berserker Strengthener (469) master skills,
+   * in percent (`CSkillTreeInfo::GetSkillValue`): each adds its hundredth to the Berserker multiplier of wizardry and
+   * of curse (Stats.BerserkerWizardryMultiplier, Stats.BerserkerCurseMultiplier). 0 when not learned.
+   */
+  berserkerMasters?: { proficiency: number; strengthener: number };
   /** The item on the cursor and the equipment slot it was lifted from (`PickItem`, `SrcInventoryIndex`). */
   picked?: { slot: number; item: Item } | null;
   /** `PartyNumber`, the party list's count (WSclient.cpp:7375). */
@@ -200,8 +206,8 @@ const ITEM_BUFFS = {
 
 /**
  * Our server's buff scrolls (CharacterBuffEffects), by ITEM_POTION + n, where ItemAddOption.bmd still has the stock
- * 60 / 30 / 30: Defense +150 final defense (300 on this window's base defense), Wrath +150 physical damage only,
- * Wizardry +150 wizardry.
+ * 60 / 30 / 30: Defense +150 final defense (300 on the base defense, which the window halves), Wrath +150 physical
+ * damage only, Wizardry +150 wizardry.
  */
 const REFORGE_SCROLLS: Partial<Record<number, number>> = { 73: 300, 74: 150, 75: 150 };
 
@@ -237,10 +243,10 @@ function formulaStats(input: CharacterStatsInput): FormulaStats {
  * The window's buffs on a range (NewUICharacterInfoWindow.cpp:529-552, :1329-1335, :1387-1393): the NPC buff adds
  * level / 10 + 15 to damage, our server's Elf Soldier buff (NerfElfSoldierBuffUpdateSeason6, no level cap); Berserker
  * the server's bonus (BerserkerEffectInitializer, ClassSummoner): (140 + (str + agi) / 50 .. 160 + (str + agi) / 30) x
- * its multiplier to damage, the Summoner's stat spell damage x its multiplier to wizardry and curse. The Berserker
- * Proficiency and Strengthener master skills are not known here.
+ * its multiplier to damage, the Summoner's stat spell damage x its multiplier to wizardry and curse - the wizardry one
+ * raised by Berserker Proficiency, the curse one by Berserker Strengthener (ClassSummoner, `berserkerMasters`).
  */
-function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, kind: 'damage' | 'magic'): T {
+function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, kind: 'damage' | 'wizardry' | 'curse'): T {
   let { min, max } = range;
   // Our server adds the Elf Soldier's damage (GreaterDamageBonus) to every hit: wizardry and curse as well.
   if (input.buffs?.includes(HELP_NPC)) {
@@ -253,7 +259,9 @@ function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, kind
   max += greaterDamage;
   if (input.buffs?.includes(BERSERKER)) {
     const stats = formulaStats(input);
-    const multiplier = berserkerMultiplier(stats.energy);
+    const masters = input.berserkerMasters;
+    const master = kind === 'wizardry' ? (masters?.proficiency ?? 0) : kind === 'curse' ? (masters?.strengthener ?? 0) : 0;
+    const multiplier = berserkerMultiplier(stats.energy) + master / 100;
     const bonus = kind === 'damage' ? berserkerPhysicalBonus(stats, multiplier) : berserkerSpellBonus(stats, multiplier);
     min += bonus.min;
     max += bonus.max;
@@ -262,18 +270,16 @@ function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, kind
 }
 
 /**
- * The window's buffs on defense (:908-925): the NPC buff adds level / 8 + 20 (our server); Berserker takes the server's
- * share of the stat defense, total agility / 3, from the final defense - shrinking with the total energy ever slower
- * towards 5 % (berserkerDefenseLoss); the original stopped it at 10 %.
+ * The window's buffs on the final defense (:908-925), which they all add to on the server: the NPC buff adds level / 8
+ * + 20 (our server), Greater Defense what the server sent; Berserker takes the server's share of the stat defense,
+ * total agility / 3 - shrinking with the total energy ever slower towards 5 % (berserkerDefenseLoss); the original
+ * stopped it at 10 %.
  */
 function windowDefense(defense: number, input: CharacterStatsInput): number {
-  // The NPC buff adds final defense, half the base defense this window shows: one point is two shown points.
-  if (input.buffs?.includes(HELP_NPC)) defense += (Math.trunc(input.level / 8) + 20) * 2;
-  // Greater Defense adds final defense, half the base defense this window shows: one point is two shown points.
-  defense += (input.serverBuffs?.defense ?? 0) * 2;
+  if (input.buffs?.includes(HELP_NPC)) defense += Math.trunc(input.level / 8) + 20;
+  defense += input.serverBuffs?.defense ?? 0;
   if (!input.buffs?.includes(BERSERKER)) return defense;
-  // A final defense point is two shown points here, like the buffs above.
-  return Math.max(0, defense - Math.trunc((input.agility / 3) * berserkerDefenseLoss(input.energy)) * 2);
+  return Math.max(0, defense - Math.trunc((input.agility / 3) * berserkerDefenseLoss(input.energy)));
 }
 
 /** The AG buff (:517-528): agility on both attack rates; in a party of 3 or more a share more, and the PvP rate becomes that share. */
@@ -1160,14 +1166,18 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   const swell = bare.buffs?.includes(SWELL_OF_MAGIC_POWER) ? wizardryEnhanceMinimum(input.energy) : 0;
   // The window's line reads the selected skill's damage (NewUICharacterInfoWindow.cpp:1226-1230).
   const skilled = magicSkillDamage({ min: magic.min + magicBonus + swell, max: magic.max + magicBonus }, input.magicSkill, lines);
-  const wizardry = windowBuffs(withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', level), input, 'magic');
+  const wizardry = windowBuffs(withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', level), input, 'wizardry');
   const harmony = windowHarmony(input);
   const maxMg = harmony.magic;
-  const curse = withPet(withRing(windowBuffs(calculateCurse(input), input, 'magic'), items, 'curse'), pet, 'curse', level);
+  const curse = withPet(withRing(windowBuffs(calculateCurse(input), input, 'curse'), items, 'curse'), pet, 'curse', level);
   // The Panda and the Unicorn add 50 defense.
   const petDefense = pet?.group === GROUP_HELPER && (pet.num === PET.panda || pet.num === PET.unicorn) ? 50 : 0;
-  // The elite skeleton ring in either hand adds a tenth, harmony included (NewUICharacterInfoWindow.cpp:946-952).
-  const defense = windowDefense(withSetDefense(calculateDefense(input, base), input, lines, socket), input) + harmony.defense;
+  // Stats.DefenseFinal = half of Stats.DefenseBase (CharacterClassInitialization), the harmony defense included (an
+  // AddFinal on DefenseBase, HarmonyOptions); the window shows the final defense, as the server computes it, and the
+  // buffs add to that. The elite skeleton ring in either hand adds a tenth, harmony included (:946-952).
+  const baseDefense = withSetDefense(calculateDefense(input, base), input, lines, socket) + harmony.defense;
+  const defense = windowDefense(Math.trunc(baseDefense / 2), input);
+  const harmonyDefense = Math.trunc(harmony.defense / 2);
   const rates = windowAttackRates({ attackRate: calculateAttackRate(input, base) + setSum(lines, SET.attackRate) + socket.attackRate, attackRatePvp: calculateAttackRatePvp(input, base) }, input);
   const defenseRate = Math.trunc(calculateDefenseRate(input, base) * socket.defenseRate);
   const eliteRing = [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot].some(slot => {
@@ -1191,7 +1201,7 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     ...rates,
     attackRatePvpBonus: harmony.attackRate,
     defense: defense + (eliteRing ? Math.trunc(defense / 10) : 0) + petDefense,
-    harmonyDefense: harmony.defense,
+    harmonyDefense,
     defenseRate,
     blockingBuff: buffBlocking(input),
     defenseRatePvp: calculateDefenseRatePvp(input, base),

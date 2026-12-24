@@ -433,6 +433,17 @@ export function masterSkillLevel(skill: number): number {
   return entry ? (infoByIndex.get(entry.index)?.level ?? 0) : 0;
 }
 
+/**
+ * The server's value of a learned master skill by number (`CSkillTreeInfo::GetSkillValue`), 0 when not learned. A node
+ * of `MasterSkillList` is found by number only once the tree tables are read (`ensureMasterTreeData`).
+ */
+export function masterSkillValue(skill: number): number {
+  const bySkill = infoBySkill.get(skill);
+  if (bySkill) return bySkill.value;
+  const entry = entryBySkill(skill);
+  return entry ? (infoByIndex.get(entry.index)?.value ?? 0) : 0;
+}
+
 /** `CategoryPoint`: levels spent in each of the three groups. */
 export function masterCategoryPoints(): number[] {
   const points = new Array<number>(MASTER_GROUPS).fill(0);
