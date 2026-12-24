@@ -38,4 +38,6 @@ export default {
   'buff.value.28': 'Rezistență la gheață',
   'buff.value.29': 'Rezistență la fulger',
   'buff.value.30': 'Daune de blestem',
+  'buff.value.31': 'Daune primite',
+  'buff.value.32': 'Apărare din agilitate',
 } satisfies Partial<Record<keyof typeof en, string>>;

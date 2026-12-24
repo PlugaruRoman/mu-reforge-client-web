@@ -253,7 +253,10 @@ export function isWing(def: ItemDef): boolean {
     isSecondWing(def) ||
     isThirdWing(def) ||
     isCapeOfLord(def) ||
-    isCapeOfFighter(def)
+    isCapeOfFighter(def) ||
+    // The fourth wings (12/51-57) and the Olympiad Hero wings and capes (12/58, 12/59, 12/66, 12/67): named, sorted
+    // and given their durability, luck and wing lines like every other wing.
+    (def.group === ItemGroup.Wing && ((def.index >= 51 && def.index <= 59) || def.index === 66 || def.index === 67))
   );
 }
 
@@ -316,12 +319,37 @@ function dropLevel(def: ItemDef): number {
   return def.level + 30;
 }
 
-/** `GetExcellentAddValue`: the three chaos weapons use a fixed bonus. */
-function excellentAddValue(def: ItemDef): number {
-  if (def.group === ItemGroup.Mace && def.index === 6) return 15; // Chaos Dragon Axe
-  if (def.group === ItemGroup.Bow && def.index === 6) return 30; // Chaos Nature Bow
-  if (def.group === ItemGroup.Staff && def.index === 7) return 25; // Chaos Lightning Staff
-  return 0;
+/**
+ * The bonus an item level is worth, as the server's item level bonus tables have it (Persistence/Initialization): up to
+ * +9 every level is worth `step`; from +10 on the increment grows by one a level and accumulates - step 3 gives
+ * 0 3 6 … 27 31 36 42 49 57 66 (weapons, armour, rises, shield defense rate, 1st and 2nd wings, capes), step 4
+ * 0 4 8 … 36 41 47 54 62 71 81 (3rd and 4th wings, Hero wings). The old "+ level - 6" added only the last increment,
+ * so a +15 item was shown with +36 instead of +66. Same as the legacy client's GetItemLevelBonus.
+ */
+function itemLevelBonus(level: number, step: number): number {
+  if (level <= 0) return 0;
+  let bonus = Math.min(9, level) * step;
+  for (let extra = 10; extra <= level; extra++) bonus += extra - 9 + step;
+  return bonus;
+}
+
+/** The 3rd and 4th wings and the Hero wings, which the server hands the steeper defense table (step 4). */
+function hasThirdWingDefenseTable(def: ItemDef): boolean {
+  return isThirdWing(def) || (def.group === ItemGroup.Wing && ((def.index >= 51 && def.index <= 59) || def.index === 66 || def.index === 67));
+}
+
+/** Any wing or cape: its options travel in the excellent bits, but it is never an excellent item on the server. */
+function isAnyWing(def: ItemDef): boolean {
+  return isWing(def) || hasThirdWingDefenseTable(def) || (def.group === ItemGroup.Wing && def.index >= 130 && def.index <= 135);
+}
+
+/**
+ * The excellent part of a stat (server ItemPowerUpFactory.CreateExcellentAndAncientBasePowerUpWrappers): an excellent
+ * and an ancient item get it alike, from the item's drop level, the same formula for every item - no fixed values for
+ * the chaos weapons.
+ */
+function excellentPart(base: number, def: ItemDef, isExcellent: boolean, isAncient: boolean): number {
+  return (isExcellent || isAncient) && def.level > 0 && !isAnyWing(def) ? idiv(base * 25, def.level) + 5 : 0;
 }
 
 function calcDamage(
@@ -334,16 +362,11 @@ function calcDamage(
   if (base <= 0) return 0;
   let value = base;
 
-  if (isExcellent && def.level) {
-    const add = excellentAddValue(def);
-    value += add ? add : idiv(base * 25, def.level) + 5;
-  }
+  // Both bounds get the bonus of the minimum damage, as on the server.
+  value += excellentPart(def.damageMin, def, isExcellent, isAncient);
   if (isAncient) value += 5 + idiv(dropLevel(def), 40);
 
-  value += Math.min(9, level) * 3;
-  if (level - 9 > 0) value += level - 6;
-
-  return value;
+  return value + itemLevelBonus(level, 3);
 }
 
 function calcMagicPower(
@@ -355,33 +378,23 @@ function calcMagicPower(
   if (def.magicPower <= 0) return 0;
   let value = def.magicPower;
 
-  if (isExcellent && def.level) {
-    const add = excellentAddValue(def);
-    value += add ? add : idiv(def.magicPower * 25, def.level) + 5;
-  }
+  value += excellentPart(def.magicPower, def, isExcellent, isAncient);
   if (isAncient) value += 2 + idiv(dropLevel(def), 60);
 
-  value += Math.min(9, level) * 3;
-  if (level - 9 > 0) value += level - 6;
+  value += itemLevelBonus(level, 3);
 
+  // The rise is half of the magic power; "+ level * 2" turns the halved step-3 curve into the server's staff and book
+  // rise tables, a scepter keeps the halved one.
   value = idiv(value, 2);
   if (!isScepter(def)) value += level * 2;
 
   return value;
 }
 
-/** Note: the original scales this from the *drop* level, not the item's +N. */
-function calcBlocking(def: ItemDef, isExcellent: boolean): number {
+/** The defense rate of a shield, by the item's own +level (not its drop level, which made +0 and +15 the same). */
+function calcBlocking(def: ItemDef, level: number, isExcellent: boolean, isAncient: boolean): number {
   if (def.blocking === 0) return 0;
-  let value = def.blocking;
-
-  if (isExcellent && def.level) {
-    value += idiv(def.blocking * 25, def.level) + 5;
-  }
-  value += Math.min(9, def.level) * 3;
-  if (def.level - 9 > 0) value += def.level - 6;
-
-  return value;
+  return def.blocking + excellentPart(def.blocking, def, isExcellent, isAncient) + itemLevelBonus(level, 3);
 }
 
 function calcDefense(
@@ -398,33 +411,24 @@ function calcDefense(
   const drop = dropLevel(def);
 
   if (isShield(def)) {
+    // A shield's defense is worth one point per item level on the server.
     value += level;
     if (isAncient) value = value + (idiv(value * 20, drop) + 2);
     return value;
   }
 
-  if (isExcellent && def.level > 0) {
+  // An excellent and an ancient piece both get this, the ancient bonus comes on top of it; never a wing.
+  if ((isExcellent || isAncient) && def.level > 0 && !isAnyWing(def)) {
     value += idiv(base * 12, def.level) + 4 + idiv(def.level, 5);
   }
   if (isAncient) {
-    value += base + (idiv(value * 3, drop) + 2 + idiv(drop, 30));
+    value += idiv(value * 3, drop) + 2 + idiv(drop, 30);
   }
 
-  if (isSecondWing(def)) {
-    value += Math.min(9, level) * 2;
-  } else if (isCapeOfLord(def) || isCapeOfFighter(def)) {
-    value += Math.min(9, level) * 2;
-  } else if (isThirdWing(def)) {
-    value += Math.min(9, level) * 4;
-  } else {
-    value += Math.min(9, level) * 3;
-  }
+  // The item shop's small wings and capes have a flat defense.
+  if (def.group === ItemGroup.Wing && def.index >= 130 && def.index <= 135) return value;
 
-  if (level - 9 > 0) {
-    value += isThirdWing(def) ? level - 5 : level - 6;
-  }
-
-  return value;
+  return value + itemLevelBonus(level, hasThirdWingDefenseTable(def) ? 4 : 3);
 }
 
 /** `CalcMaxDurability` (ZzzInventory.cpp:1549). */
@@ -508,10 +512,12 @@ function calcRequirements(
 
   let reqCmd = 0;
   if (def.reqCmd) {
-    // Dark Raven scales, everything else reads the table value straight.
+    // The Dark Raven needs 185 + 15 per pet level (server ItemExtensions.GetDarkRavenLeadershipRequirement, the
+    // desktop clients' PetInfo). The server sends a pet's item level as 0 (ItemSerializer: trainable pets), so
+    // without its pet level this is the untrained raven's 185; everything else reads the table value straight.
     reqCmd =
       def.group === ItemGroup.Helper && def.index === 5
-        ? 185 + def.reqCmd * 15
+        ? 185 + level * 15
         : def.reqCmd;
   }
 
@@ -567,7 +573,7 @@ export function itemStats(item: Item): ItemStats | null {
     damageMin: calcDamage(def.damageMin, def, level, isExcellent, isAncient),
     damageMax: calcDamage(def.damageMax, def, level, isExcellent, isAncient),
     magicPower: calcMagicPower(def, level, isExcellent, isAncient),
-    blocking: calcBlocking(def, isExcellent),
+    blocking: calcBlocking(def, level, isExcellent, isAncient),
     defense: calcDefense(def, level, isExcellent, isAncient),
     ...calcRequirements(def, level, isExcellent, isAncient, optionLevel),
     maxDurability: calcMaxDurability(def, level, isExcellent, isAncient),

@@ -38,10 +38,12 @@ import { pkTextColour, PVP_NEUTRAL } from '@/controllers/interface/nameTags';
 import {
   BaseClass,
   deriveCharacterStats,
+  fistSkillDamagePercent,
   getBaseClass,
   getClassName,
   getStatName,
   isMasterClass,
+  skillDamagePercent,
   StatType,
   windowAttackSpeed,
 } from '@/modules/hero/characterStats';
@@ -397,6 +399,10 @@ function stageStatPoints(): (() => void) | undefined {
   return () => EventBus.off('warpCompleted', begin);
 }
 
+/** The Summoner's Berserker master skills (the server's SkillNumber): Strengthener raises curse, Proficiency wizardry. */
+const BERSERKER_STRENGTHENER = 469;
+const BERSERKER_PROFICIENCY = 470;
+
 export const CharacterInfo = observer(() => {
   const playerData = Hero;
   const run = StatAllocation.run;
@@ -417,6 +423,8 @@ export const CharacterInfo = observer(() => {
     // OpenningProcess (NewUICharacterInfoWindow.cpp:1636-1644).
     if (open) {
       quests.clientAction(CHARACTER_WINDOW_QUEST);
+      // The master tree tables find the learned nodes of MasterSkillList by number (the Berserker master skills below).
+      skills.loadMasterTree().catch(err => console.warn('character window: master tree tables', err));
       return;
     }
     StatAllocation.cancel();
@@ -450,7 +458,22 @@ export const CharacterInfo = observer(() => {
     maxMana: playerData.maxMP,
     magicSkill: { number: HeroSkills.currentSkill, damage: skillDefinition(HeroSkills.currentSkill)?.damage ?? 0 },
     buffs,
+    serverBuffs: {
+      damage: skills.buffValues(1).filter(v => v.kind === 1 && !v.percent).reduce((sum, v) => sum + v.amount, 0),
+      defense: skills.buffValues(2).filter(v => v.kind === 2 && !v.percent).reduce((sum, v) => sum + v.amount, 0),
+      // S PercentageBuffs (2026-12-24): Greater Damage's share of the base damage (kind 18, Damage %) and Greater
+      // Defense's of the defense (kind 2, Defense %).
+      damageShare: skills.buffValues(1).filter(v => v.kind === 18 && v.percent).reduce((sum, v) => sum + v.amount, 0) / 100,
+      defenseShare: skills.buffValues(2).filter(v => v.kind === 2 && v.percent).reduce((sum, v) => sum + v.amount, 0) / 100,
+    },
+    berserkerMasters: {
+      proficiency: skills.masterSkillValue(BERSERKER_PROFICIENCY),
+      strengthener: skills.masterSkillValue(BERSERKER_STRENGTHENER),
+    },
+    masterSkill: num => skills.masterSkillValue(num),
     partySize: Social.partyMembers.length,
+    classDamageFactor: playerData.classDamageFactor,
+    physicalDamageFactor: playerData.physicalDamageFactor,
     picked: held?.fromStorage === StorageKind.Inventory ? { slot: held.fromSlot, item: held.item } : null,
   });
 
@@ -512,13 +535,19 @@ export const CharacterInfo = observer(() => {
     },
   ];
 
-  if (base === BaseClass.RageFighter) {
-    vitalityDetails.push({
-      text: t('charInfo.meleeDamage', {
-        value: 50 + Math.trunc(stats.totals.vit / 10),
-      }),
-    });
-  }
+  // Mu Reforge: no "melee damage" line, as on the desktop and legacy clients: the server's Rage Fighter vitality is
+  // already in the base damage. Its row holds the toughness of the hero's progression against players instead
+  // (C1 ED 03, Stats.PvpDamageTakenFactor); white of its own, not the HP line's event colour.
+  vitalityDetails.push({
+    color: TEXT_COLOR.white,
+    text: t('charInfo.pvpDamageTaken', { value: playerData.pvpDamageTakenFactor.toFixed(2) }),
+  });
+
+  // Mu Reforge: the server's damage of one hit of the selected skill (C2 ED 04), the staff or book rise, the signature,
+  // the skill multiplier and the master skills included; the wizardry and curse lines show it for a skill of their type.
+  const serverSkill = playerData.skillDamage[HeroSkills.currentSkill];
+  const serverWizardry = serverSkill?.damageType === 1 ? serverSkill : undefined;
+  const serverCurse = serverSkill?.damageType === 2 ? serverSkill : undefined;
 
   const energyDetails: DetailLine[] = [
     {
@@ -539,7 +568,9 @@ export const CharacterInfo = observer(() => {
       color: eventColour('wizardry', buffs),
       text:
         // A staff or a magic sword always shows its rate, "(+0)" included (NewUICharacterInfoWindow.cpp:1336-1353).
-        stats.staffRate !== null
+        serverWizardry
+          ? t('charInfo.wizardry', { min: serverWizardry.pveMin, max: serverWizardry.pveMax })
+          : stats.staffRate !== null
           ? t('charInfo.wizardryRate', {
               min: stats.wizardryMin,
               max: stats.wizardryMax,
@@ -555,38 +586,30 @@ export const CharacterInfo = observer(() => {
   if (base === BaseClass.Summoner) {
     energyDetails.push({
       text:
-        stats.curseRate !== null
+        serverCurse
+          ? t('charInfo.curseSpell', { min: serverCurse.pveMin, max: serverCurse.pveMax })
+          : stats.curseRate !== null
           ? t('charInfo.curseSpellRate', { min: stats.curseMin, max: stats.curseMax, rate: stats.curseRate })
           : t('charInfo.curseSpell', { min: stats.curseMin, max: stats.curseMax }),
     });
   }
 
-  if (base === BaseClass.Knight) {
-    energyDetails.push({
-      text: t('charInfo.skillDamage', {
-        value: 200 + Math.trunc(stats.totals.ene / 10),
-      }),
-    });
-  } else if (base === BaseClass.MagicGladiator) {
-    energyDetails.push({ text: t('charInfo.skillDamage', { value: 200 }) });
-  } else if (base === BaseClass.DarkLord) {
-    energyDetails.push({
-      text: t('charInfo.skillDamage', {
-        value: 200 + Math.trunc(stats.totals.ene / 20),
-      }),
-    });
-  } else if (base === BaseClass.RageFighter) {
-    energyDetails.push({
-      text: t('charInfo.divineDamage', {
-        value: 50 + Math.trunc(stats.totals.ene / 10),
-      }),
-    });
-    energyDetails.push({
-      text: t('charInfo.aoeDamage', {
-        value: 100 + Math.trunc(stats.totals.agi / 8) + Math.trunc(stats.totals.ene / 10),
-      }),
-    });
-  }
+  // Every class's skill damage %, the server's Stats.SkillMultiplier with its soft class ceiling (the new client's
+  // ReforgeClassFormulas::SkillDamagePercent). The original's 200 % + energy / 10 had no ceiling: 1200 % for a knight
+  // with 10.000 energy, where the server deals 392 %. The Rage Fighter's five fist skills read the multiplier without the
+  // agility term, so its line states both - its divine and area lines were the original's and no formula of our server.
+  const skillStats = {
+    strength: stats.totals.str,
+    agility: stats.totals.agi,
+    vitality: stats.totals.vit,
+    energy: stats.totals.ene,
+    leadership: stats.totals.cmd,
+    totalLevel: 0,
+  };
+  const skillDamage = t('charInfo.skillDamage', { value: skillDamagePercent(base, skillStats) });
+  energyDetails.push({
+    text: base === BaseClass.RageFighter ? `${skillDamage} / ${fistSkillDamagePercent(skillStats)}%` : skillDamage,
+  });
 
   // A line without a colour of its own prints in the one set before it: the original sets none for them.
   for (const lines of [strengthDetails, vitalityDetails, energyDetails]) {

@@ -322,6 +322,25 @@ function classLines(out: Lines, def: ItemDef, hero: HeroStats) {
   });
 }
 
+/**
+ * The damage increase and absorption at +0 of the fourth wings (12/51-57) and the Olympiad Hero wings and capes (12/58,
+ * 12/59, 12/66, 12/67), as the server grants them (Wings.CreateFourthClassWings, Wings.HeroWingSpecs); both grow by
+ * 2 % a level. Same table as the desktop client's ReforgeItemTooltip.cpp.
+ */
+const REFORGE_WING_PERCENTAGES: Readonly<Record<number, readonly [number, number]>> = {
+  51: [45, 45],
+  52: [45, 45],
+  53: [45, 45],
+  54: [45, 45],
+  55: [45, 45],
+  56: [45, 45],
+  57: [45, 45],
+  58: [54, 47],
+  59: [54, 47],
+  66: [27, 28],
+  67: [28, 14],
+};
+
 function wingLines(out: Lines, def: ItemDef, level: number) {
   if (isFirstWing(def)) {
     out.add(t('item.increaseDamage', { value: 12 + level * 2 }));
@@ -336,22 +355,40 @@ function wingLines(out: Lines, def: ItemDef, level: number) {
     // Every third wing absorbs 39 % on the server, Cape of Emperor and Cape of Overrule included.
     out.add(t('item.absorbDamage', { value: 39 + level * 2 }));
     out.add(t('item.increaseSpeed'));
+  } else if (def.group === ItemGroup.Wing && REFORGE_WING_PERCENTAGES[def.index]) {
+    const [damage, absorb] = REFORGE_WING_PERCENTAGES[def.index];
+    out.add(t('item.increaseDamage', { value: damage + level * 2 }));
+    out.add(t('item.absorbDamage', { value: absorb + level * 2 }));
+    out.add(t('item.increaseSpeed'));
   } else if (isCapeOfLord(def) || isCapeOfFighter(def)) {
     out.add(t('item.increaseDamage', { value: 20 + level * 2 }));
-    const absorb = isCapeOfFighter(def) ? 10 + level * 2 : 10 + level;
-    out.add(t('item.absorbDamage', { value: absorb }));
+    // Both capes use the server's wing absorb table, 2 % a level (WingsInitializerBase).
+    out.add(t('item.absorbDamage', { value: 10 + level * 2 }));
   }
 }
 
 type PetLine = readonly [TextKey, TooltipColor];
 
-/** The pets' lines right under the name (ZzzInventory.cpp:3060-3135), by helper index. */
+/**
+ * The pets' lines right under the name (ZzzInventory.cpp:3060-3135), by helper index. Mu Reforge: the cash-shop pets and
+ * rings with what the server grants (S Pets.cs, Jewelery.cs, RebalanceCashShopRingsUpdateSeason6): the Pet Skeleton x1.05
+ * damage, +5 attack speed and +3 % experience, the Pet Panda +3 % experience and +30 defense (Jewelery.CashShopExpRate),
+ * both rings +10 damage, wizardry and curse, the Skeleton ring +3 % experience more with a Pet Skeleton.
+ */
 const PET_LINES: Readonly<Record<number, readonly PetLine[]>> = {
   64: [['item.pet.demon', 'blue'], ['item.pet.attackSpeed10', 'purple']],
   65: [['item.pet.guardianDamage', 'blue'], ['item.pet.guardianLife', 'purple']],
   67: [['item.pet.zenCollect', 'blue']],
-  123: [['item.pet.zenCollect', 'blue'], ['item.pet.skeletonDamage', 'blue'], ['item.pet.attackSpeed10', 'blue'], ['item.pet.skeletonExp', 'blue']],
-  80: [['item.pet.autoZen', 'blue'], ['item.pet.exp50', 'blue'], ['item.pet.defense50', 'blue']],
+  123: [
+    ['item.pet.zenCollect', 'blue'],
+    ['item.pet.cashDamage5', 'blue'],
+    ['item.pet.attackSpeed5', 'blue'],
+    ['item.pet.cashExp3', 'blue'],
+    ['item.pet.withSkeletonRing', 'blue'],
+  ],
+  80: [['item.pet.autoZen', 'blue'], ['item.pet.cashExp3', 'blue'], ['item.pet.defense30', 'blue']],
+  76: [['item.pet.zen50', 'blue'], ['item.ring.cashDamage10', 'blue']],
+  122: [['item.ring.cashDamage10', 'blue'], ['item.ring.withPetSkeleton', 'blue']],
   106: [['item.pet.autoZen', 'blue'], ['item.pet.zen50', 'blue'], ['item.pet.defense50', 'blue']],
 };
 
@@ -428,6 +465,43 @@ const SANCTUARY_TICKET = 181;
 const SANCTUARY_SCRAP = 182;
 const KEEPERS_KEY = 183;
 
+/**
+ * The share of the maximum HP / SD a healing, shield or complex potion recovers on Mu Reforge's server, by potion
+ * index: its default configuration, 10/20/30/100 % health and 20/40/100/100 % shield (the elite potions 70 and 133).
+ */
+const POTION_RECOVERY: Readonly<Record<number, { health?: number; shield?: number }>> = {
+  1: { health: 0.1 },
+  2: { health: 0.2 },
+  3: { health: 0.3 },
+  70: { health: 1 },
+  35: { shield: 0.2 },
+  36: { shield: 0.4 },
+  37: { shield: 1 },
+  133: { shield: 1 },
+  38: { health: 0.1, shield: 0.2 },
+  39: { health: 0.2, shield: 0.4 },
+  40: { health: 0.3, shield: 1 },
+};
+
+/**
+ * What a potion recovers, and against players (the server's RecoverConsumeHandlerPlugIn, as the new client's tooltip):
+ * the share plus 1 % a potion level; while the hero takes damage from players at most 3 % health / 5 % shield for the
+ * large potions, times (share / large potion's share) ^ 0.1, one drink a second.
+ */
+function potionRecoveryLines(out: Lines, index: number, level: number) {
+  const recovery = POTION_RECOVERY[index];
+  if (!recovery) return;
+  const pvp = (share: number, atReference: number, reference: number) => Math.min(share, atReference * Math.pow(share / reference, 0.1));
+  if (recovery.health) {
+    const share = Math.min(1, recovery.health + level * 0.01);
+    out.add(t('item.potionRecoversHp', { value: Math.trunc(share * 100 + 0.5), pvp: (pvp(share, 0.03, 0.3) * 100).toFixed(1) }), 'blue');
+  }
+  if (recovery.shield) {
+    const share = Math.min(1, recovery.shield + level * 0.01);
+    out.add(t('item.potionRecoversSd', { value: Math.trunc(share * 100 + 0.5), pvp: (pvp(share, 0.05, 1) * 100).toFixed(1) }), 'blue');
+  }
+}
+
 /** Potions, scrolls and orbs: one line of what they do. */
 function consumableLines(out: Lines, def: ItemDef, item: Item) {
   if (def.group === ItemGroup.Potion) {
@@ -449,6 +523,7 @@ function consumableLines(out: Lines, def: ItemDef, item: Item) {
       out.add(t('item.sanctuaryPart'));
       out.add(t('item.sanctuaryPartMix'), 'green');
     }
+    potionRecoveryLines(out, def.index, item.lvl ?? 0);
     return;
   }
   // Orbs, scrolls and crystals name the skill they teach.
@@ -558,6 +633,7 @@ export function buildItemTooltip(
   const cut = requirementCut(item, hero, extras);
   petLines(out, def);
   equipmentLines(out, item, stats, have, worn, cut);
+  fenrirLines(out, def, item, hero.level + (extras?.masterLevel ?? 0));
   setOptionBlock(out, item, hero, extras);
   socketLines(out, item, hero, extras);
 
@@ -668,6 +744,8 @@ function equipmentLines(
       );
     }
   });
+  // Mu Reforge: the server takes the highest resistance of the worn items for each element (AggregateType.Maximum).
+  if (def.resistances.some(value => value)) out.add(t('item.resistanceNoStack'));
 
   requirementLine(out, 'common.level', stats.reqLvl, hero.level, worn?.reqLvl);
   requirementLine(out, 'stat.strength', stats.reqStr, hero.str, worn?.reqStr, cut.str);
@@ -710,6 +788,17 @@ function equipmentLines(
     );
   }
 
+  // The weapon damage rise of a physical weapon (S ItemPowerUpFactory.GetWeaponRise): its average damage with the
+  // excellent bonus (minimum x 25 / drop level + 5 on both ends, as the server adds it), without the + level, ancient
+  // set and option, divided by 9 - the percentage it raises the physical damage of stats and skill by, as the staff
+  // rise does for the wizardry. Two weapons wielded double average. Arrows and bolts have no damage.
+  if (def.group < ItemGroup.Staff && def.damageMin + def.damageMax > 0) {
+    let averageDamage = (def.damageMin + def.damageMax) / 2;
+    if (item.isExcellent === true && def.level > 0) averageDamage += Math.trunc((def.damageMin * 25) / def.level) + 5;
+    out.blank();
+    out.add(t('item.weaponDamageRise', { value: (averageDamage / 9).toFixed(1) }), 'blue', true);
+  }
+
   // Options (`RenderDefaultOptionText`), skill, luck, excellent.
   const optionLevel = item.optionLevel ?? 0;
   const excellentFlags = isFenrir(def) ? 0 : item.excellentFlags ?? 0;
@@ -724,7 +813,11 @@ function equipmentLines(
   ancientBonusLines(out, def, item);
 
   // `CalcWingOptions` fills the specials before the skill and luck (ZzzInfomation.cpp:1078).
-  for (const { option, value } of wingOpts) out.add(t(WING_OPTION_TEXT[option], { value }), 'blue');
+  for (const { option, value } of wingOpts) {
+    out.add(t(WING_OPTION_TEXT[option], { value }), 'blue');
+    // Against players the server refills the health this way at most once every 15 s (Player.PvpFullRecoverCooldown).
+    if (option === 'fullLife') out.add(t('item.wing.fullLifePvp', { value: PVP_FULL_RECOVER_COOLDOWN_SECONDS }), 'blue');
+  }
 
   if (item.hasSkill) {
     const skill = skillDisplayName(def.skill);
@@ -749,9 +842,10 @@ function equipmentLines(
   if (excellentFlags > 0) {
     excellentLines(out, def, excellentFlags);
   }
-
-  fenrirLines(out, def, item, hero);
 }
+
+/** How often the server lets a hit from a player refill the health fully (Player.PvpFullRecoverCooldown). */
+const PVP_FULL_RECOVER_COOLDOWN_SECONDS = 15;
 
 /** `GetSpecialOptionText` for the wing options (ZzzInventory.cpp:1975-2023). */
 const WING_OPTION_TEXT: Readonly<Record<WingOption, TextKey>> = {
@@ -786,19 +880,29 @@ const MG_SWORDS: readonly number[] = [21, 23, 25, 28, 31];
 /** `AT_SKILL_PLASMA_STORM_FENRIR`. */
 const PLASMA_STORM = 76;
 
-/** The Horn of Fenrir's own block (ZzzInventory.cpp:5160-5222). */
-function fenrirLines(out: Lines, def: ItemDef, item: Item, hero: HeroStats) {
+/** What our server's Fenrir options grant (Pets.BlackFenrirAttackDamageIncrease 1.4, BlueFenrirDamageReceiveDecrement 0.75). */
+const FENRIR_DAMAGE_INCREASE_PERCENT = 40;
+const FENRIR_DAMAGE_ABSORB_PERCENT = 25;
+
+/**
+ * The Horn of Fenrir's own block (ZzzInventory.cpp:5160-5222), with the values of our server: the gold one carries
+ * the black and the blue bonus too, and its four own bonuses grow with `totalLevel`, the level plus the master
+ * level (Stats.TotalLevel). The original's 10 % and level-only numbers had nothing to do with what is applied.
+ */
+function fenrirLines(out: Lines, def: ItemDef, item: Item, totalLevel: number) {
   if (!isFenrir(def)) return;
   const flags = item.excellentFlags ?? 0;
   out.add(t('item.fenrir.skill', { mana: skillMana(PLASMA_STORM) }), 'blue');
-  if (flags === 0x01 || flags === 0x02) {
-    out.add(t(flags === 0x01 ? 'item.fenrir.finalDamage' : 'item.fenrir.absorbFinal', { value: 10 }), 'blue');
+  if (flags === 0x01 || flags === 0x02 || flags === 0x04) {
+    if (flags !== 0x02) out.add(t('item.fenrir.finalDamage', { value: FENRIR_DAMAGE_INCREASE_PERCENT }), 'blue');
+    if (flags !== 0x01) out.add(t('item.fenrir.absorbFinal', { value: FENRIR_DAMAGE_ABSORB_PERCENT }), 'blue');
     out.add(t('item.increaseSpeed'), 'blue');
-  } else if (flags === 0x04) {
-    out.add(t('item.fenrir.life', { value: Math.trunc(hero.level / 2) }), 'blue');
-    out.add(t('item.fenrir.mana', { value: Math.trunc(hero.level / 2) }), 'blue');
-    out.add(t('item.fenrir.attack', { value: Math.trunc(hero.level / 12) }), 'blue');
-    out.add(t('item.fenrir.wizardry', { value: Math.trunc(hero.level / 25) }), 'blue');
+  }
+  if (flags === 0x04) {
+    out.add(t('item.fenrir.life', { value: Math.trunc(totalLevel / 2) }), 'blue');
+    out.add(t('item.fenrir.mana', { value: Math.trunc(totalLevel / 2) }), 'blue');
+    out.add(t('item.fenrir.attack', { value: Math.trunc(totalLevel / 12) }), 'blue');
+    out.add(t('item.fenrir.wizardry', { value: Math.trunc(totalLevel / 25) }), 'blue');
     out.blank();
     out.add(t('item.fenrir.golden'), 'green');
     out.add(t('item.fenrir.heroes'), 'green');

@@ -129,6 +129,74 @@ export function weaponSkillEquipped(num: number): boolean {
   return !isWeaponSkill(base) || handGrants(Hero.leftHandSlot, base) || handGrants(Hero.rightHandSlot, base);
 }
 
+/** Impale (47): the client lets it be cast only with a spear in hand from a horn mount. */
+const IMPALE = 47;
+
+/** Power Slash (56): not from a Uniria or a Dinorant, but from a Fenrir. */
+const POWER_SLASH = 56;
+
+/** The horn mounts: Uniria (13/2), Dinorant (13/3), Fenrir (13/37). */
+const HORN_MOUNTS: readonly number[] = [2, 3, 37];
+const FENRIR = 37;
+
+/** Earthshake (62): the Dark Horse's attack, refused while the horse in the pet slot is worn out - the desktop
+ * clients' `t_DarkLife` (ClassAttack.cpp), and the server's AreaSkillAttackAction since 2026-12-24 (A3DL). */
+const EARTHSHAKE = 62;
+const DARK_HORSE = 4;
+
+/** The horn mount in the pet slot (its item number), or -1 on foot. */
+function hornMount(): number {
+  const pet = Hero.petSlot;
+  return pet && pet.group === 13 && HORN_MOUNTS.includes(pet.num) ? pet.num : -1;
+}
+
+/**
+ * The mount rules of the original (SkillList.cpp / SkillManager.cpp `IsSittingOnPet`), which the server applies as
+ * well (WeaponSkills.HasWeaponFor, A3DK): Impale needs a spear (group 3) in either hand and a horn mount; from a
+ * horn mount the sword cuts Defense (18) to Slash (23) and their strengtheners are refused, and Power Slash on a
+ * Uniria or a Dinorant.
+ */
+export function mountAllows(num: number): boolean {
+  const root = masterRoot(num);
+  if (root === EARTHSHAKE) {
+    const pet = Hero.petSlot;
+    return !!pet && pet.group === 13 && pet.num === DARK_HORSE && (pet.durability ?? 1) > 0;
+  }
+
+  const mount = hornMount();
+  if (root === IMPALE) {
+    const spear = Hero.leftHandSlot?.group === 3 || Hero.rightHandSlot?.group === 3;
+    return mount >= 0 && spear;
+  }
+
+  if (mount < 0) return true;
+  if (root >= 18 && root <= 23) return false;
+  return !(root === POWER_SLASH && mount !== FENRIR);
+}
+
+/** Twisting Slash (41), Rageful Blow (42), Death Stab (43) and Flame Strike (236), each with its master versions. */
+const NON_STAFF_SKILLS: readonly number[] = [41, 42, 43, 236];
+
+/** Spiral Slash (57). */
+const SPIRAL_SLASH = 57;
+
+/** The staffs, sticks and books (ITEM_STAFF). */
+const STAFF_GROUP = 5;
+
+/**
+ * The hands of the original, which the server applies as well (SkillHandRules, A3MG): the melee cuts and Flame
+ * Strike need a weapon in the main hand and no staff in either hand (SkillManager.cpp `IsNonStaffWeaponEquipped`),
+ * Spiral Slash a sword or a glove in the main hand (SkillCast.cpp `SkillWarrior`).
+ */
+export function handsAllow(num: number): boolean {
+  const root = masterRoot(num);
+  const main = Hero.leftHandSlot;
+  const off = Hero.rightHandSlot;
+  if (NON_STAFF_SKILLS.includes(root)) return !!main && main.group !== STAFF_GROUP && off?.group !== STAFF_GROUP;
+  if (root === SPIRAL_SLASH) return main?.group === 0;
+  return true;
+}
+
 /** The classes a skill's `classes` expression admits. */
 function skillClasses(def: SkillDefinition): ReadonlySet<CharacterClassNumber> {
   const out = new Set<CharacterClassNumber>();
@@ -155,7 +223,7 @@ export function skillUsability(num: number): SkillUsability {
   if (!learned && !skillClasses(def).has(pd.charClass)) blocks.push('class');
   if (def.level > 0 && pd.level < def.level) blocks.push('level');
   if (def.energy > 0 && pd.eng < def.energy) blocks.push('energy');
-  if (!weaponSkillEquipped(num)) blocks.push('weapon');
+  if (!weaponSkillEquipped(num) || !mountAllows(num) || !handsAllow(num)) blocks.push('weapon');
   const requirementsMet = blocks.length === 0;
 
   if (def.mana > 0 && pd.currentMP < def.mana) blocks.push('mana');

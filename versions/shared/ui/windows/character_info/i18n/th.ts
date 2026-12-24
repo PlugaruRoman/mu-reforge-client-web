@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvp': 'อัตราป้องกันสำเร็จ: {value}',
   'charInfo.defenseRatePvpBonus': 'อัตราป้องกันสำเร็จ: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'ความเสียหายที่ได้รับใน PvP ×{value}',
   'charInfo.meleeDamage': 'ดาเมจระยะประชิด: {value}%',
   'charInfo.mana': 'มานา: {current} / {max}',
   'charInfo.wizardryRate': 'ดาเมจเวทมนตร์: {min}~{max} (+{rate})',

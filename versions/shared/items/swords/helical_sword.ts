@@ -15,7 +15,7 @@ export default defineItem({
   ItemLvl: 56,
   DmgMin: 73,
   DmgMax: 98,
-  Speed: 25,
+  Speed: 30,
   Durability: 66,
   MagicDur: 0,
   MagicPwr: 0,

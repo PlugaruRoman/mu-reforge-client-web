@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { gameVersion as season6 } from '../season6';
 import { gameVersion } from '.';
 import { REPLACED_BY_EXTENDED, ClientToServerPackets, ConnectServerPackets, ServerToClientPackets } from './packets';
+import { readClassDamageFactors } from './packets/buffValues';
 
 const names = (list: readonly { Name: string }[]) => new Set(list.map(p => p.Name));
 
@@ -83,5 +84,29 @@ describe('reforge packet set', () => {
     expect(at(0xfa, 0x01).map(p => p.Name)).toEqual(['ItemCollectionList']);
     expect(at(0xfa, 0x02).map(p => p.Name)).toEqual(['ItemCollectionRegisterResult']);
     expect(names(ServerToClientPackets).has('BandRelay')).toBe(false);
+  });
+});
+
+// C1 ED 03 (S RemoteView/Character/ClassDamageFactorPacket.cs): fields are appended, an older server sends fewer.
+describe('reforge class damage factors', () => {
+  const frame = (factors: number[]) => {
+    const view = new DataView(new ArrayBuffer(4 + factors.length * 4));
+    [0xc1, 4 + factors.length * 4, 0xed, 0x03].forEach((b, i) => view.setUint8(i, b));
+    factors.forEach((f, i) => view.setUint32(4 + i * 4, f, true));
+    return view;
+  };
+
+  it('reads the PvP damage taken factor from 20 bytes on', () => {
+    expect(readClassDamageFactors(frame([10000, 10000, 10000, 8500]))?.pvpDamageTakenFactor).toBe(0.85);
+  });
+
+  it('reads 1 for it from a 16-byte frame and for a 0', () => {
+    expect(readClassDamageFactors(frame([10000, 10000, 12000]))).toEqual({
+      classFactor: 1,
+      pvpFactor: 1,
+      physicalFactor: 1.2,
+      pvpDamageTakenFactor: 1,
+    });
+    expect(readClassDamageFactors(frame([10000, 10000, 10000, 0]))?.pvpDamageTakenFactor).toBe(1);
   });
 });

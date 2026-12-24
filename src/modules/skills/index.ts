@@ -31,6 +31,7 @@ import {
   masterSkillLevel,
   masterSkillOpen,
   masterSkillTooltipLines,
+  masterSkillValue,
   masterTreeDataLoaded,
   masterTreeEntries,
   masterTreeText,
@@ -192,6 +193,11 @@ class Skills {
   /** Learned level of a master skill by number, 0 when none. */
   masterSkillLevel(num: number): number {
     return masterSkillLevel(num);
+  }
+
+  /** The server's value of a learned master skill by number, 0 when none. */
+  masterSkillValue(num: number): number {
+    return masterSkillValue(num);
   }
 
   /** Every gate but the cost passes: the icon is drawn in colour. */

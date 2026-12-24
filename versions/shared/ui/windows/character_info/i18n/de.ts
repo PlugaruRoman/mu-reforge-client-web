@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvp': 'Abwehrrate: {value}',
   'charInfo.defenseRatePvpBonus': 'Abwehrrate: {value} (+{bonus})',
   'charInfo.hp': 'LP: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'Erlittener PvP-Schaden ×{value}',
   'charInfo.meleeDamage': 'Nahkampfschaden: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Magieschaden: {min}~{max} (+{rate})',

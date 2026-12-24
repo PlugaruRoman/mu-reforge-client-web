@@ -13,6 +13,7 @@ import {
 } from '@versions/shared/packets/ClientToServerPackets';
 import { Session } from '../session';
 import { StatType } from './characterStats';
+import type { SkillDamage } from '@versions/reforge/packets/buffValues';
 
 /** How long the offline demo takes to "answer" a stat point request. */
 const OFFLINE_ANSWER_DELAY = 30;
@@ -80,6 +81,24 @@ class HeroState {
    */
   attackSpeed: number | null = null;
   magicSpeed: number | null = null;
+
+  /**
+   * The server's class damage factor and PvP factor (C1 ED 03, `readClassDamageFactors`): the server multiplies every
+   * hit with the first, so the character window multiplies the damage it shows. 1 until the server sent one.
+   */
+  classDamageFactor = 1;
+  pvpDamageFactor = 1;
+  /** The physical factor of C1 ED 03: the class damage factor times the weapon damage rise of the weapons held. */
+  physicalDamageFactor = 1;
+  /** Stats.PvpDamageTakenFactor of C1 ED 03 (since 2026-12-24): the factor on the damage the hero takes from another player. */
+  pvpDamageTakenFactor = 1;
+
+  /**
+   * The server's damage of one hit of each attack skill of the hero by skill number (C2 ED 04, `readSkillDamage`), on a
+   * target without defense: what the skill tooltip and the wizardry line show. Empty until the server sent one (an
+   * older server): they show their own numbers then.
+   */
+  skillDamage: Readonly<Record<number, SkillDamage>> = {};
 
   /** CharacterHeroState byte (the original's `Hero->PK`); 3 is Normal. */
   heroState = 3;
@@ -225,6 +244,11 @@ class HeroState {
       level: observable,
       points: observable,
       isGameMaster: observable,
+      classDamageFactor: observable,
+      pvpDamageFactor: observable,
+      physicalDamageFactor: observable,
+      pvpDamageTakenFactor: observable,
+      skillDamage: observable.ref,
       items: observable,
       leftHandSlot: computed,
       rightHandSlot: computed,

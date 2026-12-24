@@ -16,6 +16,7 @@ export default {
   'charInfo.defense': 'Defensa: {defense}',
   'charInfo.defenseRatePvp': 'Taxa de defensa: {value}',
   'charInfo.hp': 'PV: {current} / {max}',
+  'charInfo.pvpDamageTaken': 'Dany rebut en PvP ×{value}',
   'charInfo.meleeDamage': 'Dany cos a cos: {value}%',
   'charInfo.mana': 'Manà: {current} / {max}',
   'charInfo.wizardryRate': 'Dany màgic: {min}~{max} (+{rate})',

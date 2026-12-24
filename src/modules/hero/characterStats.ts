@@ -82,6 +82,7 @@ function firstSet(config: ItemConfig, ...names: string[]): number {
 
 const GROUP_SWORD = 0;
 const GROUP_MACE = 2;
+const GROUP_SPEAR = 3;
 const GROUP_BOW = 4;
 const GROUP_STAFF = 5;
 const GROUP_SHIELD = 6;
@@ -147,10 +148,41 @@ type CharacterStatsInput = {
   magicSkill?: { number: number; damage: number } | null;
   /** The hero's buff ids (`eBuffState`). */
   buffs?: readonly number[];
+  /**
+   * What the hero's own Greater Damage (1) and Greater Defense (2) add, as our server computed them (C1 ED 02): the
+   * server adds the damage flat to every hit and the defense to the final defense, from the caster's energy. Since
+   * 2026-12-24 each also adds a share of the hero's own value (S PercentageBuffs, the percent lines of the packet, in
+   * whole percents): the base damage times 1 + `damageShare` before the flat part, the defense with its flat part
+   * times 1 + `defenseShare`.
+   */
+  serverBuffs?: { damage: number; defense: number; damageShare?: number; defenseShare?: number };
+  /**
+   * The server's values of the Summoner's Berserker Proficiency (470) and Berserker Strengthener (469) master skills,
+   * in percent (`CSkillTreeInfo::GetSkillValue`): each adds its hundredth to the Berserker multiplier of wizardry and
+   * of curse (Stats.BerserkerWizardryMultiplier, Stats.BerserkerCurseMultiplier). 0 when not learned.
+   */
+  berserkerMasters?: { proficiency: number; strengthener: number };
+  /**
+   * The server's value of a learned master skill by number (`skills.masterSkillValue`, `CSkillTreeInfo::GetSkillValue`),
+   * 0 when not learned: the percentages of the attack, wizardry, wing/cape and staff nodes (masterNodes). Without it
+   * the window counts no master skill.
+   */
+  masterSkill?: (skill: number) => number;
   /** The item on the cursor and the equipment slot it was lifted from (`PickItem`, `SrcInventoryIndex`). */
   picked?: { slot: number; item: Item } | null;
   /** `PartyNumber`, the party list's count (WSclient.cpp:7375). */
   partySize?: number;
+  /**
+   * The server's class damage factor (C1 ED 03, `Hero.classDamageFactor`): the server multiplies every hit with it,
+   * after the item, pet and buff bonuses, so it multiplies the finished damage, wizardry and curse lines. 1 if absent.
+   */
+  classDamageFactor?: number;
+  /**
+   * The physical factor of C1 ED 03 (`Hero.physicalDamageFactor`): Stats.ClassDamageFactor times the weapon damage rise
+   * of the weapons held (a physical weapon raises the physical damage by its average damage / 9 percent). The damage
+   * line only, on top of the class factor. 1 if absent.
+   */
+  physicalDamageFactor?: number;
 };
 
 /** eBuff_Def_up_Ourforces (_enum.h:4020). */
@@ -182,11 +214,18 @@ const ITEM_BUFFS = {
   defense: [[45, 73], [37, 48]],
 } as const;
 
+/**
+ * Our server's buff scrolls (CharacterBuffEffects), by ITEM_POTION + n, where ItemAddOption.bmd still has the stock
+ * 60 / 30 / 30: Defense +150 final defense (300 on the base defense, which the window halves), Wrath +150 physical
+ * damage only, Wizardry +150 wizardry.
+ */
+const REFORGE_SCROLLS: Partial<Record<number, number>> = { 73: 300, 74: 150, 75: 150 };
+
 /** What the item, Christmas (91) and Santa (94 strength, 95 defense) buffs add to a line (ZzzInfomation.cpp:2785-2830, :3009-3042, :3097-3103, :3337-3358). */
 function itemBuffs(input: CharacterStatsInput, kind: keyof typeof ITEM_BUFFS): number {
   const has = (buff: number) => input.buffs?.includes(buff) ?? false;
   let sum = 0;
-  for (const [buff, num] of ITEM_BUFFS[kind]) if (has(buff)) sum += potionValue(input, num);
+  for (const [buff, num] of ITEM_BUFFS[kind]) if (has(buff)) sum += REFORGE_SCROLLS[num] ?? potionValue(input, num);
   if (has(91) && kind === 'damage') sum += Math.trunc(input.level / 3) + 45;
   if (has(91) && kind === 'defense') sum += Math.trunc(input.level / 5) + 50;
   if (has(kind === 'defense' ? 95 : 94)) sum += kind === 'defense' ? 100 : 30;
@@ -198,37 +237,70 @@ const HELP_NPC = 3;
 const ADD_AG = 7;
 const BERSERKER = 81;
 
-/** `value + share * rate`, in float as the window adds it to an int. */
-const floatAdd = (value: number, share: number, rate: number) => Math.trunc(Math.fround(value + Math.fround(share * rate)));
-
-/** Berserker's rate on damage, wizardry and curse: int(Energy / 30) / 100, the base energy. */
-const berserkRate = (bare: CharacterStatsInput) => Math.fround(Math.trunc(bare.energy / 30) / 100);
+/** The hero's totals and total level (level + master level) for the class formulas. */
+function formulaStats(input: CharacterStatsInput): FormulaStats {
+  return {
+    strength: input.strength,
+    agility: input.agility,
+    vitality: input.vitality,
+    energy: input.energy,
+    leadership: input.leadership,
+    totalLevel: input.level + Math.max(0, input.masterLevel ?? 0),
+  };
+}
 
 /**
  * The window's buffs on a range (NewUICharacterInfoWindow.cpp:529-552, :1329-1335, :1387-1393): the NPC buff adds
- * level / 10 + 15 to damage, our server's Elf Soldier buff (NerfElfSoldierBuffUpdateSeason6, no level cap); Berserker a
- * share of strength + agility to damage, of energy to the rest.
+ * level / 10 + 15 to damage, our server's Elf Soldier buff (NerfElfSoldierBuffUpdateSeason6, no level cap); Berserker
+ * the server's bonus (BerserkerEffectInitializer, ClassSummoner): (140 + (str + agi) / 50 .. 160 + (str + agi) / 30) x
+ * its multiplier to damage, the Summoner's stat spell damage x its multiplier to wizardry and curse - the wizardry one
+ * raised by Berserker Proficiency, the curse one by Berserker Strengthener (ClassSummoner, `berserkerMasters`).
  */
-function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, bare: CharacterStatsInput, kind: 'damage' | 'magic'): T {
+function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, kind: 'damage' | 'wizardry' | 'curse'): T {
   let { min, max } = range;
-  if (kind === 'damage' && input.buffs?.includes(HELP_NPC)) {
+  // Our server adds the Elf Soldier's damage (GreaterDamageBonus) to every hit: wizardry and curse as well.
+  if (input.buffs?.includes(HELP_NPC)) {
     min += Math.trunc(input.level / 10) + 15;
     max += Math.trunc(input.level / 10) + 15;
   }
+  // Greater Damage: on every hit, wizardry and curse included (AttackableExtensions.CalculateDamageAsync) - its flat
+  // part here; its share of the whole hit last, on the shown line (S DESIGN1b: hit x (1 + GreaterDamagePercent)).
+  const greaterDamage = input.serverBuffs?.damage ?? 0;
+  min += greaterDamage;
+  max += greaterDamage;
   if (input.buffs?.includes(BERSERKER)) {
-    const source = kind === 'damage' ? input.strength + input.agility : input.energy;
-    min = floatAdd(min, Math.trunc(source / (kind === 'damage' ? 7 : 9)), berserkRate(bare));
-    max = floatAdd(max, Math.trunc(source / 4), berserkRate(bare));
+    const stats = formulaStats(input);
+    const masters = input.berserkerMasters;
+    const master = kind === 'wizardry' ? (masters?.proficiency ?? 0) : kind === 'curse' ? (masters?.strengthener ?? 0) : 0;
+    const multiplier = berserkerMultiplier(stats.energy) + master / 100;
+    const bonus = kind === 'damage' ? berserkerPhysicalBonus(stats, multiplier) : berserkerSpellBonus(stats, multiplier);
+    min += bonus.min;
+    max += bonus.max;
   }
   return { ...range, min, max };
 }
 
-/** The window's buffs on defense (:908-925): the NPC buff adds level / 8 + 20 (our server), Berserker takes agility / 3 times 40 - Energy / 60 percent, 10% at least. */
-function windowDefense(defense: number, input: CharacterStatsInput, bare: CharacterStatsInput): number {
+/**
+ * The share of the agility's defense (agility / 3) which reaches the final defense: the server halves the stat
+ * defense (Stats.DefenseFinal), and since 2026-12-24 Berserker takes its loss off that half, so the defense loss is
+ * the same share as the health loss (S ClassSummoner.BerserkerDefenseShareOfStatsDefense).
+ */
+export const BERSERKER_DEFENSE_SHARE_OF_AGILITY_DEFENSE = 0.5;
+
+/**
+ * The window's buffs on the final defense (:908-925), which they all add to on the server: the NPC buff adds level / 8
+ * + 20 (our server), Greater Defense what the server sent - its flat part, then its share of the whole (S: (defense +
+ * GreaterDefenseBonus) x (1 + GreaterDefensePercent)); Berserker takes the server's share of the half of the stat
+ * defense, total agility / 3, which reaches the final defense - shrinking with the total energy ever slower towards
+ * 5 % (berserkerDefenseLoss); the original stopped it at 10 %.
+ */
+function windowDefense(defense: number, input: CharacterStatsInput): number {
   if (input.buffs?.includes(HELP_NPC)) defense += Math.trunc(input.level / 8) + 20;
+  defense += input.serverBuffs?.defense ?? 0;
+  defense += Math.trunc(defense * (input.serverBuffs?.defenseShare ?? 0));
   if (!input.buffs?.includes(BERSERKER)) return defense;
-  const rate = Math.max(Math.fround((40 - Math.trunc(bare.energy / 60)) / 100), Math.fround(0.1));
-  return floatAdd(defense, -Math.trunc(input.agility / 3), rate);
+  const agilityDefense = (input.agility / 3) * BERSERKER_DEFENSE_SHARE_OF_AGILITY_DEFENSE;
+  return Math.max(0, defense - Math.trunc(agilityDefense * berserkerDefenseLoss(input.energy)));
 }
 
 /** The AG buff (:517-528): agility on both attack rates; in a party of 3 or more a share more, and the PvP rate becomes that share. */
@@ -245,46 +317,87 @@ function windowAttackRates(rates: { attackRate: number; attackRatePvp: number },
   return { attackRate, attackRatePvp };
 }
 
-/** eBuff_SwellOfMagicPower (_enum.h): a fifth of Energy / 9 on the wizardry minimum (ZzzInfomation.cpp:3027-3031). */
+/** eBuff_SwellOfMagicPower (_enum.h): Expansion of Wizardry's wizardry minimum. */
 const SWELL_OF_MAGIC_POWER = 82;
+/** EFFECT_MAGIC_CIRCLE_IMPROVED / _ENHANCED (_enum.h): the buffs of Expansion of Wizardry Strengthener (380) and Mastery (383). */
+const MAGIC_CIRCLE_IMPROVED = 138;
+const MAGIC_CIRCLE_ENHANCED = 139;
+/** Expansion of Wizardry Strengthener: its percentage multiplies the maximum wizardry of buffs 138 and 139. */
+const EXPANSION_OF_WIZARDRY_STRENGTHENER = 380;
 
-/** The window's party buff blocking (NewUICharacterInfoWindow.cpp:966-975): the rate times 10 + (Energy - 80) / 10 percent, at most 100. */
-function buffBlocking(input: CharacterStatsInput, rate: number): number {
-  if (!input.buffs?.includes(DEF_UP_OURFORCES)) return 0;
-  return Math.trunc((rate * Math.min(100, Math.trunc(10 + (input.energy - 80) / 10))) / 100);
+/**
+ * What the server's Expansion of Wizardry adds to the wizardry minimum (WizardryEnhanceEffectInitializer): total energy
+ * x 0.2 / 9 on the buff's curve - its maximum of 100 is no wall, knee 75, ever slower towards 115, half of that 430
+ * above 75, entered smoothly without a corner (SoftCap.Apply with AttributeSystemExtensions.CurvedBuffHalfAt, softCurve). The canon took a fifth of the
+ * base energy / 9 without an end.
+ */
+export function wizardryEnhanceMinimum(energy: number): number {
+  return Math.trunc(softCurve(Math.max(0, energy) * (0.2 / 9), 75, 40, 430));
 }
 
 /**
- * Attack/magic speed per point of agility, as configured on the OpenMU
- * server (Persistence/Initialization/CharacterClasses/Class*.cs). Item
- * "+attack speed" options are not included yet (items.json has no option data).
+ * The server's SoftCap.Apply(value, knee, span, halfAt) (src/AttributeSystem/SoftCap.cs, 2026-12-23): unchanged up to a
+ * little below the knee, then the slope falls smoothly - by the same share per point, no corner - until it joins the
+ * hyperbola knee + span x excess / (excess + halfAt) at an excess of 0.5 x span x (1 - span / halfAt); from there on it
+ * is that hyperbola, approaching knee + span without reaching it.
  */
-const ATTACK_SPEED_DIVISOR: Record<BaseClass, number> = {
-  [BaseClass.Wizard]: 20,
-  [BaseClass.Knight]: 15,
-  [BaseClass.Elf]: 50,
-  [BaseClass.MagicGladiator]: 15,
-  [BaseClass.DarkLord]: 10,
-  [BaseClass.Summoner]: 20,
-  [BaseClass.RageFighter]: 9,
+export function softCurve(value: number, knee: number, span: number, halfAt: number): number {
+  if (span <= 0) return Math.min(value, knee);
+  const excess = value - knee;
+  if (halfAt > span * 1.001) {
+    const joinExcess = 0.5 * span * (1 - span / halfAt);
+    const joinGain = (span * joinExcess) / (joinExcess + halfAt);
+    const joinSlope = (span * halfAt) / ((joinExcess + halfAt) * (joinExcess + halfAt));
+    const steepness = -Math.log(joinSlope);
+    const width = (joinExcess - joinGain) / (1 - (1 - joinSlope) / steepness);
+    const entryExcess = joinExcess - width;
+    if (excess <= entryExcess) return value;
+    if (excess < joinExcess) return knee + entryExcess + (width / steepness) * (1 - Math.exp((-steepness * (excess - entryExcess)) / width));
+  } else if (excess <= 0) {
+    return value;
+  }
+  return knee + (span * excess) / (excess + halfAt);
+}
+
+/**
+ * The server's Increase Block (IncreaseBlockEffectInitializer, the Rage Fighter's party buff): a flat 16 + energy / 10
+ * on the defense rate, on the buff curve of its 200 maximum - knee 150, span 80, half of it at 2060 above, no corner at
+ * 150 (softCurve). The original added a percentage of the defense rate.
+ */
+function buffBlocking(input: CharacterStatsInput): number {
+  if (!input.buffs?.includes(DEF_UP_OURFORCES)) return 0;
+  return Math.trunc(softCurve(16 + input.energy / 10, 150, 80, 2060));
+}
+
+/**
+ * The speed a class has without agility and its scale (server AddAttackSpeedAttributes: the base speed and 1.5 times
+ * the former class ceiling, Class*.cs). Item "+attack speed" options are not included (items.json has no option data).
+ */
+const SPEED_CURVE: Record<BaseClass, { base: number; scale: number }> = {
+  [BaseClass.Wizard]: { base: 8, scale: 252 * 1.5 },
+  [BaseClass.Knight]: { base: 6, scale: 255 * 1.5 },
+  [BaseClass.Elf]: { base: 12, scale: 246 * 1.5 },
+  [BaseClass.MagicGladiator]: { base: 6, scale: 262 * 1.5 },
+  [BaseClass.DarkLord]: { base: 9, scale: 258 * 1.5 },
+  [BaseClass.Summoner]: { base: 7, scale: 245 * 1.5 },
+  [BaseClass.RageFighter]: { base: 6, scale: 254 * 1.5 },
 };
 
-const MAGIC_SPEED_DIVISOR: Record<BaseClass, number> = {
-  [BaseClass.Wizard]: 10,
-  [BaseClass.Knight]: 20,
-  [BaseClass.Elf]: 50,
-  [BaseClass.MagicGladiator]: 20,
-  [BaseClass.DarkLord]: 10,
-  [BaseClass.Summoner]: 20,
-  [BaseClass.RageFighter]: 9,
-};
+/**
+ * The attack and the magic speed bought by agility, until the server sends its own (2026-12-22): the class' base speed
+ * plus scale x ln(1 + agility / 5000) (SoftCap.SpeedCurve) - no ceiling, the same curve for both.
+ */
+function speedCurve(cls: CharacterClassNumber, agility: number): number {
+  const { base, scale } = SPEED_CURVE[getBaseClass(cls)];
+  return Math.trunc(base + (agility <= 0 ? 0 : scale * Math.log(1 + agility / 5000)));
+}
 
 export function attackSpeedOf(cls: CharacterClassNumber, agility: number): number {
-  return Math.trunc(agility / ATTACK_SPEED_DIVISOR[getBaseClass(cls)]);
+  return speedCurve(cls, agility);
 }
 
 export function magicSpeedOf(cls: CharacterClassNumber, agility: number): number {
-  return Math.trunc(agility / MAGIC_SPEED_DIVISOR[getBaseClass(cls)]);
+  return speedCurve(cls, agility);
 }
 
 /** The window's attack speed line: the server's value when it sent one, MagicSpeed for the wizard and summoner (NewUICharacterInfoWindow.cpp:1039-1040). */
@@ -333,8 +446,433 @@ type DerivedStats = {
   added: { str: number; agi: number; vit: number; ene: number; cmd: number };
 };
 
+/** The character's totals (base stat + item and buff bonus) and Stats.TotalLevel, the level plus the master level. */
+export type FormulaStats = { strength: number; agility: number; vitality: number; energy: number; leadership: number; totalLevel: number };
+
+/** A server attribute relationship per stat: the input attribute times a factor, summed per target. */
+type Term = Partial<Record<'str' | 'agi' | 'vit' | 'ene' | 'cmd' | 'level', number>>;
+
+/**
+ * The class formulas of the MU Reforge server (Persistence/Initialization/CharacterClasses/Class*.cs), the same math as
+ * the new client's ReforgeClassFormulas.cpp: the float sum of the relationships, truncated once - the factors are
+ * reciprocals, so a whole result can come out a hair below its integer.
+ */
+function applyTerm(term: Term, s: FormulaStats): number {
+  const sum =
+    s.strength * (term.str ?? 0) +
+    s.agility * (term.agi ?? 0) +
+    s.vitality * (term.vit ?? 0) +
+    s.energy * (term.ene ?? 0) +
+    s.leadership * (term.cmd ?? 0) +
+    s.totalLevel * (term.level ?? 0);
+  return Math.trunc(Math.fround(sum) + 0.001);
+}
+
+const termRange = (minimum: Term, maximum: Term, s: FormulaStats): Range => ({ min: applyTerm(minimum, s), max: applyTerm(maximum, s) });
+
+/**
+ * The Summoner's "stats min/max wiz and curse base dmg": energy and agility, plus strength and vitality at about a third
+ * of the rate (the server's "second stat per school"). Its wizardry and its curse both read it.
+ */
+export function summonerSpellDamage(s: FormulaStats): Range {
+  return termRange({ str: 1 / 18, agi: 1 / 15, vit: 1 / 18, ene: 1 / 7 }, { str: 1 / 12, agi: 1 / 10, vit: 1 / 12, ene: 1 / 4 }, s);
+}
+
+/** Stats.MinimumPhysBaseDmg / MaximumPhysBaseDmg from the stats, before items. The elf's bow reads the same formula. */
+export function physicalBaseDamage(base: BaseClass, s: FormulaStats): Range {
+  switch (base) {
+    case BaseClass.Knight:
+      return termRange({ str: 1 / 6, agi: 1 / 18, vit: 1 / 18, ene: 1 / 18 }, { str: 1 / 4, agi: 1 / 12, vit: 1 / 12, ene: 1 / 12 }, s);
+    case BaseClass.Elf:
+      return termRange({ str: 1 / 7, agi: 1 / 7, vit: 1 / 21, ene: 1 / 21 }, { str: 1 / 5, agi: 1 / 5, vit: 1 / 15, ene: 1 / 15 }, s);
+    case BaseClass.MagicGladiator:
+      return termRange({ str: 1 / 6, agi: 1 / 18, vit: 1 / 20, ene: 1 / 12 }, { str: 1 / 4, agi: 1 / 12, vit: 1 / 10, ene: 1 / 6 }, s);
+    case BaseClass.DarkLord:
+      // The command adds to the Dark Lord's physical damage: / 8.5 to the minimum, / 6 to the maximum.
+      return termRange({ str: 1 / 7, agi: 1 / 21, vit: 1 / 21, ene: 1 / 14, cmd: 1 / 8.5 }, { str: 1 / 5, agi: 1 / 15, vit: 1 / 15, ene: 1 / 10, cmd: 1 / 6 }, s);
+    case BaseClass.Summoner:
+      return termRange({ str: 1 / 7, agi: 1 / 7 }, { str: 1 / 4, agi: 1 / 4 }, s);
+    case BaseClass.RageFighter:
+      return termRange({ str: 1 / 8, agi: 1 / 24, vit: 1 / 20, ene: 1 / 24 }, { str: 1 / 6, agi: 1 / 18, vit: 1 / 15, ene: 1 / 18 }, s);
+    default: // Dark Wizard
+      return termRange({ str: 1 / 8 }, { str: 1 / 4 }, s);
+  }
+}
+
+/** Stats.MinimumWizBaseDmg / MaximumWizBaseDmg from the stats; zero for every class but the wizard, the gladiator and the summoner. */
+export function wizardryBaseDamage(base: BaseClass, s: FormulaStats): Range {
+  switch (base) {
+    case BaseClass.Wizard:
+      return termRange({ str: 1 / 18, agi: 1 / 24, vit: 1 / 18, ene: 1 / 7 }, { str: 1 / 12, agi: 1 / 16, vit: 1 / 12, ene: 1 / 4 }, s);
+    case BaseClass.MagicGladiator:
+      return termRange({ str: 1 / 18, agi: 1 / 25, vit: 1 / 14, ene: 1 / 7 }, { str: 1 / 12, agi: 1 / 20, vit: 1 / 7, ene: 1 / 4 }, s);
+    case BaseClass.Summoner:
+      return summonerSpellDamage(s);
+    default:
+      return { min: 0, max: 0 };
+  }
+}
+
+/** Stats.DefenseBase from the stats; the server halves the whole base defense (Stats.DefenseFinal). */
+export function defenseBase(base: BaseClass, s: FormulaStats): number {
+  switch (base) {
+    case BaseClass.Knight:
+      return applyTerm({ agi: 1 / 4 }, s);
+    case BaseClass.Elf:
+      return applyTerm({ agi: 1 / 8, vit: 1 / 10 }, s);
+    case BaseClass.MagicGladiator:
+    case BaseClass.RageFighter:
+      return applyTerm({ agi: 1 / 4, vit: 1 / 8 }, s);
+    case BaseClass.DarkLord:
+      return applyTerm({ agi: 1 / 6 }, s);
+    case BaseClass.Summoner:
+      return applyTerm({ agi: 1 / 3 }, s);
+    default: // Dark Wizard
+      return applyTerm({ agi: 1 / 5 }, s);
+  }
+}
+
+/** Stats.AttackRatePvm, on the total level. Only the Dark Lord reads its command. */
+export function attackRatePvm(base: BaseClass, s: FormulaStats): number {
+  switch (base) {
+    case BaseClass.DarkLord:
+      return applyTerm({ str: 1 / 4, agi: 3, cmd: 1 / 10, level: 5 }, s);
+    case BaseClass.RageFighter:
+      return applyTerm({ str: 1 / 6, agi: 1.25, level: 3 }, s);
+    default:
+      return applyTerm({ str: 1 / 4, agi: 1.5, level: 5 }, s);
+  }
+}
+
+/** Stats.AttackRatePvp, on the total level. */
+export function attackRatePvp(base: BaseClass, s: FormulaStats): number {
+  switch (base) {
+    case BaseClass.Knight:
+      return applyTerm({ agi: 4.5, level: 3 }, s);
+    case BaseClass.Elf:
+      return applyTerm({ agi: 2, level: 3 }, s);
+    case BaseClass.MagicGladiator:
+    case BaseClass.Summoner:
+      return applyTerm({ agi: 3.5, level: 3 }, s);
+    case BaseClass.RageFighter:
+      return applyTerm({ agi: 3.6, level: 2.6 }, s);
+    default: // Dark Wizard, Dark Lord
+      return applyTerm({ agi: 4, level: 3 }, s);
+  }
+}
+
+/** Stats.DefenseRatePvp, on the total level. */
+export function defenseRatePvp(base: BaseClass, s: FormulaStats): number {
+  switch (base) {
+    case BaseClass.Knight:
+    case BaseClass.DarkLord:
+    case BaseClass.Summoner:
+      return applyTerm({ agi: 1 / 2, level: 2 }, s);
+    case BaseClass.Elf:
+      return applyTerm({ agi: 1 / 10, level: 2 }, s);
+    case BaseClass.RageFighter:
+      return applyTerm({ agi: 1 / 5, level: 1.5 }, s);
+    default: // Dark Wizard, Magic Gladiator
+      return applyTerm({ agi: 1 / 4, level: 2 }, s);
+  }
+}
+
+/**
+ * The server's SoftCap.Grow (src/AttributeSystem/SoftCap.cs, 2026-12-23): unchanged up to the knee, above it a
+ * logarithm - every point adds, ever less, and there is no value it stops at.
+ */
+export function softGrow(value: number, knee: number): number {
+  const scale = knee * 0.2;
+  if (value <= knee || scale <= 0) return value;
+  return knee + scale * Math.log(1 + (value - knee) / scale);
+}
+
+/**
+ * Stats.SkillMultiplier in percent: the server's base plus 1 / divisor per stat point (Stats.SkillMultiplierRaw), times
+ * 100, with the class ceiling as a soft cap (softGrow). The original's 200 % + energy / 10 knew no ceiling at all.
+ */
+export function skillDamagePercent(base: BaseClass, s: FormulaStats): number {
+  switch (base) {
+    case BaseClass.Knight:
+      return Math.trunc(softGrow(111 + s.energy / 18, 277));
+    case BaseClass.DarkLord:
+      return Math.trunc(softGrow(139 + s.energy / 28.8, 347));
+    case BaseClass.Elf:
+      return Math.trunc(softGrow(72 + s.agility / 51.85, 145));
+    case BaseClass.RageFighter:
+      return Math.trunc(softGrow(74 + s.agility / 54.5 + s.energy / 40.85, 166));
+    case BaseClass.Summoner:
+      return Math.trunc(softGrow(90 + s.energy / 118.5, 125));
+    case BaseClass.MagicGladiator:
+      return 86;
+    default: // Dark Wizard
+      return 89;
+  }
+}
+
+/**
+ * The Rage Fighter's Stats.VitalitySkillMultiplier in percent, which the five fist skills read (Killing Blow, Beast
+ * Uppercut, Chain Drive, Charge, Phoenix Shot): no agility term, the same soft ceiling of 166 %.
+ */
+export function fistSkillDamagePercent(s: FormulaStats): number {
+  return Math.trunc(softGrow(74 + s.energy / 40.85, 166));
+}
+
+/** The Summoner's Berserker buff: Stats.BerserkerManaMultiplier = energy / 3000, past 0.5 ever slower (softGrow). */
+export function berserkerMultiplier(energy: number): number {
+  return softGrow(Math.max(0, energy) / 3000, 0.5);
+}
+
+/** The physical bonus of the buff: (140 + (str + agi) / 50 .. 160 + (str + agi) / 30) x multiplier. */
+export function berserkerPhysicalBonus(s: FormulaStats, multiplier: number): Range {
+  const strengthAndAgility = s.strength + s.agility;
+  return { min: Math.trunc((140 + strengthAndAgility / 50) * multiplier), max: Math.trunc((160 + strengthAndAgility / 30) * multiplier) };
+}
+
+/** The wizardry and curse bonus of the buff: the Summoner's stat spell damage x multiplier. */
+export function berserkerSpellBonus(s: FormulaStats, multiplier: number): Range {
+  const spell = summonerSpellDamage(s);
+  return { min: Math.trunc(spell.min * multiplier), max: Math.trunc(spell.max * multiplier) };
+}
+
+/**
+ * The share of its stat defense (agility / 3) the buff takes from the final defense, positive: the server's
+ * Stats.BerserkerHealthDecrement = -40 % + energy / 6000, from -10 % on shrinking ever slower towards -5 % without
+ * reaching it (ClassSummoner, SoftCap.ApplyBounded(value, -0.1) = SoftCap.Apply(value, -0.1, 0.05, 0.5)): 0.3 at 600
+ * energy, 0.103 at 1.800, 0.086 at 3.000, 0.06 at 13.800.
+ */
+export function berserkerDefenseLoss(energy: number): number {
+  return -softCurve(-0.4 + Math.max(0, energy) / 6000, -0.1, 0.05, 0.5);
+}
+
 function equipped(items: (Item | null)[], slot: number): Item | null {
   return items[slot] ?? null;
+}
+
+/*
+ * Mu Reforge's server rules which the new client applies at the end of CalculateDamage, CalculateMagicDamage,
+ * CalculateCurseDamage and CalculateDefense (GameLogic/Reforge/ReforgeCharacterStats.cpp), before the window's pet,
+ * rings and buffs:
+ * - an upgraded ring or pendant (Jewel of Sea, JeweleryUpgrade, up to +9): each level of the pendant adds 4 base damage
+ *   (physical, wizardry and curse), each level of a ring 8 base defense, which is halved with the rest;
+ * - the master tree's percentages (MasterSkillPassiveDamagePercent, MasterSkillWingPowerUpPercent, 2026-12-23): the
+ *   minimum and maximum attack/wizardry nodes multiply their end, Weapon Mastery, Magic Mastery and the wing/cape attack
+ *   node both ends, the staff strengtheners and the Summoner's spell nodes add to one more factor, the wing/cape defense
+ *   node multiplies the final defense;
+ * - the elf's arrows and bolts of level 1 / 2 / 3 raise the physical damage by 3 / 5 / 7 % (Stats.AmmunitionDamageBonus).
+ */
+const PENDANT_DAMAGE_PER_LEVEL = 4;
+const RING_DEFENSE_PER_LEVEL = 8;
+const MAX_JEWELRY_LEVEL = 9;
+/** Rings of Ice, Poison, Fire, Earth, Wind, Magic and Ignaroth's ring (13/200); transformation rings are not upgraded. */
+const UPGRADEABLE_RINGS: ReadonlySet<number> = new Set([8, 9, 21, 22, 23, 24, 200]);
+/** Pendants of Lighting, Fire, Ice, Wind, Water, Ability and Vharzul's two pendants (13/201, 13/202). */
+const UPGRADEABLE_PENDANTS: ReadonlySet<number> = new Set([12, 13, 25, 26, 27, 28, 201, 202]);
+
+/** The master skills by number, each class' variant in one list (the server's SkillsInitializer). */
+const MASTER_NODES = {
+  minimumPhysical: [361, 442, 607],
+  maximumPhysical: [364, 443, 609],
+  weaponMastery: [335, 421, 485, 513, 557],
+  physicalWing: [324, 412, 478, 507, 550],
+  defenseWing: [322, 375, 410, 446, 476, 505, 549],
+  minimumWizardry: [405],
+  maximumWizardry: [407],
+  wizardryWing: [377],
+  wizardryMastery: [386, 488],
+  // Magic Mastery (457), Dimension Wings Att PowUp (447) and Maximum Wizardry/Curse Inc (473): both ends of both schools.
+  summonerSpell: [457, 447, 473],
+  summonerMinimumSpell: [471],
+  oneHandedStaff: [397],
+  twoHandedStaff: [398],
+  // Bow Strengthener (435) and Crossbow Strengthener (436): the elf's physical base damage while their weapon is held
+  // (server GetBaseDmg, GetPhysicalWeaponStrengthenerPercent).
+  bowStrengthener: [435],
+  crossbowStrengthener: [436],
+  // The other physical strengtheners (server GetPhysicalWeaponStrengthenerPercent): Two-Handed Sword, One-Handed
+  // Sword, Mace, Spear, Scepter and Equipped Weapon (the Rage Fighter's claws) Strengthener.
+  twoHandedSwordStrengthener: [348],
+  oneHandedSwordStrengthener: [349],
+  maceStrengthener: [350],
+  spearStrengthener: [351],
+  scepterStrengthener: [527],
+  clawStrengthener: [568],
+  stick: [465],
+  otherWorldTome: [466],
+} as const;
+
+const AMMUNITION_DAMAGE_BONUS = [0, 0.03, 0.05, 0.07] as const;
+
+/** `ClassFormulas::ClampToWord`: a WORD, truncated. */
+function clampToWord(value: number): number {
+  return Math.trunc(Math.min(65535, Math.max(0, value)));
+}
+
+/** 1 + percent / 100, in float like the new client. */
+function percentFactor(percent: number): number {
+  return Math.fround(1 + Math.fround(percent / 100));
+}
+
+/** `SumMasterSkillPercent`: the summed values of the learned nodes (0 for one the hero does not have). */
+function masterPercent(input: CharacterStatsInput, skills: readonly number[]): number {
+  const value = input.masterSkill;
+  if (!value) return 0;
+  let total = 0;
+  for (const skill of skills) total = Math.fround(total + value(skill));
+  return total;
+}
+
+/** `Jewels::JeweleryUpgradeLevel`: the level of an upgradeable ring or pendant which is not broken, else 0. */
+function jewelryLevel(item: Item | null, kinds: ReadonlySet<number>): number {
+  if (item?.group !== GROUP_HELPER || item.durability === 0 || !kinds.has(item.num)) return 0;
+  return Math.min(Math.max(item.lvl ?? 0, 0), MAX_JEWELRY_LEVEL);
+}
+
+function pendantDamage(input: CharacterStatsInput): number {
+  return jewelryLevel(equipped(input.items, InventoryConstants.PendantSlot), UPGRADEABLE_PENDANTS) * PENDANT_DAMAGE_PER_LEVEL;
+}
+
+function ringDefense(input: CharacterStatsInput): number {
+  let defense = 0;
+  for (const slot of [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot]) {
+    defense += jewelryLevel(equipped(input.items, slot), UPGRADEABLE_RINGS) * RING_DEFENSE_PER_LEVEL;
+  }
+  return defense;
+}
+
+/** The Summoner's books, ITEM_BOOK_OF_SAHAMUTT on (the `summonerBook` tag), as `curseRate` reads them. */
+function isSummonerBook(item: Item | null): boolean {
+  return item?.group === GROUP_STAFF && item.num >= 21 && item.num <= 29;
+}
+
+/** `SummonerSpellMasterPercent`: the Summoner's master percentages of the wizardry (stick in the right hand) or curse (book in the left). */
+function summonerSpellPercent(input: CharacterStatsInput, wizardry: boolean): Range {
+  if (getBaseClass(input.charClass) !== BaseClass.Summoner) return { min: 0, max: 0 };
+  const both = masterPercent(input, MASTER_NODES.summonerSpell);
+  // EQUIPMENT_WEAPON_RIGHT is our LeftHandSlot, EQUIPMENT_WEAPON_LEFT our RightHandSlot.
+  const right = equipped(input.items, InventoryConstants.LeftHandSlot);
+  const left = equipped(input.items, InventoryConstants.RightHandSlot);
+  const weapon = wizardry ? right?.group === GROUP_STAFF && !isSummonerBook(right) : isSummonerBook(left);
+  const weaponPercent = weapon ? masterPercent(input, wizardry ? MASTER_NODES.stick : MASTER_NODES.otherWorldTome) : 0;
+  return { min: both + masterPercent(input, MASTER_NODES.summonerMinimumSpell) + weaponPercent, max: both + weaponPercent };
+}
+
+/** `StaffStrengthenerPercent`: the one- and two-handed staff strengtheners, while a staff of their kind is held (one slot wide is one-handed). */
+function staffStrengthenerPercent(input: CharacterStatsInput): number {
+  let oneHanded = false;
+  let twoHanded = false;
+  for (const slot of [InventoryConstants.LeftHandSlot, InventoryConstants.RightHandSlot]) {
+    const weapon = equipped(input.items, slot);
+    if (weapon?.group !== GROUP_STAFF || isSummonerBook(weapon)) continue;
+    const config = configOf(weapon);
+    if ((config ? field(config, 'X') : 1) === 1) oneHanded = true;
+    else twoHanded = true;
+  }
+  return (oneHanded ? masterPercent(input, MASTER_NODES.oneHandedStaff) : 0) + (twoHanded ? masterPercent(input, MASTER_NODES.twoHandedStaff) : 0);
+}
+
+/** `AmmunitionFactor`: the elf's arrows (bow) or bolts (crossbow) in the other hand, by their level. */
+function ammunitionFactor(input: CharacterStatsInput): number {
+  if (getBaseClass(input.charClass) !== BaseClass.Elf) return 1;
+  const right = equipped(input.items, InventoryConstants.LeftHandSlot);
+  const left = equipped(input.items, InventoryConstants.RightHandSlot);
+  const ammunition = left && isBow(left) ? right : right && isCrossbow(right) ? left : null;
+  if (ammunition?.group !== GROUP_BOW || (ammunition.num !== ARROWS && ammunition.num !== BOLT)) return 1;
+  const level = Math.min(Math.max(ammunition.lvl ?? 0, 0), AMMUNITION_DAMAGE_BONUS.length - 1);
+  return Math.fround(1 + AMMUNITION_DAMAGE_BONUS[level]);
+}
+
+/** `ElfWeaponStrengthenerFactor`: Bow Strengthener with a bow, Crossbow Strengthener with a crossbow (the new client's ReforgeCharacterStats.cpp). */
+function elfWeaponStrengthenerFactor(input: CharacterStatsInput): number {
+  if (getBaseClass(input.charClass) !== BaseClass.Elf) return 1;
+  const right = equipped(input.items, InventoryConstants.LeftHandSlot);
+  const left = equipped(input.items, InventoryConstants.RightHandSlot);
+  if (left && isBow(left)) return percentFactor(masterPercent(input, MASTER_NODES.bowStrengthener));
+  if (right && isCrossbow(right)) return percentFactor(masterPercent(input, MASTER_NODES.crossbowStrengthener));
+  return 1;
+}
+
+/**
+ * `PhysicalWeaponStrengthenerFactor` (the new client's ReforgeCharacterStats.cpp), by the weapon kinds of the server's
+ * Weapons.cs: a sword (and the Crystal Sword, 2/5) by its width, the Rage Fighter's claws (0/30, 0/32-35, 0/38), the
+ * knight's maces (2/0-4), the Force Wave scepters (2/8-15, 2/17-20) and every spear. A bow comes first (its own
+ * strengthener), then the two-handed sword, the spear, the scepter, the claw; a sword and a mace give the average.
+ */
+function weaponStrengthenerFactor(input: CharacterStatsInput): number {
+  const hands = [equipped(input.items, InventoryConstants.LeftHandSlot), equipped(input.items, InventoryConstants.RightHandSlot)];
+  if (hands.some(item => item && (isBow(item) || isCrossbow(item)))) return 1;
+  const held = { oneHandedSword: false, twoHandedSword: false, mace: false, spear: false, scepter: false, claw: false };
+  for (const item of hands) {
+    if (!item || item.durability === 0) continue;
+    if (item.group === GROUP_SWORD || (item.group === GROUP_MACE && item.num === 5)) {
+      if (item.group === GROUP_SWORD && (item.num === 30 || (item.num >= 32 && item.num <= 35) || item.num === 38)) held.claw = true;
+      else if ((itemDef(item.group, item.num)?.width ?? 1) === 1) held.oneHandedSword = true;
+      else held.twoHandedSword = true;
+    } else if (item.group === GROUP_MACE) {
+      if ((item.num >= 8 && item.num <= 15) || (item.num >= 17 && item.num <= 20)) held.scepter = true;
+      else if (item.num < 5) held.mace = true;
+    } else if (item.group === GROUP_SPEAR) {
+      held.spear = true;
+    }
+  }
+  const node = (skills: readonly number[]) => masterPercent(input, skills);
+  const percent = held.twoHandedSword
+    ? node(MASTER_NODES.twoHandedSwordStrengthener)
+    : held.spear
+      ? node(MASTER_NODES.spearStrengthener)
+      : held.scepter
+        ? node(MASTER_NODES.scepterStrengthener)
+        : held.claw
+          ? node(MASTER_NODES.clawStrengthener)
+          : held.oneHandedSword && held.mace
+            ? Math.fround(Math.fround(node(MASTER_NODES.oneHandedSwordStrengthener) + node(MASTER_NODES.maceStrengthener)) / 2)
+            : held.oneHandedSword
+              ? node(MASTER_NODES.oneHandedSwordStrengthener)
+              : held.mace
+                ? node(MASTER_NODES.maceStrengthener)
+                : 0;
+  return percentFactor(percent);
+}
+
+/** `FinishPhysicalDamage` on one hand: the pendant, then the master percentages, then the ammunition. */
+function finishPhysical(hand: Range, input: CharacterStatsInput): void {
+  const pendant = pendantDamage(input);
+  const mastery = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.weaponMastery)) * percentFactor(masterPercent(input, MASTER_NODES.physicalWing)));
+  const minimumFactor = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.minimumPhysical)) * mastery);
+  const maximumFactor = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.maximumPhysical)) * mastery);
+  const ammunition = Math.fround(Math.fround(ammunitionFactor(input) * elfWeaponStrengthenerFactor(input)) * weaponStrengthenerFactor(input));
+  hand.min = clampToWord(Math.fround(clampToWord(Math.fround(clampToWord(hand.min + pendant) * minimumFactor)) * ammunition));
+  hand.max = clampToWord(Math.fround(clampToWord(Math.fround(clampToWord(hand.max + pendant) * maximumFactor)) * ammunition));
+}
+
+/** `FinishWizardryDamage`: the pendant, then Magic Mastery, Eternal Wings, the min/max nodes, the staff and Summoner nodes. */
+function finishWizardry(range: Range, input: CharacterStatsInput): Range {
+  const pendant = pendantDamage(input);
+  const summoner = summonerSpellPercent(input, true);
+  const mastery = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.wizardryMastery)) * percentFactor(masterPercent(input, MASTER_NODES.wizardryWing)));
+  const staff = staffStrengthenerPercent(input);
+  const minimumFactor = Math.fround(Math.fround(percentFactor(masterPercent(input, MASTER_NODES.minimumWizardry)) * mastery) * percentFactor(staff + summoner.min));
+  const maximumFactor = Math.fround(Math.fround(percentFactor(masterPercent(input, MASTER_NODES.maximumWizardry)) * mastery) * percentFactor(staff + summoner.max));
+  return {
+    min: clampToWord(Math.fround((range.min + pendant) * minimumFactor)),
+    max: clampToWord(Math.fround((range.max + pendant) * maximumFactor)),
+  };
+}
+
+/** `FinishCurseDamage`: the pendant, then the Summoner's curse nodes. */
+function finishCurse(range: Range, input: CharacterStatsInput): Range {
+  const pendant = pendantDamage(input);
+  const summoner = summonerSpellPercent(input, false);
+  return {
+    min: clampToWord(Math.fround((range.min + pendant) * percentFactor(summoner.min))),
+    max: clampToWord(Math.fround((range.max + pendant) * percentFactor(summoner.max))),
+  };
+}
+
+/** `FinishDefense`: the upgraded rings on the base defense, Stats.DefenseFinal = half of it, then the wing/cape defense node. */
+function finalDefense(baseDefense: number, input: CharacterStatsInput): number {
+  const halved = Math.trunc(clampToWord(baseDefense + ringDefense(input)) / 2);
+  return clampToWord(Math.fround(halved * percentFactor(masterPercent(input, MASTER_NODES.defenseWing))));
 }
 
 function calculateDamage(
@@ -342,59 +880,17 @@ function calculateDamage(
   base: BaseClass,
   flat: { set: Range; socket: Range }
 ): { min: number; max: number; blue: boolean } {
-  const { strength, agility, energy, vitality, items } = input;
+  const { items } = input;
 
   const weaponRight = equipped(items, InventoryConstants.LeftHandSlot);
   const weaponLeft = equipped(items, InventoryConstants.RightHandSlot);
 
-  let statMin = 0;
-  let statMax = 0;
+  // The server's class formula with its second stat terms and the Dark Lord's command; the elf's bow reads the same
+  // formula as its melee (Stats.ArcheryMinDmg and Stats.MeleeMinDmg are identical), so the bow no longer branches.
+  const stat = physicalBaseDamage(base, formulaStats(input));
 
-  // A broken bow keeps the class formula (ZzzInfomation.cpp:2557).
-  const usingBow =
-    (!!weaponLeft && isBow(weaponLeft) && weaponLeft.durability !== 0) ||
-    (!!weaponRight && isCrossbow(weaponRight) && weaponRight.durability !== 0);
-
-  if (usingBow) {
-    statMin = Math.trunc(agility / 7) + Math.trunc(strength / 14);
-    statMax = Math.trunc(agility / 4) + Math.trunc(strength / 8);
-  } else {
-    switch (base) {
-      case BaseClass.Elf:
-      case BaseClass.Summoner:
-        statMin = Math.trunc((strength + agility) / 7);
-        statMax = Math.trunc((strength + agility) / 4);
-        break;
-
-      case BaseClass.Knight:
-        statMin = Math.trunc(strength / 6);
-        statMax = Math.trunc(strength / 4);
-        break;
-
-      case BaseClass.MagicGladiator:
-        statMin = Math.trunc(strength / 6) + Math.trunc(energy / 12);
-        statMax = Math.trunc(strength / 4) + Math.trunc(energy / 9);
-        break;
-
-      case BaseClass.DarkLord:
-        statMin = Math.trunc(strength / 7) + Math.trunc(energy / 14);
-        statMax = Math.trunc(strength / 5) + Math.trunc(energy / 10);
-        break;
-
-      case BaseClass.RageFighter:
-        statMin = Math.trunc(strength / 7) + Math.trunc(vitality / 15);
-        statMax = Math.trunc(strength / 5) + Math.trunc(vitality / 12);
-        break;
-
-      default:
-        statMin = Math.trunc(strength / 8);
-        statMax = Math.trunc(strength / 4);
-        break;
-    }
-  }
-
-  const right = { min: statMin, max: statMax };
-  const left = { min: statMin, max: statMax };
+  const right = { min: stat.min, max: stat.max };
+  const left = { min: stat.min, max: stat.max };
   const add = (hand: Range, value: number) => {
     hand.min += value;
     hand.max += value;
@@ -464,6 +960,9 @@ function calculateDamage(
   right.max += flat.socket.max;
   left.min += flat.socket.min;
   left.max += flat.socket.max;
+  // The pendant, the master percentages and the ammunition, as the server adds them (finishPhysical).
+  finishPhysical(right, input);
+  finishPhysical(left, input);
   const { min: minRight, max: maxRight } = right;
   const { min: minLeft, max: maxLeft } = left;
 
@@ -515,78 +1014,21 @@ function calculateDamage(
   return { min, max, blue };
 }
 
-function calculateAttackRate(
-  input: CharacterStatsInput,
-  base: BaseClass
-): number {
-  const { level, strength, agility, leadership } = input;
-
-  if (base === BaseClass.DarkLord) {
-    return (
-      level * 5 +
-      Math.trunc((agility * 5) / 2) +
-      Math.trunc(strength / 6) +
-      Math.trunc(leadership / 10)
-    );
-  }
-
-  if (base === BaseClass.RageFighter) {
-    return level * 3 + Math.trunc((agility * 5) / 4) + Math.trunc(strength / 6);
-  }
-
-  return level * 5 + Math.trunc((agility * 3) / 2) + Math.trunc(strength / 4);
+/** Stats.AttackRatePvm of the class on the total level (the server's Class*.cs). */
+function calculateAttackRate(input: CharacterStatsInput, base: BaseClass): number {
+  return attackRatePvm(base, formulaStats(input));
 }
 
-function calculateAttackRatePvp(
-  input: CharacterStatsInput,
-  base: BaseClass
-): number {
-  const { level, agility } = input;
-
-  switch (base) {
-    case BaseClass.Knight:
-      return Math.trunc(level * 3 + agility * 4.5);
-    case BaseClass.DarkLord:
-    case BaseClass.Wizard:
-      return Math.trunc(level * 3 + agility * 4);
-    case BaseClass.Elf:
-      return Math.trunc(level * 3 + agility * 0.6);
-    case BaseClass.MagicGladiator:
-    case BaseClass.Summoner:
-      return Math.trunc(level * 3 + agility * 3.5);
-    case BaseClass.RageFighter:
-      return Math.trunc(level * 2.6 + agility * 3.6);
-    default:
-      return 0;
-  }
+/** Stats.AttackRatePvp of the class on the total level (the server's Class*.cs). */
+function calculateAttackRatePvp(input: CharacterStatsInput, base: BaseClass): number {
+  return attackRatePvp(base, formulaStats(input));
 }
 
 function calculateDefense(input: CharacterStatsInput, base: BaseClass): number {
-  const { agility, items } = input;
+  const { items } = input;
 
-  let defense: number;
-
-  switch (base) {
-    case BaseClass.Elf:
-      defense = Math.trunc(agility / 10);
-      break;
-    case BaseClass.Knight:
-    case BaseClass.Summoner:
-      defense = Math.trunc(agility / 3);
-      break;
-    case BaseClass.Wizard:
-      defense = Math.trunc(agility / 4);
-      break;
-    case BaseClass.DarkLord:
-      defense = Math.trunc(agility / 7);
-      break;
-    case BaseClass.RageFighter:
-      defense = Math.trunc(agility / 8);
-      break;
-    default:
-      defense = Math.trunc(agility / 5);
-      break;
-  }
+  // Stats.DefenseBase of the class (the server's Class*.cs): the elf and the gladiator with vitality, the fighter too.
+  let defense = defenseBase(base, formulaStats(input));
 
   // EQUIPMENT_WEAPON_LEFT to EQUIPMENT_WING, slots 1 to 7, each with its option and worn by durability (:3287-3306).
   for (let slot = InventoryConstants.RightHandSlot; slot <= InventoryConstants.WingsSlot; slot++) {
@@ -671,27 +1113,9 @@ function blockingPercent(item: Item | null, input: CharacterStatsInput): boolean
   return takes && requiresMet(item, input);
 }
 
-function calculateDefenseRatePvp(
-  input: CharacterStatsInput,
-  base: BaseClass
-): number {
-  const { level, agility } = input;
-
-  switch (base) {
-    case BaseClass.Knight:
-    case BaseClass.DarkLord:
-    case BaseClass.Summoner:
-      return Math.trunc(level * 2 + agility * 0.5);
-    case BaseClass.Elf:
-      return Math.trunc(level * 2 + agility * 0.1);
-    case BaseClass.MagicGladiator:
-    case BaseClass.Wizard:
-      return Math.trunc(level * 2 + agility * 0.25);
-    case BaseClass.RageFighter:
-      return Math.trunc(level * 1.5 + agility * 0.2);
-    default:
-      return 0;
-  }
+/** Stats.DefenseRatePvp of the class on the total level (the server's Class*.cs). */
+function calculateDefenseRatePvp(input: CharacterStatsInput, base: BaseClass): number {
+  return defenseRatePvp(base, formulaStats(input));
 }
 
 /** The swords whose damage option reaches wizardry (ZzzInfomation.cpp:2888-2894). */
@@ -733,7 +1157,9 @@ function excellentBits(item: Item | null, input: CharacterStatsInput, magic = tr
   const magical = item.group === GROUP_STAFF || (pendant && [12, 25, 27].includes(item.num));
   if (!(pendant || item.group <= GROUP_STAFF) || magical !== magic || !requiresMet(item, input)) return none;
   const flags = item.excellentFlags ?? 0;
-  return { level: (flags >> 4) & 1 ? Math.trunc(input.level / 20) : 0, percent: (flags >> 3) & 1 ? 2 : 0 };
+  // Stats.TotalLevel / 20 on the server (ExcellentOptions): the level plus the master level.
+  const totalLevel = input.level + Math.max(0, input.masterLevel ?? 0);
+  return { level: (flags >> 4) & 1 ? Math.trunc(totalLevel / 20) : 0, percent: (flags >> 3) & 1 ? 2 : 0 };
 }
 
 /** `AT_IMPROVE_MAGIC_PERCENT` and `AT_IMPROVE_DAMAGE_PERCENT` of the Wizard's Ring +0 / +3 and item 13/107 (ZzzInfomation.cpp:1023-1050). */
@@ -750,8 +1176,11 @@ function calculateWizardry(input: CharacterStatsInput): {
   /** Null without a staff or a magic sword in the right hand: the line then has no "(+N)". */
   percent: number | null;
 } {
-  const { energy, items } = input;
-  const range = { min: Math.trunc(energy / 9), max: Math.trunc(energy / 4) };
+  const { items } = input;
+  const base = getBaseClass(input.charClass);
+  // Stats.MinimumWizBaseDmg / MaximumWizBaseDmg of the class (the server's Class*.cs): only the wizard, the gladiator
+  // and the summoner have one, with their strength, agility and vitality terms.
+  const range = wizardryBaseDamage(base, formulaStats(input));
   const add = (value: number) => {
     range.min += value;
     range.max += value;
@@ -766,7 +1195,6 @@ function calculateWizardry(input: CharacterStatsInput): {
     if (bits.percent) percent(bits.percent);
   };
   const worn = (value: number, item: Item, wing = false) => value - Math.trunc(value * durabilityPercent(item, wing));
-  const base = getBaseClass(input.charClass);
 
   // pWeaponRight is EQUIPMENT_WEAPON_RIGHT, slot 0, our LeftHandSlot (NewUICharacterInfoWindow.cpp:509, :1346).
   const right = equipped(items, InventoryConstants.LeftHandSlot);
@@ -786,11 +1214,11 @@ function calculateWizardry(input: CharacterStatsInput): {
     if (base !== BaseClass.MagicGladiator) add(worn(special(left, rightKind(left, num => num === IMPERIAL_SWORD), input), left));
     excellent(left);
   }
-  // Anything in the left hand: the right weapon's option again, worn by the left item (:2950-2979).
-  if (magicLeft) {
-    if (base !== BaseClass.MagicGladiator) add(worn(special(right, rightKind(right, num => num === IMPERIAL_SWORD), input), left));
-    excellent(left);
-  }
+  // The original added the right weapon's option a second time with anything in the left hand (a Dark Wizard's staff
+  // and shield, :2950-2979); the server applies each item's options once (ItemPowerUpFactory). The summoner's book in
+  // the left hand gives its excellent wizardry bits to the wizardry as well (Stats.WizardryBaseDmg and
+  // WizardryBaseDmgIncrease, ExcellentOptions), not to the curse only.
+  if (left && left.durability !== 0 && base === BaseClass.Summoner) excellent(left);
   excellent(equipped(items, InventoryConstants.PendantSlot));
   for (const slot of [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot]) {
     const rate = ringPercent(equipped(items, slot), input);
@@ -844,7 +1272,8 @@ const SUMMON_CURSES = new Set([223, 224]);
  * durability, the left hand's excellent wizardry bits; then `GetCurseSkillDamage` (CharacterManager.cpp:373-390).
  */
 function calculateCurse(input: CharacterStatsInput): Range {
-  const range = { min: Math.trunc(input.energy / 9), max: Math.trunc(input.energy / 4) };
+  // Stats.MinimumCurseBaseDmg / MaximumCurseBaseDmg: the same stat part as the summoner's wizardry.
+  const range = summonerSpellDamage(formulaStats(input));
   const add = (value: number) => {
     range.min += value;
     range.max += value;
@@ -863,10 +1292,38 @@ function calculateCurse(input: CharacterStatsInput): Range {
       range.max += Math.trunc((range.max * bits.percent) / 100);
     }
   }
-  add(itemBuffs(input, 'curse'));
+  // Santa's 30 (the only curse item buff) comes with the wizardry's item buffs in magicBonus: once, as the
+  // desktop window adds it (CalculateCurseDamage); itemBuffs(input, 'curse') here counted it a second time.
+  // Our server's curse takes the wizardry bonuses as well (2026-12-24, ClassSummoner.CurseFromWizardryRelationships):
+  // the wizardry options of the wings and the stick, the excellent wizardry bits of the stick and the pendant, and the
+  // rings' percent. The set, scroll, food and socket bonuses come in deriveCharacterStats (magicBonus).
+  if (wing) add(special(wing, 'wizardry', input) - Math.trunc(special(wing, 'wizardry', input) * durabilityPercent(wing, true)));
+  const wizardryPercent = (rate: number) => {
+    range.min += Math.trunc((range.min * rate) / 100);
+    range.max += Math.trunc((range.max * rate) / 100);
+  };
+  const wizardryBits = (item: Item | null) => {
+    const bits = excellentBits(item, input);
+    add(bits.level);
+    if (bits.percent) wizardryPercent(bits.percent);
+  };
+  // pWeaponRight is EQUIPMENT_WEAPON_RIGHT, slot 0, our LeftHandSlot: the summoner's stick.
+  const right = equipped(input.items, InventoryConstants.LeftHandSlot);
+  if (right && right.durability !== 0) {
+    const option = special(right, 'wizardry', input);
+    add(option - Math.trunc(option * durabilityPercent(right)));
+    wizardryBits(right);
+  }
+  wizardryBits(equipped(input.items, InventoryConstants.PendantSlot));
+  for (const slot of [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot]) {
+    const rate = ringPercent(equipped(input.items, slot), input);
+    if (rate) wizardryPercent(rate);
+  }
+  // The pendant and the Summoner's master nodes, as the server adds them (finishCurse), before the skill.
+  const finished = finishCurse(range, input);
   const skill = input.magicSkill;
-  if (!skill || !SUMMON_CURSES.has(skill.number)) return range;
-  return { min: range.min + skill.damage, max: range.max + skill.damage + Math.trunc(skill.damage / 2) };
+  if (!skill || !SUMMON_CURSES.has(skill.number)) return finished;
+  return { min: finished.min + skill.damage, max: finished.max + skill.damage + Math.trunc(skill.damage / 2) };
 }
 
 /** The books, ITEM_BOOK_OF_SAHAMUTT to ITEM_STAFF + 29: their magic power is the curse rate (NewUICharacterInfoWindow.cpp:1449-1460); null without one. */
@@ -903,20 +1360,25 @@ const FENRIR_GOLD = 0x04;
 type Range = { min: number; max: number };
 
 /**
- * A damage range after the pet: the gold Fenrir adds level / 12 to damage and level / 25 to
- * wizardry, then the Demon adds 40%, the Skeleton 20% (both unless expired) and the Imp 30% (not to curse).
+ * A damage range after the pet, as the server applies it: the gold Fenrir adds total level / 12 to damage and total
+ * level / 25 to wizardry and curse (Stats.PhysicalBaseDmg / WizardryBaseDmg, Pets.cs), then the Demon adds 40% and the
+ * Skeleton 5% (both unless expired; the base damage attributes), then `between` - the flat buffs, which the server
+ * adds to the hit after the base damage (GreaterDamageBonus, the Berserker bonus) - and the Imp 30% of every hit
+ * (Stats.AttackDamageIncrease), the curse included.
  */
-function withPet<T extends Range>(range: T, pet: Item | null, kind: 'damage' | 'wizardry' | 'curse', level: number): T {
-  if (pet?.group !== GROUP_HELPER) return range;
+function withPet<T extends Range>(range: T, pet: Item | null, kind: 'damage' | 'wizardry' | 'curse', totalLevel: number, between: (range: T) => T = r => r): T {
+  if (pet?.group !== GROUP_HELPER) return between(range);
   let { min, max } = range;
-  if (pet.num === PET.fenrir && pet.excellentFlags === FENRIR_GOLD && kind !== 'curse') {
-    const flat = Math.trunc(level / (kind === 'damage' ? 12 : 25));
+  if (pet.num === PET.fenrir && pet.excellentFlags === FENRIR_GOLD) {
+    const flat = Math.trunc(totalLevel / (kind === 'damage' ? 12 : 25));
     min += flat;
     max += flat;
   }
   const live = !periodExpired(pet);
-  const rate = pet.num === PET.demon && live ? 0.4 : pet.num === PET.skeleton && live ? 0.2 : pet.num === PET.imp && kind !== 'curse' ? 0.3 : 0;
-  return { ...range, min: min + Math.trunc(min * rate), max: max + Math.trunc(max * rate) };
+  const rate = pet.num === PET.demon && live ? 0.4 : pet.num === PET.skeleton && live ? 0.05 : 0;
+  const scaled = between({ ...range, min: min + Math.trunc(min * rate), max: max + Math.trunc(max * rate) });
+  if (pet.num !== PET.imp) return scaled;
+  return { ...scaled, min: scaled.min + Math.trunc(scaled.min * 0.3), max: scaled.max + Math.trunc(scaled.max * 0.3) };
 }
 
 /**
@@ -929,18 +1391,37 @@ function petEvent(pet: Item | null, input: CharacterStatsInput): DerivedStats['p
   return pet.num === PET.guardian ? 'hp' : null;
 }
 
-/** The Christmas, Panda and Skeleton transformation rings: the best one worn adds this much. */
-const RING_BONUS: Readonly<Record<number, number>> = { 41: 20, 76: 30, 122: 40 };
+/**
+ * The Christmas, Panda and Skeleton transformation rings: the best one worn adds this much, Stats.BaseDamageBonus on
+ * the server (Jewelery.cs, RebalanceCashShopRingsUpdateSeason6), which reaches damage, wizardry and curse alike.
+ */
+const RING_BONUS: Readonly<Record<number, number>> = { 41: 20, 76: 10, 122: 10 };
 
-/** A damage range after the rings (NewUICharacterInfoWindow.cpp:680-704, :1259-1294, :1395-1418); curse skips the Christmas ring. */
-function withRing<T extends Range>(range: T, items: CharacterStatsInput['items'], kind: 'damage' | 'wizardry' | 'curse'): T {
+/** A damage range after the rings (NewUICharacterInfoWindow.cpp:680-704, :1259-1294, :1395-1418); the curse takes all three (ClassSummoner). */
+function withRing<T extends Range>(range: T, items: CharacterStatsInput['items'], _kind: 'damage' | 'wizardry' | 'curse'): T {
   let bonus = 0;
   for (const slot of [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot]) {
     const ring = equipped(items, slot);
-    if (ring?.group !== GROUP_HELPER || periodExpired(ring) || (kind === 'curse' && ring.num === 41)) continue;
+    if (ring?.group !== GROUP_HELPER || periodExpired(ring)) continue;
     bonus = Math.max(bonus, RING_BONUS[ring.num] ?? 0);
   }
   return bonus ? { ...range, min: range.min + bonus, max: range.max + bonus } : range;
+}
+
+/**
+ * `GetCurseSkillDamage`: the ancient sets' wizardry percent (Stats.WizardryBaseDmgIncrease, which the curse takes through
+ * ClassSummoner.CurseFromWizardryRelationships) and their skill damage (Stats.SkillDamageBonus, on every summoner hit).
+ */
+function curseSetBonus(range: Range, lines: readonly SetOptionLine[]): Range {
+  let { min, max } = range;
+  const power = setSum(lines, SET.magicPower);
+  if (power) {
+    const ratio = Math.fround(1 + Math.fround(power / 100));
+    min = Math.trunc(Math.fround(min * ratio));
+    max = Math.trunc(Math.fround(max * ratio));
+  }
+  const attack = setSum(lines, SET.skillAttack);
+  return { min: min + attack, max: max + attack };
 }
 
 /** `AT_SET_OPTION_*` past `AT_SET_OPTION_IMPROVE_STRENGTH` (_enum.h:3408-3442) that the window reads. */
@@ -987,21 +1468,47 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     socket: { min: socket.damageMin, max: socket.damageMax },
   };
   const pet = equipped(items, InventoryConstants.PetSlot);
-  const damage = withPet(withRing(windowBuffs(calculateDamage(input, base, flat), input, bare, 'damage'), items, 'damage'), pet, 'damage', level);
+  // Stats.TotalLevel: the gold Fenrir reads the level plus the master level.
+  const totalLevel = level + Math.max(0, bare.masterLevel ?? 0);
+  const damage = withPet(withRing(calculateDamage(input, base, flat), items, 'damage'), pet, 'damage', totalLevel, r => windowBuffs(r, input, 'damage'));
   // CalculateMagicDamage (ZzzInfomation.cpp:3005-3035).
   const magic = calculateWizardry(input);
   const magicBonus = setByStat(lines, SET.magicByEne, input.energy) + itemBuffs(input, 'wizardry') + socket.skillDamage + socket.magicPower;
-  const swell = bare.buffs?.includes(SWELL_OF_MAGIC_POWER) ? Math.trunc(Math.fround(Math.trunc(bare.energy / 9) * Math.fround(0.2))) : 0;
+  // The Strengthener and the Mastery are buffs of their own (138, 139): the same minimum as the plain buff, and the maximum
+  // times 1 + the strengthener's percentage, a factor on Stats.MaximumWizBaseDmg (WizardryEnhanceStrengthenerEffectInitializer, A2DW).
+  const swellUpgraded = !!bare.buffs?.some(buff => buff === MAGIC_CIRCLE_IMPROVED || buff === MAGIC_CIRCLE_ENHANCED);
+  const swell = bare.buffs?.includes(SWELL_OF_MAGIC_POWER) || swellUpgraded ? wizardryEnhanceMinimum(input.energy) : 0;
   // The window's line reads the selected skill's damage (NewUICharacterInfoWindow.cpp:1226-1230).
-  const skilled = magicSkillDamage({ min: magic.min + magicBonus + swell, max: magic.max + magicBonus }, input.magicSkill, lines);
-  const wizardry = windowBuffs(withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', level), input, bare, 'magic');
+  // The pendant and the master percentages close CalculateMagicDamage (finishWizardry), before the skill's damage.
+  const finishedWizardry = finishWizardry({ min: magic.min + magicBonus + swell, max: magic.max + magicBonus }, input);
+  if (swellUpgraded) {
+    finishedWizardry.max = clampToWord(Math.fround(finishedWizardry.max * percentFactor(masterPercent(input, [EXPANSION_OF_WIZARDRY_STRENGTHENER]))));
+  }
+  const skilled = magicSkillDamage(finishedWizardry, input.magicSkill, lines);
+  const wizardry = withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', totalLevel, r => windowBuffs(r, input, 'wizardry'));
   const harmony = windowHarmony(input);
   const maxMg = harmony.magic;
-  const curse = withPet(withRing(windowBuffs(calculateCurse(input), input, bare, 'magic'), items, 'curse'), pet, 'curse', level);
-  // The Panda and the Unicorn add 50 defense.
-  const petDefense = pet?.group === GROUP_HELPER && (pet.num === PET.panda || pet.num === PET.unicorn) ? 50 : 0;
-  // The elite skeleton ring in either hand adds a tenth, harmony included (NewUICharacterInfoWindow.cpp:946-952).
-  const defense = windowDefense(withSetDefense(calculateDefense(input, base), input, lines, socket), input, bare) + harmony.defense;
+  // Our server adds the wizardry's set, scroll, food and socket bonuses to the curse as well (2026-12-24).
+  const curseRange = calculateCurse(input);
+  // Then the sets' wizardry percent and skill damage (curseSetBonus) and the harmony wizardry, a Stats.WizardryBaseDmg too.
+  const setCurse = curseSetBonus({ min: curseRange.min + magicBonus, max: curseRange.max + magicBonus }, lines);
+  const cursed = { min: setCurse.min + maxMg, max: setCurse.max + maxMg };
+  // The book's rise reads the curse before the flat buffs and the Imp (GetBaseDmg, CurseAttackDamageIncrease).
+  let curseRiseBase = cursed.max;
+  const curse = withPet(withRing(cursed, items, 'curse'), pet, 'curse', totalLevel, r => {
+    curseRiseBase = r.max;
+    return windowBuffs(r, input, 'curse');
+  });
+  // The Pet Panda adds 30 final defense, the Pet Unicorn 50 (Pets.cs: Stats.DefenseFinal; RebalanceCashShopRingsUpdateSeason6).
+  const petDefense = pet?.group !== GROUP_HELPER ? 0 : pet.num === PET.panda ? 30 : pet.num === PET.unicorn ? 50 : 0;
+  // Stats.DefenseFinal = half of Stats.DefenseBase (CharacterClassInitialization), the harmony defense included (an
+  // AddFinal on DefenseBase, HarmonyOptions); the window shows the final defense, as the server computes it, and the
+  // buffs add to that. The elite skeleton ring in either hand adds a tenth, harmony included (:946-952).
+  // The upgraded rings join the base defense before it is halved, the wing/cape defense node multiplies the final
+  // defense (finalDefense, the new client's FinishDefense).
+  const baseDefense = withSetDefense(calculateDefense(input, base), input, lines, socket) + harmony.defense;
+  const defense = windowDefense(finalDefense(baseDefense, input), input);
+  const harmonyDefense = Math.trunc(harmony.defense / 2);
   const rates = windowAttackRates({ attackRate: calculateAttackRate(input, base) + setSum(lines, SET.attackRate) + socket.attackRate, attackRatePvp: calculateAttackRatePvp(input, base) }, input);
   const defenseRate = Math.trunc(calculateDefenseRate(input, base) * socket.defenseRate);
   const eliteRing = [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot].some(slot => {
@@ -1009,28 +1516,38 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     return ring?.group === GROUP_HELPER && ring.num === ELITE_SKELETON_RING;
   });
 
+  const factor = bare.classDamageFactor ?? 1;
+  const shown = (value: number) => Math.trunc(value * factor);
+  const shownOrNull = (value: number | null) => (value === null ? null : shown(value));
+  const physicalFactor = bare.physicalDamageFactor ?? 1;
+  const shownPhysical = (value: number) => Math.trunc(value * factor * physicalFactor);
+  // Greater Damage's share (S Stats.GreaterDamagePercent, DESIGN1b): the server multiplies the real hit by
+  // 1 + share after the flat part, the items, the pets and the skill multiplier, so it goes on the shown line.
+  const greaterDamageShare = input.serverBuffs?.damageShare ?? 0;
+  const shared = (value: number) => value + Math.trunc(value * greaterDamageShare);
+
   return {
-    attackSpeed: attackSpeedOf(bare.charClass, bare.agility),
-    magicSpeed: magicSpeedOf(bare.charClass, bare.agility),
-    damageMin: damage.min + harmony.min,
-    damageMax: damage.max + harmony.max,
+    attackSpeed: attackSpeedOf(bare.charClass, input.agility),
+    magicSpeed: magicSpeedOf(bare.charClass, input.agility),
+    damageMin: shared(shownPhysical(damage.min + harmony.min)),
+    damageMax: shared(shownPhysical(damage.max + harmony.max)),
     damageBlue: damage.blue,
     petEvent: petEvent(pet, input),
     ...rates,
     attackRatePvpBonus: harmony.attackRate,
     defense: defense + (eliteRing ? Math.trunc(defense / 10) : 0) + petDefense,
-    harmonyDefense: harmony.defense,
+    harmonyDefense,
     defenseRate,
-    blockingBuff: buffBlocking(bare, defenseRate),
+    blockingBuff: buffBlocking(input),
     defenseRatePvp: calculateDefenseRatePvp(input, base),
     defenseRatePvpBonus: harmony.defenseRate,
-    wizardryMin: wizardry.min + maxMg,
-    wizardryMax: wizardry.max + maxMg,
+    wizardryMin: shared(shown(wizardry.min + maxMg)),
+    wizardryMax: shared(shown(wizardry.max + maxMg)),
     // (int)((iMagicDamageMaxInitial + maxMg) * magicPercent) (:1352).
-    staffRate: magic.percent === null ? null : Math.trunc(Math.fround((skilled.max + maxMg) * magic.percent)),
-    curseMin: curse.min,
-    curseMax: curse.max,
-    curseRate: curseRate(input, curse.max),
+    staffRate: magic.percent === null ? null : shown(Math.trunc(Math.fround((skilled.max + maxMg) * magic.percent))),
+    curseMin: shared(shown(curse.min)),
+    curseMax: shared(shown(curse.max)),
+    curseRate: shownOrNull(curseRate(input, curseRiseBase)),
     totals: { str: input.strength, agi: input.agility, vit: input.vitality, ene: input.energy, cmd: input.leadership },
     added: { str: add.str, agi: add.agi, vit: add.vit, ene: add.ene, cmd: add.cmd },
   };

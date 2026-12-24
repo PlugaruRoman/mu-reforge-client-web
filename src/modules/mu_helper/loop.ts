@@ -53,9 +53,10 @@ const DRAIN_LIFE_SKILL = 214; // Drain Life (Summoner)
  * overrides it, and whether it goes at the member or at the caster. Any other skill is no buff.
  */
 const BUFF_RULES: Readonly<Record<number, readonly [effect: number, timed: boolean, targeted: boolean]>> = {
-  28: [1, true, true], 420: [1, true, true], // Greater Damage
+  28: [1, true, true], 420: [1, true, true], 422: [1, true, true], // Greater Damage
   27: [2, true, true], 417: [2, true, true], 423: [2, true, true], // Greater Defense
   77: [6, false, false], 441: [6, false, false], // Infinity Arrow
+  430: [142, false, false], 433: [161, false, false], // Bless (EFFECT_BLESS), Bless Strengthener (EFFECT_BLESS_IMPROVED)
   16: [4, true, true], 403: [4, true, true], 404: [4, true, true], // Soul Barrier
   48: [8, true, false], 356: [8, true, false], 360: [8, true, false], // Swell Life
   233: [82, false, false], 380: [82, false, false], 383: [82, false, false], // Expansion of Wizardry

@@ -38,4 +38,6 @@ export default {
   'buff.value.28': 'Сопротивление льду',
   'buff.value.29': 'Сопротивление молнии',
   'buff.value.30': 'Урон проклятий',
+  'buff.value.31': 'Получаемый урон',
+  'buff.value.32': 'Защита от ловкости',
 } satisfies Partial<Record<keyof typeof en, string>>;

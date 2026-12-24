@@ -172,8 +172,8 @@ const NAMES: Record<number, string> = {
   201: 'Alcohol',
 };
 
-/** `RenderSkillInfo` GlobalText 881: Soul Barrier lasts 60 + Energy/40 s. */
-const soulBarrierSeconds = (energy: number) => 60 + energy / 40;
+/** Our server's Soul Barrier (SoulBarrierEffectInitializer): 120 + Energy/400 s, not the canon's 60 + Energy/40. */
+const soulBarrierSeconds = (energy: number) => 120 + energy / 400;
 
 const DURATIONS: Record<number, (energy: number) => number> = {
   4: soulBarrierSeconds,

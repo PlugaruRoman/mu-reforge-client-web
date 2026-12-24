@@ -105,10 +105,16 @@ function equippedSlotOf(pet: PetTypeEnum): number | null {
 /**
  * `giPetManager::CalcPetInfo`: the lines the server does not send, derived
  * from the pet's level and the hero's stats. Charisma is the Dark Lord's
- * leadership. The original also folds Earthshake's skill damage (horse) and
- * the scepter's rise percent (raven) into the damage line; those two bonuses
- * are left out here.
+ * leadership. The horse's damage line is Earthshake's hit as our server deals
+ * it (C2 ED 04, `Hero.skillDamage`, the version of the chain the hero has:
+ * Mastery 516, Strengthener 512 or Earthshake 62) - its tooltip sends the
+ * player here; without it, what the horse adds to Earthshake on the server:
+ * strength / 5 and 10 per horse level (SkillsInitializer). The raven leaves
+ * the scepter's rise percent out.
  */
+/** Earthshake Mastery, its Strengthener and Earthshake: the first the hero has replaces the others. */
+const EARTHSHAKE_CHAIN = [516, 512, 62] as const;
+
 function derived(pet: PetTypeEnum, info: PetInfo) {
   const charisma = Hero.leadership;
   const strength = Hero.str;
@@ -130,14 +136,14 @@ function derived(pet: PetTypeEnum, info: PetInfo) {
     };
   }
 
-  const damageMin =
-    Math.trunc(strength / 10) + Math.trunc(charisma / 10) + level * 5;
+  const server = EARTHSHAKE_CHAIN.map(num => Hero.skillDamage[num]).find(d => d !== undefined);
+  const horseTerms = Math.trunc(strength / 5) + level * 10;
   return {
     expNext,
     speed,
     rate,
-    damageMin,
-    damageMax: damageMin + Math.trunc(damageMin / 2),
+    damageMin: server ? server.pveMin : horseTerms,
+    damageMax: server ? server.pveMax : horseTerms,
     defense: null,
   };
 }

@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvp': '防御成功率：{value}',
   'charInfo.defenseRatePvpBonus': '防御成功率：{value} (+{bonus})',
   'charInfo.hp': 'HP：{current} / {max}',
+  'charInfo.pvpDamageTaken': 'PvP被ダメージ ×{value}',
   'charInfo.meleeDamage': '近接ダメージ：{value}%',
   'charInfo.mana': 'MP：{current} / {max}',
   'charInfo.wizardryRate': '魔法ダメージ：{min}~{max}（+{rate}）',
