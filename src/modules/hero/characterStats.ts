@@ -304,6 +304,11 @@ function windowAttackRates(rates: { attackRate: number; attackRatePvp: number },
 
 /** eBuff_SwellOfMagicPower (_enum.h): Expansion of Wizardry's wizardry minimum. */
 const SWELL_OF_MAGIC_POWER = 82;
+/** EFFECT_MAGIC_CIRCLE_IMPROVED / _ENHANCED (_enum.h): the buffs of Expansion of Wizardry Strengthener (380) and Mastery (383). */
+const MAGIC_CIRCLE_IMPROVED = 138;
+const MAGIC_CIRCLE_ENHANCED = 139;
+/** Expansion of Wizardry Strengthener: its percentage multiplies the maximum wizardry of buffs 138 and 139. */
+const EXPANSION_OF_WIZARDRY_STRENGTHENER = 380;
 
 /**
  * What the server's Expansion of Wizardry adds to the wizardry minimum (WizardryEnhanceEffectInitializer): total energy
@@ -1361,10 +1366,17 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   // CalculateMagicDamage (ZzzInfomation.cpp:3005-3035).
   const magic = calculateWizardry(input);
   const magicBonus = setByStat(lines, SET.magicByEne, input.energy) + itemBuffs(input, 'wizardry') + socket.skillDamage + socket.magicPower;
-  const swell = bare.buffs?.includes(SWELL_OF_MAGIC_POWER) ? wizardryEnhanceMinimum(input.energy) : 0;
+  // The Strengthener and the Mastery are buffs of their own (138, 139): the same minimum as the plain buff, and the maximum
+  // times 1 + the strengthener's percentage, a factor on Stats.MaximumWizBaseDmg (WizardryEnhanceStrengthenerEffectInitializer, A2DW).
+  const swellUpgraded = !!bare.buffs?.some(buff => buff === MAGIC_CIRCLE_IMPROVED || buff === MAGIC_CIRCLE_ENHANCED);
+  const swell = bare.buffs?.includes(SWELL_OF_MAGIC_POWER) || swellUpgraded ? wizardryEnhanceMinimum(input.energy) : 0;
   // The window's line reads the selected skill's damage (NewUICharacterInfoWindow.cpp:1226-1230).
   // The pendant and the master percentages close CalculateMagicDamage (finishWizardry), before the skill's damage.
-  const skilled = magicSkillDamage(finishWizardry({ min: magic.min + magicBonus + swell, max: magic.max + magicBonus }, input), input.magicSkill, lines);
+  const finishedWizardry = finishWizardry({ min: magic.min + magicBonus + swell, max: magic.max + magicBonus }, input);
+  if (swellUpgraded) {
+    finishedWizardry.max = clampToWord(Math.fround(finishedWizardry.max * percentFactor(masterPercent(input, [EXPANSION_OF_WIZARDRY_STRENGTHENER]))));
+  }
+  const skilled = magicSkillDamage(finishedWizardry, input.magicSkill, lines);
   const wizardry = windowBuffs(withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', level), input, 'wizardry');
   const harmony = windowHarmony(input);
   const maxMg = harmony.magic;
