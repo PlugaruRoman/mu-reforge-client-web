@@ -39,6 +39,7 @@ export const MIX = {
   ancientOptionRemoval: 117,
   muunPet: 118,
   divineHorse: 119,
+  sanctuaryTicket: 120,
 } as const;
 
 /** The Ancient Smith (S VersionSeasonSix/AncientSmith.cs `NpcNumber`), and his own tray, `MIXTYPE_ANCIENT_SMITH` (our MixMgr.h). */
@@ -67,6 +68,11 @@ const MAX_MIX_SOURCES = 8;
 const FENRIR_FED_ITEM = 3;
 /** The Dark Horse (13/4): mix 119's one item on top of mix 118's box. */
 const DARK_HORSE = code(13, 4);
+/**
+ * The Sanctuary Ticket (14/181) and its parts, the Sanctuary Scrap (182) and the Keeper's Key (183): mix 120 (S
+ * SanctuaryConstants, SanctuaryTicketCrafting), a ticket of the parts' level; +1 Icarus, +2 Karutan.
+ */
+export const SANCTUARY_TICKET = { ticket: 181, scrap: 182, key: 183, levels: [1, 2], rate: 75, zen: 1_000_000 } as const;
 const GARUDAS_FEATHER = 167;
 const GARUDAS_FLAME = 168;
 /** Our 4th wings (12/51-57) and the Olympiad Hero wings and capes. */
@@ -164,6 +170,17 @@ export function adjustGoblinRecipes(list: readonly MixRecipe[]): MixRecipe[] {
 
   // Garuda's Feather and Flame become a random 4th wing.
   out.push(recipe(MIX.fourthWings, 20, 'B', 800_000, [item(14, GARUDAS_FEATHER), item(14, GARUDAS_FLAME), ...wingMaterials()]));
+
+  // The Sanctuary Ticket (S SanctuaryTicketCrafting, a BaseEventTicketCrafting like the Blood Castle ticket's mix 8): a
+  // Scrap and a Key of the same level and a Jewel of Chaos, one record per level that opens a sanctuary. No Talisman of
+  // Luck (the server takes none for a ticket); a failure burns everything.
+  for (const level of SANCTUARY_TICKET.levels) {
+    const part = (num: number) => source({ typeMin: code(14, num), typeMax: code(14, num), levelMin: level, levelMax: level });
+    out.push({
+      ...recipe(MIX.sanctuaryTicket, SANCTUARY_TICKET.rate, 'A', SANCTUARY_TICKET.zen, [part(SANCTUARY_TICKET.scrap), part(SANCTUARY_TICKET.key), item(12, 15)]),
+      charmOption: '',
+    });
+  }
 
   // Imperial Guardian entries, only where Mix.bmd has none.
   if (!out.some(r => r.mixId === MIX.gaionsOrder)) out.push(recipe(MIX.gaionsOrder, CERTAIN, 'A', 100_000, [item(14, 101, 5)]));
@@ -298,6 +315,7 @@ const NAMED_BY_ITEM: Readonly<Record<number, readonly [number, number]>> = {
   [MIX.garudasFeather]: [14, GARUDAS_FEATHER],
   [MIX.gaionsOrder]: [14, 102],
   [MIX.completeSecromicon]: [14, 109],
+  [MIX.sanctuaryTicket]: [14, SANCTUARY_TICKET.ticket],
 };
 
 /** `GetRecipeName` for our records: the item it makes (the flower it trades), the 4th wings by text. */

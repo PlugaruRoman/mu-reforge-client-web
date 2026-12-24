@@ -8,10 +8,13 @@ export {
   hudUrgency,
   isSanctuaryMap,
   secondsLeft,
+  ticketLevelOf,
   wholeHours,
+  zoneState,
   type SanctuaryTimeLeft,
   type SanctuaryWindow,
   type SanctuaryZone,
   type Urgency,
+  type ZoneState,
 } from './state';
 export { SANCTUARY_WINDOW, closeSanctuary, enterSanctuary } from './net';

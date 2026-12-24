@@ -16,7 +16,7 @@ all.ts                finds them and adds them to versions/shared/items' registr
 - The source is our C++ client's item tables (`mu-reforge-client-next/src/bin/Data/Items/GroupNN_*.json`
   and `Items/Models/*.json`); the new client has no `Item_eng.bmd`. `tools/reforgeItems.ts` fills each
   group's column layout (the stock files' Item.txt header) from those rows.
-- New items (103): the Olympiad Hero weapons, wings and capes (and their stage 1), the 4th wings, the
+- New items (106): the Olympiad Hero weapons, wings and capes (and their stage 1), the 4th wings, the
   Tigris set (104 in groups 7, 8, 9, 11), the socket spheres 12/71-74, the shop's small wings
   12/130-135, event tickets 13/46-48 and 13/125, the Talisman of Mobility 13/70 (stock model `Item/PartCharge5/potalcharm.glb`), and group 14's shop, flower event, wing craft, zen box,
   jewel and socket gem items, the Ancient Soul Stone 14/178 (S `AncientSmith.cs`, `Item/AncientGem.glb`), the muun
@@ -30,7 +30,10 @@ all.ts                finds them and adds them to versions/shared/items' registr
   the weekly guild boss's Ring of Fire on its own model, and the Guild Seal 14/180 (S `GameLogic/GuildLevels`, `Item/GuildSeal.glb`), which pays for the
   guild skills: a yellow jewel like the Jewel of Nightmare. Vharzul's pendants 13/201 (Wrath, `Like` the Pendant of Fire
   13) and 13/202 (Sorcery, `Like` the Pendant of Ice 25) (S `Items/Jewelery.cs` `CreateVharzulPendants`,
-  `Item/VharzulPendant.glb`): the second weekly boss's elemental pendants on their own model.
+  `Item/VharzulPendant.glb`): the second weekly boss's elemental pendants on their own model. The Sanctuary Ticket
+  14/181 (the Town Portal Scroll's model; +1 Icarus, +2 Karutan) and its parts, the Sanctuary Scrap 14/182 (the
+  Suspicious Scrap of Paper's `Item/doubt_paper.glb`) and the Keeper's Key 14/183 (the Devil's Key's `Item/Devil01.glb`)
+  (S `GameLogic/Sanctuary/SanctuaryConstants.cs`, `Events/SanctuaryInitializer.cs`).
   Each was checked against the server's initializers (S
   `Persistence/Initialization/VersionSeasonSix/Items/*.cs`, `GameLogic/Olympiad/OlympiadHeroItems.cs`);
   client-only rows (lucky items 62-72, "-J" items, cash shop items the server does not sell, the rings

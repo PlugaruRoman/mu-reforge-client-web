@@ -11,26 +11,25 @@ const { EventBus } = await import('@/core/eventBus');
 const { MuWindows } = await import('@/controllers/interface/windowManager');
 const { Session } = await import('../session');
 const { installNet, enterSanctuary, SANCTUARY_WINDOW } = await import('./net');
-const { Sanctuary, buildEnterRequest, hoursMinutes, hudUrgency, isSanctuaryMap, parseTimeLeft, parseWindow, secondsLeft, wholeHours } =
+const { Sanctuary, buildEnterRequest, hoursMinutes, hudUrgency, isSanctuaryMap, parseTimeLeft, parseWindow, secondsLeft, ticketLevelOf, wholeHours, zoneState } =
   await import('./state');
 
 installNet();
 
-type ZoneBytes = { map: number; level: number; canEnter: boolean };
+type ZoneBytes = { map: number; level: number; flags: number; left: number };
 
-/** S SanctuaryViewPlugIn.ShowWindowAsync: 17 bytes + 4 per zone. */
-function windowPacket(left: number, tickets: number, daily: number, zones: ZoneBytes[], declared = 17 + zones.length * 4): DataView {
-  const v = new DataView(new ArrayBuffer(17 + zones.length * 4));
+/** S SanctuaryViewPlugIn.ShowWindowAsync: 9 bytes + 8 per zone. */
+function windowPacket(daily: number, zones: ZoneBytes[], declared = 9 + zones.length * 8): DataView {
+  const v = new DataView(new ArrayBuffer(9 + zones.length * 8));
   [0xc1, declared, 0xe3, 0x20].forEach((b, i) => v.setUint8(i, b));
-  v.setUint32(4, left, true);
-  v.setUint32(8, tickets, true);
-  v.setUint32(12, daily, true);
-  v.setUint8(16, zones.length);
+  v.setUint32(4, daily, true);
+  v.setUint8(8, zones.length);
   zones.forEach((z, i) => {
-    const at = 17 + i * 4;
+    const at = 9 + i * 8;
     v.setUint8(at, z.map);
     v.setUint16(at + 1, z.level, true);
-    v.setUint8(at + 3, z.canEnter ? 1 : 0);
+    v.setUint8(at + 3, z.flags);
+    v.setUint32(at + 4, z.left, true);
   });
   return v;
 }
@@ -43,26 +42,34 @@ function timeLeftPacket(map: number, seconds: number): DataView {
   return v;
 }
 
-const ICARUS = { map: 102, level: 180, canEnter: true };
-const KARUTAN = { map: 103, level: 180, canEnter: false };
+// Icarus: today's pass, 5h 07m left (can enter, pass). Karutan: no pass, a ticket +2 in the bag (can enter, ticket).
+const ICARUS = { map: 102, level: 180, flags: 1 | 2, left: 18_420 };
+const KARUTAN = { map: 103, level: 280, flags: 1 | 4, left: 0 };
 
 describe('Sanctuaries (C1 E3 20-22)', () => {
   it('reads the window (E3 20) and opens it', () => {
-    expect(parseWindow(windowPacket(18_420, 7_200, 21_600, [ICARUS, KARUTAN]))).toEqual({
-      secondsLeft: 18_420,
-      ticketSeconds: 7_200,
+    expect(parseWindow(windowPacket(21_600, [ICARUS, KARUTAN]))).toEqual({
       dailySeconds: 21_600,
       zones: [
-        { mapNumber: 102, minimumLevel: 180, canEnter: true },
-        { mapNumber: 103, minimumLevel: 180, canEnter: false },
+        { mapNumber: 102, minimumLevel: 180, canEnter: true, hasPass: true, hasTicket: false, secondsLeft: 18_420 },
+        { mapNumber: 103, minimumLevel: 280, canEnter: true, hasPass: false, hasTicket: true, secondsLeft: 0 },
       ],
     });
     // An entry past the declared length is dropped.
-    expect(parseWindow(windowPacket(0, 0, 0, [ICARUS, KARUTAN], 21))?.zones).toHaveLength(1);
-    expect(parseWindow(new DataView(new ArrayBuffer(16)))).toBeNull();
-    EventBus.emit('SanctuaryWindow', windowPacket(60, 0, 32_400, [ICARUS]));
+    expect(parseWindow(windowPacket(0, [ICARUS, KARUTAN], 21))?.zones).toHaveLength(1);
+    expect(parseWindow(new DataView(new ArrayBuffer(8)))).toBeNull();
+    EventBus.emit('SanctuaryWindow', windowPacket(32_400, [ICARUS]));
     expect(Sanctuary.window?.dailySeconds).toBe(32_400);
     expect(MuWindows.isOpen(SANCTUARY_WINDOW)).toBe(true);
+  });
+
+  it('tells each zone its state and its ticket level', () => {
+    const zone = { mapNumber: 102, minimumLevel: 180, canEnter: true, hasPass: false, hasTicket: false, secondsLeft: 0 };
+    expect(zoneState({ ...zone, hasPass: true, secondsLeft: 60 })).toBe('open');
+    expect(zoneState({ ...zone, hasPass: true, hasTicket: true })).toBe('usedUp');
+    expect(zoneState({ ...zone, hasTicket: true })).toBe('ticket');
+    expect(zoneState({ ...zone, canEnter: false })).toBe('needTicket');
+    expect([101, 102, 103].map(ticketLevelOf)).toEqual([0, 1, 2]);
   });
 
   it('reads the time left (E3 22) and forgets it off its map', () => {

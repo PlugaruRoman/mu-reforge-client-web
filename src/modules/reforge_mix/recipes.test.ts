@@ -41,7 +41,7 @@ afterAll(() => setMixAdjuster(null));
 describe('our goblin recipes (ReforgeMixRecipes.cpp AdjustRecipes)', () => {
   it('drops mix 47, adds ours, numbers every record by its place', () => {
     expect(mixIds).not.toContain(MIX.unsupportedGoblinExchange);
-    for (const id of [40, 45, 46, 100, 101, 102, 110, 111, 112, 113, 114, 115]) expect(mixIds).toContain(id);
+    for (const id of [40, 45, 46, 100, 101, 102, 110, 111, 112, 113, 114, 115, 120]) expect(mixIds).toContain(id);
     expect(mixIds.filter(id => id === MIX.garudasFeather)).toHaveLength(3);
     expect(ADJUSTED.every((r, i) => r.index === i)).toBe(true);
   });
@@ -82,6 +82,20 @@ describe('our goblin recipes (ReforgeMixRecipes.cpp AdjustRecipes)', () => {
     expect(wings.recipe?.mixId).toBe(MIX.fourthWings);
     expect([wings.successRate, wings.requiredZen]).toEqual([20, 16_000_000]);
     expect(wings.recipe && recipeName(wings.recipe)).toBe('4th Level Wings');
+  });
+
+  it('makes a Sanctuary Ticket of a Scrap and a Key of the same level and a Jewel of Chaos (mix 120)', () => {
+    const chaos = { group: 12, num: 15, lvl: 0, durability: 1 } as Item;
+    for (const level of [1, 2]) {
+      const check = checkMix(ADJUSTED, [it14(182, 1, level), it14(183, 1, level), chaos]);
+      expect(check.recipe?.mixId).toBe(MIX.sanctuaryTicket);
+      expect([check.successRate, check.requiredZen]).toEqual([75, 1_000_000]);
+      expect(check.recipe?.charmOption).toBe('');
+    }
+    // Parts of two levels, parts of a level that opens nothing, or no Jewel of Chaos make no ticket.
+    expect(checkMix(ADJUSTED, [it14(182, 1, 1), it14(183, 1, 2), chaos]).recipe).toBeNull();
+    expect(checkMix(ADJUSTED, [it14(182, 1, 0), it14(183, 1, 0), chaos]).recipe).toBeNull();
+    expect(checkMix(ADJUSTED, [it14(182, 1, 1), it14(183, 1, 1)]).recipe).toBeNull();
   });
 
   it('marks our items: the Chaos Assembly is a chaos charm, our wings third wings', () => {

@@ -23,6 +23,10 @@ mix flags of our items. Port of our C++ client's `GameLogic/Reforge/ReforgeMixRe
   a +13 third wing with an option and the four bundles of 30 + a Greater Spirit Stone, 60 %, 220,000 zen
   per percent), the 4th wings (40: Feather + Flame + the same materials, 20 %, 800,000 per percent), and
   Gaion's Order / Complete Secromicon (45 / 46) where `Mix.bmd` has none.
+- The Sanctuary Ticket (S `SanctuaryTicketCrafting`, a `BaseEventTicketCrafting` like the Blood Castle ticket's mix 8):
+  mix 120 is a Sanctuary Scrap (14/182) and a Keeper's Key (14/183) of the same level and a Jewel of Chaos, one record
+  per level that opens a sanctuary (+1 Icarus, +2 Karutan); 75 %, 1,000,000 zen, no Talisman of Luck. The result is a
+  Sanctuary Ticket (14/181) of that level; a failure burns everything.
 - Removed: mix 47 (no server crafting; two of its items are our flowers). Corrected: the third wing
   rates (38: 20 + set value / 60,000, max 60; 39: 10 + excellent value / 500,000, max 32), the Fenrir
   upgrade's 'D' veto dropped (the server re-colours a horn), and a Golden Fenrir copy of mix 28 in front
@@ -68,4 +72,4 @@ mix flags of our items. Port of our C++ client's `GameLogic/Reforge/ReforgeMixRe
 - `recipes.test.ts`: the added, removed and corrected records against a stock-like list, the trays that
   match them, and the item flags; the Ancient Smith's records, trays, charms, NPC, title, lines and the stone's
   tooltip lines; mix 118 and the muun pet and Jewel of Nightmare lines; mix 119, its Dark Lord gate and the Divine
-  Horse lines. `npc_shop/net.test.ts` opens his tray from a talk, `chaos_machine/index.test.tsx` draws it.
+  Horse lines; mix 120 by level. `npc_shop/net.test.ts` opens his tray from a talk, `chaos_machine/index.test.tsx` draws it.

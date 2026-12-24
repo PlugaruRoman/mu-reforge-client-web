@@ -21,15 +21,19 @@ import {
   hudUrgency,
   isSanctuaryMap,
   secondsLeft,
+  ticketLevelOf,
   wholeHours,
+  zoneState,
   type SanctuaryZone,
   type Urgency,
+  type ZoneState,
 } from '@/modules/sanctuary';
 import { ReforgeShell, RfButton } from '../_shared/reforgeShell';
 
 /**
  * The sanctuaries: the Sanctuary Keeper's window the server opens in Noria (C1 E3 20), a row per zone with its own
- * Enter (E3 21), and the time-left HUD inside a sanctuary (E3 22), counted down between the server's pushes.
+ * ticket (+1 Icarus, +2 Karutan), its state and Enter (E3 21), and the time-left HUD inside a sanctuary (E3 22),
+ * counted down between the server's pushes.
  */
 
 const URGENCY_COLOR: Record<Urgency, string> = { calm: TEXT_COLOR.brightGray, soon: TEXT_COLOR.orange, last: 'rgb(255, 90, 70)' };
@@ -47,18 +51,34 @@ function useNow(): number {
   return now;
 }
 
+/** A zone's state line, coloured: green open, yellow a ticket to use, grey a used-up day, orange a ticket to get. */
+const STATE_CLASS: Record<ZoneState, string> = { open: 'open', ticket: 'ticket', usedUp: 'used-up', needTicket: 'need-ticket' };
+
+function stateText(zone: SanctuaryZone): string {
+  const n = ticketLevelOf(zone.mapNumber);
+  switch (zoneState(zone)) {
+    case 'open':
+      return t('sanctuary.open', { time: hoursMinutes(zone.secondsLeft) });
+    case 'ticket':
+      return t('sanctuary.ticketInBag', { n });
+    case 'usedUp':
+      return t('sanctuary.usedUp');
+    default:
+      return t('sanctuary.needTicket', { n });
+  }
+}
+
 function zoneName(map: number): string {
   if (map === ICARUS_SANCTUARY_MAP) return t('sanctuary.icarus');
   if (map === KARUTAN_SANCTUARY_MAP) return t('sanctuary.karutan');
   return t('sanctuary.zone', { n: map });
 }
 
-/** The Sanctuary Keeper's window: the rates, the time left, the daily time, the zones with Enter, Close. */
+/** The Sanctuary Keeper's window: the rates, the daily time, the zones with their ticket, state and Enter, Close. */
 const Window = observer(() => {
   const keeper = Sanctuary.window;
   if (!keeper) return null;
   // Nothing is spent outside a sanctuary, so the window's time stands still.
-  const left = keeper.secondsLeft;
   const level = Hero.level;
 
   const tryEnter = (zone: SanctuaryZone) => {
@@ -66,19 +86,15 @@ const Window = observer(() => {
       addNotification(t('sanctuary.levelRequired', { level: zone.minimumLevel }), 'error');
       return;
     }
-    // The time is the server's to judge: a ticket used while the window is open refills it without a new window.
+    // The pass and the ticket are the server's to judge: it refuses with a blue message, and a ticket bought while the
+    // window is open is used at the entrance without a new window.
     enterSanctuary(zone.mapNumber);
   };
 
   return (
     <ReforgeShell id={SANCTUARY_WINDOW} title={t('sanctuary.title')} closeButton={false} className="sanctuary" onClose={closeSanctuary}>
       <div className="sn-about">{t('sanctuary.about')}</div>
-      <div className={`sn-status${left > 0 ? ' ready' : ''}`}>
-        <div className="sn-timer">
-          {keeper.ticketSeconds > 0
-            ? t('sanctuary.timeLeftTickets', { time: hoursMinutes(left), tickets: hoursMinutes(keeper.ticketSeconds) })
-            : t('sanctuary.timeLeft', { time: hoursMinutes(left) })}
-        </div>
+      <div className="sn-status">
         <div className="sn-hint">
           {t('sanctuary.daily', { time: wholeHours(keeper.dailySeconds), normal: wholeHours(DAILY_SECONDS), vip: wholeHours(DAILY_SECONDS_VIP) })}
         </div>
@@ -88,16 +104,20 @@ const Window = observer(() => {
           const levelOk = level >= zone.minimumLevel;
           return (
             <div key={zone.mapNumber} className={`sn-zone${levelOk ? '' : ' blocked'}`}>
-              <span className="sn-zone-name">{zoneName(zone.mapNumber)}</span>
-              <span className="sn-zone-level">{t('sanctuary.level', { level: zone.minimumLevel })}</span>
-              <RfButton
-                small
-                className="sn-enter"
-                label={t('sanctuary.enter')}
-                disabled={!zone.canEnter}
-                onRefused={() => tryEnter(zone)}
-                onClick={() => tryEnter(zone)}
-              />
+              <div className="sn-zone-row">
+                <span className="sn-zone-name">{zoneName(zone.mapNumber)}</span>
+                <span className="sn-zone-ticket">{t('sanctuary.ticket', { n: ticketLevelOf(zone.mapNumber) })}</span>
+                <span className="sn-zone-level">{t('sanctuary.level', { level: zone.minimumLevel })}</span>
+                <RfButton
+                  small
+                  className="sn-enter"
+                  label={t('sanctuary.enter')}
+                  disabled={!zone.canEnter}
+                  onRefused={() => tryEnter(zone)}
+                  onClick={() => tryEnter(zone)}
+                />
+              </div>
+              <div className={`sn-zone-state ${STATE_CLASS[zoneState(zone)]}`}>{stateText(zone)}</div>
             </div>
           );
         })}

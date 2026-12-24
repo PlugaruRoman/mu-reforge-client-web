@@ -58,8 +58,10 @@ export const NEW_ITEMS: readonly string[] = [
   '13/201', '13/202',
   // The Guild Seal, which pays for the guild skills and the last guild levels (S GameLogic/GuildLevels).
   '14/180',
-  // The Sanctuary Ticket, 2 more hours in the sanctuaries (S GameLogic/Sanctuary, SanctuaryConstants.TicketNumber).
-  '14/181',
+  // The Sanctuary Ticket, the pass of one UTC day: +1 the Icarus Sanctuary, +2 the Karutan Sanctuary
+  // (S GameLogic/Sanctuary, SanctuaryConstants.TicketNumber), and its two parts, the Sanctuary Scrap and the
+  // Keeper's Key (ScrapNumber, KeyNumber; mix 120 with a Jewel of Chaos, S SanctuaryTicketCrafting).
+  '14/181', '14/182', '14/183',
 ];
 
 /**

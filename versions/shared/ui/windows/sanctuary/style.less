@@ -21,17 +21,6 @@
     border: 1px solid #5a4a2c;
   }
 
-  .sn-timer {
-    height: 15px;
-    line-height: 15px;
-    color: #ffbe64;
-    font-weight: bold;
-  }
-
-  .sn-status.ready .sn-timer {
-    color: #96eb96;
-  }
-
   .sn-hint {
     line-height: 14px;
     color: #afafb4;
@@ -46,18 +35,46 @@
   }
 
   .sn-zone {
-    display: flex;
-    align-items: center;
-    height: 24px;
-    padding: 0 4px 0 8px;
+    padding: 0 4px 3px 8px;
 
     &:nth-child(even) {
       background: rgba(0, 0, 0, 0.3);
     }
 
     &.blocked .sn-zone-name,
+    &.blocked .sn-zone-ticket,
     &.blocked .sn-zone-level {
       color: #808080;
+    }
+  }
+
+  .sn-zone-row {
+    display: flex;
+    align-items: center;
+    height: 24px;
+  }
+
+  .sn-zone-ticket {
+    flex: 0 0 auto;
+    margin-left: 4px;
+    color: #ffcc19;
+    white-space: nowrap;
+  }
+
+  .sn-zone-state {
+    line-height: 13px;
+    color: #afafb4;
+
+    &.open {
+      color: #96eb96;
+    }
+
+    &.ticket {
+      color: #ffeea1;
+    }
+
+    &.need-ticket {
+      color: #ffbe64;
     }
   }
 

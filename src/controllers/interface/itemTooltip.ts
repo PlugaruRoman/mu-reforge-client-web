@@ -419,8 +419,14 @@ function jewelLines(out: Lines, def: ItemDef, item: Item) {
   }
 }
 
-/** Mu Reforge's Sanctuary Ticket, 14/181 (S SanctuaryConstants.TicketNumber): 2 more hours in the sanctuaries. */
+/**
+ * Mu Reforge's Sanctuary Ticket, 14/181 (S SanctuaryConstants.TicketNumber): the pass of one UTC day, +1 to the Icarus
+ * Sanctuary, +2 to the Karutan Sanctuary. Its parts, the Sanctuary Scrap 14/182 and the Keeper's Key 14/183 (ScrapNumber,
+ * KeyNumber), make it at the Chaos Machine (mix 120, S SanctuaryTicketCrafting).
+ */
 const SANCTUARY_TICKET = 181;
+const SANCTUARY_SCRAP = 182;
+const KEEPERS_KEY = 183;
 
 /** Potions, scrolls and orbs: one line of what they do. */
 function consumableLines(out: Lines, def: ItemDef, item: Item) {
@@ -436,8 +442,12 @@ function consumableLines(out: Lines, def: ItemDef, item: Item) {
     // Mu Reforge's Sanctuary Ticket (our client's UI/Reforge/ReforgeItemTooltip.cpp): white, then green.
     else if (def.index === SANCTUARY_TICKET) {
       out.add(t('item.sanctuaryTicket'));
+      out.add(t('item.sanctuaryTicketLevels'));
       out.add(t('item.sanctuaryTicketKept'), 'green');
       out.add(t('item.sanctuaryTicketUse'), 'green');
+    } else if (def.index === SANCTUARY_SCRAP || def.index === KEEPERS_KEY) {
+      out.add(t('item.sanctuaryPart'));
+      out.add(t('item.sanctuaryPartMix'), 'green');
     }
     return;
   }

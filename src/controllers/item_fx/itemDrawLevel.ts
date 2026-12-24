@@ -32,6 +32,9 @@ set(13, 14, 51);
 // Mu Reforge's Sanctuary Ticket: the Town Portal Scroll's model, always shining like +13 (our client's
 // Items/Models/Group14_Potion.json `glow.level`).
 set(13, 14, 181);
+// Its parts, the Sanctuary Scrap and the Keeper's Key (the Scrap of Paper's and the Devil's Key's models), shine
+// like +13 as well, as in our client, so the key is not taken for a Devil Square one.
+set(13, 14, 182, 183);
 set(devilTicket, 14, 17, 18, 19);
 set(9, 14, 20);
 set(0, 14, 41, 42, 43, 44, 64);
