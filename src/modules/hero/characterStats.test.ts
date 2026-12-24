@@ -410,14 +410,14 @@ describe('the character window under the window buffs', () => {
     expect(hero([81]).defense).toBe(bare.defense - 16);
   });
 
-  it("multiplies the base damage and the defense by the server's Greater Damage and Greater Defense shares", () => {
+  it("multiplies the whole hit and the defense by the server's Greater Damage and Greater Defense shares", () => {
     const buffed = deriveCharacterStats({
       charClass: CharacterClassNumber.DarkKnight, level: 240, strength: 600, agility: 300, vitality: 100, energy: 450, leadership: 0, items: [],
       serverBuffs: { damage: 100, defense: 50, damageShare: 0.18, defenseShare: 0.15 },
     });
-    // S PercentageBuffs: base x (1 + share) + flat, (defense + flat) x (1 + share).
-    expect(buffed.damageMin).toBe(bare.damageMin + Math.trunc(bare.damageMin * 0.18) + 100);
-    expect(buffed.damageMax).toBe(bare.damageMax + Math.trunc(bare.damageMax * 0.18) + 100);
+    // S PercentageBuffs (DESIGN1b): (hit + flat) x (1 + share), (defense + flat) x (1 + share).
+    expect(buffed.damageMin).toBe(bare.damageMin + 100 + Math.trunc((bare.damageMin + 100) * 0.18));
+    expect(buffed.damageMax).toBe(bare.damageMax + 100 + Math.trunc((bare.damageMax + 100) * 0.18));
     expect(buffed.defense).toBe(bare.defense + 50 + Math.trunc((bare.defense + 50) * 0.15));
   });
 

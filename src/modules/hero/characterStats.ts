@@ -263,11 +263,8 @@ function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, kind
     min += Math.trunc(input.level / 10) + 15;
     max += Math.trunc(input.level / 10) + 15;
   }
-  // Greater Damage: on every hit, wizardry and curse included (AttackableExtensions.CalculateDamageAsync) - its share
-  // of the base damage first (S: base x (1 + GreaterDamagePercent)), then its flat part.
-  const greaterDamageShare = input.serverBuffs?.damageShare ?? 0;
-  min += Math.trunc(min * greaterDamageShare);
-  max += Math.trunc(max * greaterDamageShare);
+  // Greater Damage: on every hit, wizardry and curse included (AttackableExtensions.CalculateDamageAsync) - its flat
+  // part here; its share of the whole hit last, on the shown line (S DESIGN1b: hit x (1 + GreaterDamagePercent)).
   const greaterDamage = input.serverBuffs?.damage ?? 0;
   min += greaterDamage;
   max += greaterDamage;
@@ -1524,12 +1521,16 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   const shownOrNull = (value: number | null) => (value === null ? null : shown(value));
   const physicalFactor = bare.physicalDamageFactor ?? 1;
   const shownPhysical = (value: number) => Math.trunc(value * factor * physicalFactor);
+  // Greater Damage's share (S Stats.GreaterDamagePercent, DESIGN1b): the server multiplies the real hit by
+  // 1 + share after the flat part, the items, the pets and the skill multiplier, so it goes on the shown line.
+  const greaterDamageShare = input.serverBuffs?.damageShare ?? 0;
+  const shared = (value: number) => value + Math.trunc(value * greaterDamageShare);
 
   return {
     attackSpeed: attackSpeedOf(bare.charClass, input.agility),
     magicSpeed: magicSpeedOf(bare.charClass, input.agility),
-    damageMin: shownPhysical(damage.min + harmony.min),
-    damageMax: shownPhysical(damage.max + harmony.max),
+    damageMin: shared(shownPhysical(damage.min + harmony.min)),
+    damageMax: shared(shownPhysical(damage.max + harmony.max)),
     damageBlue: damage.blue,
     petEvent: petEvent(pet, input),
     ...rates,
@@ -1540,12 +1541,12 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     blockingBuff: buffBlocking(input),
     defenseRatePvp: calculateDefenseRatePvp(input, base),
     defenseRatePvpBonus: harmony.defenseRate,
-    wizardryMin: shown(wizardry.min + maxMg),
-    wizardryMax: shown(wizardry.max + maxMg),
+    wizardryMin: shared(shown(wizardry.min + maxMg)),
+    wizardryMax: shared(shown(wizardry.max + maxMg)),
     // (int)((iMagicDamageMaxInitial + maxMg) * magicPercent) (:1352).
     staffRate: magic.percent === null ? null : shown(Math.trunc(Math.fround((skilled.max + maxMg) * magic.percent))),
-    curseMin: shown(curse.min),
-    curseMax: shown(curse.max),
+    curseMin: shared(shown(curse.min)),
+    curseMax: shared(shown(curse.max)),
     curseRate: shownOrNull(curseRate(input, curseRiseBase)),
     totals: { str: input.strength, agi: input.agility, vit: input.vitality, ene: input.energy, cmd: input.leadership },
     added: { str: add.str, agi: add.agi, vit: add.vit, ene: add.ene, cmd: add.cmd },
