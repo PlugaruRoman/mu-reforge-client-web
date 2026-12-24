@@ -174,6 +174,29 @@ export function mountAllows(num: number): boolean {
   return !(root === POWER_SLASH && mount !== FENRIR);
 }
 
+/** Twisting Slash (41), Rageful Blow (42), Death Stab (43) and Flame Strike (236), each with its master versions. */
+const NON_STAFF_SKILLS: readonly number[] = [41, 42, 43, 236];
+
+/** Spiral Slash (57). */
+const SPIRAL_SLASH = 57;
+
+/** The staffs, sticks and books (ITEM_STAFF). */
+const STAFF_GROUP = 5;
+
+/**
+ * The hands of the original, which the server applies as well (SkillHandRules, A3MG): the melee cuts and Flame
+ * Strike need a weapon in the main hand and no staff in either hand (SkillManager.cpp `IsNonStaffWeaponEquipped`),
+ * Spiral Slash a sword or a glove in the main hand (SkillCast.cpp `SkillWarrior`).
+ */
+export function handsAllow(num: number): boolean {
+  const root = masterRoot(num);
+  const main = Hero.leftHandSlot;
+  const off = Hero.rightHandSlot;
+  if (NON_STAFF_SKILLS.includes(root)) return !!main && main.group !== STAFF_GROUP && off?.group !== STAFF_GROUP;
+  if (root === SPIRAL_SLASH) return main?.group === 0;
+  return true;
+}
+
 /** The classes a skill's `classes` expression admits. */
 function skillClasses(def: SkillDefinition): ReadonlySet<CharacterClassNumber> {
   const out = new Set<CharacterClassNumber>();
@@ -200,7 +223,7 @@ export function skillUsability(num: number): SkillUsability {
   if (!learned && !skillClasses(def).has(pd.charClass)) blocks.push('class');
   if (def.level > 0 && pd.level < def.level) blocks.push('level');
   if (def.energy > 0 && pd.eng < def.energy) blocks.push('energy');
-  if (!weaponSkillEquipped(num) || !mountAllows(num)) blocks.push('weapon');
+  if (!weaponSkillEquipped(num) || !mountAllows(num) || !handsAllow(num)) blocks.push('weapon');
   const requirementsMet = blocks.length === 0;
 
   if (def.mana > 0 && pd.currentMP < def.mana) blocks.push('mana');

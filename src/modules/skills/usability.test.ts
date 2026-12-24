@@ -10,7 +10,7 @@ vi.hoisted(() => {
 });
 
 const { ItemsDatabase } = await import('@versions/shared/items/itemsDatabase');
-const { skillUsability, weaponSkillEquipped } = await import('./usability');
+const { skillUsability, weaponSkillEquipped, handsAllow } = await import('./usability');
 const { HeroSkills } = await import('./state');
 const { Hero } = await import('../hero');
 
@@ -48,5 +48,40 @@ describe('a master skill of a weapon skill', () => {
     expect(skillUsability(STRENGTHENER).blocks).toContain('weapon');
     holdBow(true);
     expect(skillUsability(STRENGTHENER).blocks).not.toContain('weapon');
+  });
+});
+
+// The hands of the melee skills, as the server checks them (SkillHandRules, A3MG).
+describe('the hands of the melee skills', () => {
+  const FLAME_STRIKE = 236;
+  const FLAME_STRIKE_MASTERY = 494;
+  const SPIRAL_SLASH = 57;
+  const GIGANTIC_STORM = 237;
+  function hold(main: number | null, off: number | null): void {
+    runInAction(() => {
+      Hero.items[InventoryConstants.LeftHandSlot] = main === null ? null : ({ group: main, num: 0, hasSkill: false } as unknown as Item);
+      Hero.items[InventoryConstants.RightHandSlot] = off === null ? null : ({ group: off, num: 0, hasSkill: false } as unknown as Item);
+    });
+  }
+
+  it('Flame Strike and its mastery need a weapon in the main hand and no staff in either', () => {
+    for (const skill of [FLAME_STRIKE, FLAME_STRIKE_MASTERY]) {
+      hold(0, null);
+      expect(handsAllow(skill)).toBe(true);
+      hold(0, 5);
+      expect(handsAllow(skill)).toBe(false);
+      hold(5, null);
+      expect(handsAllow(skill)).toBe(false);
+      hold(null, null);
+      expect(handsAllow(skill)).toBe(false);
+    }
+  });
+
+  it('Spiral Slash needs a sword in the main hand; a spell needs no hands', () => {
+    hold(0, 5);
+    expect(handsAllow(SPIRAL_SLASH)).toBe(true);
+    hold(5, 0);
+    expect(handsAllow(SPIRAL_SLASH)).toBe(false);
+    expect(handsAllow(GIGANTIC_STORM)).toBe(true);
   });
 });
