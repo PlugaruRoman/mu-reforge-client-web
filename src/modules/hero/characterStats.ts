@@ -670,6 +670,10 @@ const MASTER_NODES = {
   summonerMinimumSpell: [471],
   oneHandedStaff: [397],
   twoHandedStaff: [398],
+  // Bow Strengthener (435) and Crossbow Strengthener (436): the elf's physical base damage while their weapon is held
+  // (server GetBaseDmg, GetPhysicalWeaponStrengthenerPercent).
+  bowStrengthener: [435],
+  crossbowStrengthener: [436],
   stick: [465],
   otherWorldTome: [466],
 } as const;
@@ -755,13 +759,23 @@ function ammunitionFactor(input: CharacterStatsInput): number {
   return Math.fround(1 + AMMUNITION_DAMAGE_BONUS[level]);
 }
 
+/** `ElfWeaponStrengthenerFactor`: Bow Strengthener with a bow, Crossbow Strengthener with a crossbow (the new client's ReforgeCharacterStats.cpp). */
+function elfWeaponStrengthenerFactor(input: CharacterStatsInput): number {
+  if (getBaseClass(input.charClass) !== BaseClass.Elf) return 1;
+  const right = equipped(input.items, InventoryConstants.LeftHandSlot);
+  const left = equipped(input.items, InventoryConstants.RightHandSlot);
+  if (left && isBow(left)) return percentFactor(masterPercent(input, MASTER_NODES.bowStrengthener));
+  if (right && isCrossbow(right)) return percentFactor(masterPercent(input, MASTER_NODES.crossbowStrengthener));
+  return 1;
+}
+
 /** `FinishPhysicalDamage` on one hand: the pendant, then the master percentages, then the ammunition. */
 function finishPhysical(hand: Range, input: CharacterStatsInput): void {
   const pendant = pendantDamage(input);
   const mastery = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.weaponMastery)) * percentFactor(masterPercent(input, MASTER_NODES.physicalWing)));
   const minimumFactor = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.minimumPhysical)) * mastery);
   const maximumFactor = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.maximumPhysical)) * mastery);
-  const ammunition = ammunitionFactor(input);
+  const ammunition = Math.fround(ammunitionFactor(input) * elfWeaponStrengthenerFactor(input));
   hand.min = clampToWord(Math.fround(clampToWord(Math.fround(clampToWord(hand.min + pendant) * minimumFactor)) * ammunition));
   hand.max = clampToWord(Math.fround(clampToWord(Math.fround(clampToWord(hand.max + pendant) * maximumFactor)) * ammunition));
 }
