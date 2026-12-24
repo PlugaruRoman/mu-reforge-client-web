@@ -4,7 +4,7 @@ import type { Item } from '@/ecs/world';
 import { CharacterClassNumber } from '@/core/types';
 import { itemOptionTables, itemSetTables, loadItemOptionTables, loadItemSetTables, type ItemOptionTables } from '@/controllers/assets';
 import { itemStats } from '@/controllers/item_rules';
-import { deriveCharacterStats, windowAttackSpeed, wizardryEnhanceMinimum } from './characterStats';
+import { attackSpeedOf, berserkerDefenseLoss, deriveCharacterStats, skillDamagePercent, BaseClass, windowAttackSpeed, wizardryEnhanceMinimum } from './characterStats';
 
 type AddOptions = ItemOptionTables['addOptions'][number][];
 
@@ -89,6 +89,26 @@ describe('the character window attack speed line', () => {
     expect(windowAttackSpeed(CharacterClassNumber.Summoner, { attackSpeed: 40, magicSpeed: 20 }, { attack: null, magic: null })).toBe(20);
     expect(windowAttackSpeed(CharacterClassNumber.FairyElf, { attackSpeed: 40, magicSpeed: 20 }, { attack: null, magic: null })).toBe(40);
   });
+
+  // The server's speed curve (SoftCap.SpeedCurve): the base speed plus 1.5 x the former ceiling x ln(1 + agility / 5000).
+  it('falls back to the server speed curve, not the old divisors', () => {
+    expect(attackSpeedOf(CharacterClassNumber.DarkKnight, 0)).toBe(6);
+    expect(attackSpeedOf(CharacterClassNumber.DarkKnight, 3000)).toBe(185);
+    expect(attackSpeedOf(CharacterClassNumber.SoulMaster, 5000)).toBe(Math.trunc(8 + 252 * 1.5 * Math.log(2)));
+  });
+});
+
+// The skill damage line: Stats.SkillMultiplier, the class ceiling a soft cap (SoftCap.Grow).
+describe('the character window skill damage', () => {
+  const stats = (energy: number, agility = 0) => ({ strength: 0, agility, vitality: 0, energy, leadership: 0, totalLevel: 0 });
+  it("follows the server's class formula, not 200 % + energy / 10", () => {
+    // The knight with 10.000 energy: 111 + 10000 / 18 = 666 raw, 392 % on the ceiling of 277 - the original said 1200 %.
+    expect(skillDamagePercent(BaseClass.Knight, stats(10000))).toBe(392);
+    expect(skillDamagePercent(BaseClass.Knight, stats(2000))).toBe(222);
+    expect(skillDamagePercent(BaseClass.DarkLord, stats(0))).toBe(139);
+    expect(skillDamagePercent(BaseClass.MagicGladiator, stats(5000))).toBe(86);
+    expect(skillDamagePercent(BaseClass.Wizard, stats(5000))).toBe(89);
+  });
 });
 
 // The damage line goes blue when GetAttackDamage returns true (NewUICharacterInfoWindow.cpp:490, :765; ZzzInventory.cpp:5937-5966).
@@ -117,9 +137,9 @@ describe('the character window damage line colour', () => {
     expect(held(CharacterClassNumber.FairyElf, weapon(4, 15, 1), null)).toBe(false);
   });
 
-  // CalculateDamage's bow formula, agility / 7 + strength / 14, for every bow and crossbow with durability
-  // (ZzzInfomation.cpp:2557; IsGeneralBowItem and IsGeneralCrossbowItem, CharacterManager.cpp:84-96).
-  it('reads the bow formula for the later bows and crossbows too, not for a broken one', () => {
+  // The server's elf reads one formula with a bow and without (Stats.ArcheryMinDmg = Stats.MeleeMinDmg, ClassFairyElf):
+  // (strength + agility) / 7 plus (vitality + energy) / 21, so a bow, a crossbow and a broken one all read strength / 7.
+  it('reads the class formula for every bow and crossbow, broken or not', () => {
     const strengthShare = (slot: number, num: number, durability = 255) => {
       const of = (strength: number) => {
         const items: (Item | null)[] = new Array(12).fill(null);
@@ -128,8 +148,8 @@ describe('the character window damage line colour', () => {
       };
       return of(1400) - of(0);
     };
-    for (const num of [17, 20, 24]) expect(strengthShare(1, num)).toBe(100);
-    for (const num of [16, 18, 19]) expect(strengthShare(0, num)).toBe(100);
+    for (const num of [17, 20, 24]) expect(strengthShare(1, num)).toBe(200);
+    for (const num of [16, 18, 19]) expect(strengthShare(0, num)).toBe(200);
     expect(strengthShare(1, 0, 0)).toBe(200);
   });
 
@@ -145,9 +165,10 @@ describe('the character window damage line colour', () => {
       const { bare, dragged } = dragging(slot);
       expect(bare.damageBlue).toBe(false);
       expect(dragged.damageBlue).toBe(true);
-      // 55% of each hand, the emptied one on strength alone (1000 / 6, 1000 / 4).
-      expect(dragged.damageMin).toBe(Math.trunc((166 * 55) / 100) + Math.trunc((bare.damageMin * 55) / 100));
-      expect(dragged.damageMax).toBe(Math.trunc((250 * 55) / 100) + Math.trunc((bare.damageMax * 55) / 100));
+      // 55% of each hand, the emptied one on the stats alone: 1000 / 6 + (1000 + 100 + 1000) / 18 and 1000 / 4 +
+      // (1000 + 100 + 1000) / 12, the server's knight with its second stat terms.
+      expect(dragged.damageMin).toBe(Math.trunc((283 * 55) / 100) + Math.trunc((bare.damageMin * 55) / 100));
+      expect(dragged.damageMax).toBe(Math.trunc((425 * 55) / 100) + Math.trunc((bare.damageMax * 55) / 100));
     }
     // An item dragged from elsewhere changes nothing.
     const { bare } = dragging(0);
@@ -157,17 +178,18 @@ describe('the character window damage line colour', () => {
   });
 });
 
-// eBuff_Def_up_Ourforces: rate * (10 + (Energy - 80) / 10, at most 100) / 100 (NewUICharacterInfoWindow.cpp:966-975).
+// eBuff_Def_up_Ourforces, the server's Increase Block (IncreaseBlockEffectInitializer): a flat 16 + energy / 10 on the
+// defense rate, on the buff curve of its 200 maximum (knee 150, span 80, half of it at 2060 above).
 describe("the character window under the Rage Fighter's defense buff (131)", () => {
   const blocking = (energy: number, buffs: number[]) =>
     deriveCharacterStats({ charClass: CharacterClassNumber.DarkKnight, level: 240, strength: 600, agility: 300, vitality: 100, energy, leadership: 0, items: [], buffs });
 
-  it('adds a share of the defense rate by energy', () => {
-    const rate = blocking(450, []).defenseRate;
+  it('adds a flat 16 + energy / 10, ever slower past 150', () => {
     expect(blocking(450, []).blockingBuff).toBe(0);
-    expect(blocking(450, [131]).blockingBuff).toBe(Math.trunc((rate * 47) / 100));
-    expect(blocking(2000, [131]).blockingBuff).toBe(rate);
-    expect(blocking(20, [131]).blockingBuff).toBe(Math.trunc((rate * 4) / 100));
+    expect(blocking(450, [131]).blockingBuff).toBe(61);
+    expect(blocking(20, [131]).blockingBuff).toBe(18);
+    // 216 raw: 150 + 80 x 66 / (66 + 2060).
+    expect(blocking(2000, [131]).blockingBuff).toBe(152);
   });
 });
 
@@ -310,19 +332,24 @@ describe('the character window under the window buffs', () => {
     expect(hero([3], 0, CharacterClassNumber.DarkKnight, 400).defense).toBe(high.defense + 50 + 20);
   });
 
-  it('adds the Berserker share of strength and agility to damage and takes some defense', () => {
-    // Energy 450: int(450 / 30) / 100 = 0.15 damage, (40 - int(450 / 60)) / 100 = 0.33 defense, in float.
-    const float = (value: number, share: number, rate: number) => Math.trunc(Math.fround(value + Math.fround(share * Math.fround(rate))));
-    expect(hero([81]).damageMin).toBe(float(bare.damageMin, Math.trunc(900 / 7), 0.15));
-    expect(hero([81]).damageMax).toBe(float(bare.damageMax, Math.trunc(900 / 4), 0.15));
-    expect(hero([81]).defense).toBe(float(bare.defense, -100, 0.33));
+  it("adds the server's Berserker bonus to damage and takes its share of the stat defense", () => {
+    // Energy 450: the multiplier 450 / 3000 = 0.15; (140 + 900 / 50) x 0.15 = 23, (160 + 900 / 30) x 0.15 = 28.
+    expect(hero([81]).damageMin).toBe(bare.damageMin + 23);
+    expect(hero([81]).damageMax).toBe(bare.damageMax + 28);
+    // -40 % + 450 / 6000 = 32.5 % of agility / 3 = 32 final defense, 64 on this window's base defense.
+    expect(hero([81]).defense).toBe(bare.defense - 64);
   });
 
-  it("adds the Berserker share of energy to wizardry after the pet, and to curse", () => {
-    const wizard = hero([], 0, CharacterClassNumber.DarkWizard);
-    expect(hero([81], 0, CharacterClassNumber.DarkWizard).wizardryMax).toBe(wizard.wizardryMax + Math.trunc(Math.trunc(450 / 4) * Math.fround(0.15)));
+  it('adds the Berserker share of the summoner stat spell damage to wizardry and curse', () => {
+    // 600 / 18 + 300 / 15 + 100 / 18 + 450 / 7 = 123 and 600 / 12 + 300 / 10 + 100 / 12 + 450 / 4 = 200, x 0.15.
     const summoner = hero([], 0, CharacterClassNumber.Summoner);
-    expect(hero([81], 0, CharacterClassNumber.Summoner).curseMin).toBe(summoner.curseMin + Math.trunc(Math.trunc(450 / 9) * Math.fround(0.15)));
+    expect(hero([81], 0, CharacterClassNumber.Summoner).wizardryMax).toBe(summoner.wizardryMax + 30);
+    expect(hero([81], 0, CharacterClassNumber.Summoner).curseMin).toBe(summoner.curseMin + 18);
+  });
+
+  it('shrinks the Berserker defense loss towards 5 % with energy, the original stopped at 10 %', () => {
+    expect([berserkerDefenseLoss(600), berserkerDefenseLoss(4800), berserkerDefenseLoss(13800)].map(v => Math.round(v * 1000))).toEqual([300, 75, 60]);
+    expect(berserkerDefenseLoss(32767)).toBeGreaterThan(0.05);
   });
 
   it("adds agility to both attack rates under the AG buff, and in a party of 3 or more sets the PvP one to the party share", () => {
@@ -396,8 +423,8 @@ describe('the character window wizardry with a staff', () => {
   };
 
   it("takes the Ancient Staff's magic power from the right hand (slot 0), not from slot 1", () => {
-    // 38% of the 112 maximum.
-    expect(held(0)).toBe(42);
+    // 38% of the 189 maximum (600 / 12 + 300 / 16 + 100 / 12 + 450 / 4).
+    expect(held(0)).toBe(71);
     expect(held(1)).toBeNull();
   });
 
@@ -417,22 +444,23 @@ describe('the character window wizardry with a staff', () => {
   const rate = (item: Item) => stats(item).staffRate;
 
   it('reads the Rune Blade, Explosion Blade, Sword Dancer, Dark Reign Blade and Imperial Sword', () => {
-    expect(rate({ group: 0, num: 31, durability: 93 })).toBe(58);
+    expect(rate({ group: 0, num: 31, durability: 93 })).toBe(99);
     for (const num of [21, 23, 25, 28]) expect(rate({ group: 0, num, durability: 90 })).toBeGreaterThan(0);
     expect(rate({ group: 0, num: 26, durability: 90 })).toBeNull();
   });
 
   it("loses half of the Legendary Staff's rate below 20% of its MagicDur", () => {
-    expect(rate({ group: 5, num: 5, durability: 66 })).toBe(32);
-    expect(rate({ group: 5, num: 5, durability: 10 })).toBe(16);
+    expect(rate({ group: 5, num: 5, durability: 66 })).toBe(55);
+    expect(rate({ group: 5, num: 5, durability: 10 })).toBe(27);
   });
 
   // GetMagicSkillDamage (CharacterManager.cpp:341-370): the skill's Damage on the minimum, Damage * 1.5 on the maximum.
   it("adds the selected skill's damage and reads the rate on that maximum", () => {
     const legendary = { group: 5, num: 5, durability: 66 };
-    expect(stats(legendary, { number: 5, damage: 25 })).toMatchObject({ wizardryMin: 75, wizardryMax: 149, staffRate: 43 });
+    // The gladiator's 116 - 191 (energy, agility, vitality and strength), the skill's 25 and 37 on top.
+    expect(stats(legendary, { number: 5, damage: 25 })).toMatchObject({ wizardryMin: 141, wizardryMax: 228, staffRate: 66 });
     // The summoner's curse skills read the plain magic damage.
-    expect(stats(legendary, { number: 223, damage: 60 })).toMatchObject({ wizardryMin: 50, wizardryMax: 112, staffRate: 32 });
+    expect(stats(legendary, { number: 223, damage: 60 })).toMatchObject({ wizardryMin: 116, wizardryMax: 191, staffRate: 55 });
   });
 });
 
@@ -445,31 +473,34 @@ describe('the wizardry of a held staff', () => {
   };
   const staff = (more: Partial<Item> = {}): Item => ({ group: 5, num: 5, durability: 66, ...more });
 
+  // The wizard's 115 - 189: 600 / 18 + 300 / 24 + 100 / 18 + 450 / 7 and 600 / 12 + 300 / 16 + 100 / 12 + 450 / 4.
   it("leaves out the Legendary Staff's damage", () => {
-    expect(wizardry({ 0: staff() })).toMatchObject({ wizardryMin: 50, wizardryMax: 112 });
+    expect(wizardry({ 0: staff() })).toMatchObject({ wizardryMin: 115, wizardryMax: 189 });
   });
 
   it('adds +4 per option level, and nothing when the staff is broken or its strength is unmet', () => {
-    expect(wizardry({ 0: staff({ optionLevel: 2 }) })).toMatchObject({ wizardryMin: 58, wizardryMax: 120 });
-    expect(wizardry({ 0: staff({ optionLevel: 2, durability: 0 }) })).toMatchObject({ wizardryMin: 50, wizardryMax: 112 });
-    expect(wizardry({ 0: staff({ optionLevel: 2 }) }, 20)).toMatchObject({ wizardryMin: 50, wizardryMax: 112 });
+    expect(wizardry({ 0: staff({ optionLevel: 2 }) })).toMatchObject({ wizardryMin: 123, wizardryMax: 197 });
+    expect(wizardry({ 0: staff({ optionLevel: 2, durability: 0 }) })).toMatchObject({ wizardryMin: 115, wizardryMax: 189 });
+    const weak = wizardry({ 0: staff() }, 20);
+    expect(wizardry({ 0: staff({ optionLevel: 2 }) }, 20)).toMatchObject({ wizardryMin: weak.wizardryMin, wizardryMax: weak.wizardryMax });
   });
 
   it('adds the excellent level / 20 and 2% wizardry', () => {
-    expect(wizardry({ 0: staff({ isExcellent: true, excellentFlags: 0x10 }) })).toMatchObject({ wizardryMin: 62, wizardryMax: 124 });
-    expect(wizardry({ 0: staff({ isExcellent: true, excellentFlags: 0x08 }) })).toMatchObject({ wizardryMin: 51, wizardryMax: 114 });
+    expect(wizardry({ 0: staff({ isExcellent: true, excellentFlags: 0x10 }) })).toMatchObject({ wizardryMin: 127, wizardryMax: 201 });
+    expect(wizardry({ 0: staff({ isExcellent: true, excellentFlags: 0x08 }) })).toMatchObject({ wizardryMin: 117, wizardryMax: 192 });
   });
 
   it("adds the staff's option again with anything in the left hand, as the original does (:2950-2979)", () => {
-    expect(wizardry({ 0: staff({ optionLevel: 2 }), 1: { group: 6, num: 0, durability: 22 } })).toMatchObject({ wizardryMin: 66, wizardryMax: 128 });
+    expect(wizardry({ 0: staff({ optionLevel: 2 }), 1: { group: 6, num: 0, durability: 22 } })).toMatchObject({ wizardryMin: 131, wizardryMax: 205 });
   });
 
   // IsRequireEquipItem reads Strength + AddStrength (ZzzInfomation.cpp:2237): a worn piece's ancient +5 strength counts.
   it("meets the staff's strength with a worn ancient bonus", () => {
     const need = itemStats(staff({ optionLevel: 2 }))?.reqStr ?? 0;
     const pendant = { group: 13, num: 13, durability: 255, ancientBonusLevel: 1 };
-    expect(wizardry({ 0: staff({ optionLevel: 2 }) }, need - 5)).toMatchObject({ wizardryMin: 50 });
-    expect(wizardry({ 0: staff({ optionLevel: 2 }), 9: pendant }, need - 5)).toMatchObject({ wizardryMin: 58 });
+    // The strength's own share of the wizardry (/ 18) moves the base with it: 88 at 111 strength, 88 again at 116.
+    expect(wizardry({ 0: staff({ optionLevel: 2 }) }, need - 5)).toMatchObject({ wizardryMin: 88 });
+    expect(wizardry({ 0: staff({ optionLevel: 2 }), 9: pendant }, need - 5)).toMatchObject({ wizardryMin: 96 });
   });
 
   // A staff's harmony: option 1 magic power (maxMg on the line and the rate, NewUICharacterInfoWindow.cpp:1241-1256, :1352),
@@ -497,13 +528,14 @@ describe('the wizardry of a held staff', () => {
     const item = staff({ lvl: 3, optionLevel: 2 });
     const need = itemStats(item)?.reqStr ?? 0;
     expect(harmonized({ 0: item }, need - 25).wizardryMin).toBe(harmonized({ 0: staff({ lvl: 3 }) }, need - 25).wizardryMin);
+    // The option's +8 counts once the cut meets the strength (the wizardry reads the strength too, so the same strength).
     const cut = harmonized({ 0: { ...item, socketBonus: 0x23 } }, need - 25).wizardryMin;
-    expect(cut).toBe(harmonized({ 0: item }).wizardryMin);
+    expect(cut).toBe(harmonized({ 0: staff({ lvl: 3 }) }, need - 25).wizardryMin + 8);
   });
 
   it("adds the Wings of Heaven's option, and a Wizard's Ring's 10%", () => {
-    expect(wizardry({ 7: { group: 12, num: 1, durability: 200, optionLevel: 1 } })).toMatchObject({ wizardryMin: 54, wizardryMax: 116 });
-    expect(wizardry({ 10: { group: 13, num: 20, durability: 30 } })).toMatchObject({ wizardryMin: 55, wizardryMax: 123 });
+    expect(wizardry({ 7: { group: 12, num: 1, durability: 200, optionLevel: 1 } })).toMatchObject({ wizardryMin: 119, wizardryMax: 193 });
+    expect(wizardry({ 10: { group: 13, num: 20, durability: 30 } })).toMatchObject({ wizardryMin: 126, wizardryMax: 207 });
   });
 });
 
@@ -553,7 +585,8 @@ describe('the character window with stats the worn items add', () => {
 
   it('reads the added strength in the damage and the attack rate', () => {
     const bare = knight({});
-    expect(knight({ 9: pendant })).toMatchObject({ damageMin: 101, damageMax: 152, attackRate: bare.attackRate + 2 });
+    // 610 / 6 + (300 + 100 + 450) / 18 and 610 / 4 + (300 + 100 + 450) / 12: the knight's second stat terms.
+    expect(knight({ 9: pendant })).toMatchObject({ damageMin: 148, damageMax: 223, attackRate: bare.attackRate + 2 });
     expect(knight({ 9: pendant }).totals).toEqual({ str: 610, agi: 300, vit: 100, ene: 450, cmd: 0 });
   });
 
@@ -584,20 +617,21 @@ describe('the character window curse line', () => {
   const book = (more: Partial<Item> = {}): Item => ({ group: 5, num: 21, durability: 60, ...more });
 
   it("adds the curse skills' damage, and only theirs", () => {
-    expect(curse({}, { number: 223, damage: 40 })).toMatchObject({ curseMin: 90, curseMax: 172 });
-    expect(curse({}, { number: 5, damage: 25 })).toMatchObject({ curseMin: 50, curseMax: 112 });
+    // The summoner's stat spell damage 123 - 200 (energy, agility, strength and vitality), the skill's 40 and 60 on top.
+    expect(curse({}, { number: 223, damage: 40 })).toMatchObject({ curseMin: 163, curseMax: 260 });
+    expect(curse({}, { number: 5, damage: 25 })).toMatchObject({ curseMin: 123, curseMax: 200 });
   });
 
   it("adds the left hand book's option and excellent wizardry bits, and the wing's curse option", () => {
-    expect(curse({ 1: book({ optionLevel: 2 }) })).toMatchObject({ curseMin: 58, curseMax: 120 });
-    expect(curse({ 0: book({ optionLevel: 2 }) })).toMatchObject({ curseMin: 50, curseMax: 112 });
-    expect(curse({ 1: book({ optionLevel: 2, durability: 0 }) })).toMatchObject({ curseMin: 50, curseMax: 112 });
-    expect(curse({ 1: book({ isExcellent: true, excellentFlags: 0x10 }) })).toMatchObject({ curseMin: 62, curseMax: 124 });
-    expect(curse({ 7: { group: 12, num: 42, durability: 255, optionLevel: 1 } }, undefined, CharacterClassNumber.BloodySummoner).curseMin).toBe(54);
+    expect(curse({ 1: book({ optionLevel: 2 }) })).toMatchObject({ curseMin: 131, curseMax: 208 });
+    expect(curse({ 0: book({ optionLevel: 2 }) })).toMatchObject({ curseMin: 123, curseMax: 200 });
+    expect(curse({ 1: book({ optionLevel: 2, durability: 0 }) })).toMatchObject({ curseMin: 123, curseMax: 200 });
+    expect(curse({ 1: book({ isExcellent: true, excellentFlags: 0x10 }) })).toMatchObject({ curseMin: 135, curseMax: 212 });
+    expect(curse({ 7: { group: 12, num: 42, durability: 255, optionLevel: 1 } }, undefined, CharacterClassNumber.BloodySummoner).curseMin).toBe(127);
   });
 
   it("reads the left hand book's magic power on the line's maximum", () => {
-    expect(curse({ 1: book({ optionLevel: 2 }) }).curseRate).toBe(27);
+    expect(curse({ 1: book({ optionLevel: 2 }) }).curseRate).toBe(47);
     // No book, no rate: the line drops its "(+N)" (:1449-1461); with a book it shows even "(+0)".
     expect(curse({}).curseRate).toBeNull();
   });

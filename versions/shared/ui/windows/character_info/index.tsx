@@ -38,10 +38,12 @@ import { pkTextColour, PVP_NEUTRAL } from '@/controllers/interface/nameTags';
 import {
   BaseClass,
   deriveCharacterStats,
+  fistSkillDamagePercent,
   getBaseClass,
   getClassName,
   getStatName,
   isMasterClass,
+  skillDamagePercent,
   StatType,
   windowAttackSpeed,
 } from '@/modules/hero/characterStats';
@@ -577,32 +579,22 @@ export const CharacterInfo = observer(() => {
     });
   }
 
-  if (base === BaseClass.Knight) {
-    energyDetails.push({
-      text: t('charInfo.skillDamage', {
-        value: 200 + Math.trunc(stats.totals.ene / 10),
-      }),
-    });
-  } else if (base === BaseClass.MagicGladiator) {
-    energyDetails.push({ text: t('charInfo.skillDamage', { value: 200 }) });
-  } else if (base === BaseClass.DarkLord) {
-    energyDetails.push({
-      text: t('charInfo.skillDamage', {
-        value: 200 + Math.trunc(stats.totals.ene / 20),
-      }),
-    });
-  } else if (base === BaseClass.RageFighter) {
-    energyDetails.push({
-      text: t('charInfo.divineDamage', {
-        value: 50 + Math.trunc(stats.totals.ene / 10),
-      }),
-    });
-    energyDetails.push({
-      text: t('charInfo.aoeDamage', {
-        value: 100 + Math.trunc(stats.totals.agi / 8) + Math.trunc(stats.totals.ene / 10),
-      }),
-    });
-  }
+  // Every class's skill damage %, the server's Stats.SkillMultiplier with its soft class ceiling (the new client's
+  // ReforgeClassFormulas::SkillDamagePercent). The original's 200 % + energy / 10 had no ceiling: 1200 % for a knight
+  // with 10.000 energy, where the server deals 392 %. The Rage Fighter's five fist skills read the multiplier without the
+  // agility term, so its line states both - its divine and area lines were the original's and no formula of our server.
+  const skillStats = {
+    strength: stats.totals.str,
+    agility: stats.totals.agi,
+    vitality: stats.totals.vit,
+    energy: stats.totals.ene,
+    leadership: stats.totals.cmd,
+    totalLevel: 0,
+  };
+  const skillDamage = t('charInfo.skillDamage', { value: skillDamagePercent(base, skillStats) });
+  energyDetails.push({
+    text: base === BaseClass.RageFighter ? `${skillDamage} / ${fistSkillDamagePercent(skillStats)}%` : skillDamage,
+  });
 
   // A line without a colour of its own prints in the one set before it: the original sets none for them.
   for (const lines of [strengthDetails, vitalityDetails, energyDetails]) {
