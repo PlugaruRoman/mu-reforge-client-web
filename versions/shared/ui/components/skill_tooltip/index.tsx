@@ -94,7 +94,9 @@ export function buildSkillTooltip(number: number, level = 0): Line[] {
   const serverDamage = serverDamageLines(number);
   if (serverDamage) {
     lines.push(...serverDamage);
-  } else if (def.damage > 0) {
+  } else if (def.damage > 0 && def.damageType !== 'None') {
+    // Mu Reforge: no damage line for a skill without a damage type - the Swell Life ranks 356/360/363 carry a damage of
+    // 7 in the skill data, but are buffs, and the server sends no damage for them (C2 ED 04).
     lines.push({ text: t('skills.damage', { value: def.damage }), color: 'white' });
   }
   if (def.distance > 0) {
