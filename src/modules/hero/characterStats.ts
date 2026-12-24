@@ -1147,10 +1147,10 @@ function calculateWizardry(input: CharacterStatsInput): {
     if (base !== BaseClass.MagicGladiator) add(worn(special(left, rightKind(left, num => num === IMPERIAL_SWORD), input), left));
     excellent(left);
   }
-  // Anything in the left hand: the right weapon's option again, worn by the left item (:2950-2979).
+  // Anything in the left hand: the right weapon's option again, worn by the left item (:2950-2979). The left weapon's
+  // excellent wizardry is not added a second time here: the server counts a gladiator's off-hand staff once.
   if (magicLeft) {
     if (base !== BaseClass.MagicGladiator) add(worn(special(right, rightKind(right, num => num === IMPERIAL_SWORD), input), left));
-    excellent(left);
   }
   excellent(equipped(items, InventoryConstants.PendantSlot));
   for (const slot of [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot]) {
