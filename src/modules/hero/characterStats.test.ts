@@ -21,8 +21,9 @@ describe('the character window with a pet', () => {
   const bare = stats(null);
   const bareSummoner = stats(null, CharacterClassNumber.Summoner);
 
-  it('adds the Demon 40%, the Skeleton 20% and the Imp 30% to damage and wizardry', () => {
-    for (const [num, rate] of [[64, 0.4], [123, 0.2], [1, 0.3]]) {
+  // The server's Pets.cs: the Demon x1.4, the Pet Skeleton x1.05 (RebalanceCashShopRingsUpdateSeason6), the Imp x1.3.
+  it('adds the Demon 40%, the Skeleton 5% and the Imp 30% to damage and wizardry', () => {
+    for (const [num, rate] of [[64, 0.4], [123, 0.05], [1, 0.3]]) {
       const with_ = stats(helper(num));
       expect(with_.damageMin).toBe(bare.damageMin + Math.trunc(bare.damageMin * rate));
       expect(with_.damageMax).toBe(bare.damageMax + Math.trunc(bare.damageMax * rate));
@@ -41,20 +42,31 @@ describe('the character window with a pet', () => {
     expect(stats(helper(1, expired)).damageMin).toBe(bare.damageMin + Math.trunc(bare.damageMin * 0.3));
   });
 
-  it('adds the Demon and the Skeleton, not the Imp, to curse', () => {
+  // The Imp's Stats.AttackDamageIncrease multiplies every hit, the curse included.
+  it('adds the Demon, the Skeleton and the Imp to curse', () => {
     expect(stats(helper(64), CharacterClassNumber.Summoner).curseMax).toBe(bareSummoner.curseMax + Math.trunc(bareSummoner.curseMax * 0.4));
-    expect(stats(helper(1), CharacterClassNumber.Summoner).curseMax).toBe(bareSummoner.curseMax);
+    expect(stats(helper(123), CharacterClassNumber.Summoner).curseMax).toBe(bareSummoner.curseMax + Math.trunc(bareSummoner.curseMax * 0.05));
+    expect(stats(helper(1), CharacterClassNumber.Summoner).curseMax).toBe(bareSummoner.curseMax + Math.trunc(bareSummoner.curseMax * 0.3));
   });
 
-  it('adds level / 12 damage and level / 25 wizardry for the gold Fenrir only', () => {
+  it('adds total level / 12 damage and total level / 25 wizardry and curse for the gold Fenrir only', () => {
     const gold = stats(helper(37, { excellentFlags: 0x04 }));
     expect(gold.damageMin).toBe(bare.damageMin + 20);
     expect(gold.wizardryMin).toBe(bare.wizardryMin + 9);
+    expect(stats(helper(37, { excellentFlags: 0x04 }), CharacterClassNumber.Summoner).curseMin).toBe(bareSummoner.curseMin + 9);
+    // Stats.TotalLevel: 240 + 200 master levels = 440, / 12 = 36, / 25 = 17.
+    const master = (pet: Item | null) => {
+      const items: (Item | null)[] = new Array(12).fill(null);
+      items[PET_SLOT] = pet;
+      return deriveCharacterStats({ charClass: CharacterClassNumber.BladeMaster, level: 240, masterLevel: 200, strength: 600, agility: 300, vitality: 100, energy: 450, leadership: 0, items });
+    };
+    expect(master(helper(37, { excellentFlags: 0x04 })).damageMin).toBe(master(null).damageMin + 36);
     expect(stats(helper(37, { excellentFlags: 0x01 })).damageMin).toBe(bare.damageMin);
   });
 
-  it('adds 50 defense for the Panda and the Unicorn', () => {
-    expect(stats(helper(80)).defense).toBe(bare.defense + 50);
+  // Pets.cs: the Pet Panda Stats.DefenseFinal 30, the Pet Unicorn 50.
+  it('adds 30 defense for the Panda and 50 for the Unicorn', () => {
+    expect(stats(helper(80)).defense).toBe(bare.defense + 30);
     expect(stats(helper(106)).defense).toBe(bare.defense + 50);
   });
 
@@ -254,6 +266,26 @@ describe("the character window with Mu Reforge's jewelry upgrades and master per
     expect(ring.defense - unupgraded.defense).toBe(20);
   });
 
+  // GetPhysicalWeaponStrengthenerPercent: the strengthener of the weapon kind held, a sword and a mace averaged.
+  it('multiplies the damage with the strengthener of the weapon held', () => {
+    const nodes = (skill: number) => ({ 348: 8, 349: 4, 350: 6, 351: 5, 527: 3, 568: 7 })[skill] ?? 0;
+    const factor = (percent: number) => Math.fround(1 + Math.fround(percent / 100));
+    const held = (items: Record<number, Item>) => [knight(items), knight(items, nodes)];
+    const check = (items: Record<number, Item>, percent: number) => {
+      const [without, withNode] = held(items);
+      expect(withNode.damageMax).toBe(Math.trunc(Math.fround(without.damageMax * factor(percent))));
+    };
+    check({ 0: { group: 0, num: 17, durability: 255 } }, 8); // Dark Breaker, two-handed
+    check({ 0: { group: 0, num: 0, durability: 255 } }, 4); // Kris, one-handed
+    check({ 0: { group: 2, num: 0, durability: 255 } }, 6); // Mace
+    check({ 0: { group: 0, num: 0, durability: 255 }, 1: { group: 2, num: 0, durability: 255 } }, 5); // sword and mace
+    check({ 0: { group: 3, num: 10, durability: 255 } }, 5); // Dragon Spear
+    check({ 0: { group: 2, num: 8, durability: 255 } }, 3); // Battle Scepter
+    check({ 0: { group: 0, num: 32, durability: 255 } }, 7); // Sacred Glove
+    check({ 0: { group: 2, num: 6, durability: 255 } }, 0); // Chaos Dragon Axe: no kind
+    check({ 0: { group: 0, num: 17, durability: 0 } }, 0); // broken
+  });
+
   it('multiplies the final defense with the wing/cape defense node and the damage with the attack nodes', () => {
     const wing = knight({}, skill => (skill === 322 ? 10 : 0));
     expect(wing.defense).toBe(Math.trunc(Math.fround(plain.defense * Math.fround(1.1))));
@@ -343,7 +375,8 @@ describe('the character window under item buffs', () => {
     expect([wizardryEnhanceMinimum(3000), wizardryEnhanceMinimum(3375), wizardryEnhanceMinimum(3900)]).toEqual([66, 72, 75]);
     const summoner = wizard([], CharacterClassNumber.Summoner);
     expect(wizard([94], CharacterClassNumber.Summoner).curseMax).toBe(summoner.curseMax + 30);
-    expect(wizard([47], CharacterClassNumber.Summoner).curseMax).toBe(summoner.curseMax);
+    // Our server's curse takes the wizardry scroll as well (ClassSummoner.CurseFromWizardryRelationships), Santa once.
+    expect(wizard([47], CharacterClassNumber.Summoner).curseMax).toBe(summoner.curseMax + 150);
   });
 
   it('adds the defense buffs to defense', () => {
@@ -537,8 +570,9 @@ describe('the wizardry of a held staff', () => {
     expect(wizardry({ 0: staff({ isExcellent: true, excellentFlags: 0x08 }) })).toMatchObject({ wizardryMin: 117, wizardryMax: 192 });
   });
 
-  it("adds the staff's option again with anything in the left hand, as the original does (:2950-2979)", () => {
-    expect(wizardry({ 0: staff({ optionLevel: 2 }), 1: { group: 6, num: 0, durability: 22 } })).toMatchObject({ wizardryMin: 131, wizardryMax: 205 });
+  // The original added the staff's option again with anything in the left hand (:2950-2979); the server applies it once.
+  it("adds the staff's option once with a shield in the left hand", () => {
+    expect(wizardry({ 0: staff({ optionLevel: 2 }), 1: { group: 6, num: 0, durability: 22 } })).toMatchObject({ wizardryMin: 123, wizardryMax: 197 });
   });
 
   // IsRequireEquipItem reads Strength + AddStrength (ZzzInfomation.cpp:2237): a worn piece's ancient +5 strength counts.
@@ -597,26 +631,27 @@ describe('the character window with a transformation ring', () => {
   const bare = stats(null);
   const bareSummoner = stats(null, CharacterClassNumber.Summoner);
 
-  it('adds the best of the Christmas 20, Panda 30 and Skeleton 40 rings to damage and wizardry', () => {
+  // Stats.BaseDamageBonus on the server (Jewelery.cs, RebalanceCashShopRingsUpdateSeason6): Christmas 20, Panda 10, Skeleton 10.
+  it('adds the best of the Christmas 20, Panda 10 and Skeleton 10 rings to damage and wizardry', () => {
     expect(withRings([helper(41), null]).damageMin).toBe(bare.damageMin + 20);
-    expect(withRings([null, helper(76)]).wizardryMax).toBe(bare.wizardryMax + 30);
-    expect(withRings([helper(76), helper(122)]).damageMax).toBe(bare.damageMax + 40);
+    expect(withRings([null, helper(76)]).wizardryMax).toBe(bare.wizardryMax + 10);
+    expect(withRings([helper(76), helper(122)]).damageMax).toBe(bare.damageMax + 10);
   });
 
-  it('adds only the Panda and Skeleton rings to curse', () => {
-    expect(withRings([helper(41), null], CharacterClassNumber.Summoner).curseMin).toBe(bareSummoner.curseMin);
-    expect(withRings([helper(122), null], CharacterClassNumber.Summoner).curseMin).toBe(bareSummoner.curseMin + 40);
+  it('adds all three rings to curse (ClassSummoner.CurseFromWizardryRelationships)', () => {
+    expect(withRings([helper(41), null], CharacterClassNumber.Summoner).curseMin).toBe(bareSummoner.curseMin + 20);
+    expect(withRings([helper(122), null], CharacterClassNumber.Summoner).curseMin).toBe(bareSummoner.curseMin + 10);
   });
 
   it('adds nothing for an expired ring', () => {
     const expired = { raw: [0, 0, 0, 0, 0, 0x06, 0] };
     expect(withRings([helper(122, expired), null]).damageMin).toBe(bare.damageMin);
-    expect(withRings([helper(122, expired), helper(76)]).wizardryMax).toBe(bare.wizardryMax + 30);
+    expect(withRings([helper(122, expired), helper(76)]).wizardryMax).toBe(bare.wizardryMax + 10);
     expect(withRings([null, helper(122, expired)], CharacterClassNumber.Summoner).curseMin).toBe(bareSummoner.curseMin);
   });
 
   it('adds the ring before the pet multiplies', () => {
-    expect(withRings([helper(76), null], CharacterClassNumber.DarkKnight, helper(64)).damageMin).toBe(Math.trunc((bare.damageMin + 30) * 1.4));
+    expect(withRings([helper(76), null], CharacterClassNumber.DarkKnight, helper(64)).damageMin).toBe(Math.trunc((bare.damageMin + 10) * 1.4));
   });
 });
 
@@ -675,6 +710,20 @@ describe('the character window curse line', () => {
     expect(curse({ 1: book({ optionLevel: 2, durability: 0 }) })).toMatchObject({ curseMin: 123, curseMax: 200 });
     expect(curse({ 1: book({ isExcellent: true, excellentFlags: 0x10 }) })).toMatchObject({ curseMin: 135, curseMax: 212 });
     expect(curse({ 7: { group: 12, num: 42, durability: 255, optionLevel: 1 } }, undefined, CharacterClassNumber.BloodySummoner).curseMin).toBe(127);
+  });
+
+  it("gives the book's excellent wizardry bits to the wizardry line as well, once", () => {
+    const plain = curse({ 1: book() });
+    const excellent = curse({ 1: book({ isExcellent: true, excellentFlags: 0x10 }) });
+    expect(excellent.wizardryMin).toBe(plain.wizardryMin + 12);
+    expect(excellent.curseMin).toBe(plain.curseMin + 12);
+    // Stats.TotalLevel / 20: with 200 master levels (240 + 200) / 20 = 22.
+    const items: (Item | null)[] = new Array(12).fill(null);
+    items[1] = book({ isExcellent: true, excellentFlags: 0x10 });
+    const master = deriveCharacterStats({ charClass: CharacterClassNumber.DimensionMaster, level: 240, masterLevel: 200, strength: 600, agility: 300, vitality: 100, energy: 450, leadership: 0, items });
+    items[1] = book();
+    const masterPlain = deriveCharacterStats({ charClass: CharacterClassNumber.DimensionMaster, level: 240, masterLevel: 200, strength: 600, agility: 300, vitality: 100, energy: 450, leadership: 0, items });
+    expect(master.curseMin).toBe(masterPlain.curseMin + 22);
   });
 
   it("reads the left hand book's magic power on the line's maximum", () => {
@@ -739,13 +788,13 @@ describe('the character window with harmony and 380 options', () => {
     expect(plain.harmonyDefense).toBe(0);
   });
 
-  // iChangeRingAddDefense = (t_adjdef + maxdefense) / 10 with either ring, before the Panda's 50 (:946-957).
+  // iChangeRingAddDefense = (t_adjdef + maxdefense) / 10 with either ring, before the Panda's 30 (:946-957, Pets.cs).
   it('adds a tenth of the defense, harmony included, for the elite skeleton ring', () => {
     const ring = { group: 13, num: 39, durability: 255 };
     const lit = knight({ 0: kris(), 1: kris(), 3: armour({ socketBonus: 0x14 }) });
     expect(knight({ 0: kris(), 1: kris(), 3: armour(), 11: ring }).defense).toBe(plain.defense + Math.trunc(plain.defense / 10));
     expect(knight({ 0: kris(), 1: kris(), 3: armour({ socketBonus: 0x14 }), 10: ring }).defense).toBe(lit.defense + Math.trunc(lit.defense / 10));
-    expect(knight({ 0: kris(), 1: kris(), 3: armour(), 8: helper(80), 10: ring }).defense).toBe(plain.defense + Math.trunc(plain.defense / 10) + 50);
+    expect(knight({ 0: kris(), 1: kris(), 3: armour(), 8: helper(80), 10: ring }).defense).toBe(plain.defense + Math.trunc(plain.defense / 10) + 30);
   });
 });
 

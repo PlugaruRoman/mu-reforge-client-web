@@ -508,10 +508,12 @@ function calcRequirements(
 
   let reqCmd = 0;
   if (def.reqCmd) {
-    // Dark Raven scales, everything else reads the table value straight.
+    // The Dark Raven needs 185 + 15 per pet level (server ItemExtensions.GetDarkRavenLeadershipRequirement, the
+    // desktop clients' PetInfo). The server sends a pet's item level as 0 (ItemSerializer: trainable pets), so
+    // without its pet level this is the untrained raven's 185; everything else reads the table value straight.
     reqCmd =
       def.group === ItemGroup.Helper && def.index === 5
-        ? 185 + def.reqCmd * 15
+        ? 185 + level * 15
         : def.reqCmd;
   }
 

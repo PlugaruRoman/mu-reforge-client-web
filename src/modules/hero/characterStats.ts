@@ -82,6 +82,7 @@ function firstSet(config: ItemConfig, ...names: string[]): number {
 
 const GROUP_SWORD = 0;
 const GROUP_MACE = 2;
+const GROUP_SPEAR = 3;
 const GROUP_BOW = 4;
 const GROUP_STAFF = 5;
 const GROUP_SHIELD = 6;
@@ -674,6 +675,14 @@ const MASTER_NODES = {
   // (server GetBaseDmg, GetPhysicalWeaponStrengthenerPercent).
   bowStrengthener: [435],
   crossbowStrengthener: [436],
+  // The other physical strengtheners (server GetPhysicalWeaponStrengthenerPercent): Two-Handed Sword, One-Handed
+  // Sword, Mace, Spear, Scepter and Equipped Weapon (the Rage Fighter's claws) Strengthener.
+  twoHandedSwordStrengthener: [348],
+  oneHandedSwordStrengthener: [349],
+  maceStrengthener: [350],
+  spearStrengthener: [351],
+  scepterStrengthener: [527],
+  clawStrengthener: [568],
   stick: [465],
   otherWorldTome: [466],
 } as const;
@@ -769,13 +778,55 @@ function elfWeaponStrengthenerFactor(input: CharacterStatsInput): number {
   return 1;
 }
 
+/**
+ * `PhysicalWeaponStrengthenerFactor` (the new client's ReforgeCharacterStats.cpp), by the weapon kinds of the server's
+ * Weapons.cs: a sword (and the Crystal Sword, 2/5) by its width, the Rage Fighter's claws (0/30, 0/32-35, 0/38), the
+ * knight's maces (2/0-4), the Force Wave scepters (2/8-15, 2/17-20) and every spear. A bow comes first (its own
+ * strengthener), then the two-handed sword, the spear, the scepter, the claw; a sword and a mace give the average.
+ */
+function weaponStrengthenerFactor(input: CharacterStatsInput): number {
+  const hands = [equipped(input.items, InventoryConstants.LeftHandSlot), equipped(input.items, InventoryConstants.RightHandSlot)];
+  if (hands.some(item => item && (isBow(item) || isCrossbow(item)))) return 1;
+  const held = { oneHandedSword: false, twoHandedSword: false, mace: false, spear: false, scepter: false, claw: false };
+  for (const item of hands) {
+    if (!item || item.durability === 0) continue;
+    if (item.group === GROUP_SWORD || (item.group === GROUP_MACE && item.num === 5)) {
+      if (item.group === GROUP_SWORD && (item.num === 30 || (item.num >= 32 && item.num <= 35) || item.num === 38)) held.claw = true;
+      else if ((itemDef(item.group, item.num)?.width ?? 1) === 1) held.oneHandedSword = true;
+      else held.twoHandedSword = true;
+    } else if (item.group === GROUP_MACE) {
+      if ((item.num >= 8 && item.num <= 15) || (item.num >= 17 && item.num <= 20)) held.scepter = true;
+      else if (item.num < 5) held.mace = true;
+    } else if (item.group === GROUP_SPEAR) {
+      held.spear = true;
+    }
+  }
+  const node = (skills: readonly number[]) => masterPercent(input, skills);
+  const percent = held.twoHandedSword
+    ? node(MASTER_NODES.twoHandedSwordStrengthener)
+    : held.spear
+      ? node(MASTER_NODES.spearStrengthener)
+      : held.scepter
+        ? node(MASTER_NODES.scepterStrengthener)
+        : held.claw
+          ? node(MASTER_NODES.clawStrengthener)
+          : held.oneHandedSword && held.mace
+            ? Math.fround(Math.fround(node(MASTER_NODES.oneHandedSwordStrengthener) + node(MASTER_NODES.maceStrengthener)) / 2)
+            : held.oneHandedSword
+              ? node(MASTER_NODES.oneHandedSwordStrengthener)
+              : held.mace
+                ? node(MASTER_NODES.maceStrengthener)
+                : 0;
+  return percentFactor(percent);
+}
+
 /** `FinishPhysicalDamage` on one hand: the pendant, then the master percentages, then the ammunition. */
 function finishPhysical(hand: Range, input: CharacterStatsInput): void {
   const pendant = pendantDamage(input);
   const mastery = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.weaponMastery)) * percentFactor(masterPercent(input, MASTER_NODES.physicalWing)));
   const minimumFactor = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.minimumPhysical)) * mastery);
   const maximumFactor = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.maximumPhysical)) * mastery);
-  const ammunition = Math.fround(ammunitionFactor(input) * elfWeaponStrengthenerFactor(input));
+  const ammunition = Math.fround(Math.fround(ammunitionFactor(input) * elfWeaponStrengthenerFactor(input)) * weaponStrengthenerFactor(input));
   hand.min = clampToWord(Math.fround(clampToWord(Math.fround(clampToWord(hand.min + pendant) * minimumFactor)) * ammunition));
   hand.max = clampToWord(Math.fround(clampToWord(Math.fround(clampToWord(hand.max + pendant) * maximumFactor)) * ammunition));
 }
@@ -1092,7 +1143,9 @@ function excellentBits(item: Item | null, input: CharacterStatsInput, magic = tr
   const magical = item.group === GROUP_STAFF || (pendant && [12, 25, 27].includes(item.num));
   if (!(pendant || item.group <= GROUP_STAFF) || magical !== magic || !requiresMet(item, input)) return none;
   const flags = item.excellentFlags ?? 0;
-  return { level: (flags >> 4) & 1 ? Math.trunc(input.level / 20) : 0, percent: (flags >> 3) & 1 ? 2 : 0 };
+  // Stats.TotalLevel / 20 on the server (ExcellentOptions): the level plus the master level.
+  const totalLevel = input.level + Math.max(0, input.masterLevel ?? 0);
+  return { level: (flags >> 4) & 1 ? Math.trunc(totalLevel / 20) : 0, percent: (flags >> 3) & 1 ? 2 : 0 };
 }
 
 /** `AT_IMPROVE_MAGIC_PERCENT` and `AT_IMPROVE_DAMAGE_PERCENT` of the Wizard's Ring +0 / +3 and item 13/107 (ZzzInfomation.cpp:1023-1050). */
@@ -1147,11 +1200,11 @@ function calculateWizardry(input: CharacterStatsInput): {
     if (base !== BaseClass.MagicGladiator) add(worn(special(left, rightKind(left, num => num === IMPERIAL_SWORD), input), left));
     excellent(left);
   }
-  // Anything in the left hand: the right weapon's option again, worn by the left item (:2950-2979). The left weapon's
-  // excellent wizardry is not added a second time here: the server counts a gladiator's off-hand staff once.
-  if (magicLeft) {
-    if (base !== BaseClass.MagicGladiator) add(worn(special(right, rightKind(right, num => num === IMPERIAL_SWORD), input), left));
-  }
+  // The original added the right weapon's option a second time with anything in the left hand (a Dark Wizard's staff
+  // and shield, :2950-2979); the server applies each item's options once (ItemPowerUpFactory). The summoner's book in
+  // the left hand gives its excellent wizardry bits to the wizardry as well (Stats.WizardryBaseDmg and
+  // WizardryBaseDmgIncrease, ExcellentOptions), not to the curse only.
+  if (left && left.durability !== 0 && base === BaseClass.Summoner) excellent(left);
   excellent(equipped(items, InventoryConstants.PendantSlot));
   for (const slot of [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot]) {
     const rate = ringPercent(equipped(items, slot), input);
@@ -1225,7 +1278,8 @@ function calculateCurse(input: CharacterStatsInput): Range {
       range.max += Math.trunc((range.max * bits.percent) / 100);
     }
   }
-  add(itemBuffs(input, 'curse'));
+  // Santa's 30 (the only curse item buff) comes with the wizardry's item buffs in magicBonus: once, as the
+  // desktop window adds it (CalculateCurseDamage); itemBuffs(input, 'curse') here counted it a second time.
   // Our server's curse takes the wizardry bonuses as well (2026-12-24, ClassSummoner.CurseFromWizardryRelationships):
   // the wizardry options of the wings and the stick, the excellent wizardry bits of the stick and the pendant, and the
   // rings' percent. The set, scroll, food and socket bonuses come in deriveCharacterStats (magicBonus).
@@ -1292,20 +1346,25 @@ const FENRIR_GOLD = 0x04;
 type Range = { min: number; max: number };
 
 /**
- * A damage range after the pet: the gold Fenrir adds level / 12 to damage and level / 25 to
- * wizardry, then the Demon adds 40%, the Skeleton 20% (both unless expired) and the Imp 30% (not to curse).
+ * A damage range after the pet, as the server applies it: the gold Fenrir adds total level / 12 to damage and total
+ * level / 25 to wizardry and curse (Stats.PhysicalBaseDmg / WizardryBaseDmg, Pets.cs), then the Demon adds 40% and the
+ * Skeleton 5% (both unless expired; the base damage attributes), then `between` - the flat buffs, which the server
+ * adds to the hit after the base damage (GreaterDamageBonus, the Berserker bonus) - and the Imp 30% of every hit
+ * (Stats.AttackDamageIncrease), the curse included.
  */
-function withPet<T extends Range>(range: T, pet: Item | null, kind: 'damage' | 'wizardry' | 'curse', level: number): T {
-  if (pet?.group !== GROUP_HELPER) return range;
+function withPet<T extends Range>(range: T, pet: Item | null, kind: 'damage' | 'wizardry' | 'curse', totalLevel: number, between: (range: T) => T = r => r): T {
+  if (pet?.group !== GROUP_HELPER) return between(range);
   let { min, max } = range;
-  if (pet.num === PET.fenrir && pet.excellentFlags === FENRIR_GOLD && kind !== 'curse') {
-    const flat = Math.trunc(level / (kind === 'damage' ? 12 : 25));
+  if (pet.num === PET.fenrir && pet.excellentFlags === FENRIR_GOLD) {
+    const flat = Math.trunc(totalLevel / (kind === 'damage' ? 12 : 25));
     min += flat;
     max += flat;
   }
   const live = !periodExpired(pet);
-  const rate = pet.num === PET.demon && live ? 0.4 : pet.num === PET.skeleton && live ? 0.2 : pet.num === PET.imp && kind !== 'curse' ? 0.3 : 0;
-  return { ...range, min: min + Math.trunc(min * rate), max: max + Math.trunc(max * rate) };
+  const rate = pet.num === PET.demon && live ? 0.4 : pet.num === PET.skeleton && live ? 0.05 : 0;
+  const scaled = between({ ...range, min: min + Math.trunc(min * rate), max: max + Math.trunc(max * rate) });
+  if (pet.num !== PET.imp) return scaled;
+  return { ...scaled, min: scaled.min + Math.trunc(scaled.min * 0.3), max: scaled.max + Math.trunc(scaled.max * 0.3) };
 }
 
 /**
@@ -1318,18 +1377,37 @@ function petEvent(pet: Item | null, input: CharacterStatsInput): DerivedStats['p
   return pet.num === PET.guardian ? 'hp' : null;
 }
 
-/** The Christmas, Panda and Skeleton transformation rings: the best one worn adds this much. */
-const RING_BONUS: Readonly<Record<number, number>> = { 41: 20, 76: 30, 122: 40 };
+/**
+ * The Christmas, Panda and Skeleton transformation rings: the best one worn adds this much, Stats.BaseDamageBonus on
+ * the server (Jewelery.cs, RebalanceCashShopRingsUpdateSeason6), which reaches damage, wizardry and curse alike.
+ */
+const RING_BONUS: Readonly<Record<number, number>> = { 41: 20, 76: 10, 122: 10 };
 
-/** A damage range after the rings (NewUICharacterInfoWindow.cpp:680-704, :1259-1294, :1395-1418); curse skips the Christmas ring. */
-function withRing<T extends Range>(range: T, items: CharacterStatsInput['items'], kind: 'damage' | 'wizardry' | 'curse'): T {
+/** A damage range after the rings (NewUICharacterInfoWindow.cpp:680-704, :1259-1294, :1395-1418); the curse takes all three (ClassSummoner). */
+function withRing<T extends Range>(range: T, items: CharacterStatsInput['items'], _kind: 'damage' | 'wizardry' | 'curse'): T {
   let bonus = 0;
   for (const slot of [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot]) {
     const ring = equipped(items, slot);
-    if (ring?.group !== GROUP_HELPER || periodExpired(ring) || (kind === 'curse' && ring.num === 41)) continue;
+    if (ring?.group !== GROUP_HELPER || periodExpired(ring)) continue;
     bonus = Math.max(bonus, RING_BONUS[ring.num] ?? 0);
   }
   return bonus ? { ...range, min: range.min + bonus, max: range.max + bonus } : range;
+}
+
+/**
+ * `GetCurseSkillDamage`: the ancient sets' wizardry percent (Stats.WizardryBaseDmgIncrease, which the curse takes through
+ * ClassSummoner.CurseFromWizardryRelationships) and their skill damage (Stats.SkillDamageBonus, on every summoner hit).
+ */
+function curseSetBonus(range: Range, lines: readonly SetOptionLine[]): Range {
+  let { min, max } = range;
+  const power = setSum(lines, SET.magicPower);
+  if (power) {
+    const ratio = Math.fround(1 + Math.fround(power / 100));
+    min = Math.trunc(Math.fround(min * ratio));
+    max = Math.trunc(Math.fround(max * ratio));
+  }
+  const attack = setSum(lines, SET.skillAttack);
+  return { min: min + attack, max: max + attack };
 }
 
 /** `AT_SET_OPTION_*` past `AT_SET_OPTION_IMPROVE_STRENGTH` (_enum.h:3408-3442) that the window reads. */
@@ -1376,7 +1454,9 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     socket: { min: socket.damageMin, max: socket.damageMax },
   };
   const pet = equipped(items, InventoryConstants.PetSlot);
-  const damage = withPet(withRing(windowBuffs(calculateDamage(input, base, flat), input, 'damage'), items, 'damage'), pet, 'damage', level);
+  // Stats.TotalLevel: the gold Fenrir reads the level plus the master level.
+  const totalLevel = level + Math.max(0, bare.masterLevel ?? 0);
+  const damage = withPet(withRing(calculateDamage(input, base, flat), items, 'damage'), pet, 'damage', totalLevel, r => windowBuffs(r, input, 'damage'));
   // CalculateMagicDamage (ZzzInfomation.cpp:3005-3035).
   const magic = calculateWizardry(input);
   const magicBonus = setByStat(lines, SET.magicByEne, input.energy) + itemBuffs(input, 'wizardry') + socket.skillDamage + socket.magicPower;
@@ -1391,15 +1471,22 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     finishedWizardry.max = clampToWord(Math.fround(finishedWizardry.max * percentFactor(masterPercent(input, [EXPANSION_OF_WIZARDRY_STRENGTHENER]))));
   }
   const skilled = magicSkillDamage(finishedWizardry, input.magicSkill, lines);
-  const wizardry = windowBuffs(withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', level), input, 'wizardry');
+  const wizardry = withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', totalLevel, r => windowBuffs(r, input, 'wizardry'));
   const harmony = windowHarmony(input);
   const maxMg = harmony.magic;
   // Our server adds the wizardry's set, scroll, food and socket bonuses to the curse as well (2026-12-24).
   const curseRange = calculateCurse(input);
-  const cursed = { ...curseRange, min: curseRange.min + magicBonus, max: curseRange.max + magicBonus };
-  const curse = withPet(withRing(windowBuffs(cursed, input, 'curse'), items, 'curse'), pet, 'curse', level);
-  // The Panda and the Unicorn add 50 defense.
-  const petDefense = pet?.group === GROUP_HELPER && (pet.num === PET.panda || pet.num === PET.unicorn) ? 50 : 0;
+  // Then the sets' wizardry percent and skill damage (curseSetBonus) and the harmony wizardry, a Stats.WizardryBaseDmg too.
+  const setCurse = curseSetBonus({ min: curseRange.min + magicBonus, max: curseRange.max + magicBonus }, lines);
+  const cursed = { min: setCurse.min + maxMg, max: setCurse.max + maxMg };
+  // The book's rise reads the curse before the flat buffs and the Imp (GetBaseDmg, CurseAttackDamageIncrease).
+  let curseRiseBase = cursed.max;
+  const curse = withPet(withRing(cursed, items, 'curse'), pet, 'curse', totalLevel, r => {
+    curseRiseBase = r.max;
+    return windowBuffs(r, input, 'curse');
+  });
+  // The Pet Panda adds 30 final defense, the Pet Unicorn 50 (Pets.cs: Stats.DefenseFinal; RebalanceCashShopRingsUpdateSeason6).
+  const petDefense = pet?.group !== GROUP_HELPER ? 0 : pet.num === PET.panda ? 30 : pet.num === PET.unicorn ? 50 : 0;
   // Stats.DefenseFinal = half of Stats.DefenseBase (CharacterClassInitialization), the harmony defense included (an
   // AddFinal on DefenseBase, HarmonyOptions); the window shows the final defense, as the server computes it, and the
   // buffs add to that. The elite skeleton ring in either hand adds a tenth, harmony included (:946-952).
@@ -1442,7 +1529,7 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     staffRate: magic.percent === null ? null : shown(Math.trunc(Math.fround((skilled.max + maxMg) * magic.percent))),
     curseMin: shown(curse.min),
     curseMax: shown(curse.max),
-    curseRate: shownOrNull(curseRate(input, curse.max)),
+    curseRate: shownOrNull(curseRate(input, curseRiseBase)),
     totals: { str: input.strength, agi: input.agility, vit: input.vitality, ene: input.energy, cmd: input.leadership },
     added: { str: add.str, agi: add.agi, vit: add.vit, ene: add.ene, cmd: add.cmd },
   };
