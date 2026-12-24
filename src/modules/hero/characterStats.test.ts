@@ -405,8 +405,20 @@ describe('the character window under the window buffs', () => {
     // Energy 450: the multiplier 450 / 3000 = 0.15; (140 + 900 / 50) x 0.15 = 23, (160 + 900 / 30) x 0.15 = 28.
     expect(hero([81]).damageMin).toBe(bare.damageMin + 23);
     expect(hero([81]).damageMax).toBe(bare.damageMax + 28);
-    // -40 % + 450 / 6000 = 32.5 % of agility / 3 = 32 final defense, taken once from the final defense.
-    expect(hero([81]).defense).toBe(bare.defense - 32);
+    // -40 % + 450 / 6000 = 32.5 % of the half of agility / 3 which reaches the final defense (since 2026-12-24) = 16,
+    // the same share as the health it costs.
+    expect(hero([81]).defense).toBe(bare.defense - 16);
+  });
+
+  it("multiplies the base damage and the defense by the server's Greater Damage and Greater Defense shares", () => {
+    const buffed = deriveCharacterStats({
+      charClass: CharacterClassNumber.DarkKnight, level: 240, strength: 600, agility: 300, vitality: 100, energy: 450, leadership: 0, items: [],
+      serverBuffs: { damage: 100, defense: 50, damageShare: 0.18, defenseShare: 0.15 },
+    });
+    // S PercentageBuffs: base x (1 + share) + flat, (defense + flat) x (1 + share).
+    expect(buffed.damageMin).toBe(bare.damageMin + Math.trunc(bare.damageMin * 0.18) + 100);
+    expect(buffed.damageMax).toBe(bare.damageMax + Math.trunc(bare.damageMax * 0.18) + 100);
+    expect(buffed.defense).toBe(bare.defense + 50 + Math.trunc((bare.defense + 50) * 0.15));
   });
 
   it('adds the Berserker share of the summoner stat spell damage to wizardry and curse', () => {

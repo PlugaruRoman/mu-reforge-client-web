@@ -20,7 +20,7 @@ const ICONS_PER_LINE = 8;
 const TICK_MS = 500;
 
 /** The value kinds this client has a label for (`buff.value.<kind>`, the server's MagicEffectValuesPacket.ValueKind). */
-const LAST_VALUE_KIND = 31;
+const LAST_VALUE_KIND = 32;
 /** "Damage taken" (Innovation, Fire Slash, Beast Uppercut): a loss although it is positive. */
 const DAMAGE_TAKEN_KIND = 31;
 

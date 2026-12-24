@@ -150,9 +150,12 @@ type CharacterStatsInput = {
   buffs?: readonly number[];
   /**
    * What the hero's own Greater Damage (1) and Greater Defense (2) add, as our server computed them (C1 ED 02): the
-   * server adds the damage flat to every hit and the defense to the final defense, from the caster's energy.
+   * server adds the damage flat to every hit and the defense to the final defense, from the caster's energy. Since
+   * 2026-12-24 each also adds a share of the hero's own value (S PercentageBuffs, the percent lines of the packet, in
+   * whole percents): the base damage times 1 + `damageShare` before the flat part, the defense with its flat part
+   * times 1 + `defenseShare`.
    */
-  serverBuffs?: { damage: number; defense: number };
+  serverBuffs?: { damage: number; defense: number; damageShare?: number; defenseShare?: number };
   /**
    * The server's values of the Summoner's Berserker Proficiency (470) and Berserker Strengthener (469) master skills,
    * in percent (`CSkillTreeInfo::GetSkillValue`): each adds its hundredth to the Berserker multiplier of wizardry and
@@ -260,7 +263,11 @@ function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, kind
     min += Math.trunc(input.level / 10) + 15;
     max += Math.trunc(input.level / 10) + 15;
   }
-  // Greater Damage: on every hit, wizardry and curse included (AttackableExtensions.CalculateDamageAsync).
+  // Greater Damage: on every hit, wizardry and curse included (AttackableExtensions.CalculateDamageAsync) - its share
+  // of the base damage first (S: base x (1 + GreaterDamagePercent)), then its flat part.
+  const greaterDamageShare = input.serverBuffs?.damageShare ?? 0;
+  min += Math.trunc(min * greaterDamageShare);
+  max += Math.trunc(max * greaterDamageShare);
   const greaterDamage = input.serverBuffs?.damage ?? 0;
   min += greaterDamage;
   max += greaterDamage;
@@ -277,16 +284,26 @@ function windowBuffs<T extends Range>(range: T, input: CharacterStatsInput, kind
 }
 
 /**
+ * The share of the agility's defense (agility / 3) which reaches the final defense: the server halves the stat
+ * defense (Stats.DefenseFinal), and since 2026-12-24 Berserker takes its loss off that half, so the defense loss is
+ * the same share as the health loss (S ClassSummoner.BerserkerDefenseShareOfStatsDefense).
+ */
+export const BERSERKER_DEFENSE_SHARE_OF_AGILITY_DEFENSE = 0.5;
+
+/**
  * The window's buffs on the final defense (:908-925), which they all add to on the server: the NPC buff adds level / 8
- * + 20 (our server), Greater Defense what the server sent; Berserker takes the server's share of the stat defense,
- * total agility / 3 - shrinking with the total energy ever slower towards 5 % (berserkerDefenseLoss); the original
- * stopped it at 10 %.
+ * + 20 (our server), Greater Defense what the server sent - its flat part, then its share of the whole (S: (defense +
+ * GreaterDefenseBonus) x (1 + GreaterDefensePercent)); Berserker takes the server's share of the half of the stat
+ * defense, total agility / 3, which reaches the final defense - shrinking with the total energy ever slower towards
+ * 5 % (berserkerDefenseLoss); the original stopped it at 10 %.
  */
 function windowDefense(defense: number, input: CharacterStatsInput): number {
   if (input.buffs?.includes(HELP_NPC)) defense += Math.trunc(input.level / 8) + 20;
   defense += input.serverBuffs?.defense ?? 0;
+  defense += Math.trunc(defense * (input.serverBuffs?.defenseShare ?? 0));
   if (!input.buffs?.includes(BERSERKER)) return defense;
-  return Math.max(0, defense - Math.trunc((input.agility / 3) * berserkerDefenseLoss(input.energy)));
+  const agilityDefense = (input.agility / 3) * BERSERKER_DEFENSE_SHARE_OF_AGILITY_DEFENSE;
+  return Math.max(0, defense - Math.trunc(agilityDefense * berserkerDefenseLoss(input.energy)));
 }
 
 /** The AG buff (:517-528): agility on both attack rates; in a party of 3 or more a share more, and the PvP rate becomes that share. */

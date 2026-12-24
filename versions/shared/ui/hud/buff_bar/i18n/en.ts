@@ -38,6 +38,7 @@ const en = {
   'buff.value.29': 'Lightning resistance',
   'buff.value.30': 'Curse damage',
   'buff.value.31': 'Damage taken',
+  'buff.value.32': 'Defense from agility',
 };
 
 export default en;
