@@ -1207,6 +1207,31 @@ function calculateCurse(input: CharacterStatsInput): Range {
     }
   }
   add(itemBuffs(input, 'curse'));
+  // Our server's curse takes the wizardry bonuses as well (2026-12-24, ClassSummoner.CurseFromWizardryRelationships):
+  // the wizardry options of the wings and the stick, the excellent wizardry bits of the stick and the pendant, and the
+  // rings' percent. The set, scroll, food and socket bonuses come in deriveCharacterStats (magicBonus).
+  if (wing) add(special(wing, 'wizardry', input) - Math.trunc(special(wing, 'wizardry', input) * durabilityPercent(wing, true)));
+  const wizardryPercent = (rate: number) => {
+    range.min += Math.trunc((range.min * rate) / 100);
+    range.max += Math.trunc((range.max * rate) / 100);
+  };
+  const wizardryBits = (item: Item | null) => {
+    const bits = excellentBits(item, input);
+    add(bits.level);
+    if (bits.percent) wizardryPercent(bits.percent);
+  };
+  // pWeaponRight is EQUIPMENT_WEAPON_RIGHT, slot 0, our LeftHandSlot: the summoner's stick.
+  const right = equipped(input.items, InventoryConstants.LeftHandSlot);
+  if (right && right.durability !== 0) {
+    const option = special(right, 'wizardry', input);
+    add(option - Math.trunc(option * durabilityPercent(right)));
+    wizardryBits(right);
+  }
+  wizardryBits(equipped(input.items, InventoryConstants.PendantSlot));
+  for (const slot of [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot]) {
+    const rate = ringPercent(equipped(input.items, slot), input);
+    if (rate) wizardryPercent(rate);
+  }
   // The pendant and the Summoner's master nodes, as the server adds them (finishCurse), before the skill.
   const finished = finishCurse(range, input);
   const skill = input.magicSkill;
@@ -1343,7 +1368,10 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   const wizardry = windowBuffs(withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', level), input, 'wizardry');
   const harmony = windowHarmony(input);
   const maxMg = harmony.magic;
-  const curse = withPet(withRing(windowBuffs(calculateCurse(input), input, 'curse'), items, 'curse'), pet, 'curse', level);
+  // Our server adds the wizardry's set, scroll, food and socket bonuses to the curse as well (2026-12-24).
+  const curseRange = calculateCurse(input);
+  const cursed = { ...curseRange, min: curseRange.min + magicBonus, max: curseRange.max + magicBonus };
+  const curse = withPet(withRing(windowBuffs(cursed, input, 'curse'), items, 'curse'), pet, 'curse', level);
   // The Panda and the Unicorn add 50 defense.
   const petDefense = pet?.group === GROUP_HELPER && (pet.num === PET.panda || pet.num === PET.unicorn) ? 50 : 0;
   // Stats.DefenseFinal = half of Stats.DefenseBase (CharacterClassInitialization), the harmony defense included (an
