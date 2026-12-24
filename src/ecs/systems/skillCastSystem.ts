@@ -93,6 +93,11 @@ const FALLBACK_CAST_COOLDOWN = 0.8;
 const APPROACH_INTERVAL = 0.4;
 const DEFAULT_RANGE = 1.8;
 const NO_EXTRA_TARGET = 0xffff;
+/**
+ * The frame of the second hit packet of the two packet skills by their root skill: Beast Uppercut (261) at 7,
+ * Chain Drive (262) at 12 (`InitConsecutiveState`, SkillCast.cpp; server TwoPacketSkills).
+ */
+const TWO_PACKET_SECOND_HIT_FRAME: Partial<Record<number, number>> = { 261: 7, 262: 12 };
 
 function isPlayer(e: Entity): boolean {
   return !!e.playerAnimation && e.netId !== undefined && !e.dying;
@@ -121,6 +126,21 @@ export const SkillCastSystem: ISystemFactory = world => {
     clip: PlayerAction;
     to: { x: number; y: number };
     /** Seconds left to see the clip reach its key before the step is dropped. */
+    expiresIn: number;
+  } | null = null;
+  /**
+   * The second hit packet of Beast Uppercut and Chain Drive (and their master ranks). The original sends the
+   * skill packet on two frames of the clip (`InitConsecutiveState(3, 7)` / `(3, 12)`, SkillCast.cpp;
+   * `UseSkillRagePosition`), and the server deals half of the cast per packet (SkillsInitializer.
+   * RageFighterTwoPacketSkillMultiplier, GameLogic TwoPacketSkills), and takes half of its cost: with one
+   * packet a cast of this client dealt half of what the desktop client's does.
+   */
+  let pendingSecondHit: {
+    clip: PlayerAction;
+    skill: number;
+    targetId: number;
+    frame: number;
+    /** Seconds left to see the clip reach the frame before the packet is dropped. */
     expiresIn: number;
   } | null = null;
 
@@ -389,9 +409,8 @@ export const SkillCastSystem: ISystemFactory = world => {
    * clip's own length in case it never gets there (the cast was interrupted,
    * the hero walked away, the model is still loading).
    *
-   * The original also re-sends the skill packet on this frame; that is not
-   * repeated here, because the cast already went out as a
-   * `RageAttackRequest` and OpenMU reads a second one as a second hit.
+   * The skill packet the original sends on the second frame is
+   * `drainPendingSecondHit`'s.
    * Chain Drive keeps the facing it stepped in with (`m_btAttState ==
    * FRAME_SECONDATT`, MonkSystem.cpp:476-478), which `clipHoldsFacing` covers.
    */
@@ -407,6 +426,25 @@ export const SkillCastSystem: ISystemFactory = world => {
     if (model.actionFrame() < CONSECUTIVE_ATTACK_KEY) return;
     stepIn(hero, pendingStep.to);
     pendingStep = null;
+  }
+
+  /**
+   * Sends the second hit packet of a two packet skill once the clip passes its
+   * frame (`pendingSecondHit`), once per cast; dropped when the cast was
+   * interrupted or the clip never gets there.
+   */
+  function drainPendingSecondHit(hero: Entity, dt: number): void {
+    if (!pendingSecondHit) return;
+    pendingSecondHit.expiresIn -= dt;
+    if (pendingSecondHit.expiresIn <= 0) {
+      pendingSecondHit = null;
+      return;
+    }
+    const model = hero.modelObject;
+    if (!model || model.CurrentAction !== pendingSecondHit.clip) return;
+    if (model.actionFrame() < pendingSecondHit.frame) return;
+    sendTargeted(pendingSecondHit.skill, pendingSecondHit.targetId);
+    pendingSecondHit = null;
   }
 
   /** 0xDB: name the attackable objects inside the area around (x, y). */
@@ -441,6 +479,7 @@ export const SkillCastSystem: ISystemFactory = world => {
       }
 
       drainPendingStep(hero, dt);
+      drainPendingSecondHit(hero, dt);
 
       // `MoveHero` returns while the server's move slides the hero in (`JumpTime > 0`): the cast waits.
       if (isSliding(hero)) return;
@@ -704,6 +743,8 @@ export const SkillCastSystem: ISystemFactory = world => {
       }
       skills.startCooldown(def.num);
 
+      // The target of the second hit packet of Beast Uppercut and Chain Drive (`pendingSecondHit`).
+      let secondHitTarget: number | null = null;
       if (!Session.isOffline) {
         if (combat.isDarkSide(def.num)) {
           // Dark Side: 0x4B asks the server for the targets, 0x4A lands the first blow; with nothing
@@ -731,6 +772,7 @@ export const SkillCastSystem: ISystemFactory = world => {
           sendAreaHit(def, ~~tx, ~~ty);
         } else {
           sendTargeted(def.num, target!.netId ?? Hero.playerId ?? 0);
+          secondHitTarget = target!.netId ?? Hero.playerId ?? 0;
         }
       }
 
@@ -762,6 +804,18 @@ export const SkillCastSystem: ISystemFactory = world => {
           expiresIn: duration > 0 ? duration : FALLBACK_CAST_COOLDOWN,
         };
       }
+
+      const secondHitFrame = TWO_PACKET_SECOND_HIT_FRAME[masterRoot(def.num)];
+      pendingSecondHit =
+        secondHitFrame !== undefined && secondHitTarget !== null
+          ? {
+              clip: action,
+              skill: def.num,
+              targetId: secondHitTarget,
+              frame: secondHitFrame,
+              expiresIn: duration > 0 ? duration : FALLBACK_CAST_COOLDOWN,
+            }
+          : null;
 
       // ExecuteSkill plays the skill's sound as the cast starts (Fire Scream's only at its spawn); a cast
       // its skill makes quiet on this mount (a Dark Horse rider's guard) has none.
