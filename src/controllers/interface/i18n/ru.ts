@@ -96,6 +96,8 @@ export default {
   'item.chaosCombination': 'Используется в совмещениях у Chaos Goblin',
   'item.restoresHp': 'Восстанавливает HP ({count})',
   'item.restoresMp': 'Восстанавливает ману ({count})',
+  'item.potionRecoversHp': 'Восстанавливает {value}% макс. HP, против игроков {pvp}% (одно зелье в секунду)',
+  'item.potionRecoversSd': 'Восстанавливает {value}% макс. SD, против игроков {pvp}% (одно зелье в секунду)',
   'item.curesPoison': 'Лечит яд и лёд ({count})',
   'item.liquor': 'Напиток: скорость атаки и урон выше ({count})',
   'item.townScroll': 'Возвращает в ближайший город ({count})',

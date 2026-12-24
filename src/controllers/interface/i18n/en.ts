@@ -97,6 +97,8 @@ const en = {
   'item.chaosCombination': 'Used for combinations at the Chaos Goblin',
   'item.restoresHp': 'Restores HP ({count})',
   'item.restoresMp': 'Restores MP ({count})',
+  'item.potionRecoversHp': 'Recovers {value}% of the maximum HP, against players {pvp}% (one potion a second)',
+  'item.potionRecoversSd': 'Recovers {value}% of the maximum SD, against players {pvp}% (one potion a second)',
   'item.curesPoison': 'Cures poison and ice ({count})',
   'item.liquor': 'Liquor: attack speed and damage up ({count})',
   'item.townScroll': 'Returns you to the nearest town ({count})',

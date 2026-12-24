@@ -228,7 +228,39 @@ describe('the character window damage with options', () => {
       items[0] = { group: 4, num: 15, lvl: arrows, durability: 255 };
       return deriveCharacterStats({ charClass: CharacterClassNumber.FairyElf, level: 400, strength: 100, agility: 700, vitality: 100, energy: 100, leadership: 0, items }).damageMin;
     };
-    expect(elf(2)).toBe(elf(0) + Math.trunc(Math.fround(elf(0) * Math.fround(5 * Math.fround(0.01))) + 1));
+    // The canon's share, then the server's ammunition bonus of +2 arrows, 5 % (Stats.AmmunitionDamageBonus).
+    const share = elf(0) + Math.trunc(Math.fround(elf(0) * Math.fround(5 * Math.fround(0.01))) + 1);
+    expect(elf(2)).toBe(Math.trunc(Math.fround(share * Math.fround(1.05))));
+  });
+});
+
+describe("the character window with Mu Reforge's jewelry upgrades and master percentages", () => {
+  const knight = (items: Record<number, Item>, masterSkill?: (skill: number) => number) => {
+    const slots: (Item | null)[] = new Array(12).fill(null);
+    for (const [slot, item] of Object.entries(items)) slots[Number(slot)] = item;
+    return deriveCharacterStats({ charClass: CharacterClassNumber.BladeMaster, level: 400, strength: 1000, agility: 300, vitality: 300, energy: 100, leadership: 0, items: slots, masterSkill });
+  };
+  const plain = knight({});
+
+  it('adds 4 base damage a level of an upgraded pendant', () => {
+    const pendant = knight({ 9: { group: 13, num: 13, lvl: 3, durability: 255 } });
+    expect(pendant.damageMin - plain.damageMin).toBe(12);
+    expect(pendant.damageMax - plain.damageMax).toBe(12);
+  });
+
+  it('adds 8 base defense a level of an upgraded ring, halved with the rest', () => {
+    const ring = knight({ 10: { group: 13, num: 8, lvl: 5, durability: 255 } });
+    const unupgraded = knight({ 10: { group: 13, num: 8, lvl: 0, durability: 255 } });
+    expect(ring.defense - unupgraded.defense).toBe(20);
+  });
+
+  it('multiplies the final defense with the wing/cape defense node and the damage with the attack nodes', () => {
+    const wing = knight({}, skill => (skill === 322 ? 10 : 0));
+    expect(wing.defense).toBe(Math.trunc(Math.fround(plain.defense * Math.fround(1.1))));
+    const attack = knight({}, skill => (skill === 324 ? 4 : skill === 361 ? 2 : 0));
+    const mastery = Math.fround(1.04);
+    expect(attack.damageMax).toBe(Math.trunc(Math.fround(plain.damageMax * mastery)));
+    expect(attack.damageMin).toBe(Math.trunc(Math.fround(plain.damageMin * Math.fround(Math.fround(1.02) * mastery))));
   });
 });
 

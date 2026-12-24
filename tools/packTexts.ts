@@ -180,7 +180,8 @@ function collect(rows: Record<string, Record<string, string>>, lang: string) {
   const files = new Map<string, Record<string, Record<string, string>>>();
 
   for (const [key, row] of Object.entries(rows)) {
-    if (key === '_' || !row[lang]) continue;
+    // An empty string is a text the language blanks (a requirement line the server dropped), not a missing one.
+    if (key === '_' || row[lang] === undefined) continue;
     const parts = key.split('/');
     // minimap/<world>/<record>, text/<id>; every other table is <table>/<record>/<field>.
     const [table, file, record, field] =

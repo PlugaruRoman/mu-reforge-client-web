@@ -158,6 +158,12 @@ type CharacterStatsInput = {
    * of curse (Stats.BerserkerWizardryMultiplier, Stats.BerserkerCurseMultiplier). 0 when not learned.
    */
   berserkerMasters?: { proficiency: number; strengthener: number };
+  /**
+   * The server's value of a learned master skill by number (`skills.masterSkillValue`, `CSkillTreeInfo::GetSkillValue`),
+   * 0 when not learned: the percentages of the attack, wizardry, wing/cape and staff nodes (masterNodes). Without it
+   * the window counts no master skill.
+   */
+  masterSkill?: (skill: number) => number;
   /** The item on the cursor and the equipment slot it was lifted from (`PickItem`, `SrcInventoryIndex`). */
   picked?: { slot: number; item: Item } | null;
   /** `PartyNumber`, the party list's count (WSclient.cpp:7375). */
@@ -623,6 +629,168 @@ function equipped(items: (Item | null)[], slot: number): Item | null {
   return items[slot] ?? null;
 }
 
+/*
+ * Mu Reforge's server rules which the new client applies at the end of CalculateDamage, CalculateMagicDamage,
+ * CalculateCurseDamage and CalculateDefense (GameLogic/Reforge/ReforgeCharacterStats.cpp), before the window's pet,
+ * rings and buffs:
+ * - an upgraded ring or pendant (Jewel of Sea, JeweleryUpgrade, up to +9): each level of the pendant adds 4 base damage
+ *   (physical, wizardry and curse), each level of a ring 8 base defense, which is halved with the rest;
+ * - the master tree's percentages (MasterSkillPassiveDamagePercent, MasterSkillWingPowerUpPercent, 2026-12-23): the
+ *   minimum and maximum attack/wizardry nodes multiply their end, Weapon Mastery, Magic Mastery and the wing/cape attack
+ *   node both ends, the staff strengtheners and the Summoner's spell nodes add to one more factor, the wing/cape defense
+ *   node multiplies the final defense;
+ * - the elf's arrows and bolts of level 1 / 2 / 3 raise the physical damage by 3 / 5 / 7 % (Stats.AmmunitionDamageBonus).
+ */
+const PENDANT_DAMAGE_PER_LEVEL = 4;
+const RING_DEFENSE_PER_LEVEL = 8;
+const MAX_JEWELRY_LEVEL = 9;
+/** Rings of Ice, Poison, Fire, Earth, Wind, Magic and Ignaroth's ring (13/200); transformation rings are not upgraded. */
+const UPGRADEABLE_RINGS: ReadonlySet<number> = new Set([8, 9, 21, 22, 23, 24, 200]);
+/** Pendants of Lighting, Fire, Ice, Wind, Water, Ability and Vharzul's two pendants (13/201, 13/202). */
+const UPGRADEABLE_PENDANTS: ReadonlySet<number> = new Set([12, 13, 25, 26, 27, 28, 201, 202]);
+
+/** The master skills by number, each class' variant in one list (the server's SkillsInitializer). */
+const MASTER_NODES = {
+  minimumPhysical: [361, 442, 607],
+  maximumPhysical: [364, 443, 609],
+  weaponMastery: [335, 421, 485, 513, 557],
+  physicalWing: [324, 412, 478, 507, 550],
+  defenseWing: [322, 375, 410, 446, 476, 505, 549],
+  minimumWizardry: [405],
+  maximumWizardry: [407],
+  wizardryWing: [377],
+  wizardryMastery: [386, 488],
+  // Magic Mastery (457), Dimension Wings Att PowUp (447) and Maximum Wizardry/Curse Inc (473): both ends of both schools.
+  summonerSpell: [457, 447, 473],
+  summonerMinimumSpell: [471],
+  oneHandedStaff: [397],
+  twoHandedStaff: [398],
+  stick: [465],
+  otherWorldTome: [466],
+} as const;
+
+const AMMUNITION_DAMAGE_BONUS = [0, 0.03, 0.05, 0.07] as const;
+
+/** `ClassFormulas::ClampToWord`: a WORD, truncated. */
+function clampToWord(value: number): number {
+  return Math.trunc(Math.min(65535, Math.max(0, value)));
+}
+
+/** 1 + percent / 100, in float like the new client. */
+function percentFactor(percent: number): number {
+  return Math.fround(1 + Math.fround(percent / 100));
+}
+
+/** `SumMasterSkillPercent`: the summed values of the learned nodes (0 for one the hero does not have). */
+function masterPercent(input: CharacterStatsInput, skills: readonly number[]): number {
+  const value = input.masterSkill;
+  if (!value) return 0;
+  let total = 0;
+  for (const skill of skills) total = Math.fround(total + value(skill));
+  return total;
+}
+
+/** `Jewels::JeweleryUpgradeLevel`: the level of an upgradeable ring or pendant which is not broken, else 0. */
+function jewelryLevel(item: Item | null, kinds: ReadonlySet<number>): number {
+  if (item?.group !== GROUP_HELPER || item.durability === 0 || !kinds.has(item.num)) return 0;
+  return Math.min(Math.max(item.lvl ?? 0, 0), MAX_JEWELRY_LEVEL);
+}
+
+function pendantDamage(input: CharacterStatsInput): number {
+  return jewelryLevel(equipped(input.items, InventoryConstants.PendantSlot), UPGRADEABLE_PENDANTS) * PENDANT_DAMAGE_PER_LEVEL;
+}
+
+function ringDefense(input: CharacterStatsInput): number {
+  let defense = 0;
+  for (const slot of [InventoryConstants.Ring1Slot, InventoryConstants.Ring2Slot]) {
+    defense += jewelryLevel(equipped(input.items, slot), UPGRADEABLE_RINGS) * RING_DEFENSE_PER_LEVEL;
+  }
+  return defense;
+}
+
+/** The Summoner's books, ITEM_BOOK_OF_SAHAMUTT on (the `summonerBook` tag), as `curseRate` reads them. */
+function isSummonerBook(item: Item | null): boolean {
+  return item?.group === GROUP_STAFF && item.num >= 21 && item.num <= 29;
+}
+
+/** `SummonerSpellMasterPercent`: the Summoner's master percentages of the wizardry (stick in the right hand) or curse (book in the left). */
+function summonerSpellPercent(input: CharacterStatsInput, wizardry: boolean): Range {
+  if (getBaseClass(input.charClass) !== BaseClass.Summoner) return { min: 0, max: 0 };
+  const both = masterPercent(input, MASTER_NODES.summonerSpell);
+  // EQUIPMENT_WEAPON_RIGHT is our LeftHandSlot, EQUIPMENT_WEAPON_LEFT our RightHandSlot.
+  const right = equipped(input.items, InventoryConstants.LeftHandSlot);
+  const left = equipped(input.items, InventoryConstants.RightHandSlot);
+  const weapon = wizardry ? right?.group === GROUP_STAFF && !isSummonerBook(right) : isSummonerBook(left);
+  const weaponPercent = weapon ? masterPercent(input, wizardry ? MASTER_NODES.stick : MASTER_NODES.otherWorldTome) : 0;
+  return { min: both + masterPercent(input, MASTER_NODES.summonerMinimumSpell) + weaponPercent, max: both + weaponPercent };
+}
+
+/** `StaffStrengthenerPercent`: the one- and two-handed staff strengtheners, while a staff of their kind is held (one slot wide is one-handed). */
+function staffStrengthenerPercent(input: CharacterStatsInput): number {
+  let oneHanded = false;
+  let twoHanded = false;
+  for (const slot of [InventoryConstants.LeftHandSlot, InventoryConstants.RightHandSlot]) {
+    const weapon = equipped(input.items, slot);
+    if (weapon?.group !== GROUP_STAFF || isSummonerBook(weapon)) continue;
+    const config = configOf(weapon);
+    if ((config ? field(config, 'X') : 1) === 1) oneHanded = true;
+    else twoHanded = true;
+  }
+  return (oneHanded ? masterPercent(input, MASTER_NODES.oneHandedStaff) : 0) + (twoHanded ? masterPercent(input, MASTER_NODES.twoHandedStaff) : 0);
+}
+
+/** `AmmunitionFactor`: the elf's arrows (bow) or bolts (crossbow) in the other hand, by their level. */
+function ammunitionFactor(input: CharacterStatsInput): number {
+  if (getBaseClass(input.charClass) !== BaseClass.Elf) return 1;
+  const right = equipped(input.items, InventoryConstants.LeftHandSlot);
+  const left = equipped(input.items, InventoryConstants.RightHandSlot);
+  const ammunition = left && isBow(left) ? right : right && isCrossbow(right) ? left : null;
+  if (ammunition?.group !== GROUP_BOW || (ammunition.num !== ARROWS && ammunition.num !== BOLT)) return 1;
+  const level = Math.min(Math.max(ammunition.lvl ?? 0, 0), AMMUNITION_DAMAGE_BONUS.length - 1);
+  return Math.fround(1 + AMMUNITION_DAMAGE_BONUS[level]);
+}
+
+/** `FinishPhysicalDamage` on one hand: the pendant, then the master percentages, then the ammunition. */
+function finishPhysical(hand: Range, input: CharacterStatsInput): void {
+  const pendant = pendantDamage(input);
+  const mastery = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.weaponMastery)) * percentFactor(masterPercent(input, MASTER_NODES.physicalWing)));
+  const minimumFactor = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.minimumPhysical)) * mastery);
+  const maximumFactor = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.maximumPhysical)) * mastery);
+  const ammunition = ammunitionFactor(input);
+  hand.min = clampToWord(Math.fround(clampToWord(Math.fround(clampToWord(hand.min + pendant) * minimumFactor)) * ammunition));
+  hand.max = clampToWord(Math.fround(clampToWord(Math.fround(clampToWord(hand.max + pendant) * maximumFactor)) * ammunition));
+}
+
+/** `FinishWizardryDamage`: the pendant, then Magic Mastery, Eternal Wings, the min/max nodes, the staff and Summoner nodes. */
+function finishWizardry(range: Range, input: CharacterStatsInput): Range {
+  const pendant = pendantDamage(input);
+  const summoner = summonerSpellPercent(input, true);
+  const mastery = Math.fround(percentFactor(masterPercent(input, MASTER_NODES.wizardryMastery)) * percentFactor(masterPercent(input, MASTER_NODES.wizardryWing)));
+  const staff = staffStrengthenerPercent(input);
+  const minimumFactor = Math.fround(Math.fround(percentFactor(masterPercent(input, MASTER_NODES.minimumWizardry)) * mastery) * percentFactor(staff + summoner.min));
+  const maximumFactor = Math.fround(Math.fround(percentFactor(masterPercent(input, MASTER_NODES.maximumWizardry)) * mastery) * percentFactor(staff + summoner.max));
+  return {
+    min: clampToWord(Math.fround((range.min + pendant) * minimumFactor)),
+    max: clampToWord(Math.fround((range.max + pendant) * maximumFactor)),
+  };
+}
+
+/** `FinishCurseDamage`: the pendant, then the Summoner's curse nodes. */
+function finishCurse(range: Range, input: CharacterStatsInput): Range {
+  const pendant = pendantDamage(input);
+  const summoner = summonerSpellPercent(input, false);
+  return {
+    min: clampToWord(Math.fround((range.min + pendant) * percentFactor(summoner.min))),
+    max: clampToWord(Math.fround((range.max + pendant) * percentFactor(summoner.max))),
+  };
+}
+
+/** `FinishDefense`: the upgraded rings on the base defense, Stats.DefenseFinal = half of it, then the wing/cape defense node. */
+function finalDefense(baseDefense: number, input: CharacterStatsInput): number {
+  const halved = Math.trunc(clampToWord(baseDefense + ringDefense(input)) / 2);
+  return clampToWord(Math.fround(halved * percentFactor(masterPercent(input, MASTER_NODES.defenseWing))));
+}
+
 function calculateDamage(
   input: CharacterStatsInput,
   base: BaseClass,
@@ -708,6 +876,9 @@ function calculateDamage(
   right.max += flat.socket.max;
   left.min += flat.socket.min;
   left.max += flat.socket.max;
+  // The pendant, the master percentages and the ammunition, as the server adds them (finishPhysical).
+  finishPhysical(right, input);
+  finishPhysical(left, input);
   const { min: minRight, max: maxRight } = right;
   const { min: minLeft, max: maxLeft } = left;
 
@@ -1036,9 +1207,11 @@ function calculateCurse(input: CharacterStatsInput): Range {
     }
   }
   add(itemBuffs(input, 'curse'));
+  // The pendant and the Summoner's master nodes, as the server adds them (finishCurse), before the skill.
+  const finished = finishCurse(range, input);
   const skill = input.magicSkill;
-  if (!skill || !SUMMON_CURSES.has(skill.number)) return range;
-  return { min: range.min + skill.damage, max: range.max + skill.damage + Math.trunc(skill.damage / 2) };
+  if (!skill || !SUMMON_CURSES.has(skill.number)) return finished;
+  return { min: finished.min + skill.damage, max: finished.max + skill.damage + Math.trunc(skill.damage / 2) };
 }
 
 /** The books, ITEM_BOOK_OF_SAHAMUTT to ITEM_STAFF + 29: their magic power is the curse rate (NewUICharacterInfoWindow.cpp:1449-1460); null without one. */
@@ -1165,7 +1338,8 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   const magicBonus = setByStat(lines, SET.magicByEne, input.energy) + itemBuffs(input, 'wizardry') + socket.skillDamage + socket.magicPower;
   const swell = bare.buffs?.includes(SWELL_OF_MAGIC_POWER) ? wizardryEnhanceMinimum(input.energy) : 0;
   // The window's line reads the selected skill's damage (NewUICharacterInfoWindow.cpp:1226-1230).
-  const skilled = magicSkillDamage({ min: magic.min + magicBonus + swell, max: magic.max + magicBonus }, input.magicSkill, lines);
+  // The pendant and the master percentages close CalculateMagicDamage (finishWizardry), before the skill's damage.
+  const skilled = magicSkillDamage(finishWizardry({ min: magic.min + magicBonus + swell, max: magic.max + magicBonus }, input), input.magicSkill, lines);
   const wizardry = windowBuffs(withPet(withRing(skilled, items, 'wizardry'), pet, 'wizardry', level), input, 'wizardry');
   const harmony = windowHarmony(input);
   const maxMg = harmony.magic;
@@ -1175,8 +1349,10 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   // Stats.DefenseFinal = half of Stats.DefenseBase (CharacterClassInitialization), the harmony defense included (an
   // AddFinal on DefenseBase, HarmonyOptions); the window shows the final defense, as the server computes it, and the
   // buffs add to that. The elite skeleton ring in either hand adds a tenth, harmony included (:946-952).
+  // The upgraded rings join the base defense before it is halved, the wing/cape defense node multiplies the final
+  // defense (finalDefense, the new client's FinishDefense).
   const baseDefense = withSetDefense(calculateDefense(input, base), input, lines, socket) + harmony.defense;
-  const defense = windowDefense(Math.trunc(baseDefense / 2), input);
+  const defense = windowDefense(finalDefense(baseDefense, input), input);
   const harmonyDefense = Math.trunc(harmony.defense / 2);
   const rates = windowAttackRates({ attackRate: calculateAttackRate(input, base) + setSum(lines, SET.attackRate) + socket.attackRate, attackRatePvp: calculateAttackRatePvp(input, base) }, input);
   const defenseRate = Math.trunc(calculateDefenseRate(input, base) * socket.defenseRate);

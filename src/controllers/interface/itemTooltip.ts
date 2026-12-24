@@ -432,6 +432,43 @@ function jewelLines(out: Lines, def: ItemDef, item: Item) {
   }
 }
 
+/**
+ * The share of the maximum HP / SD a healing, shield or complex potion recovers on Mu Reforge's server, by potion
+ * index: its default configuration, 10/20/30/100 % health and 20/40/100/100 % shield (the elite potions 70 and 133).
+ */
+const POTION_RECOVERY: Readonly<Record<number, { health?: number; shield?: number }>> = {
+  1: { health: 0.1 },
+  2: { health: 0.2 },
+  3: { health: 0.3 },
+  70: { health: 1 },
+  35: { shield: 0.2 },
+  36: { shield: 0.4 },
+  37: { shield: 1 },
+  133: { shield: 1 },
+  38: { health: 0.1, shield: 0.2 },
+  39: { health: 0.2, shield: 0.4 },
+  40: { health: 0.3, shield: 1 },
+};
+
+/**
+ * What a potion recovers, and against players (the server's RecoverConsumeHandlerPlugIn, as the new client's tooltip):
+ * the share plus 1 % a potion level; while the hero takes damage from players at most 3 % health / 5 % shield for the
+ * large potions, times (share / large potion's share) ^ 0.1, one drink a second.
+ */
+function potionRecoveryLines(out: Lines, index: number, level: number) {
+  const recovery = POTION_RECOVERY[index];
+  if (!recovery) return;
+  const pvp = (share: number, atReference: number, reference: number) => Math.min(share, atReference * Math.pow(share / reference, 0.1));
+  if (recovery.health) {
+    const share = Math.min(1, recovery.health + level * 0.01);
+    out.add(t('item.potionRecoversHp', { value: Math.trunc(share * 100 + 0.5), pvp: (pvp(share, 0.03, 0.3) * 100).toFixed(1) }), 'blue');
+  }
+  if (recovery.shield) {
+    const share = Math.min(1, recovery.shield + level * 0.01);
+    out.add(t('item.potionRecoversSd', { value: Math.trunc(share * 100 + 0.5), pvp: (pvp(share, 0.05, 1) * 100).toFixed(1) }), 'blue');
+  }
+}
+
 /** Potions, scrolls and orbs: one line of what they do. */
 function consumableLines(out: Lines, def: ItemDef, item: Item) {
   if (def.group === ItemGroup.Potion) {
@@ -443,6 +480,7 @@ function consumableLines(out: Lines, def: ItemDef, item: Item) {
     else if (def.index === 10) out.add(t('item.townScroll', { count }));
     // The SD and complex potions (ZzzInventory.cpp:4556-4559).
     else if (def.index >= 35 && def.index <= 40) out.add(t('item.count', { count }));
+    potionRecoveryLines(out, def.index, item.lvl ?? 0);
     return;
   }
   // Orbs, scrolls and crystals name the skill they teach.

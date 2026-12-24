@@ -466,6 +466,7 @@ export const CharacterInfo = observer(() => {
       proficiency: skills.masterSkillValue(BERSERKER_PROFICIENCY),
       strengthener: skills.masterSkillValue(BERSERKER_STRENGTHENER),
     },
+    masterSkill: num => skills.masterSkillValue(num),
     partySize: Social.partyMembers.length,
     classDamageFactor: playerData.classDamageFactor,
     physicalDamageFactor: playerData.physicalDamageFactor,
