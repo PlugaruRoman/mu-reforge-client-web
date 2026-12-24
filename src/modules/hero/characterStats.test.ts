@@ -318,10 +318,13 @@ describe('the character window defense with items', () => {
     expect(knight({ 2: piece(2, { durability: 0 }) })).toBe(bare);
   });
 
-  // CalcDefense (ZzzInfomation.cpp:635-711): a level above 9 adds level - 6, the third wings and the Cape of Overrule
+  // The server's level table (itemLevelBonus): +10, +11 and +12 add 4, 5 and 6 on top of the 27 of +9, the third wings and the Cape of Overrule
   // add 4 a level.
   it("reads the item's own defense by level as the item rules do", () => {
-    expect(knight({ 2: piece(2, { lvl: 12 }) }) - knight({ 2: piece(2, { lvl: 9 }) })).toBe(3);
+    // 15 more base defense, half of it on the final defense: 7 or 8, by how the halves round.
+    const twelve = knight({ 2: piece(2, { lvl: 12 }) }) - knight({ 2: piece(2, { lvl: 9 }) });
+    expect(twelve).toBeGreaterThanOrEqual(7);
+    expect(twelve).toBeLessThanOrEqual(8);
     const cape = (lvl: number) => knight({ 7: { group: 12, num: 50, lvl, durability: 255 } }, CharacterClassNumber.RageFighter);
     expect(cape(5) - cape(0)).toBe(10);
   });

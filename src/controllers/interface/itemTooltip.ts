@@ -322,6 +322,25 @@ function classLines(out: Lines, def: ItemDef, hero: HeroStats) {
   });
 }
 
+/**
+ * The damage increase and absorption at +0 of the fourth wings (12/51-57) and the Olympiad Hero wings and capes (12/58,
+ * 12/59, 12/66, 12/67), as the server grants them (Wings.CreateFourthClassWings, Wings.HeroWingSpecs); both grow by
+ * 2 % a level. Same table as the desktop client's ReforgeItemTooltip.cpp.
+ */
+const REFORGE_WING_PERCENTAGES: Readonly<Record<number, readonly [number, number]>> = {
+  51: [45, 45],
+  52: [45, 45],
+  53: [45, 45],
+  54: [45, 45],
+  55: [45, 45],
+  56: [45, 45],
+  57: [45, 45],
+  58: [54, 47],
+  59: [54, 47],
+  66: [27, 28],
+  67: [28, 14],
+};
+
 function wingLines(out: Lines, def: ItemDef, level: number) {
   if (isFirstWing(def)) {
     out.add(t('item.increaseDamage', { value: 12 + level * 2 }));
@@ -336,10 +355,15 @@ function wingLines(out: Lines, def: ItemDef, level: number) {
     // Every third wing absorbs 39 % on the server, Cape of Emperor and Cape of Overrule included.
     out.add(t('item.absorbDamage', { value: 39 + level * 2 }));
     out.add(t('item.increaseSpeed'));
+  } else if (def.group === ItemGroup.Wing && REFORGE_WING_PERCENTAGES[def.index]) {
+    const [damage, absorb] = REFORGE_WING_PERCENTAGES[def.index];
+    out.add(t('item.increaseDamage', { value: damage + level * 2 }));
+    out.add(t('item.absorbDamage', { value: absorb + level * 2 }));
+    out.add(t('item.increaseSpeed'));
   } else if (isCapeOfLord(def) || isCapeOfFighter(def)) {
     out.add(t('item.increaseDamage', { value: 20 + level * 2 }));
-    const absorb = isCapeOfFighter(def) ? 10 + level * 2 : 10 + level;
-    out.add(t('item.absorbDamage', { value: absorb }));
+    // Both capes use the server's wing absorb table, 2 % a level (WingsInitializerBase).
+    out.add(t('item.absorbDamage', { value: 10 + level * 2 }));
   }
 }
 
