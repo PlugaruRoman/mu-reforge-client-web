@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'Хранитель святилищ',
-  'sanctuary.about': 'Мисливські угіддя без PvP: 80% досвіду, зену та предметів.',
+  'sanctuary.about': 'Мисливські угіддя без PvP: 85% досвіду, зену та предметів.',
   'sanctuary.timeLeft': 'Залишилось часу: {time}',
   'sanctuary.timeLeftTickets': 'Залишилось часу: {time} (квитки: {tickets})',
-  'sanctuary.daily': 'Час на день: {time} ({normal}, {vip} з VIP). Оновлюється о 00:00 UTC.',
+  'sanctuary.daily': 'Один квиток відкриває {time} на день ({normal}, {vip} з VIP), до 00:00 UTC.',
   'sanctuary.icarus': 'Святилище Ікаруса',
   'sanctuary.karutan': 'Святилище Карутана',
   'sanctuary.zone': 'Святилище {n}',

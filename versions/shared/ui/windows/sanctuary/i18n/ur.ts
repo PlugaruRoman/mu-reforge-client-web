@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'پناہ گاہوں کا نگہبان',
-  'sanctuary.about': 'بغیر PvP کے شکار گاہیں: 80% تجربہ، زین اور آئٹمز۔',
+  'sanctuary.about': 'بغیر PvP کے شکار گاہیں: 85% تجربہ، زین اور آئٹمز۔',
   'sanctuary.timeLeft': 'باقی وقت: {time}',
   'sanctuary.timeLeftTickets': 'باقی وقت: {time} (ٹکٹ: {tickets})',
-  'sanctuary.daily': 'روزانہ وقت: {time} ({normal}، VIP کے ساتھ {vip})۔ 00:00 UTC پر دوبارہ شروع ہوتا ہے۔',
+  'sanctuary.daily': 'ایک ٹکٹ دن کے لیے {time} کھولتا ہے ({normal}، VIP کے ساتھ {vip})، 00:00 UTC تک۔',
   'sanctuary.icarus': 'Icarus پناہ گاہ',
   'sanctuary.karutan': 'Karutan پناہ گاہ',
   'sanctuary.zone': 'پناہ گاہ {n}',

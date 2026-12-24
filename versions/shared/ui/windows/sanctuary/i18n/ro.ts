@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'Paznicul sanctuarelor',
-  'sanctuary.about': 'Zone de vânătoare fără PvP: 80% experiență, zen și obiecte.',
+  'sanctuary.about': 'Zone de vânătoare fără PvP: 85% experiență, zen și obiecte.',
   'sanctuary.timeLeft': 'Timp rămas: {time}',
   'sanctuary.timeLeftTickets': 'Timp rămas: {time} (bilete: {tickets})',
-  'sanctuary.daily': 'Timp zilnic: {time} ({normal}, {vip} cu VIP). Se reînnoiește la 00:00 UTC.',
+  'sanctuary.daily': 'Un bilet deschide {time} pentru o zi ({normal}, {vip} cu VIP), până la 00:00 UTC.',
   'sanctuary.icarus': 'Sanctuarul Icarus',
   'sanctuary.karutan': 'Sanctuarul Karutan',
   'sanctuary.zone': 'Sanctuarul {n}',

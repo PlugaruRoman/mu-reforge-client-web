@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'Guardião dos santuários',
-  'sanctuary.about': 'Áreas de caça sem PvP: 80% de experiência, zen e itens.',
+  'sanctuary.about': 'Áreas de caça sem PvP: 85% de experiência, zen e itens.',
   'sanctuary.timeLeft': 'Tempo restante: {time}',
   'sanctuary.timeLeftTickets': 'Tempo restante: {time} (bilhetes: {tickets})',
-  'sanctuary.daily': 'Tempo diário: {time} ({normal}, {vip} com VIP). Recomeça às 00:00 UTC.',
+  'sanctuary.daily': 'Um bilhete abre {time} para o dia ({normal}, {vip} com VIP), até 00:00 UTC.',
   'sanctuary.icarus': 'Santuário de Icarus',
   'sanctuary.karutan': 'Santuário de Karutan',
   'sanctuary.zone': 'Santuário {n}',

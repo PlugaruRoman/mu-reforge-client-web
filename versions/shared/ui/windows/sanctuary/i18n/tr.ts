@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'Tapınak Bekçisi',
-  'sanctuary.about': 'PvP olmayan av alanları: %80 tecrübe, zen ve eşya.',
+  'sanctuary.about': 'PvP olmayan av alanları: %85 tecrübe, zen ve eşya.',
   'sanctuary.timeLeft': 'Kalan süre: {time}',
   'sanctuary.timeLeftTickets': 'Kalan süre: {time} (biletler: {tickets})',
-  'sanctuary.daily': 'Günlük süre: {time} ({normal}, VIP ile {vip}). 00:00 UTC\'de yenilenir.',
+  'sanctuary.daily': 'Bir bilet gün için {time} açar ({normal}, VIP ile {vip}), 00:00 UTC\'ye kadar.',
   'sanctuary.icarus': 'Icarus Tapınağı',
   'sanctuary.karutan': 'Karutan Tapınağı',
   'sanctuary.zone': 'Tapınak {n}',

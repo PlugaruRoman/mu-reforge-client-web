@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'अभयारण्य रक्षक',
-  'sanctuary.about': 'बिना PvP के शिकार क्षेत्र: 80% अनुभव, ज़ेन और आइटम।',
+  'sanctuary.about': 'बिना PvP के शिकार क्षेत्र: 85% अनुभव, ज़ेन और आइटम।',
   'sanctuary.timeLeft': 'बचा समय: {time}',
   'sanctuary.timeLeftTickets': 'बचा समय: {time} (टिकट: {tickets})',
-  'sanctuary.daily': 'दैनिक समय: {time} ({normal}, VIP के साथ {vip})। 00:00 UTC पर फिर शुरू होता है।',
+  'sanctuary.daily': 'एक टिकट दिन के लिए {time} खोलता है ({normal}, VIP के साथ {vip}), 00:00 UTC तक।',
   'sanctuary.icarus': 'Icarus अभयारण्य',
   'sanctuary.karutan': 'Karutan अभयारण्य',
   'sanctuary.zone': 'अभयारण्य {n}',

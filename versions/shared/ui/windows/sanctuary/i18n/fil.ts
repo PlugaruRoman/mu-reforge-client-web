@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'Tagapag-ingat ng Sanctuary',
-  'sanctuary.about': 'Mga lugar ng pangangaso na walang PvP: 80% experience, zen at item.',
+  'sanctuary.about': 'Mga lugar ng pangangaso na walang PvP: 85% experience, zen at item.',
   'sanctuary.timeLeft': 'Natitirang oras: {time}',
   'sanctuary.timeLeftTickets': 'Natitirang oras: {time} (ticket: {tickets})',
-  'sanctuary.daily': 'Oras bawat araw: {time} ({normal}, {vip} kapag VIP). Nagsisimula ulit sa 00:00 UTC.',
+  'sanctuary.daily': 'Isang tiket ay nagbubukas ng {time} para sa araw ({normal}, {vip} kung VIP), hanggang 00:00 UTC.',
   'sanctuary.icarus': 'Icarus Sanctuary',
   'sanctuary.karutan': 'Karutan Sanctuary',
   'sanctuary.zone': 'Sanctuary {n}',

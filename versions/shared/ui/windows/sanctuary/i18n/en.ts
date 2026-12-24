@@ -2,10 +2,10 @@
 
 const en = {
   'sanctuary.title': 'Sanctuary Keeper',
-  'sanctuary.about': 'Hunting grounds without PvP: 80% experience, zen and items.',
+  'sanctuary.about': 'Hunting grounds without PvP: 85% experience, zen and items.',
   'sanctuary.timeLeft': 'Time left: {time}',
   'sanctuary.timeLeftTickets': 'Time left: {time} (tickets: {tickets})',
-  'sanctuary.daily': 'Daily time: {time} ({normal}, {vip} with VIP). Starts again at 00:00 UTC.',
+  'sanctuary.daily': 'One ticket opens {time} for the day ({normal}, {vip} with VIP), until 00:00 UTC.',
   'sanctuary.icarus': 'Icarus Sanctuary',
   'sanctuary.karutan': 'Karutan Sanctuary',
   'sanctuary.zone': 'Sanctuary {n}',

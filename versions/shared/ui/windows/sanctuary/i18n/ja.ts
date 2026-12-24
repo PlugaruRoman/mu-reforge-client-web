@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': '聖域の番人',
-  'sanctuary.about': 'PvPのない狩り場：経験値・ゼン・アイテムは80%。',
+  'sanctuary.about': 'PvPのない狩り場：経験値・ゼン・アイテムは85%。',
   'sanctuary.timeLeft': '残り時間：{time}',
   'sanctuary.timeLeftTickets': '残り時間：{time}（チケット：{tickets}）',
-  'sanctuary.daily': '1日の時間：{time}（{normal}、VIPは{vip}）。00:00 UTCに更新。',
+  'sanctuary.daily': 'チケット1枚でその日の {time} が開きます（通常 {normal}、VIP {vip}）。00:00 UTC まで。',
   'sanctuary.icarus': 'イカルスの聖域',
   'sanctuary.karutan': 'カルタンの聖域',
   'sanctuary.zone': '聖域 {n}',

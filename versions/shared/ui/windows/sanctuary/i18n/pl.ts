@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'Strażnik sanktuariów',
-  'sanctuary.about': 'Łowiska bez PvP: 80% doświadczenia, zenów i przedmiotów.',
+  'sanctuary.about': 'Łowiska bez PvP: 85% doświadczenia, zenów i przedmiotów.',
   'sanctuary.timeLeft': 'Pozostały czas: {time}',
   'sanctuary.timeLeftTickets': 'Pozostały czas: {time} (bilety: {tickets})',
-  'sanctuary.daily': 'Czas dzienny: {time} ({normal}, {vip} z VIP). Odnawia się o 00:00 UTC.',
+  'sanctuary.daily': 'Jeden bilet otwiera {time} na dzień ({normal}, {vip} z VIP), do 00:00 UTC.',
   'sanctuary.icarus': 'Sanktuarium Icarus',
   'sanctuary.karutan': 'Sanktuarium Karutan',
   'sanctuary.zone': 'Sanktuarium {n}',

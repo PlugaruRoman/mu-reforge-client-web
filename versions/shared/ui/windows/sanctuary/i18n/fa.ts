@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'نگهبان پناهگاه‌ها',
-  'sanctuary.about': 'شکارگاه‌های بدون PvP: ‏80% تجربه، زن و آیتم.',
+  'sanctuary.about': 'شکارگاه‌های بدون PvP: ‏85% تجربه، زن و آیتم.',
   'sanctuary.timeLeft': 'زمان باقی‌مانده: {time}',
   'sanctuary.timeLeftTickets': 'زمان باقی‌مانده: {time} (بلیت‌ها: {tickets})',
-  'sanctuary.daily': 'زمان روزانه: {time} ({normal}، {vip} با VIP). ساعت 00:00 UTC از نو شروع می‌شود.',
+  'sanctuary.daily': 'یک بلیت {time} را برای آن روز باز می‌کند ({normal}، {vip} با VIP)، تا 00:00 UTC.',
   'sanctuary.icarus': 'پناهگاه ایکاروس',
   'sanctuary.karutan': 'پناهگاه کاروتان',
   'sanctuary.zone': 'پناهگاه {n}',

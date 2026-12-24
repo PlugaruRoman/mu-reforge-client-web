@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'ผู้พิทักษ์สถานศักดิ์สิทธิ์',
-  'sanctuary.about': 'พื้นที่ล่าไม่มี PvP: ค่าประสบการณ์ เซน และไอเทม 80%',
+  'sanctuary.about': 'พื้นที่ล่าไม่มี PvP: ค่าประสบการณ์ เซน และไอเทม 85%',
   'sanctuary.timeLeft': 'เวลาที่เหลือ: {time}',
   'sanctuary.timeLeftTickets': 'เวลาที่เหลือ: {time} (ตั๋ว: {tickets})',
-  'sanctuary.daily': 'เวลาต่อวัน: {time} ({normal}, VIP {vip}) เริ่มใหม่เวลา 00:00 UTC',
+  'sanctuary.daily': 'ตั๋วหนึ่งใบเปิด {time} สำหรับวันนั้น ({normal}, {vip} กับ VIP) จนถึง 00:00 UTC',
   'sanctuary.icarus': 'สถานศักดิ์สิทธิ์ Icarus',
   'sanctuary.karutan': 'สถานศักดิ์สิทธิ์ Karutan',
   'sanctuary.zone': 'สถานศักดิ์สิทธิ์ {n}',

@@ -4,10 +4,10 @@ import type en from './en';
 
 export default {
   'sanctuary.title': 'حارس الملاذات',
-  'sanctuary.about': 'مناطق صيد بلا PvP: ‏80% من الخبرة والزين والأغراض.',
+  'sanctuary.about': 'مناطق صيد بلا PvP: ‏85% من الخبرة والزين والأغراض.',
   'sanctuary.timeLeft': 'الوقت المتبقي: {time}',
   'sanctuary.timeLeftTickets': 'الوقت المتبقي: {time} (التذاكر: {tickets})',
-  'sanctuary.daily': 'الوقت اليومي: {time} ({normal}، {vip} مع VIP). يتجدد عند 00:00 UTC.',
+  'sanctuary.daily': 'تذكرة واحدة تفتح {time} لليوم ({normal}، {vip} مع VIP)، حتى 00:00 UTC.',
   'sanctuary.icarus': 'ملاذ إيكاروس',
   'sanctuary.karutan': 'ملاذ كاروتان',
   'sanctuary.zone': 'ملاذ {n}',
