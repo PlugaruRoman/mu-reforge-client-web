@@ -34,7 +34,7 @@ import { Social } from '@/modules/social/social';
 import { StorageKind } from '@/modules/inventory/itemStorage';
 import { defenseColour, eventColour, statColour } from './buffColours';
 import { exactValue } from '@versions/reforge/packets/buffValues';
-import { defenseText, fruitPoints, fullSet } from './lines';
+import { defenseText, fruitPoints, fullSet, gladiatorStatHint } from './lines';
 import { pkTextColour, PVP_NEUTRAL } from '@/controllers/interface/nameTags';
 import {
   BaseClass,
@@ -168,6 +168,7 @@ const StatRow = observer(
     details,
     detailX = DETAIL_X,
     firstDy = DETAIL_FIRST_DY,
+    hint,
   }: {
     label: string;
     /** Strength + AddStrength and the rest. */
@@ -179,6 +180,8 @@ const StatRow = observer(
     details: DetailLine[];
     detailX?: number;
     firstDy?: number;
+    /** Mu Reforge A4MG: what this stat adds, shown while the pointer is over the row's name. */
+    hint?: string;
   }) => {
     const points = Hero.points;
     const hasPoints = points > 0;
@@ -236,6 +239,7 @@ const StatRow = observer(
 
         <div
           className="stat-label"
+          title={hint}
           style={{
             left: LABEL_X,
             top: y,
@@ -482,6 +486,11 @@ export const CharacterInfo = observer(() => {
     picked: held?.fromStorage === StorageKind.Inventory ? { slot: held.fromSlot, item: held.item } : null,
   });
 
+  // Mu Reforge A4MG: the gladiator's stat rows say what each stat adds (lines.ts gladiatorStatHint).
+  const gladiatorHint = (stat: 'str' | 'agi' | 'vit' | 'ene', value: number) =>
+    base === BaseClass.MagicGladiator
+      ? gladiatorStatHint(stat, value, playerData.classDamageFactor, playerData.physicalDamageFactor)
+      : undefined;
   const strengthDetails: DetailLine[] = [];
 
   const damageMin = Math.min(stats.damageMin, stats.damageMax);
@@ -818,6 +827,7 @@ export const CharacterInfo = observer(() => {
         y={ROW_Y.strength}
         stat={StatType.Strength}
         details={strengthDetails}
+        hint={gladiatorHint('str', stats.totals.str)}
         firstDy={DETAIL_FIRST_DY_STRENGTH}
       />
       <StatRow
@@ -827,6 +837,7 @@ export const CharacterInfo = observer(() => {
         y={ROW_Y.agility}
         stat={StatType.Agility}
         details={agilityDetails}
+        hint={gladiatorHint('agi', stats.totals.agi)}
       />
       <StatRow
         label={t('stat.short.vitality')}
@@ -835,6 +846,7 @@ export const CharacterInfo = observer(() => {
         y={ROW_Y.vitality}
         stat={StatType.Vitality}
         details={vitalityDetails}
+        hint={gladiatorHint('vit', stats.totals.vit)}
       />
       <StatRow
         label={t('stat.short.energy')}
@@ -843,6 +855,7 @@ export const CharacterInfo = observer(() => {
         y={ROW_Y.energy}
         stat={StatType.Energy}
         details={energyDetails}
+        hint={gladiatorHint('ene', stats.totals.ene)}
         detailX={DETAIL_X_ENERGY}
       />
       {}
