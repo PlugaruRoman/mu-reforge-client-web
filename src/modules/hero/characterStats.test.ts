@@ -4,7 +4,7 @@ import type { Item } from '@/ecs/world';
 import { CharacterClassNumber } from '@/core/types';
 import { itemOptionTables, itemSetTables, loadItemOptionTables, loadItemSetTables, type ItemOptionTables } from '@/controllers/assets';
 import { itemStats } from '@/controllers/item_rules';
-import { attackSpeedOf, berserkerDefenseLoss, deriveCharacterStats, skillDamagePercent, BaseClass, windowAttackSpeed, wizardryEnhanceMinimum } from './characterStats';
+import { attackSpeedOf, berserkerDefenseLoss, deriveCharacterStats, elfGreaterDamage, elfHeal, skillDamagePercent, BaseClass, windowAttackSpeed, wizardryEnhanceMinimum } from './characterStats';
 
 type AddOptions = ItemOptionTables['addOptions'][number][];
 
@@ -120,6 +120,11 @@ describe('the character window skill damage', () => {
     expect(skillDamagePercent(BaseClass.DarkLord, stats(0))).toBe(139);
     expect(skillDamagePercent(BaseClass.MagicGladiator, stats(5000))).toBe(86);
     expect(skillDamagePercent(BaseClass.Wizard, stats(5000))).toBe(89);
+    // A4ELF: the elf's own buffs in its energy block, as the server casts them (3 + energy / 7, share past 8 % ever slower).
+    expect(Math.trunc(elfGreaterDamage(14535).flat)).toBe(2079);
+    expect(elfGreaterDamage(14535).share).toBeCloseTo(0.048, 4);
+    expect(Math.trunc(elfGreaterDamage(7000, 10).flat)).toBe(1103);
+    expect(Math.trunc(elfHeal(10000).flat)).toBe(2005);
   });
 });
 

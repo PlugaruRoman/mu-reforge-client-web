@@ -38,6 +38,9 @@ import { pkTextColour, PVP_NEUTRAL } from '@/controllers/interface/nameTags';
 import {
   BaseClass,
   deriveCharacterStats,
+  elfGreaterDamage,
+  elfGreaterDefense,
+  elfHeal,
   fistSkillDamagePercent,
   getBaseClass,
   getClassName,
@@ -620,9 +623,21 @@ export const CharacterInfo = observer(() => {
     totalLevel: 0,
   };
   const skillDamage = t('charInfo.skillDamage', { value: skillDamagePercent(base, skillStats) });
-  energyDetails.push({
-    text: base === BaseClass.RageFighter ? `${skillDamage} / ${fistSkillDamagePercent(skillStats)}%` : skillDamage,
-  });
+  if (base === BaseClass.Elf) {
+    // Mu Reforge (A4ELF, 2026-12-25): the elf's skill damage % grows with agility (server: 0.72 + agility / 5185), so its
+    // line stands under agility, as on the desktop client. Energy shows the elf's own support buffs instead, exactly as
+    // the server casts them (elfGreaterDamage & co., master skills 420/422, 417/423 and 413 included).
+    agilityDetails.push({ color: TEXT_COLOR.white, text: skillDamage });
+    const buffLine = (key: Parameters<typeof t>[0], buff: { flat: number; share: number }) =>
+      energyDetails.push({ text: t(key, { flat: Math.trunc(buff.flat), share: (buff.share * 100).toFixed(1) }) });
+    buffLine('charInfo.elfGreaterDamage', elfGreaterDamage(stats.totals.ene, skills.masterSkillValue(420) + skills.masterSkillValue(422)));
+    buffLine('charInfo.elfGreaterDefense', elfGreaterDefense(stats.totals.ene, skills.masterSkillValue(417) + skills.masterSkillValue(423)));
+    buffLine('charInfo.elfHeal', elfHeal(stats.totals.ene, skills.masterSkillValue(413)));
+  } else {
+    energyDetails.push({
+      text: base === BaseClass.RageFighter ? `${skillDamage} / ${fistSkillDamagePercent(skillStats)}%` : skillDamage,
+    });
+  }
 
   // Mu Reforge: what the hero's hits on another player are multiplied with (C1 ED 03, Stats.AttackDamageIncreasePvp):
   // the class duel factor times the build affinity, the energy knight's share included (2026-12-25). The Dark Lord's
