@@ -33,6 +33,7 @@ import { Bag } from '@/modules/inventory';
 import { Social } from '@/modules/social/social';
 import { StorageKind } from '@/modules/inventory/itemStorage';
 import { defenseColour, eventColour, statColour } from './buffColours';
+import { exactValue } from '@versions/reforge/packets/buffValues';
 import { defenseText, fruitPoints, fullSet } from './lines';
 import { pkTextColour, PVP_NEUTRAL } from '@/controllers/interface/nameTags';
 import {
