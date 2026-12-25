@@ -1,0 +1,189 @@
+@import (reference) '@/controllers/interface/components/mu_text/style.less';
+// The quick panel (our client's themes/legacy/reforge_quick_panel.rcss): the N menu's stone icon plates in a dark
+// bronze-edged column. The sizes are `PANEL` in state.ts, which places the panel by them.
+.quick-panel {
+  .mu-font();
+  position: absolute;
+  box-sizing: border-box;
+  transform-origin: 0 0;
+  pointer-events: auto;
+  user-select: none;
+  background: rgba(0, 0, 0, 0.67);
+  border: 1px solid #6b5a30;
+  font-size: 9px;
+  text-shadow: 1px 1px 0 #000;
+
+  // As wide as its longest text.
+  &.wide {
+    width: max-content;
+    max-width: 130px;
+  }
+
+  .qp-handle {
+    position: relative;
+    height: 9px;
+    padding-top: 2px;
+    box-sizing: border-box;
+
+    &.draggable {
+      cursor: move;
+      touch-action: none;
+    }
+
+    &:hover .qp-grip {
+      background: #ffe196;
+    }
+  }
+
+  .qp-grip {
+    width: 16px;
+    height: 1px;
+    margin: 1px auto;
+    background: #8a6a36;
+  }
+
+  .qp-button {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    height: 27px;
+    margin: 0 1px 1px;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(210, 160, 70, 0.24);
+    }
+
+    &.on {
+      background: rgba(120, 90, 30, 0.43);
+    }
+
+    &.alert .qp-info {
+      color: #78e678;
+    }
+  }
+
+  // The 36 x 29 plate drawn 30 x 24.
+  .qp-icon {
+    flex: none;
+    width: 30px;
+    height: 24px;
+    margin-top: 1px;
+    pointer-events: none;
+
+    > * {
+      transform: scale(0.83);
+      transform-origin: 0 0;
+    }
+  }
+
+  .qp-dot {
+    position: absolute;
+    left: 24px;
+    top: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: #78e678;
+    pointer-events: none;
+  }
+
+  .qp-text {
+    min-width: 0;
+    margin: 1px 5px 0 3px;
+    pointer-events: none;
+  }
+
+  .qp-label,
+  .qp-info {
+    height: 12px;
+    line-height: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .qp-label {
+    color: #dcdce4;
+  }
+
+  .qp-info {
+    color: #ffe196;
+  }
+
+  .qp-footer {
+    display: flex;
+    height: 12px;
+    margin: 0 1px 1px;
+  }
+
+  .qp-small {
+    flex: 1 1 0;
+    line-height: 11px;
+    text-align: center;
+    cursor: pointer;
+    color: #b4b4c3;
+
+    &:hover {
+      color: #ffe196;
+      background: rgba(210, 160, 70, 0.24);
+    }
+  }
+
+  // A row: the handle, the plates at full size, the fold button.
+  &.phone {
+    display: flex;
+
+    // Beside the notch until it is dragged.
+    &.home {
+      margin-left: env(safe-area-inset-left, 0px);
+    }
+
+    .qp-handle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      width: 22px;
+      height: 100%;
+      padding: 0;
+    }
+
+    .qp-grip {
+      width: 1px;
+      height: 16px;
+      margin: 0;
+    }
+
+    .qp-handle .qp-dot {
+      left: 14px;
+    }
+
+    .qp-button {
+      width: 36px;
+      height: 29px;
+      margin: 1px;
+    }
+
+    .qp-icon {
+      width: 36px;
+      height: 29px;
+      margin: 0;
+
+      > * {
+        transform: none;
+      }
+    }
+
+    .qp-footer {
+      width: 22px;
+      height: 100%;
+      margin: 0;
+    }
+
+    .qp-small {
+      line-height: 30px;
+      font-size: 16px;
+    }
+  }
+}

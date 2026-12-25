@@ -33,4 +33,5 @@ export const REFORGE_ONLY_MODULES: readonly string[] = [
   'quest_board',
   'guild_browser',
   'party_search',
+  'missions',
 ];

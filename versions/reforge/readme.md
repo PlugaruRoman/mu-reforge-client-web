@@ -23,6 +23,8 @@ plug-ins: the `...Extended` packets and the 5-15 byte `ItemSerializerExtended` i
 - `packets/eventPackets.ts`: the hand-written event frames (C2 CC 01 invasion status, C1 E2 01 / 02
   TvT, C1 E3 01 / 03 Deep Dungeon, C1 DA 01 hunting log), read by the modules `invasions`, `tvt`,
   `deep_dungeon` and `hunt_log`. The event list (C1 97) is generated; `event_list` reads it.
+- `packets/missions.ts`: the hand-written mission frames (C2 FB 01 list, C1 FB 02 claim result), read by
+  `missions`.
 - UI: the registry loads Season 6's (`../season6/ui`); there is no `ui/` here.
 
 ## How it works

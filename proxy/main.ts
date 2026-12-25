@@ -162,8 +162,9 @@ const BAND_MAX_RECEIVERS = Number(process.env.BAND_MAX_RECEIVERS ?? 48);
 
 /**
  * The map ping relay (documentation/ping/ARCHITECTURE.md): pointer frames
- * (`C1 .. FB`) never reach the game server either; each is relayed to the
- * sockets whose character can see the sender. `PING=off` swallows them.
+ * (`C1 .. FB`) never reach the game server while it is on; each is relayed to the
+ * sockets whose character can see the sender. `PING=off` passes them to the
+ * game server (Mu Reforge's Missions are C1 FB, clientFrames.ts).
  * Needs `TRACK` on, same as the band.
  */
 const PING_ENABLED = envSwitch(process.env, "PING", false);
@@ -747,11 +748,11 @@ Bun.serve<WebSocketData>({
 
       // A band frame is the proxy's while `BAND` is on (relayed, or swallowed
       // without the tracker); with `BAND=off` C1 FA goes to the game server
-      // (Mu Reforge's Item Collections, clientFrames.ts). A ping frame is always
-      // the proxy's. Both before the log and the write, never shown to the sniffers.
+      // (Mu Reforge's Item Collections, clientFrames.ts). The same for a ping frame,
+      // `PING` and C1 FB (Missions). Both before the log and the write, never shown to the sniffers.
       if (typeof message !== "string") {
         const bytes = asBufferSource(message) as Uint8Array;
-        const route = routeClientFrame(bytes, BAND_ENABLED);
+        const route = routeClientFrame(bytes, BAND_ENABLED, PING_ENABLED);
         if (route === "band") {
           if (band && relay.data.band) band.receive(relay.data.band, bytes);
           return;

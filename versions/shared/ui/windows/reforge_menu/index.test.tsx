@@ -47,6 +47,7 @@ describe('the Mu Reforge menu', () => {
       ['death_records', 'Y'],
       ['guest_access', 'L'],
       ['event_list', 'B'],
+      ['missions', ''],
       ['hunt_log', ''],
       ['golden_invasion', ''],
       ['reforge_market', ''],
@@ -55,6 +56,8 @@ describe('the Mu Reforge menu', () => {
     ]);
     expect(menuEntries('settings').map(e => e.id)).toEqual([
       'radar',
+      'quick_panel',
+      'quick_panel_position',
       'camera3d',
       'reset_view',
       'auto_party',

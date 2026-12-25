@@ -1,0 +1,188 @@
+// The Missions window (our client's themes/legacy/reforge_missions.rcss, 580 x 408) in the reforge shell.
+.reforge-missions {
+  .ms-columns {
+    display: flex;
+    gap: 8px;
+    height: 276px;
+  }
+
+  .ms-left {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .ms-right {
+    flex: 0 0 222px;
+  }
+
+  .ms-placeholder {
+    line-height: 44px;
+    text-align: center;
+    color: #a8a8a8;
+  }
+
+  .ms-row {
+    height: 23px;
+    cursor: pointer;
+
+    &:nth-child(even) {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    &:hover {
+      background: rgba(210, 160, 70, 0.27);
+    }
+
+    &.selected {
+      background: linear-gradient(90deg, rgba(150, 110, 40, 0.7), rgba(150, 110, 40, 0.2));
+
+      .ms-name {
+        color: #fff;
+      }
+    }
+
+    &.bonus .ms-name {
+      color: #ffe196;
+    }
+
+    &.done > * {
+      color: #808080;
+    }
+  }
+
+  .ms-cycle {
+    text-align: center;
+    color: #c8b48c;
+  }
+
+  .ms-name {
+    flex: 1 1 0;
+    min-width: 0;
+    color: #e6e2c8;
+  }
+
+  .ms-status {
+    box-sizing: border-box;
+    padding: 0 3px;
+  }
+
+  // A progress bar with its numbers centred on it.
+  .ms-bar {
+    position: relative;
+    box-sizing: border-box;
+    height: 15px;
+    line-height: 13px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #5a4a2c;
+  }
+
+  .ms-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: linear-gradient(#96702c, #5c3e14);
+  }
+
+  .ms-bar-text {
+    position: relative;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+  }
+
+  // The reward waits.
+  .ready .ms-bar-text {
+    color: #78e678;
+    font-weight: bold;
+  }
+
+  .done .ms-bar-text {
+    color: #808080;
+  }
+
+  .ms-detail {
+    padding: 4px 7px 0;
+  }
+
+  .ms-detail-name {
+    height: 20px;
+    line-height: 20px;
+    margin-bottom: 4px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: bold;
+    color: #ffe196;
+    background: linear-gradient(90deg, transparent, rgba(150, 110, 40, 0.45), transparent);
+  }
+
+  .ms-caption {
+    height: 16px;
+    line-height: 16px;
+    padding-left: 6px;
+    white-space: nowrap;
+    color: #ffd927;
+    border-left: 2px solid #ffd927;
+    border-bottom: 1px solid #5a4a2c;
+  }
+
+  .ms-rewards {
+    display: flex;
+    height: 47px;
+    margin-top: 4px;
+  }
+
+  .ms-reward {
+    flex: none;
+    width: 41px;
+  }
+
+  .ms-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    margin: 0 auto;
+    overflow: hidden;
+    font-weight: bold;
+    color: #ffe196;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #5a4a2c;
+
+    .item-icon {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .ms-amount {
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+  }
+
+  .acct-btn.rf-btn.ms-claim {
+    display: block;
+    margin: 2px auto 4px;
+  }
+
+  .ms-need {
+    min-height: 52px;
+    margin-top: 2px;
+    color: #e6dcc8;
+  }
+
+  .ms-time {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    color: #ffd927;
+
+    .ms-time-value {
+      color: #fff;
+    }
+  }
+}

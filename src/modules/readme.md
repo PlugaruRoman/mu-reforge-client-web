@@ -80,6 +80,7 @@ Controllers, ECS systems and `app/boot.tsx` add theirs at runtime, after the mod
 - [item_collections](item_collections/readme.md): Mu Reforge's Item Collections (C1/C2 FA): catalog, register.
 - [jewel_bank](jewel_bank/readme.md): Mu Reforge's account jewel bank (D3): counts, withdraw, deposit from the bag.
 - [marketplace](marketplace/readme.md): player marketplace window state and its service link.
+- [missions](missions/readme.md): Mu Reforge's daily and weekly missions (FB): progress, rewards, claim.
 - [mu_helper](mu_helper/readme.md): MU Helper config codec, settings and the auto-hunt loop.
 - [npc_shop](npc_shop/readme.md): NPC talk and merchant packets, the merchant window (`Merchant`).
 - [options](options/readme.md): player settings (`GameOptions`), mobile skill slots, saved hot keys.

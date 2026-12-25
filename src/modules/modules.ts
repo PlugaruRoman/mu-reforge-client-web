@@ -58,6 +58,7 @@ import reforgeMix from './reforge_mix/module';
 import questBoard from './quest_board/module';
 import guildBrowser from './guild_browser/module';
 import partySearch from './party_search/module';
+import missions from './missions/module';
 import gm from './gm/module';
 import credits from './credits/module';
 
@@ -119,6 +120,7 @@ export const MODULES: readonly ModuleDef[] = [
   questBoard,
   guildBrowser,
   partySearch,
+  missions,
   gm,
   credits,
 ];

@@ -12,12 +12,14 @@ import { DEATH_RECORDS_WINDOW } from '@/modules/olympiad';
 import { GUEST_ACCESS_WINDOW, ReforgeHud } from '@/modules/reforge_hud';
 import { huntLogShown, toggleHuntLog } from '@/modules/hunt_log';
 import { GoldenInvasion, goldenInvasionRuns, setGoldenPanelClosed } from '@/modules/invasions';
+import { MISSIONS_WINDOW } from '@/modules/missions';
 import { serverNow } from '@/controllers/net/serverTime';
 import { MuHelper } from '@/modules/mu_helper';
 import { ReforgeMarket } from '@/modules/reforge_market';
 import { EVENT_TIMER_WINDOW } from '../event_timer';
 import { EVENT_LIST_WINDOW } from '../event_list';
 import { ITEM_COLLECTIONS_ID, toggleItemCollections } from '../item_collections';
+import { QUICK_PANEL_PLACEMENT, QuickPanel, toggleQuickPanel } from '../quick_panel/state';
 
 /**
  * Our client's Mu Reforge menu (UI/Reforge/ReforgeMenuEntries.cpp, N): one tile per Mu Reforge window
@@ -97,6 +99,8 @@ export const MENU_ENTRIES: readonly MenuEntry[] = [
     available: () => !ReforgeHud.isGuest,
   },
   windowTile(EVENT_LIST_WINDOW, 'eventList.title', 'reforgeMenu.desc.eventList', 'B', 'eventlist', 'event_list'),
+  // Our client's art for it is the Event List's plate too.
+  windowTile(MISSIONS_WINDOW, 'missions.title', 'reforgeMenu.desc.missions', '', 'eventlist', 'missions'),
   {
     id: 'hunt_log',
     labelKey: 'huntLog.title',
@@ -138,6 +142,28 @@ export const MENU_ENTRIES: readonly MenuEntry[] = [
   windowTile('options', 'options.title', 'reforgeMenu.desc.options', 'O', 'options'),
 
   optionTile('radar', 'reforgeMenu.radar', 'reforgeMenu.desc.radar', 'radar', 'minimapCorner'),
+  {
+    id: 'quick_panel',
+    labelKey: 'quickPanel.title',
+    descKey: 'reforgeMenu.desc.quickPanel',
+    key: '',
+    icon: 'hudbuttons',
+    kind: 'setting',
+    module: 'reforge_hud',
+    isOn: () => QuickPanel.shown,
+    toggle: () => toggleQuickPanel('shown'),
+  },
+  {
+    id: 'quick_panel_position',
+    labelKey: 'quickPanel.resetPosition',
+    descKey: 'reforgeMenu.desc.quickPanelPosition',
+    key: '',
+    icon: 'hudbuttons',
+    kind: 'action',
+    module: 'reforge_hud',
+    isOn: () => false,
+    toggle: () => MuWindows.reset(QUICK_PANEL_PLACEMENT),
+  },
   optionTile('camera3d', 'reforgeMenu.camera3d', 'reforgeMenu.desc.camera3d', 'camera3d', 'cameraControl'),
   {
     id: 'reset_view',
