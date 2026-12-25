@@ -21,6 +21,8 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Шанс защиты: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Получаемый урон в PvP ×{value}',
+  'charInfo.pvpDamage': 'Урон в PvP ×{value}',
+  'charInfo.comboBonus': 'Бонус комбо +{value}',
   'charInfo.vitalityPve': 'Против монстров: урон ×{damage}, получаемый ×{taken}',
   'charInfo.meleeDamage': 'Урон в ближнем бою: {value}%',
   'charInfo.mana': 'Мана: {current} / {max}',

@@ -21,6 +21,8 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Taux de défense : {value} (+{bonus})',
   'charInfo.hp': 'PV : {current} / {max}',
   'charInfo.pvpDamageTaken': 'Dégâts subis en PvP ×{value}',
+  'charInfo.pvpDamage': 'Dégâts PvP ×{value}',
+  'charInfo.comboBonus': 'Bonus de combo +{value}',
   'charInfo.vitalityPve': 'Contre les monstres : dégâts ×{damage}, subis ×{taken}',
   'charInfo.meleeDamage': 'Dégâts de mêlée : {value}%',
   'charInfo.mana': 'Mana : {current} / {max}',

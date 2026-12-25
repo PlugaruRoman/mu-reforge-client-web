@@ -20,6 +20,8 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Skuteczność obrony: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Otrzymywane obrażenia PvP ×{value}',
+  'charInfo.pvpDamage': 'Obrażenia PvP ×{value}',
+  'charInfo.comboBonus': 'Bonus combo +{value}',
   'charInfo.vitalityPve': 'Przeciw potworom: obrażenia ×{damage}, otrzymywane ×{taken}',
   'charInfo.meleeDamage': 'Obrażenia wręcz: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',

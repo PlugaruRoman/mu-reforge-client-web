@@ -21,6 +21,8 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Abwehrrate: {value} (+{bonus})',
   'charInfo.hp': 'LP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Erlittener PvP-Schaden ×{value}',
+  'charInfo.pvpDamage': 'PvP-Schaden ×{value}',
+  'charInfo.comboBonus': 'Kombo-Bonus +{value}',
   'charInfo.vitalityPve': 'Gegen Monster: Schaden ×{damage}, erlitten ×{taken}',
   'charInfo.meleeDamage': 'Nahkampfschaden: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',

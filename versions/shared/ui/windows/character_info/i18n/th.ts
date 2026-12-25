@@ -21,6 +21,8 @@ export default {
   'charInfo.defenseRatePvpBonus': 'อัตราป้องกันสำเร็จ: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'ความเสียหายที่ได้รับใน PvP ×{value}',
+  'charInfo.pvpDamage': 'ความเสียหาย PvP ×{value}',
+  'charInfo.comboBonus': 'โบนัสคอมโบ +{value}',
   'charInfo.vitalityPve': 'ต่อมอนสเตอร์: ความเสียหาย ×{damage}, ที่ได้รับ ×{taken}',
   'charInfo.meleeDamage': 'ดาเมจระยะประชิด: {value}%',
   'charInfo.mana': 'มานา: {current} / {max}',

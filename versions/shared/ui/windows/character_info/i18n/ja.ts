@@ -21,6 +21,8 @@ export default {
   'charInfo.defenseRatePvpBonus': '防御成功率：{value} (+{bonus})',
   'charInfo.hp': 'HP：{current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP被ダメージ ×{value}',
+  'charInfo.pvpDamage': 'PvPダメージ ×{value}',
+  'charInfo.comboBonus': 'コンボボーナス +{value}',
   'charInfo.vitalityPve': '対モンスター: 与ダメージ ×{damage}, 被ダメージ ×{taken}',
   'charInfo.meleeDamage': '近接ダメージ：{value}%',
   'charInfo.mana': 'MP：{current} / {max}',

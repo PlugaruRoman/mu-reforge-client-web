@@ -20,6 +20,8 @@ export default {
   'charInfo.defenseRatePvpBonus': 'نرخ دفاع: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'آسیب دریافتی در PvP ×{value}',
+  'charInfo.pvpDamage': 'آسیب PvP ×{value}',
+  'charInfo.comboBonus': 'پاداش کمبو +{value}',
   'charInfo.vitalityPve': 'در برابر هیولاها: آسیب ×{damage}، دریافتی ×{taken}',
   'charInfo.meleeDamage': 'آسیب نبرد نزدیک: {value}%',
   'charInfo.mana': 'مانا: {current} / {max}',

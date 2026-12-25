@@ -21,6 +21,8 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Rată de apărare: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Daune primite în PvP ×{value}',
+  'charInfo.pvpDamage': 'Daune PvP ×{value}',
+  'charInfo.comboBonus': 'Bonus combo +{value}',
   'charInfo.vitalityPve': 'Contra monștrilor: daune ×{damage}, primite ×{taken}',
   'charInfo.meleeDamage': 'Daune corp la corp: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',

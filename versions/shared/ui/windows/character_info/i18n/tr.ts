@@ -17,6 +17,8 @@ export default {
   'charInfo.defenseRatePvp': 'Savunma oranı: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Alınan PvP hasarı ×{value}',
+  'charInfo.pvpDamage': 'PvP hasarı ×{value}',
+  'charInfo.comboBonus': 'Kombo bonusu +{value}',
   'charInfo.vitalityPve': 'Canavarlara karşı: hasar ×{damage}, alınan ×{taken}',
   'charInfo.meleeDamage': 'Yakın Dövüş Hasarı: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',

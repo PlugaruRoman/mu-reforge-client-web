@@ -624,6 +624,26 @@ export const CharacterInfo = observer(() => {
     text: base === BaseClass.RageFighter ? `${skillDamage} / ${fistSkillDamagePercent(skillStats)}%` : skillDamage,
   });
 
+  // Mu Reforge: what the hero's hits on another player are multiplied with (C1 ED 03, Stats.AttackDamageIncreasePvp):
+  // the class duel factor times the build affinity, the energy knight's share included (2026-12-25). The Dark Lord's
+  // command row starts right under the skill line, so it has no room for it - as on the desktop and legacy clients.
+  if (base !== BaseClass.DarkLord) {
+    energyDetails.push({
+      text: t('charInfo.pvpDamage', { value: playerData.pvpDamageFactor.toFixed(2) }),
+    });
+  }
+
+  // Mu Reforge: the knight's flat combo damage, added to the last hit of a completed combo after its multiplier and past
+  // the defense: (strength + agility + energy) / 9 (server ClassDarkKnight, Stats.ComboBonus; energy instead of vitality
+  // since 2026-12-25, as in the original game).
+  if (base === BaseClass.Knight) {
+    energyDetails.push({
+      text: t('charInfo.comboBonus', {
+        value: Math.floor((skillStats.strength + skillStats.agility + skillStats.energy) / 9),
+      }),
+    });
+  }
+
   // A line without a colour of its own prints in the one set before it: the original sets none for them.
   for (const lines of [strengthDetails, vitalityDetails, energyDetails]) {
     for (let i = 1; i < lines.length; i++) lines[i].color ??= lines[i - 1].color;

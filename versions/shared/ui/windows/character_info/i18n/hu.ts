@@ -17,6 +17,8 @@ export default {
   'charInfo.defenseRatePvp': 'Védési arány: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Elszenvedett PvP sebzés ×{value}',
+  'charInfo.pvpDamage': 'PvP sebzés ×{value}',
+  'charInfo.comboBonus': 'Kombó bónusz +{value}',
   'charInfo.vitalityPve': 'Szörnyek ellen: sebzés ×{damage}, elszenvedett ×{taken}',
   'charInfo.meleeDamage': 'Közelharci sebzés: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
