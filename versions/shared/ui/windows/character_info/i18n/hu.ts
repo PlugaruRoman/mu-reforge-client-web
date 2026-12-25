@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Védési arány: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Elszenvedett PvP sebzés ×{value}',
+  'charInfo.wizardryFromVitality': 'Mágia az életerőből +{min}~{max} (alap)',
   'charInfo.lordCommandSkills': 'Parancsnoki képességek: +{damage} sebzés, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP sebzés ×{value}',
   'charInfo.comboBonus': 'Kombó bónusz +{value}',

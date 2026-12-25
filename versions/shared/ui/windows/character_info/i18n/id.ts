@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Tingkat Pertahanan: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Kerusakan PvP yang diterima ×{value}',
+  'charInfo.wizardryFromVitality': 'Sihir dari vitalitas +{min}~{max} (dasar)',
   'charInfo.lordCommandSkills': 'Skill komando: +{damage} damage, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Damage PvP ×{value}',
   'charInfo.comboBonus': 'Bonus kombo +{value}',

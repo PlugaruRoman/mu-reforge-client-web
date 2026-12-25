@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Tỉ lệ phòng thủ: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Sát thương nhận trong PvP ×{value}',
+  'charInfo.wizardryFromVitality': 'Phép thuật từ sinh lực +{min}~{max} (cơ bản)',
   'charInfo.lordCommandSkills': 'Kỹ năng chỉ huy: +{damage} sát thương, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Sát thương PvP ×{value}',
   'charInfo.comboBonus': 'Thưởng combo +{value}',

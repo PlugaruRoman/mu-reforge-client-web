@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Savunma oranı: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Alınan PvP hasarı ×{value}',
+  'charInfo.wizardryFromVitality': 'Canlılıktan büyü +{min}~{max} (temel)',
   'charInfo.lordCommandSkills': 'Komuta becerileri: +{damage} hasar, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP hasarı ×{value}',
   'charInfo.comboBonus': 'Kombo bonusu +{value}',

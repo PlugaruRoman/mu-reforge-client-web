@@ -547,6 +547,18 @@ export const CharacterInfo = observer(() => {
     color: TEXT_COLOR.white,
     text: t('charInfo.pvpDamageTaken', { value: playerData.pvpDamageTakenFactor.toFixed(2) }),
   });
+
+  // Mu Reforge (A4DW): the wizard's vitality feeds his wizardry (server ClassDarkWizard: vitality / 18 .. vitality / 12,
+  // the "second stat per school"), before the staff rise and the class factor - it was in the energy block's line only.
+  if (base === BaseClass.Wizard) {
+    vitalityDetails.push({
+      color: TEXT_COLOR.white,
+      text: t('charInfo.wizardryFromVitality', {
+        min: Math.floor(stats.totals.vit / 18),
+        max: Math.floor(stats.totals.vit / 12),
+      }),
+    });
+  }
   // Mu Reforge: what the Rage Fighter's vitality does against monsters (C1 ED 03 since 2026-12-25,
   // Stats.VitalityPveDamageFactor - already in the damage shown - and Stats.VitalityPveDamageTakenFactor); 1 for every
   // other class, which gets no line.

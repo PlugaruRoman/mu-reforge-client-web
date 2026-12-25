@@ -21,6 +21,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Rată de apărare: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Daune primite în PvP ×{value}',
+  'charInfo.wizardryFromVitality': 'Magie din vitalitate +{min}~{max} (bază)',
   'charInfo.lordCommandSkills': 'Abilități de comandă: +{damage} daune, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Daune PvP ×{value}',
   'charInfo.comboBonus': 'Bonus combo +{value}',

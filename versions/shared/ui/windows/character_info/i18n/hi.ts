@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'रक्षा दर: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP में मिलने वाला नुकसान ×{value}',
+  'charInfo.wizardryFromVitality': 'जीवन शक्ति से जादू +{min}~{max} (मूल)',
   'charInfo.lordCommandSkills': 'कमांड स्किल: +{damage} नुकसान, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP क्षति ×{value}',
   'charInfo.comboBonus': 'कॉम्बो बोनस +{value}',

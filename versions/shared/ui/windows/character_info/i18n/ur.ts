@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'بچاؤ کی شرح: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP میں ملنے والا نقصان ×{value}',
+  'charInfo.wizardryFromVitality': 'حیاتیت سے جادو +{min}~{max} (بنیادی)',
   'charInfo.lordCommandSkills': 'کمانڈ اسکلز: +{damage} نقصان، +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP نقصان ×{value}',
   'charInfo.comboBonus': 'کومبو بونس +{value}',

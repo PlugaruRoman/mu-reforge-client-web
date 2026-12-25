@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Шанс захисту: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Отримувана шкода в PvP ×{value}',
+  'charInfo.wizardryFromVitality': 'Магія від живучості +{min}~{max} (база)',
   'charInfo.lordCommandSkills': 'Навички командування: +{damage} шкоди, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Шкода в PvP ×{value}',
   'charInfo.comboBonus': 'Бонус комбо +{value}',

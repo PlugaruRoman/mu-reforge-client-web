@@ -21,6 +21,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'อัตราป้องกันสำเร็จ: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'ความเสียหายที่ได้รับใน PvP ×{value}',
+  'charInfo.wizardryFromVitality': 'เวทจากพลังชีวิต +{min}~{max} (พื้นฐาน)',
   'charInfo.lordCommandSkills': 'สกิลบัญชาการ: ความเสียหาย +{damage}, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'ความเสียหาย PvP ×{value}',
   'charInfo.comboBonus': 'โบนัสคอมโบ +{value}',

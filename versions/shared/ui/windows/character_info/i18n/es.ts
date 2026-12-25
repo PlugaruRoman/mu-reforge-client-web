@@ -21,6 +21,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Tasa de defensa: {value} (+{bonus})',
   'charInfo.hp': 'Vida: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Daño recibido en PvP ×{value}',
+  'charInfo.wizardryFromVitality': 'Daño mágico por vitalidad +{min}~{max} (base)',
   'charInfo.lordCommandSkills': 'Habilidades de mando: +{damage} daño, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Daño PvP ×{value}',
   'charInfo.comboBonus': 'Bono de combo +{value}',

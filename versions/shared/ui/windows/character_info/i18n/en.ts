@@ -18,6 +18,7 @@ const en = {
   'charInfo.defenseRatePvpBonus': 'Defense rate: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP damage taken ×{value}',
+  'charInfo.wizardryFromVitality': 'Wizardry from vitality +{min}~{max} (base)',
   'charInfo.lordCommandSkills': 'Command skills: +{damage} damage, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP damage ×{value}',
   'charInfo.comboBonus': 'Combo bonus +{value}',
