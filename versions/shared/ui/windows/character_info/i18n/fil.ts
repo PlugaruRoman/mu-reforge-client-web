@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Antas ng depensa: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Natanggap na pinsala sa PvP ×{value}',
+  'charInfo.vitalityPve': 'Laban sa halimaw: pinsala ×{damage}, natanggap ×{taken}',
   'charInfo.meleeDamage': 'Pinsalang malapitan: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Pinsala ng Mahika: {min}~{max} (+{rate})',

@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Αποφυγή: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Ζημιά που δέχεσαι σε PvP ×{value}',
+  'charInfo.vitalityPve': 'Κατά τεράτων: ζημιά ×{damage}, λαμβανόμενη ×{taken}',
   'charInfo.meleeDamage': 'Ζημιά εγγύς μάχης: {value}%',
   'charInfo.mana': 'Μάνα: {current} / {max}',
   'charInfo.wizardryRate': 'Μαγική ζημιά: {min}~{max} (+{rate})',

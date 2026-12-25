@@ -51,7 +51,10 @@ export function readBuffValues(view: DataView): { effect: number; seconds: numbe
  * `[physicalFactor u32 LE]` follows: Stats.ClassDamageFactor times the weapon damage rise of the weapons held, which
  * multiplies the physical damage only. Since 2026-12-24 the frame is `[C1][14]` and `[pvpDamageTakenFactor u32 LE]`
  * follows: Stats.PvpDamageTakenFactor, the factor on the damage the hero takes from another player (shown in the
- * character window only). The class factor is the server's
+ * character window only). Since 2026-12-25 the frame is `[C1][1C]` and `[vitalityPveDamageFactor u32 LE]
+ * [vitalityPveDamageTakenFactor u32 LE]` follow: what the Rage Fighter's vitality multiplies its damage against monsters
+ * with (Stats.VitalityPveDamageFactor, already part of the class factor) and the damage it takes from monsters
+ * (Stats.VitalityPveDamageTakenFactor); 1 for every other class, shown in the window only. The class factor is the server's
  * Stats.AttackDamageIncrease without its item and buff multipliers, which multiplies every hit (physical, wizardry and
  * curse); the PvP factor multiplies a hit on a player on top of it. Our client reads it in
  * Network/Reforge/BuffValuePackets.cpp. Read by `src/modules/hero/net.ts`.
@@ -78,7 +81,14 @@ const CLASS_DAMAGE_FACTOR_SCALE = 10000;
  */
 export function readClassDamageFactors(
   view: DataView
-): { classFactor: number; pvpFactor: number; physicalFactor: number; pvpDamageTakenFactor: number } | null {
+): {
+  classFactor: number;
+  pvpFactor: number;
+  physicalFactor: number;
+  pvpDamageTakenFactor: number;
+  vitalityPveDamageFactor: number;
+  vitalityPveDamageTakenFactor: number;
+} | null {
   if (view.byteLength < CLASS_DAMAGE_FACTOR_LENGTH) return null;
   const factor = (at: number) => {
     const value = view.getUint32(at, true);
@@ -86,7 +96,17 @@ export function readClassDamageFactors(
   };
   const physicalFactor = view.byteLength >= CLASS_DAMAGE_FACTOR_LENGTH + 4 ? factor(12) : 1;
   const pvpDamageTakenFactor = view.byteLength >= CLASS_DAMAGE_FACTOR_LENGTH + 8 ? factor(16) : 1;
-  return { classFactor: factor(4), pvpFactor: factor(8), physicalFactor, pvpDamageTakenFactor };
+  const hasVitality = view.byteLength >= CLASS_DAMAGE_FACTOR_LENGTH + 16;
+  const vitalityPveDamageFactor = hasVitality ? factor(20) : 1;
+  const vitalityPveDamageTakenFactor = hasVitality ? factor(24) : 1;
+  return {
+    classFactor: factor(4),
+    pvpFactor: factor(8),
+    physicalFactor,
+    pvpDamageTakenFactor,
+    vitalityPveDamageFactor,
+    vitalityPveDamageTakenFactor,
+  };
 }
 
 /**

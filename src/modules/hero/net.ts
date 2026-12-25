@@ -307,6 +307,8 @@ export function installNet(): void {
       Hero.pvpDamageFactor = factors.pvpFactor;
       Hero.physicalDamageFactor = factors.physicalFactor;
       Hero.pvpDamageTakenFactor = factors.pvpDamageTakenFactor;
+      Hero.vitalityPveDamageFactor = factors.vitalityPveDamageFactor;
+      Hero.vitalityPveDamageTakenFactor = factors.vitalityPveDamageTakenFactor;
     });
   });
 

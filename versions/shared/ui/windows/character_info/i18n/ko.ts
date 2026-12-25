@@ -21,6 +21,7 @@ export default {
   'charInfo.defenseRatePvpBonus': '방어 성공률: {value} (+{bonus})',
   'charInfo.hp': '생명력: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP 받는 피해 ×{value}',
+  'charInfo.vitalityPve': '몬스터 상대: 피해 ×{damage}, 받는 피해 ×{taken}',
   'charInfo.meleeDamage': '근접 공격력: {value}%',
   'charInfo.mana': '마나: {current} / {max}',
   'charInfo.wizardryRate': '마력: {min}~{max} (+{rate})',

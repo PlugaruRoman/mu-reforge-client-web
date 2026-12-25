@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'প্রতিরক্ষা হার: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP-তে প্রাপ্ত ক্ষতি ×{value}',
+  'charInfo.vitalityPve': 'দানবের বিরুদ্ধে: ক্ষতি ×{damage}, প্রাপ্ত ×{taken}',
   'charInfo.meleeDamage': 'হাতাহাতি ক্ষতি: {value}%',
   'charInfo.mana': 'মানা: {current} / {max}',
   'charInfo.wizardryRate': 'জাদু ক্ষতি: {min}~{max} (+{rate})',

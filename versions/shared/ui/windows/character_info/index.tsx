@@ -542,6 +542,18 @@ export const CharacterInfo = observer(() => {
     color: TEXT_COLOR.white,
     text: t('charInfo.pvpDamageTaken', { value: playerData.pvpDamageTakenFactor.toFixed(2) }),
   });
+  // Mu Reforge: what the Rage Fighter's vitality does against monsters (C1 ED 03 since 2026-12-25,
+  // Stats.VitalityPveDamageFactor - already in the damage shown - and Stats.VitalityPveDamageTakenFactor); 1 for every
+  // other class, which gets no line.
+  if (playerData.vitalityPveDamageFactor !== 1 || playerData.vitalityPveDamageTakenFactor !== 1) {
+    vitalityDetails.push({
+      color: TEXT_COLOR.white,
+      text: t('charInfo.vitalityPve', {
+        damage: playerData.vitalityPveDamageFactor.toFixed(2),
+        taken: playerData.vitalityPveDamageTakenFactor.toFixed(2),
+      }),
+    });
+  }
 
   // Mu Reforge: the server's damage of one hit of the selected skill (C2 ED 04), the staff or book rise, the signature,
   // the skill multiplier and the master skills included; the wizardry and curse lines show it for a skill of their type.

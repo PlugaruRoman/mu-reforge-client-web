@@ -21,6 +21,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Tasso di difesa: {value} (+{bonus})',
   'charInfo.hp': 'PV: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Danni subiti in PvP ×{value}',
+  'charInfo.vitalityPve': 'Contro i mostri: danno ×{damage}, subito ×{taken}',
   'charInfo.meleeDamage': 'Danno in mischia: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Danno magico: {min}~{max} (+{rate})',

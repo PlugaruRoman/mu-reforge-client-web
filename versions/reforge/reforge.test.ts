@@ -106,7 +106,16 @@ describe('reforge class damage factors', () => {
       pvpFactor: 1,
       physicalFactor: 1.2,
       pvpDamageTakenFactor: 1,
+      vitalityPveDamageFactor: 1,
+      vitalityPveDamageTakenFactor: 1,
     });
     expect(readClassDamageFactors(frame([10000, 10000, 10000, 0]))?.pvpDamageTakenFactor).toBe(1);
+  });
+
+  it('reads the vitality factors against monsters from 28 bytes on, 1 before', () => {
+    const factors = readClassDamageFactors(frame([10000, 10000, 10000, 10000, 13300, 7000]));
+    expect(factors?.vitalityPveDamageFactor).toBe(1.33);
+    expect(factors?.vitalityPveDamageTakenFactor).toBe(0.7);
+    expect(readClassDamageFactors(frame([10000, 10000, 10000, 8500]))?.vitalityPveDamageFactor).toBe(1);
   });
 });

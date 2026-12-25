@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'रक्षा दर: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP में मिलने वाला नुकसान ×{value}',
+  'charInfo.vitalityPve': 'राक्षसों के विरुद्ध: क्षति ×{damage}, प्राप्त ×{taken}',
   'charInfo.meleeDamage': 'नज़दीकी हमले का नुकसान: {value}%',
   'charInfo.mana': 'माना: {current} / {max}',
   'charInfo.wizardryRate': 'जादुई नुकसान: {min}~{max} (+{rate})',

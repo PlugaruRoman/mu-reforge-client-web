@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'بچاؤ کی شرح: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP میں ملنے والا نقصان ×{value}',
+  'charInfo.vitalityPve': 'راکشسوں کے خلاف: نقصان ×{damage}، موصولہ ×{taken}',
   'charInfo.meleeDamage': 'قریبی حملے کا نقصان: {value}%',
   'charInfo.mana': 'مانا: {current} / {max}',
   'charInfo.wizardryRate': 'جادوئی نقصان: {min}~{max} (+{rate})',

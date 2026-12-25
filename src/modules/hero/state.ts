@@ -92,6 +92,13 @@ class HeroState {
   physicalDamageFactor = 1;
   /** Stats.PvpDamageTakenFactor of C1 ED 03 (since 2026-12-24): the factor on the damage the hero takes from another player. */
   pvpDamageTakenFactor = 1;
+  /**
+   * The vitality factors against monsters of C1 ED 03 (since 2026-12-25; the Rage Fighter only, 1 for every other class):
+   * Stats.VitalityPveDamageFactor, already part of the class factor, and Stats.VitalityPveDamageTakenFactor, the factor
+   * on the damage the hero takes from monsters. Shown in the character window only.
+   */
+  vitalityPveDamageFactor = 1;
+  vitalityPveDamageTakenFactor = 1;
 
   /**
    * The server's damage of one hit of each attack skill of the hero by skill number (C2 ED 04, `readSkillDamage`), on a
@@ -248,6 +255,8 @@ class HeroState {
       pvpDamageFactor: observable,
       physicalDamageFactor: observable,
       pvpDamageTakenFactor: observable,
+      vitalityPveDamageFactor: observable,
+      vitalityPveDamageTakenFactor: observable,
       skillDamage: observable.ref,
       items: observable,
       leftHandSlot: computed,

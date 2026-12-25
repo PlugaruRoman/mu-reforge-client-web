@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Tỉ lệ phòng thủ: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Sát thương nhận trong PvP ×{value}',
+  'charInfo.vitalityPve': 'Với quái: sát thương ×{damage}, nhận ×{taken}',
   'charInfo.meleeDamage': 'Sát thương cận chiến: {value}%',
   'charInfo.mana': 'Mana: {current} / {max}',
   'charInfo.wizardryRate': 'Sát thương phép: {min}~{max} (+{rate})',
