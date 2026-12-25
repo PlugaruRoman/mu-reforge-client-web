@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Αποφυγή: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Ζημιά που δέχεσαι σε PvP ×{value}',
+  'charInfo.lordCommandSkills': 'Δεξιότητες διοίκησης: +{damage} ζημιά, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Ζημιά PvP ×{value}',
   'charInfo.comboBonus': 'Μπόνους κόμπο +{value}',
   'charInfo.vitalityPve': 'Κατά τεράτων: ζημιά ×{damage}, λαμβανόμενη ×{taken}',

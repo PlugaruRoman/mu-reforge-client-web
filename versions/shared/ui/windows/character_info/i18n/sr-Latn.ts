@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Stopa odbrane: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Primljena PvP šteta ×{value}',
+  'charInfo.lordCommandSkills': 'Komandne veštine: +{damage} štete, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP šteta ×{value}',
   'charInfo.comboBonus': 'Kombo bonus +{value}',
   'charInfo.vitalityPve': 'Protiv čudovišta: šteta ×{damage}, primljena ×{taken}',

@@ -21,6 +21,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Шанс за защита: {value} (+{bonus})',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Получени PvP щети ×{value}',
+  'charInfo.lordCommandSkills': 'Умения за командване: +{damage} щети, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Щети в PvP ×{value}',
   'charInfo.comboBonus': 'Бонус комбо +{value}',
   'charInfo.vitalityPve': 'Срещу чудовища: щети ×{damage}, получени ×{taken}',

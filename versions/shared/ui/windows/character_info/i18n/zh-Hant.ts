@@ -20,6 +20,7 @@ export default {
   'charInfo.defenseRatePvpBonus': '防禦成功率：{value}（+{bonus}）',
   'charInfo.hp': '生命值：{current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP 承受傷害 ×{value}',
+  'charInfo.lordCommandSkills': '統率技能：傷害 +{damage}，+{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP傷害 ×{value}',
   'charInfo.comboBonus': '連擊加成 +{value}',
   'charInfo.vitalityPve': '對怪物: 傷害 ×{damage}, 承受 ×{taken}',

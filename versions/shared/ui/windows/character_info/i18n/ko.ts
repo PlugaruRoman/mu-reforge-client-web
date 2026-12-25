@@ -21,6 +21,7 @@ export default {
   'charInfo.defenseRatePvpBonus': '방어 성공률: {value} (+{bonus})',
   'charInfo.hp': '생명력: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP 받는 피해 ×{value}',
+  'charInfo.lordCommandSkills': '통솔 스킬: 피해 +{damage}, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP 피해 ×{value}',
   'charInfo.comboBonus': '콤보 보너스 +{value}',
   'charInfo.vitalityPve': '몬스터 상대: 피해 ×{damage}, 받는 피해 ×{taken}',

@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Tingkat Pertahanan: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Kerusakan PvP yang diterima ×{value}',
+  'charInfo.lordCommandSkills': 'Skill komando: +{damage} damage, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Damage PvP ×{value}',
   'charInfo.comboBonus': 'Bonus kombo +{value}',
   'charInfo.vitalityPve': 'Vs monster: kerusakan ×{damage}, diterima ×{taken}',

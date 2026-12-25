@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Úspěšnost obrany: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Přijaté poškození v PvP ×{value}',
+  'charInfo.lordCommandSkills': 'Velitelské dovednosti: +{damage} poškození, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Poškození v PvP ×{value}',
   'charInfo.comboBonus': 'Bonus komba +{value}',
   'charInfo.vitalityPve': 'Proti příšerám: poškození ×{damage}, přijaté ×{taken}',

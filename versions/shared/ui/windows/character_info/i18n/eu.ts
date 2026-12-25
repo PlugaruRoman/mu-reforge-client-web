@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Defentsa-tasa: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP-n jasotako kaltea ×{value}',
+  'charInfo.lordCommandSkills': 'Agintze trebetasunak: +{damage} kalte, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP kaltea ×{value}',
   'charInfo.comboBonus': 'Konbo bonua +{value}',
   'charInfo.vitalityPve': 'Munstroen aurka: kaltea ×{damage}, jasoa ×{taken}',

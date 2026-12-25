@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'نسبة نجاح الدفاع: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'الضرر المتلقى في PvP ×{value}',
+  'charInfo.lordCommandSkills': 'مهارات القيادة: +{damage} ضرر، +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'ضرر PvP ×{value}',
   'charInfo.comboBonus': 'مكافأة الكومبو +{value}',
   'charInfo.vitalityPve': 'ضد الوحوش: الضرر ×{damage}، المتلقى ×{taken}',

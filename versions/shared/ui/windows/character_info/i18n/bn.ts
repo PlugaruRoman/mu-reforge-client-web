@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'প্রতিরক্ষা হার: {value}',
   'charInfo.hp': 'HP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'PvP-তে প্রাপ্ত ক্ষতি ×{value}',
+  'charInfo.lordCommandSkills': 'কমান্ড স্কিল: +{damage} ক্ষতি, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP ক্ষতি ×{value}',
   'charInfo.comboBonus': 'কম্বো বোনাস +{value}',
   'charInfo.vitalityPve': 'দানবের বিরুদ্ধে: ক্ষতি ×{damage}, প্রাপ্ত ×{taken}',

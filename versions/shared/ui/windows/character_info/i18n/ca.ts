@@ -17,6 +17,7 @@ export default {
   'charInfo.defenseRatePvp': 'Taxa de defensa: {value}',
   'charInfo.hp': 'PV: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Dany rebut en PvP ×{value}',
+  'charInfo.lordCommandSkills': 'Habilitats de comandament: +{damage} dany, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'Dany PvP ×{value}',
   'charInfo.comboBonus': 'Bonificació de combo +{value}',
   'charInfo.vitalityPve': 'Contra monstres: dany ×{damage}, rebut ×{taken}',

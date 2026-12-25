@@ -840,7 +840,19 @@ export const CharacterInfo = observer(() => {
           color={statColour('cmd', stats.added.cmd, buffs)}
           y={ROW_Y.leadership}
           stat={StatType.Leadership}
-          details={[]}
+          details={[
+            {
+              // Mu Reforge: what the command adds to Fire Scream, Electric Spike and Chaotic Diseier on the server
+              // (BuildIdentitySkillScaling: +command / 5 damage; +command / 20000 on the multiplier against monsters = command / 200 %,
+              // command / 40000 against players = command / 400 %, update 463) - the line the desktop and legacy clients print under Command.
+              color: TEXT_COLOR.white,
+              text: t('charInfo.lordCommandSkills', {
+                damage: Math.floor(stats.totals.cmd / 5),
+                percent: Math.floor(stats.totals.cmd / 200),
+                pvp: Math.floor(stats.totals.cmd / 400),
+              }),
+            },
+          ]}
         />
       )}
 

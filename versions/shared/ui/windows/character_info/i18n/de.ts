@@ -21,6 +21,7 @@ export default {
   'charInfo.defenseRatePvpBonus': 'Abwehrrate: {value} (+{bonus})',
   'charInfo.hp': 'LP: {current} / {max}',
   'charInfo.pvpDamageTaken': 'Erlittener PvP-Schaden ×{value}',
+  'charInfo.lordCommandSkills': 'Befehlsskills: +{damage} Schaden, +{percent}% (PvP +{pvp}%)',
   'charInfo.pvpDamage': 'PvP-Schaden ×{value}',
   'charInfo.comboBonus': 'Kombo-Bonus +{value}',
   'charInfo.vitalityPve': 'Gegen Monster: Schaden ×{damage}, erlitten ×{taken}',
