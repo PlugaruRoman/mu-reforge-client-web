@@ -66,7 +66,7 @@ describe('the Event Timer timetable (EventTimerEntries.cpp)', () => {
   it('lays a beaten invasion over its row and sorts it after the live ones', () => {
     const now = at(17, 40);
     setInvasionStatuses([{ id: 5, phase: 2, alive: 0, total: 1, secondsToEnd: 1800, secondsSinceDefeat: 60, killer: 'Hero', hostServer: 0 }], now);
-    const { rows, live } = timerRows('invasions', now);
+    const { rows, live } = timerRows('bosses', now);
     const icarus = rows.find(r => r.entry.id === 'icarusOverlord');
     if (!icarus) throw new Error('no icarusOverlord row');
     expect(icarus.state.defeated).toBe(true);
@@ -76,7 +76,8 @@ describe('the Event Timer timetable (EventTimerEntries.cpp)', () => {
     const firstBeaten = rows.findIndex(r => r.state.defeated);
     expect(rows.slice(0, firstBeaten).every(r => r.state.run.running)).toBe(true);
     expect(rows[firstBeaten].entry.id).toBe('icarusOverlord');
-    expect(live.invasions).toBe(true);
+    expect(live).toMatchObject({ invasions: false, bosses: true });
+    expect(timerRows('all', now).rows).toHaveLength(TIMER_ENTRIES.length);
   });
 
   it('has the boss times of S update 439 and both Kanturu runs', () => {

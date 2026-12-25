@@ -1,7 +1,7 @@
 /**
- * Our server's hand-written event frames (no XML): the invasion status (C2 CC 01), Team vs Team
+ * Our server's hand-written event frames (no XML): the invasion status (C2 CC 01), the event details (C2 CC 03), Team vs Team
  * (C1 E2 01 / 02), the Deep Dungeon (C1 E3 01 / 03), the Time Zone (C1 E3 10 / 12), the sanctuaries (C1 E3 20 / 22)
- * and the hunting log (C1 DA 01). The modules `invasions`, `tvt`, `deep_dungeon`, `time_zone`, `sanctuary` and `hunt_log` read the bytes; these classes only let the
+ * and the hunting log (C1 DA 01). The modules `invasions`, `event_list`, `tvt`, `deep_dungeon`, `time_zone`, `sanctuary` and `hunt_log` read the bytes; these classes only let the
  * dispatcher name each frame. Layouts: the S GameServer/RemoteView file cited on each class.
  */
 const SERVER = 'ServerToClient' as const;
@@ -35,6 +35,23 @@ export class InvasionMapStatusPacket {
   static readonly DataOffset = 3;
   static readonly Code = 0xcc;
   static readonly SubCode = 0x02;
+  constructor(buffer?: DataView) {
+    if (buffer) this.buffer = buffer;
+  }
+}
+
+/** S RemoteView/Invasions/EventDetailsViewPlugIn.cs: the monsters and the rewards of one event, 10 bytes + the lists. */
+export class EventDetailsPacket {
+  buffer!: DataView;
+  static readonly Name = 'EventDetails';
+  static readonly HeaderType = 'C2HeaderWithSubCode';
+  static readonly HeaderCode = 0xc2;
+  static readonly Direction = SERVER;
+  static readonly Length = undefined;
+  static readonly LengthSize = 2;
+  static readonly DataOffset = 3;
+  static readonly Code = 0xcc;
+  static readonly SubCode = 0x03;
   constructor(buffer?: DataView) {
     if (buffer) this.buffer = buffer;
   }
@@ -197,6 +214,7 @@ export class HuntLogInfoPacket {
 export const EVENT_PACKETS = [
   InvasionStatusPacket,
   InvasionMapStatusPacket,
+  EventDetailsPacket,
   TvtScorePacket,
   TvtRegistrationPacket,
   DeepDungeonFloorSelectionPacket,

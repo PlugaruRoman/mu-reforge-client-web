@@ -69,6 +69,7 @@ const REWARDS = { x: 538, y: 34, width: 222, height: 360 } as const;
 /** `#ic_footer`: Level Rewards and Register under the right panel. */
 const FOOTER = { x: 538, y: 400, width: 222, height: 29 } as const;
 const ROWS_PER_PAGE = 8;
+const CATALOG_RETRY_MS = 1500;
 const ROW_Y = LIST.y + LIST.head;
 const ROW_HEIGHT = 34;
 /** Within a row: the name at 6, the slots (32 x 30, 2 apart) at 134, the ready count right of them. */
@@ -420,6 +421,14 @@ export const ItemCollectionsWindow = observer(() => {
     setMessage(null);
     setDialog(null);
   }, [open]);
+
+  // The server may have dropped the request: asked again while the open window waits (`PollCatalog`).
+  const waiting = open && !ItemCollections.hasCatalog;
+  useEffect(() => {
+    if (!waiting) return;
+    const id = setInterval(() => ItemCollections.requestList(), CATALOG_RETRY_MS);
+    return () => clearInterval(id);
+  }, [waiting]);
 
   // The item left the catalog or was registered meanwhile: the dialog has nothing to ask any more (`SyncDetail`).
   const registerOpen = dialog?.kind === 'register';

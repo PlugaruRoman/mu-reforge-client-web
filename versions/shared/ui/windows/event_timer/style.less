@@ -1,4 +1,4 @@
-// The Event Timer (H) in the reforge shell: our client's reforge_event_timer.rcss (260 x 362).
+// The Event Timer (H) in the reforge shell: the list left, the selected event right (600 x 424).
 // `reforge-` / `et-` prefixed: upstream's in-event countdown is `.event-timer` (windows/events).
 .reforge-event-timer {
   .et-head .rf-col:first-child {
@@ -6,24 +6,20 @@
   }
 
   .et-row {
-    height: 17px;
-    line-height: 17px;
+    height: 24px;
+    line-height: 22px;
+    cursor: pointer;
 
     &:nth-child(even) {
       background: rgba(0, 0, 0, 0.31);
     }
 
-    &.hovered {
+    &:hover {
       background: rgba(210, 160, 70, 0.27);
     }
 
-    .et-gem {
-      flex: 0 0 4px;
-      width: 4px;
-      height: 4px;
-      margin: 0 0 0 4px;
-      padding: 0;
-      background: #8a6a36;
+    .event-picture {
+      margin-left: 2px;
     }
 
     .et-name {
@@ -56,16 +52,9 @@
     &.next {
       background: rgba(120, 90, 30, 0.35);
 
-      .et-gem {
-        background: #ffd23c;
-      }
     }
 
     &.soon {
-      .et-gem {
-        background: #ff6060;
-      }
-
       .et-time {
         color: #ff6060;
       }
@@ -73,10 +62,6 @@
 
     &.live {
       background: rgba(40, 110, 40, 0.43);
-
-      .et-gem {
-        background: #7ef074;
-      }
 
       .et-name {
         color: #c6f8be;
@@ -90,14 +75,6 @@
 
     &.beaten {
       background: rgba(90, 20, 16, 0.47);
-
-      .et-gem {
-        flex-basis: 6px;
-        width: 6px;
-        height: 6px;
-        border-radius: 3px;
-        background: #ee5446;
-      }
 
       .et-name {
         color: #a8968c;
@@ -115,10 +92,6 @@
     }
 
     &.elsewhere {
-      .et-gem {
-        background: #82b4f0;
-      }
-
       .et-name {
         color: #c8cedc;
       }
@@ -131,6 +104,246 @@
         color: #96c4fa;
       }
     }
+  }
+
+  // Over the state colours, so the picked row is told in every state.
+  .et-row.selected {
+    background: linear-gradient(90deg, rgba(150, 110, 40, 0.75), rgba(150, 110, 40, 0.25));
+    box-shadow: inset 2px 0 0 #ffd927;
+  }
+
+  .we-columns {
+    display: flex;
+    gap: 8px;
+    height: 280px;
+  }
+
+  .we-left {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .we-right {
+    flex: 0 0 278px;
+    min-width: 0;
+  }
+
+  .we-header {
+    display: flex;
+    gap: 6px;
+    height: 48px;
+    margin-bottom: 4px;
+
+    .we-title {
+      flex: 1 1 0;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .we-name,
+    .we-state {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .we-name {
+      font-weight: bold;
+      color: #ffe196;
+    }
+
+    .we-state {
+      color: #ffcd3c;
+    }
+
+    .we-where {
+      height: 22px;
+      line-height: 11px;
+      font-size: 10px;
+      white-space: normal;
+      overflow: hidden;
+      color: #afafb4;
+    }
+
+    &.live .we-state {
+      color: #7ef074;
+    }
+
+    &.soon .we-state {
+      color: #ff6060;
+    }
+
+    &.beaten .we-state {
+      color: #ee5446;
+    }
+
+    &.elsewhere .we-state {
+      color: #82b4f0;
+    }
+  }
+
+  .we-note {
+    padding: 14px 10px;
+    text-align: center;
+    color: #a8a8a8;
+  }
+
+  .we-fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    height: 16px;
+    line-height: 16px;
+    padding: 0 5px;
+    white-space: nowrap;
+    color: #c8b48c;
+
+    .we-fact-value {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #fff;
+    }
+  }
+
+  .we-monster {
+    height: 26px;
+    gap: 2px;
+    padding: 0 3px;
+    cursor: pointer;
+    border-top: 1px solid rgba(90, 74, 44, 0.5);
+
+    .we-monster-name {
+      flex: 1 1 0;
+      min-width: 0;
+      line-height: 12px;
+      color: #e6e2c8;
+
+      small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 9px;
+        line-height: 11px;
+        color: #9696a2;
+      }
+    }
+
+    .we-monster-count {
+      flex: none;
+      color: #c8c8d2;
+    }
+
+    &.boss .we-monster-name {
+      color: #ffb45a;
+    }
+
+    &.alive .we-monster-count {
+      color: #7ef074;
+      font-weight: bold;
+    }
+
+    &.dead {
+      .we-monster-name,
+      .we-monster-count {
+        color: #96848a;
+      }
+    }
+
+    &.picked {
+      background: rgba(150, 110, 40, 0.6);
+    }
+  }
+
+  .we-tiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px 5px 0;
+  }
+
+  .we-tier {
+    min-width: 22px;
+    height: 17px;
+    line-height: 16px;
+    text-align: center;
+    cursor: pointer;
+    color: #c8b48c;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #5a4a2c;
+    border-radius: 3px;
+
+    &:hover {
+      color: #fff;
+    }
+
+    &.active {
+      color: #ffd927;
+      border-color: #c9a55a;
+      background: #5a4520;
+    }
+  }
+
+  .we-caption {
+    height: 16px;
+    line-height: 16px;
+    margin: 4px 5px 0;
+    padding-left: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #ffd927;
+    border-left: 2px solid #ffd927;
+    border-bottom: 1px solid #5a4a2c;
+  }
+
+  .we-rewards {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 3px 5px 0;
+  }
+
+  .we-reward {
+    flex: none;
+    width: 42px;
+    height: 48px;
+    text-align: center;
+  }
+
+  .we-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    margin: 0 auto;
+    overflow: hidden;
+    font-weight: bold;
+    color: #ffe196;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #5a4a2c;
+
+    .item-icon {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .we-reward:hover .we-slot {
+    border-color: #ffd927;
+  }
+
+  // Guaranteed.
+  .we-reward.sure .we-slot {
+    border-color: #6ea05a;
+  }
+
+  .we-amount {
+    overflow: hidden;
+    font-size: 10px;
+    line-height: 12px;
+    white-space: nowrap;
+    color: #fff;
   }
 
   .et-footer {

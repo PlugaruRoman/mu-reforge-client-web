@@ -29,7 +29,8 @@ client's `UI/ItemCollections/`, `GameLogic/Reforge/ReforgeItemCollections.cpp` a
 - Slots name the item by group and number (no item bytes), so the window draws a plain item of that
   kind with the slot's level, excellent and ancient look.
 - The window (`versions/shared/ui/windows/item_collections/`, `;` as in our client) asks for the
-  catalog each time it opens; the server answers with FA 01 and FA 03. A click on a green slot (an
+  catalog each time it opens (and every 1.5 s while it waits for the first one; entering the world drops the last
+  account's and asks ahead); the server answers with FA 01 and FA 03. A click on a green slot (an
   inventory item fits, flag 0x04) asks, after a confirmation, to register: collection, slot and
   inventory slot 0xFF, so the server picks the weakest fitting item. Success plays the get-item sound
   and the server sends the catalog and the level again; a refusal is a red line and the catalog is

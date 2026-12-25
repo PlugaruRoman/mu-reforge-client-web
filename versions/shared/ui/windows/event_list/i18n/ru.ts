@@ -16,5 +16,5 @@ export default {
   'eventList.entry.devilSquare': 'Харон в Нории (приглашение)',
   'eventList.entry.chaosCastle': 'Используйте Доспех Стражника',
   'eventList.entry.illusionTemple': 'Мираж в Девиасе / Эльбеланде',
-  'eventList.timer': 'Таймер ивентов',
+  'eventList.timer': 'Мировые ивенты',
 } satisfies Partial<Record<keyof typeof en, string>>;

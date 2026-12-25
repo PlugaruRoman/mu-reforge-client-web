@@ -1,7 +1,7 @@
 # invasions
 
-Mu Reforge only. The boss status of our server's invasions (C2 CC 01), for the Invasions tab of
-the Event Timer window (`versions/shared/ui/windows/event_timer`). Port of our C++ client's
+Mu Reforge only. The boss status of our server's invasions (C2 CC 01), for the rows of
+the World Events window (`versions/shared/ui/windows/event_timer`). Port of our C++ client's
 `GameLogic/Reforge/ReforgeInvasionStatus.cpp` and `Network/Reforge/InvasionStatusPackets.cpp`.
 
 ## Public API
@@ -31,7 +31,7 @@ the Event Timer window (`versions/shared/ui/windows/event_timer`). Port of our C
 
 ## Depends on / used by
 - uses: `session` (sending), `controllers/net/serverTime`.
-- used by: `event_list/timetable.ts`, the Event Timer window.
+- used by: `event_list/timetable.ts`, the World Events window.
 
 ## Tests
 - `golden.test.ts`: the maps, when the invasion counts as on, closing the panel.

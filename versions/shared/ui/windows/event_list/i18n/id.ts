@@ -16,5 +16,5 @@ export default {
   'eventList.entry.devilSquare': 'Charon in Noria (Invitation)',
   'eventList.entry.chaosCastle': 'Use the Armor of Guardsman',
   'eventList.entry.illusionTemple': 'Mirage in Devias / Elbeland',
-  'eventList.timer': 'Event Timer',
+  'eventList.timer': 'World Events',
 } satisfies Partial<Record<keyof typeof en, string>>;

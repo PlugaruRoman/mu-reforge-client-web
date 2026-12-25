@@ -6,6 +6,7 @@ import { serverNow } from '@/controllers/net/serverTime';
 import {
   EventList,
   EventState,
+  TIMER_ENTRIES,
   MiniGameType,
   countdownText,
   entriesLeft,
@@ -17,6 +18,7 @@ import {
   secondsUntilStart,
   type EventListEntry,
 } from '@/modules/event_list';
+import { EventPicture } from '../_shared/eventPicture';
 import { ReforgeShell, RfFooter, RfList } from '../_shared/reforgeShell';
 
 /**
@@ -43,6 +45,10 @@ const NAME: Partial<Record<number, TextKey>> = {
   [MiniGameType.IllusionTemple]: 'eventTimer.name.illusionTemple',
   [MiniGameType.Doppelganger]: 'eventTimer.name.doppelganger',
 };
+
+/** The event's row in the timetable, for its picture (`PortraitKey`); the Cursed Temple is the Illusion Temple. */
+const timerEntryOf = (type: number) =>
+  TIMER_ENTRIES.find(e => e.miniGame !== 0 && e.miniGame === (type === MiniGameType.CursedTemple ? MiniGameType.IllusionTemple : type));
 
 /** `EntranceHint`, checked against the server's initialization data (docs/reforge/EVENT-LIST.md there). */
 const ENTRANCE: Partial<Record<number, TextKey>> = {
@@ -75,24 +81,20 @@ const Card = observer(({ entry, nowMs, onHover }: { entry: EventListEntry; nowMs
   const left = entriesLeft(entry);
   const name = NAME[entry.type];
   const hint = ENTRANCE[entry.type];
-  const classes = ['rf-row', 'el-card', stateClass(entry, seconds), isSpent(entry) ? 'spent' : '', isFull(entry) ? 'full' : '']
+  const timer = timerEntryOf(entry.type);
+  const classes = ['el-card', stateClass(entry, seconds), isSpent(entry) ? 'spent' : '', isFull(entry) ? 'full' : '']
     .filter(Boolean)
     .join(' ');
   return (
     <div className={classes} onPointerEnter={() => onHover(hint ? t(hint) : '')}>
-      <div className="el-line">
-        <span className="el-name">{name ? t(name) : `#${entry.type}`}</span>
-        <span className="el-state">{stateText(entry, seconds)}</span>
+      <EventPicture name={timer?.picture ?? ''} icon={timer?.icon} size={64} />
+      <div className="el-name">{name ? t(name) : `#${entry.type}`}</div>
+      <div className="el-state">{stateText(entry, seconds)}</div>
+      <div className="el-capacity">
+        <span style={{ width: `${occupancy(entry) * 100}%` }} />
       </div>
-      <div className="el-line">
-        <span className="el-capacity">
-          <span style={{ width: `${occupancy(entry) * 100}%` }} />
-        </span>
-        <span className="el-players">{`${entry.currentPlayers}/${entry.maxPlayers}`}</span>
-        <span className={`el-entries${left === null ? ' unlimited' : ''}`}>
-          {left === null ? t('eventList.noLimit') : t('eventList.left', { n: left })}
-        </span>
-      </div>
+      <div className="el-players">{`${entry.currentPlayers}/${entry.maxPlayers}`}</div>
+      <div className={`el-entries${left === null ? ' unlimited' : ''}`}>{left === null ? t('eventList.noLimit') : t('eventList.left', { n: left })}</div>
     </div>
   );
 });
@@ -115,8 +117,8 @@ const Body = observer(() => {
 
   return (
     <>
-      <RfList height={152} className="el-list">
-        <div onPointerLeave={() => setHint('')}>
+      <RfList height={156} className="el-list">
+        <div className="el-cards" onPointerLeave={() => setHint('')}>
           {placeholder && <div className="el-placeholder">{placeholder}</div>}
           {entries.map(entry => (
             <Card key={entry.type} entry={entry} nowMs={now} onHover={setHint} />
@@ -128,9 +130,9 @@ const Body = observer(() => {
   );
 });
 
-/** `CEventListWindow`: 230 x 264, the card list (152 high), the footer, Close. */
+/** `CEventListWindow`: 480 x 268, four cards side by side (156 high), the footer, Close. */
 export const EventListWindow = observer(() => (
-  <ReforgeShell id={WINDOW} title={t('eventList.title')} hotKey={HOT_KEY} height={264} className="event-list">
+  <ReforgeShell id={WINDOW} title={t('eventList.title')} hotKey={HOT_KEY} width={480} height={268} className="event-list">
     <Body />
   </ReforgeShell>
 ));

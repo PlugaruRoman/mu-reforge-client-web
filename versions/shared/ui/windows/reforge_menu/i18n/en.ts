@@ -32,7 +32,7 @@ const en = {
   'reforgeMenu.desc.eventList': 'The events running now and how full they are',
   'reforgeMenu.desc.huntLog': 'Experience, kills and drops of this hunt',
   'reforgeMenu.desc.missions': 'Daily and weekly missions of your account and their rewards',
-  'reforgeMenu.desc.quickPanel': 'The panel with Missions, Party Search, Event Timer, Soul System and Radar',
+  'reforgeMenu.desc.quickPanel': 'The panel with Missions, Party Search, World Events, Soul System and Radar',
   'reforgeMenu.desc.quickPanelPosition': 'Put the quick panel back in its place',
   'reforgeMenu.desc.goldenInvasion': 'The maps with living golden monsters, during the invasion',
   'reforgeMenu.desc.market': 'Search every open player store',

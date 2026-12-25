@@ -1,6 +1,14 @@
-// The Event List (B) in the reforge shell: our client's reforge_event_list.rcss (230 x 264).
+// The Event List (B) in the reforge shell: our client's reforge_event_list.rcss (480 x 268).
 .event-list {
+  .el-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 2px;
+  }
+
   .el-placeholder {
+    grid-column: 1 / -1;
     height: 36px;
     line-height: 36px;
     text-align: center;
@@ -8,12 +16,20 @@
   }
 
   .el-card {
-    display: block;
     box-sizing: border-box;
-    height: 34px;
-    padding: 2px 4px 0;
-    margin-bottom: 2px;
-    border-bottom: 1px solid #3a2e1a;
+    height: 148px;
+    padding: 4px 4px 0;
+    text-align: center;
+    white-space: nowrap;
+    border: 1px solid #3a2e1a;
+
+    &:hover {
+      border-color: #c9a55a;
+    }
+
+    .event-picture {
+      margin: 0 auto 3px;
+    }
 
     &.open {
       background: rgba(40, 110, 40, 0.43);
@@ -66,36 +82,27 @@
     }
   }
 
-  .el-line {
-    display: flex;
-    width: 100%;
+  .el-name,
+  .el-state,
+  .el-entries {
     height: 15px;
     line-height: 15px;
-    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: bold;
   }
 
   .el-name {
-    flex: 1 1 0;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
     color: #ffe196;
-    font-weight: bold;
   }
 
   .el-state {
-    flex: 0 0 auto;
-    margin-left: 6px;
-    text-align: right;
-    font-weight: bold;
     color: #a0c8fa;
   }
 
   .el-capacity {
-    display: block;
-    flex: 0 0 54px;
     height: 7px;
-    margin: 4px 4px 0 0;
+    margin: 3px 0 1px;
     box-sizing: border-box;
     background: rgba(0, 0, 0, 0.63);
     border: 1px solid #5a4a2c;
@@ -108,14 +115,12 @@
   }
 
   .el-players {
-    flex: 0 0 34px;
+    height: 14px;
+    line-height: 14px;
     color: #c8c8d2;
   }
 
   .el-entries {
-    flex: 1 1 0;
-    text-align: right;
-    font-weight: bold;
     color: #96eb96;
 
     &.unlimited {

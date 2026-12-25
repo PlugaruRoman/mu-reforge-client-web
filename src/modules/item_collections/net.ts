@@ -23,5 +23,13 @@ export function installNet(): void {
     if (result !== null) ItemCollections.resetAnswered(result);
   });
 
+  // Entering the world: nothing of the account before, and the catalog is asked for ahead, so the window opens with it.
+  const enteredWorld = () => {
+    ItemCollections.forget();
+    ItemCollections.requestList();
+  };
+  EventBus.on('CharacterInformation', enteredWorld);
+  EventBus.on('CharacterInformationExtended', enteredWorld);
+
   EventBus.on('wsClosed', () => ItemCollections.forget());
 }

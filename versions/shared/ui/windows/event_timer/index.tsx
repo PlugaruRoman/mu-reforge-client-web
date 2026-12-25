@@ -4,19 +4,37 @@ import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
 import { serverNow } from '@/controllers/net/serverTime';
 import {
+  EventDetailsVersion,
   countdownText,
+  eventDetailsState,
+  expireEventDetails,
+  findEventDetails,
+  followMonster,
+  isLiveHere,
+  pollEventDetails,
+  preferredTier,
+  retryEventDetails,
   timerRows,
+  type EventDetails,
+  type EventMonster,
   type TimerEntry,
+  type TimerFilter,
   type TimerRow,
-  type TimerTab,
 } from '@/modules/event_list';
+import { ItemIcon } from '@/controllers/interface/components/item_icon';
+import { playUiSound } from '@/controllers/sound/sfx';
+import { Hero } from '@/modules/hero';
+import { isMasterClass } from '@/modules/hero/characterStats';
+import { monsterDisplayName } from '@versions/shared/monsters/monstersDatabase';
+import { EventPicture, eventPictureFile } from '../_shared/eventPicture';
+import { entranceFacts, heroOf, mapText, rewardGroups, tierHint } from './details_text';
 import { ReforgeShell, RfFooter, RfList, RfTableHead, RfTabs } from '../_shared/reforgeShell';
 import { Invasions, findRunning, isTownInvasion, requestInvasionStatus, secondsSinceDefeat } from '@/modules/invasions';
 
 /**
- * The Event Timer (H): the server's scheduled events and invasions with live countdowns, in two tabs.
- * Running events come first and count down to their end; a beaten invasion shows who slew it. Our
- * C++ client's UI/EventTimer/EventTimerWindow.cpp (reforge_event_timer.rml), in the reforge shell. The
+ * World Events (H): the server's scheduled events, town invasions and bosses with live countdowns, and for the
+ * selected one what the server lists of it (C2 CC 03): the entrance, the monsters with how many live, and the
+ * rewards. Running events come first and count down to their end; a beaten invasion shows who slew it. Our C++ client's UI/EventTimer/EventTimerWindow.cpp (reforge_event_timer.rml), in the reforge shell. The
  * rows are `modules/event_list/timetable.ts`; the boss status `modules/invasions`, asked every five
  * seconds while the window is open.
  */
@@ -25,6 +43,8 @@ export const EVENT_TIMER_WINDOW = 'event_timer';
 /** Our client's key; a key a built-in action has (H hides the interface) stays the action's. */
 const HOT_KEY = 'KeyH';
 const STATUS_POLL_MS = 5000;
+/** How often it is looked whether an event's details are due (`pollEventDetails` spaces the requests). */
+const DETAILS_POLL_MS = 150;
 /** A start inside this many seconds is shown in red. */
 const SOON_SECONDS = 5 * 60;
 
@@ -95,7 +115,7 @@ function shownRow({ entry, state }: TimerRow, nowMs: number): Shown {
   };
 }
 
-/** `HoverDetail`: the hovered row's where / how often / how long, or its server status. */
+/** `HoverDetail`: the selected event's where / how often / how long, or its server status. */
 function hoverDetail({ entry, state }: TimerRow, nowMs: number): string {
   const where = whereOf(entry);
   const status = findRunning(entry.statusId, nowMs);
@@ -109,11 +129,22 @@ function hoverDetail({ entry, state }: TimerRow, nowMs: number): string {
   return t('eventTimer.footer.detail', { where, cadence: cadence(entry), span: span(entry.timetable.durationMinutes) });
 }
 
-/** reforge_event_timer.rcss: the Starts and Time columns. */
-const WHEN_WIDTH = 58;
-const TIME_WIDTH = 54;
+/** The Starts and Time columns, and the rows the list and the page beside it show at once. */
+const WHEN_WIDTH = 54;
+const TIME_WIDTH = 64;
+const LIST_HEIGHT = 262;
 
-const TABS: readonly TimerTab[] = ['events', 'invasions'];
+const TAB_KEYS: Record<TimerFilter, TextKey> = {
+  all: 'eventTimer.tab.all',
+  events: 'eventTimer.tab.events',
+  invasions: 'eventTimer.tab.invasions',
+  bosses: 'eventTimer.tab.bosses',
+};
+const TABS: readonly TimerFilter[] = ['all', 'events', 'invasions', 'bosses'];
+
+type Page = 'overview' | 'rewards';
+const PAGE_KEYS: Record<Page, TextKey> = { overview: 'eventTimer.page.overview', rewards: 'eventTimer.page.rewards' };
+const PAGES: readonly Page[] = ['overview', 'rewards'];
 
 /** The whole second on the shared clock, re-read once a second while mounted. */
 function useNow(): number {
@@ -124,10 +155,105 @@ function useNow(): number {
   }, []);
   return now;
 }
+
+/** One kind of monster on one map: how many live while the run is on, how many come otherwise. */
+const MonsterLine = observer(({ monster, picked, onPick }: { monster: EventMonster; picked: boolean; onPick: () => void }) => {
+  const file = `monster_${monster.number}`;
+  const state = !monster.running ? '' : monster.alive > 0 ? ' alive' : ' dead';
+  return (
+    <div className={`rf-row we-monster${state}${monster.boss ? ' boss' : ''}${picked ? ' picked' : ''}`} onClick={onPick}>
+      {eventPictureFile(file) && <EventPicture name={file} size={22} />}
+      <span className="we-monster-name">
+        {monsterDisplayName(monster.number)}
+        <small>{monster.level > 0 ? `${t('skills.levelShort', { level: monster.level })}  -  ${mapText(monster.map)}` : mapText(monster.map)}</small>
+      </span>
+      <span className="we-monster-count">{monster.running ? `${monster.alive} / ${monster.total}` : `x${monster.total}`}</span>
+    </div>
+  );
+});
+
+const Rewards = observer(({ details, monster }: { details: EventDetails; monster: number | null }) => {
+  const [chosen, setChosen] = useState(-1);
+  const hero = heroOf(Hero.level, Hero.charClass, isMasterClass(Hero.charClass));
+  const tier = details.tiers[chosen] ? chosen : preferredTier(details.tiers, hero);
+  const groups = rewardGroups(details, tier, monster);
+  return (
+    <>
+      {details.tiers.length > 1 && (
+        <div className="we-tiers">
+          {details.tiers.map((entry, i) => (
+            <span key={entry.level} className={`we-tier${i === tier ? ' active' : ''}`} title={tierHint(entry, hero.special)} onClick={() => setChosen(i)}>
+              {entry.level}
+            </span>
+          ))}
+        </div>
+      )}
+      {groups.length === 0 && <div className="we-note">{t('eventTimer.noRewards')}</div>}
+      {groups.map((group, g) => (
+        <div key={g}>
+          <div className="we-caption" title={group.label}>{group.label}</div>
+          <div className="we-rewards">
+            {group.rewards.map((reward, i) => (
+              <div key={i} className={`we-reward${reward.sure ? ' sure' : ''}`} title={reward.hint}>
+                <div className="we-slot">{reward.item ? <ItemIcon item={reward.item} /> : reward.glyph}</div>
+                <div className="we-amount">{reward.amount}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </>
+  );
+});
+
+/** The right side: the event's picture and state, then its facts with its monsters, or its rewards. */
+const Details = observer(({ row, shown, now }: { row: TimerRow; shown: Shown; now: number }) => {
+  const [page, setPage] = useState<Page>('overview');
+  const [picked, setPicked] = useState<number | null>(null);
+  // Read so an answer redraws at once.
+  EventDetailsVersion.get();
+  const { entry } = row;
+  const details = findEventDetails(entry.details);
+  const monster = followMonster(details?.monsters ?? [], picked);
+  const hero = heroOf(Hero.level, Hero.charClass, isMasterClass(Hero.charClass));
+  return (
+    <div className="we-right">
+      <div className={`we-header ${shown.tone}`}>
+        <EventPicture name={entry.picture} icon={entry.icon} size={46} />
+        <div className="we-title">
+          <div className="we-name" title={shown.name}>{shown.name}</div>
+          <div className="we-state">{`${shown.when}  ${shown.time}`}</div>
+          <div className="we-where">{hoverDetail(row, now)}</div>
+        </div>
+      </div>
+      <RfTabs tabs={PAGES.map(id => ({ id, label: t(PAGE_KEYS[id]) }))} active={page} onSelect={setPage} />
+      <RfList height={LIST_HEIGHT - 63} className="we-page">
+        {!details && (
+          <div className="we-note">{t(eventDetailsState(entry.details, performance.now()) === 'missing' ? 'eventTimer.noServerList' : 'common.loading')}</div>
+        )}
+        {details && page === 'rewards' && <Rewards details={details} monster={monster} />}
+        {details && page === 'overview' && (
+          <>
+            {entranceFacts(details.tiers, hero).map(fact => (
+              <div key={fact.label} className="we-fact">
+                <span>{fact.label}</span>
+                <span className="we-fact-value" title={fact.value}>{fact.value}</span>
+              </div>
+            ))}
+            {details.monsters.map((m, i) => (
+              <MonsterLine key={i} monster={m} picked={m.number === monster} onPick={() => setPicked(m.number === monster ? null : m.number)} />
+            ))}
+          </>
+        )}
+      </RfList>
+    </div>
+  );
+});
+
 const Body = observer(() => {
   const now = useNow();
-  const [tab, setTab] = useState<TimerTab>('events');
-  const [hovered, setHovered] = useState(-1);
+  const [tab, setTab] = useState<TimerFilter>('all');
+  const [chosen, setChosen] = useState('');
   // Read so a new report redraws at once (the push at a killing blow).
   void Invasions.version;
 
@@ -139,6 +265,24 @@ const Body = observer(() => {
   }, []);
 
   const { rows, live } = timerRows(tab, now);
+  // The most urgent event until the player picks one, which stays picked while the rows change places.
+  const selected = rows.find(row => row.entry.id === chosen) ?? rows[0];
+  useEffect(() => {
+    if (!rows.some(row => row.entry.id === chosen)) setChosen(rows[0]?.entry.id ?? '');
+  }, [rows, chosen]);
+
+  // The lists of the last time are asked for anew; the shown event first, the others ahead of the click.
+  useEffect(() => expireEventDetails(), []);
+  const { details } = selected.entry;
+  // Before the poll below, which then asks for it at once.
+  useEffect(() => retryEventDetails(details), [details]);
+  const running = isLiveHere(selected.state);
+  useEffect(() => {
+    pollEventDetails(details, running);
+    const id = setInterval(() => pollEventDetails(details, running), DETAILS_POLL_MS);
+    return () => clearInterval(id);
+  }, [details, running]);
+
   let nextMarked = false;
   const shown = rows.map(row => {
     const s = shownRow(row, now);
@@ -149,55 +293,60 @@ const Body = observer(() => {
     return s;
   });
   const local = localClock(now);
-  const footer = hovered >= 0 && hovered < rows.length
-    ? hoverDetail(rows[hovered], now)
-    : t('eventTimer.clocks', { local: hhmm(local.secondOfDay), utc: hhmm(Math.floor(now / 1000) % 86_400) });
 
   return (
     <>
       <RfTabs
-        tabs={TABS.map(id => ({ id, label: t(id === 'events' ? 'eventTimer.tab.events' : 'eventTimer.tab.invasions'), live: live[id] }))}
+        tabs={TABS.map(id => ({ id, label: t(TAB_KEYS[id]), live: id === 'all' ? live.events || live.invasions || live.bosses : live[id] }))}
         active={tab}
-        onSelect={id => {
-          setTab(id);
-          setHovered(-1);
-        }}
+        onSelect={setTab}
       />
-      <RfTableHead
-        className="et-head"
-        columns={[
-          { label: t('eventTimer.column.event') },
-          { label: t('eventTimer.column.starts'), width: WHEN_WIDTH },
-          { label: t('eventTimer.column.time'), width: TIME_WIDTH, align: 'right' },
-        ]}
-      />
-      <RfList height={206} className="et-list">
-        <div onPointerLeave={() => setHovered(-1)}>
-          {shown.map((row, i) => {
-            const { entry, state } = rows[i];
-            const duration = entry.timetable.durationMinutes * 60;
-            return (
-              <div key={entry.id} className={`rf-row et-row ${row.tone}${hovered === i ? ' hovered' : ''}`} onPointerEnter={() => setHovered(i)}>
-                <span className="et-gem" />
-                <span className="et-name">{row.name}</span>
-                <span className="et-when" style={{ flex: `0 0 ${WHEN_WIDTH}px` }}>{row.when}</span>
-                <span className="et-time" style={{ flex: `0 0 ${TIME_WIDTH}px` }}>{row.time}</span>
-                {row.tone === 'live' && duration > 0 && (
-                  <span className="et-drain" style={{ width: `${Math.min(100, (state.run.secondsToEnd / duration) * 100)}%` }} />
-                )}
-              </div>
-            );
-          })}
+      <div className="we-columns">
+        <div className="we-left">
+          <RfTableHead
+            className="et-head"
+            columns={[
+              { label: t('eventTimer.column.event') },
+              { label: t('eventTimer.column.starts'), width: WHEN_WIDTH },
+              { label: t('eventTimer.column.time'), width: TIME_WIDTH, align: 'right' },
+            ]}
+          />
+          <RfList height={LIST_HEIGHT} className="et-list">
+            {shown.map((row, i) => {
+              const { entry, state } = rows[i];
+              const duration = entry.timetable.durationMinutes * 60;
+              return (
+                <div
+                  key={entry.id}
+                  className={`rf-row et-row ${row.tone}${rows[i] === selected ? ' selected' : ''}`}
+                  onClick={() => {
+                    if (rows[i] === selected) return;
+                    playUiSound('click');
+                    setChosen(entry.id);
+                  }}
+                >
+                  <EventPicture name={entry.picture} icon={entry.icon} size={20} />
+                  <span className="et-name" title={row.name}>{row.name}</span>
+                  <span className="et-when" style={{ flex: `0 0 ${WHEN_WIDTH}px` }}>{row.when}</span>
+                  <span className="et-time" style={{ flex: `0 0 ${TIME_WIDTH}px` }}>{row.time}</span>
+                  {row.tone === 'live' && duration > 0 && (
+                    <span className="et-drain" style={{ width: `${Math.min(100, (state.run.secondsToEnd / duration) * 100)}%` }} />
+                  )}
+                </div>
+              );
+            })}
+          </RfList>
         </div>
-      </RfList>
-      <RfFooter className="et-footer" title={footer}>{footer}</RfFooter>
+        <Details key={selected.entry.id} row={selected} shown={shown[rows.indexOf(selected)]} now={now} />
+      </div>
+      <RfFooter className="et-footer">{t('eventTimer.clocks', { local: hhmm(local.secondOfDay), utc: hhmm(Math.floor(now / 1000) % 86_400) })}</RfFooter>
     </>
   );
 });
 
-/** `CEventTimerWindow`: 260 x 362, tabs, the Event | Starts | Time list (206 high), the footer, Close. */
+/** `CEventTimerWindow`: four tabs, the events by urgency on the left, the selected one on the right, Close. */
 export const EventTimerWindow = observer(() => (
-  <ReforgeShell id={EVENT_TIMER_WINDOW} title={t('eventTimer.title')} hotKey={HOT_KEY} width={260} height={362} className="reforge-event-timer">
+  <ReforgeShell id={EVENT_TIMER_WINDOW} title={t('eventTimer.title')} hotKey={HOT_KEY} width={600} height={424} className="reforge-event-timer">
     <Body />
   </ReforgeShell>
 ));

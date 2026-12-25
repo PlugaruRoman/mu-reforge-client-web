@@ -38,6 +38,15 @@ describe('item_collections listeners', () => {
     expect(ItemCollections.collections.map(c => c.name)).toEqual(['Recruit']);
   });
 
+  it('drops the last account and asks for the catalog ahead on entering the world', () => {
+    const send = vi.spyOn(Session, 'sendToGS').mockImplementation(() => undefined);
+    expect(ItemCollections.hasCatalog).toBe(true);
+    EventBus.emit('CharacterInformationExtended' as never, new DataView(new ArrayBuffer(4)) as never);
+    expect([ItemCollections.hasCatalog, ItemCollections.collections.length]).toEqual([false, 0]);
+    expect(send.mock.calls.map(([view]) => [...new Uint8Array(view.buffer)])).toEqual([[0xc1, 0x04, 0xfa, 0x01]]);
+    send.mockRestore();
+  });
+
   it('asks for the catalog again after a refusal, not after a success', () => {
     const send = vi.spyOn(Session, 'sendToGS').mockImplementation(() => undefined);
     const answer = (result: number) => new DataView(Uint8Array.from([0xc1, 0x08, 0xfa, 0x02, result, 1, 0, 0]).buffer);

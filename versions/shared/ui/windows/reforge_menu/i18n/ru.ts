@@ -34,7 +34,7 @@ export default {
   'reforgeMenu.desc.eventList': 'Идущие сейчас события и их заполненность',
   'reforgeMenu.desc.huntLog': 'Опыт, убийства и добыча этой охоты',
   'reforgeMenu.desc.missions': 'Ежедневные и недельные задания аккаунта и награды за них',
-  'reforgeMenu.desc.quickPanel': 'Панель с заданиями, поиском пати, таймером ивентов, системой душ и радаром',
+  'reforgeMenu.desc.quickPanel': 'Панель с заданиями, поиском пати, мировыми ивентами, системой душ и радаром',
   'reforgeMenu.desc.quickPanelPosition': 'Вернуть быструю панель на её место',
   'reforgeMenu.desc.goldenInvasion': 'Карты с живыми золотыми монстрами, во время нашествия',
   'reforgeMenu.desc.market': 'Поиск по всем открытым лавкам игроков',

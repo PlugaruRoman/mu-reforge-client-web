@@ -34,7 +34,7 @@ export default {
   'reforgeMenu.desc.eventList': 'Ang mga event na tumatakbo ngayon at gaano kapuno',
   'reforgeMenu.desc.huntLog': 'Experience, kills at drops ng hunt na ito',
   'reforgeMenu.desc.missions': 'Mga pang-araw-araw at lingguhang misyon ng account at mga gantimpala',
-  'reforgeMenu.desc.quickPanel': 'Ang panel ng Mga Misyon, Party Search, Event Timer, Soul System at Radar',
+  'reforgeMenu.desc.quickPanel': 'Ang panel ng Mga Misyon, Party Search, World Events, Soul System at Radar',
   'reforgeMenu.desc.quickPanelPosition': 'Ibinabalik ang mabilis na panel sa lugar nito',
   'reforgeMenu.desc.goldenInvasion': 'Mga mapang may buhay na gintong halimaw, habang may pagsalakay',
   'reforgeMenu.desc.market': 'Maghanap sa lahat ng bukas na tindahan ng players',
