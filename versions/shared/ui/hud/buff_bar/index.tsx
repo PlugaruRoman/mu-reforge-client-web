@@ -6,7 +6,7 @@ import { useUiStageScale } from '@/controllers/interface/components/ui_stage';
 import { skills, type ActiveBuff } from '@/modules/skills';
 import { BUFF_ICON_HEIGHT, BUFF_ICON_WIDTH, buffIconCell } from '@/modules/skills/recipes';
 import { t, type TextKey } from '@/i18n';
-import type { BuffValue } from '@versions/reforge/packets/buffValues';
+import { exactValue, type BuffValue } from '@versions/reforge/packets/buffValues';
 import { MsgBox, MsgWinCode } from '@/controllers/interface';
 import { skillDisplayName } from '@/controllers/assets';
 
@@ -20,7 +20,7 @@ const ICONS_PER_LINE = 8;
 const TICK_MS = 500;
 
 /** The value kinds this client has a label for (`buff.value.<kind>`, the server's MagicEffectValuesPacket.ValueKind). */
-const LAST_VALUE_KIND = 32;
+const LAST_VALUE_KIND = 33;
 /** "Damage taken" (Innovation, Fire Slash, Beast Uppercut): a loss although it is positive. */
 const DAMAGE_TAKEN_KIND = 31;
 
@@ -36,12 +36,15 @@ function formatRemaining(seconds: number): string {
     : t('buff.remainingSec', { seconds: s });
 }
 
-/** "Attack power +312", "Max HP -30%"; null for a kind this client has no label for (a newer server). */
+/** "Attack power +312", "Max HP -30%", "Damage +2.48%"; null for a kind this client has no label for (a newer server). */
 function formatValue(value: BuffValue): string | null {
   if (value.kind < 1 || value.kind > LAST_VALUE_KIND) return null;
   const label = t(`buff.value.${value.kind}` as TextKey);
-  const sign = value.amount > 0 ? '+' : '';
-  return `${label} ${sign}${value.amount}${value.percent ? '%' : ''}`;
+  const exact = exactValue(value);
+  const sign = exact > 0 ? '+' : '';
+  // A precise value (C1 ED 02, kind | 0x80) with up to two decimals, the trailing zero dropped.
+  const number = value.hundredths !== undefined ? String(Math.round(exact * 100) / 100) : String(value.amount);
+  return `${label} ${sign}${number}${value.percent ? '%' : ''}`;
 }
 
 /**
@@ -63,7 +66,7 @@ const BuffTip = ({ buff, x, y }: { buff: ActiveBuff; x: number; y: number }) => 
       {skills.buffValues(buff.id).map((value, i) => {
         const text = formatValue(value);
         return text === null ? null : (
-          <div key={i} className={value.amount < 0 || value.kind === DAMAGE_TAKEN_KIND ? 'buff-tip-loss' : 'buff-tip-gain'}>
+          <div key={i} className={exactValue(value) < 0 || value.kind === DAMAGE_TAKEN_KIND ? 'buff-tip-loss' : 'buff-tip-gain'}>
             {text}
           </div>
         );

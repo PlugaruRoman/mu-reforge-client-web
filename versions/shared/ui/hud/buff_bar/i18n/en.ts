@@ -39,6 +39,7 @@ const en = {
   'buff.value.30': 'Curse damage',
   'buff.value.31': 'Damage taken',
   'buff.value.32': 'Defense from agility',
+  'buff.value.33': 'Damage reflection against players',
 };
 
 export default en;

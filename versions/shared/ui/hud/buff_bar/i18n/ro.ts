@@ -40,4 +40,5 @@ export default {
   'buff.value.30': 'Daune de blestem',
   'buff.value.31': 'Daune primite',
   'buff.value.32': 'Apărare din agilitate',
+  'buff.value.33': 'Reflectarea daunelor împotriva jucătorilor',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { gameVersion as season6 } from '../season6';
 import { gameVersion } from '.';
 import { REPLACED_BY_EXTENDED, ClientToServerPackets, ConnectServerPackets, ServerToClientPackets } from './packets';
-import { readClassDamageFactors } from './packets/buffValues';
+import { exactValue, readBuffValues, readClassDamageFactors } from './packets/buffValues';
 
 const names = (list: readonly { Name: string }[]) => new Set(list.map(p => p.Name));
 
@@ -84,6 +84,39 @@ describe('reforge packet set', () => {
     expect(at(0xfa, 0x01).map(p => p.Name)).toEqual(['ItemCollectionList']);
     expect(at(0xfa, 0x02).map(p => p.Name)).toEqual(['ItemCollectionRegisterResult']);
     expect(names(ServerToClientPackets).has('BandRelay')).toBe(false);
+  });
+});
+
+// C1 ED 02 (S RemoteView/World/MagicEffectValuesPacket.cs): a percent which is no whole number comes again as kind | 0x80
+// in hundredths, right after its rounded value.
+describe('reforge buff values', () => {
+  const frame = (values: [number, number, number][]) => {
+    const view = new DataView(new ArrayBuffer(11 + values.length * 6));
+    [0xc1, 11 + values.length * 6, 0xed, 0x02, 1, 0].forEach((b, i) => view.setUint8(i, b));
+    view.setUint8(10, values.length);
+    values.forEach(([kind, unit, value], i) => {
+      view.setUint8(11 + i * 6, kind);
+      view.setUint8(12 + i * 6, unit);
+      view.setInt32(13 + i * 6, value, true);
+    });
+    return view;
+  };
+
+  it('keeps the precise value in place of the rounded one', () => {
+    const read = readBuffValues(frame([[18, 1, 2], [18 | 0x80, 1, 248], [2 | 0x80, 1, 33], [33 | 0x80, 1, 850]]));
+    expect(read?.values).toEqual([
+      { kind: 18, percent: true, amount: 2, hundredths: 248 },
+      { kind: 2, percent: true, amount: 0, hundredths: 33 },
+      { kind: 33, percent: true, amount: 9, hundredths: 850 },
+    ]);
+    expect(read?.values.map(exactValue)).toEqual([2.48, 0.33, 8.5]);
+  });
+
+  it('reads the whole values of an older server as before', () => {
+    expect(readBuffValues(frame([[1, 0, 312], [4, 1, -30]]))?.values).toEqual([
+      { kind: 1, percent: false, amount: 312 },
+      { kind: 4, percent: true, amount: -30 },
+    ]);
   });
 });
 

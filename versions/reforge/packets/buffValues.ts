@@ -4,7 +4,9 @@
  * not in its XML: `[C1][len][ED][02][effectNumber u16 LE][remainingSeconds u32 LE][count]`, then `count` x
  * `[kind][unit][value i32 LE]` from 11 - unit 0 is a number, 1 a percent; 0 seconds means the effect has no
  * countdown (a fortress owner's buff, the GM mark). Our client reads it in Network/Reforge/BuffValuePackets.cpp.
- * Read by `src/modules/skills/net.ts`.
+ * Since 2026-12-25 a kind with the bit 0x80 carries its value in hundredths (2.475 % = 248): the server sends it right
+ * after the rounded value of the same kind (alone when that one would read 0), and `readBuffValues` keeps it in place
+ * of the rounded one. Read by `src/modules/skills/net.ts`.
  */
 export class BuffValuesPacket {
   static readonly Name = 'BuffValues';
@@ -23,7 +25,18 @@ export class BuffValuesPacket {
 export interface BuffValue {
   kind: number;
   percent: boolean;
+  /** The whole value; of a precise one the rounded value (0 below half a percent). */
   amount: number;
+  /** The value in hundredths, when the server sent it precise (kind | 0x80): 248 = 2.48 %. */
+  hundredths?: number;
+}
+
+/** The bit of a kind on the wire which marks a value in hundredths. */
+export const PRECISE_KIND_FLAG = 0x80;
+
+/** The value as the server has it: the hundredths of a precise one, the amount of any other. */
+export function exactValue(value: BuffValue): number {
+  return value.hundredths !== undefined ? value.hundredths / 100 : value.amount;
 }
 
 const HEADER_LENGTH = 11;
@@ -39,7 +52,18 @@ export function readBuffValues(view: DataView): { effect: number; seconds: numbe
   for (let i = 0; i < count; i++) {
     const at = HEADER_LENGTH + i * VALUE_LENGTH;
     if (at + VALUE_LENGTH > view.byteLength) break;
-    values.push({ kind: view.getUint8(at), percent: view.getUint8(at + 1) === 1, amount: view.getInt32(at + 2, true) });
+    const kind = view.getUint8(at);
+    const percent = view.getUint8(at + 1) === 1;
+    const raw = view.getInt32(at + 2, true);
+    if ((kind & PRECISE_KIND_FLAG) === 0) {
+      values.push({ kind, percent, amount: raw });
+      continue;
+    }
+    // In hundredths: it replaces the rounded value of the same line the server sent just before it for older clients.
+    const plain = kind & ~PRECISE_KIND_FLAG;
+    const last = values[values.length - 1];
+    if (last && last.hundredths === undefined && last.kind === plain && last.percent === percent) values.pop();
+    values.push({ kind: plain, percent, amount: Math.sign(raw) * Math.floor((Math.abs(raw) + 50) / 100), hundredths: raw });
   }
   return { effect, seconds, values };
 }

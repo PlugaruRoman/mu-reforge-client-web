@@ -463,8 +463,9 @@ export const CharacterInfo = observer(() => {
       defense: skills.buffValues(2).filter(v => v.kind === 2 && !v.percent).reduce((sum, v) => sum + v.amount, 0),
       // S PercentageBuffs (2026-12-24): Greater Damage's share of the base damage (kind 18, Damage %) and Greater
       // Defense's of the defense (kind 2, Defense %).
-      damageShare: skills.buffValues(1).filter(v => v.kind === 18 && v.percent).reduce((sum, v) => sum + v.amount, 0) / 100,
-      defenseShare: skills.buffValues(2).filter(v => v.kind === 2 && v.percent).reduce((sum, v) => sum + v.amount, 0) / 100,
+      // In hundredths since 2026-12-25 (exactValue): whole percents read 0 below half a percent.
+      damageShare: skills.buffValues(1).filter(v => v.kind === 18 && v.percent).reduce((sum, v) => sum + exactValue(v), 0) / 100,
+      defenseShare: skills.buffValues(2).filter(v => v.kind === 2 && v.percent).reduce((sum, v) => sum + exactValue(v), 0) / 100,
     },
     berserkerMasters: {
       proficiency: skills.masterSkillValue(BERSERKER_PROFICIENCY),
