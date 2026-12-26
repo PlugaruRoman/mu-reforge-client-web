@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Wojny gildii',
-  'guildBrowser.allianceTitle': 'Sojusz gildii',
   'guildBrowser.columnGuild': 'GILDIA',
   'guildBrowser.columnOnline': 'ONLINE',
   'guildBrowser.columnScore': 'PUNKTY',

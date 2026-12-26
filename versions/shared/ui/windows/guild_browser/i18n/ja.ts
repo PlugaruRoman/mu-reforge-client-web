@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'ギルド戦争',
-  'guildBrowser.allianceTitle': 'ギルド連合',
   'guildBrowser.columnGuild': 'ギルド',
   'guildBrowser.columnOnline': 'オンライン',
   'guildBrowser.columnScore': 'スコア',

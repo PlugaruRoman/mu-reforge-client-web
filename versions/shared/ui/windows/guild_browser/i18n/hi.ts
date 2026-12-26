@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'गिल्ड युद्ध',
-  'guildBrowser.allianceTitle': 'गिल्ड गठबंधन',
   'guildBrowser.columnGuild': 'गिल्ड',
   'guildBrowser.columnOnline': 'ऑनलाइन',
   'guildBrowser.columnScore': 'अंक',

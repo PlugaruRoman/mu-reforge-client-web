@@ -1,6 +1,5 @@
 import { reaction, runInAction } from 'mobx';
 import { EventBus } from '@/core/eventBus';
-import { MuWindows } from '@/controllers/interface/windowManager';
 import {
   GuildRelationshipChangeResponsePacket,
   GuildRelationshipTypeEnum,
@@ -33,12 +32,10 @@ import {
   type OnlineGuild,
 } from './state';
 
-/** The windows (`versions/shared/ui/windows/guild_browser`), toggled by the guild window's plates. */
-export const GUILD_WARS_WINDOW = 'guild_wars';
-export const GUILD_ALLIANCE_WINDOW = 'guild_alliance';
-const WINDOW: Record<BrowserKind, string> = { wars: GUILD_WARS_WINDOW, alliance: GUILD_ALLIANCE_WINDOW };
-
-/** The list is asked for again on this interval while its window is open (GuildBrowserWindow.cpp `AutoRefreshMs`). */
+/** The guild master looks at the list: the Wars or the Alliance tab of the guild window. */
+export const isListShown = (kind: BrowserKind): boolean =>
+  Social.guildWindowEnabled && Social.isGuildMaster && Social.guildTab === kind;
+/** The list is asked for again on this interval while its tab is open (GuildBrowserWindow.cpp `AutoRefreshMs`). */
 export const AUTO_REFRESH_MS = 15000;
 /**
  * After an action the next list is asked for this soon: the server answers the action first, so a list
@@ -61,7 +58,7 @@ function schedule(kind: BrowserKind, ms: number): void {
   if (pending) clearTimeout(pending);
   timers[kind] = setTimeout(() => {
     timers[kind] = null;
-    if (MuWindows.isOpen(WINDOW[kind])) requestList(kind);
+    if (isListShown(kind)) requestList(kind);
   }, ms);
 }
 
@@ -71,7 +68,7 @@ function stopTimer(kind: BrowserKind): void {
   timers[kind] = null;
 }
 
-/** DC 10 / DC 12, and the next one in 15 s while the window stays open (`RequestList`). */
+/** DC 10 / DC 12, and the next one in 15 s while the tab stays open (`RequestList`). */
 export function requestList(kind: BrowserKind): void {
   send(kind === 'wars' ? buildWarListRequest() : buildAllianceListRequest());
   schedule(kind, AUTO_REFRESH_MS);
@@ -79,7 +76,7 @@ export function requestList(kind: BrowserKind): void {
 
 /** The next list in 1.5 s (`RequestSoon`). */
 function requestSoon(kind: BrowserKind): void {
-  if (MuWindows.isOpen(WINDOW[kind])) schedule(kind, QUICK_REFRESH_MS);
+  if (isListShown(kind)) schedule(kind, QUICK_REFRESH_MS);
 }
 
 /** "/war <guild>": the server parks a challenge for a guild with nobody online until its master logs in. */
@@ -207,25 +204,13 @@ export function installNet(): void {
     EventBus.on(name, () => requestSoon('alliance'));
   }
 
-  // Opening a window asks for its list (`Show`); closing it stops the refresh.
+  // Opening a tab asks for its list (`Show`); leaving it stops the refresh.
   for (const kind of ['wars', 'alliance'] as const) {
     reaction(
-      () => MuWindows.isOpen(WINDOW[kind]),
+      () => isListShown(kind),
       shown => (shown ? requestList(kind) : stopTimer(kind))
     );
   }
-
-  // The hero left the guild while a window was open (`Update`).
-  reaction(
-    () => !!Social.myGuild,
-    inGuild => {
-      if (inGuild) return;
-      runInAction(() => {
-        MuWindows.setOpen(GUILD_WARS_WINDOW, false);
-        MuWindows.setOpen(GUILD_ALLIANCE_WINDOW, false);
-      });
-    }
-  );
 
   EventBus.on('wsClosed', () => {
     stopTimer('wars');

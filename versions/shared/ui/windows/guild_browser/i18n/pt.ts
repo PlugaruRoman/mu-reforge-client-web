@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Guerras de guildas',
-  'guildBrowser.allianceTitle': 'Aliança de guildas',
   'guildBrowser.columnGuild': 'GUILDA',
   'guildBrowser.columnOnline': 'ONLINE',
   'guildBrowser.columnScore': 'PONTOS',

@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'حروب النقابات',
-  'guildBrowser.allianceTitle': 'تحالف النقابات',
   'guildBrowser.columnGuild': 'النقابة',
   'guildBrowser.columnOnline': 'متصل',
   'guildBrowser.columnScore': 'النقاط',

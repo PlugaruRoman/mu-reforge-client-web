@@ -29,6 +29,9 @@ disband and guild creation. The guild state and the guild actions live in the `S
   `guildKick`, `guildLeave`, `guildMasterAnswer`, `guildCreate`, `cancelGuildCreation`,
   `guildAssignRole`. Only `GuildInfoRequest` is sent from here.
 
+- Opening the window asks for the member list; Mu Reforge's opens on Members, and its last two tabs fall back
+  to it when the hero is no longer the guild master.
+
 ## Packets
 - `GuildInformation`: name, alliance and logo of one guild into `GuildMarks`.
 - `AssignCharacterToGuild`: guild id and role of players in scope.
@@ -53,7 +56,7 @@ disband and guild creation. The guild state and the guild actions live in the `S
 - handle a new guild packet: add an `EventBus.on(...)` in `net.ts`, keep state in `Social`.
 - change what leaving a guild resets: `leaveGuild` in `net.ts`.
 - change a guild action or its packet: `social/social.ts`.
-- change the window: `versions/shared/ui/windows/guild/index.tsx`.
+- change the window: `versions/shared/ui/windows/guild/index.tsx`; Mu Reforge's own is `reforgeWindow.tsx` there.
 
 ## Tests
-- none yet.
+- none here; Mu Reforge's window has `versions/shared/ui/windows/guild/reforgeWindow.test.tsx`.

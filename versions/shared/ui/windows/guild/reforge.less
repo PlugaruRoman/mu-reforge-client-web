@@ -1,0 +1,519 @@
+// Mu Reforge's guild window (themes/legacy/guild_info.rcss) in the reforge shell: header 70, tabs 28,
+// the page 235, foot 35 of the content's 371.
+.guild-reforge {
+  .rf-content {
+    gap: 0;
+  }
+
+  .acct-confirm-box {
+    width: 260px;
+  }
+
+  .gi-header {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    height: 64px;
+    margin-bottom: 6px;
+    padding: 5px 8px 0 6px;
+    border: 1px solid #6e5630;
+    background: linear-gradient(90deg, rgba(150, 110, 50, 0.59), rgba(150, 110, 50, 0.08)), rgba(0, 0, 0, 0.47);
+  }
+
+  .gi-mark {
+    display: block;
+    flex: 0 0 auto;
+    border: 2px solid #a07c40;
+    background: rgba(0, 0, 0, 0.67);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
+  }
+
+  .gi-header-mark {
+    width: 48px;
+    height: 48px;
+  }
+
+  .gi-who {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 10px 0 12px;
+  }
+
+  .gi-name {
+    height: 28px;
+    line-height: 28px;
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffe196;
+  }
+
+  .gi-rank {
+    height: 17px;
+    line-height: 17px;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #b8b0a0;
+
+    &.officer {
+      color: #ffcd3c;
+    }
+  }
+
+  .gi-figure {
+    position: relative;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: 76px;
+    height: 52px;
+    margin-left: 5px;
+    padding: 6px 5px 0;
+    text-align: center;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.51);
+    border: 1px solid #6e5630;
+  }
+
+  .gi-figure-wide {
+    width: 100px;
+  }
+
+  .gi-figure-label {
+    height: 14px;
+    line-height: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #b8b0a0;
+  }
+
+  .gi-figure-value {
+    height: 21px;
+    line-height: 21px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #fff;
+
+    &.gi-online {
+      color: #7ef074;
+    }
+  }
+
+  .gi-gauge {
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    bottom: 4px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.67);
+
+    > div {
+      height: 100%;
+      background: #ffcd3c;
+    }
+  }
+
+  .gi-page {
+    width: 100%;
+    height: 235px;
+  }
+
+  .gi-caption {
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    height: 18px;
+    line-height: 17px;
+    margin-bottom: 3px;
+    padding: 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    font-weight: bold;
+    color: #e6c88c;
+    border-left: 2px solid #ffe196;
+    border-bottom: 1px solid #6e5630;
+    background: linear-gradient(90deg, rgba(150, 110, 50, 0.35), rgba(150, 110, 50, 0));
+  }
+
+  .gi-caption-sum {
+    color: #7ef074;
+  }
+
+  .gi-placeholder {
+    padding: 8px 10px;
+    line-height: 15px;
+    text-align: center;
+    color: #b8b0a0;
+  }
+
+  // Guild: the announcement, the master's field under it, who is online, the ties.
+  .gi-notice {
+    height: 88px;
+    margin-bottom: 6px;
+  }
+
+  .writes .gi-notice {
+    height: 58px;
+    margin-bottom: 0;
+  }
+
+  .gi-notice-text {
+    padding: 6px 9px;
+    line-height: 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #e6e2c8;
+  }
+
+  .gi-war {
+    padding: 6px 9px 0;
+    font-weight: bold;
+    color: #ff8070;
+  }
+
+  .gi-write {
+    display: flex;
+    width: 100%;
+    height: 26px;
+    margin: 4px 0 6px;
+  }
+
+  .acct-field.gi-write-input {
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 26px;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .gi-send {
+    flex: 0 0 30px;
+    height: 26px;
+    margin-left: 5px;
+
+    &:hover {
+      filter: brightness(1.3);
+    }
+  }
+
+  .gi-online-list {
+    height: 55px;
+  }
+
+  .gi-chips {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 4px 0 0 4px;
+  }
+
+  .gi-chip {
+    height: 18px;
+    box-sizing: border-box;
+    margin: 0 4px 4px 0;
+    padding: 0 7px;
+    line-height: 16px;
+    color: #c6f8be;
+    background: rgba(40, 110, 40, 0.35);
+    border: 1px solid #4e7a48;
+  }
+
+  .gi-ties {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .gi-tie {
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
+    height: 38px;
+    padding: 3px 9px 0;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.51);
+    border: 1px solid #6e5630;
+    border-left-width: 3px;
+    color: #b8b0a0;
+
+    &.ally {
+      border-left-color: #96c4fa;
+
+      .gi-tie-name {
+        color: #96c4fa;
+        font-weight: bold;
+      }
+    }
+
+    &.enemy {
+      border-left-color: #ff8070;
+
+      .gi-tie-name {
+        color: #ff8070;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .gi-tie-label {
+    height: 14px;
+    line-height: 14px;
+  }
+
+  .gi-tie-name {
+    height: 17px;
+    line-height: 17px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Members: a gem lit while online, the name, the rank, the server.
+  .gi-members,
+  .gi-unions {
+    height: 235px;
+  }
+
+  .manages .gi-members,
+  .manages .gi-unions {
+    height: 201px;
+  }
+
+  .gi-member,
+  .gi-union {
+    display: flex;
+    box-sizing: border-box;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-bottom-color: rgba(110, 86, 48, 0.35);
+
+    &:hover {
+      background: rgba(210, 160, 70, 0.24);
+      border-color: #8a6a36;
+    }
+
+    &.selected {
+      background: linear-gradient(90deg, rgba(214, 158, 66, 0.67), rgba(190, 140, 60, 0.16)), rgba(60, 40, 12, 0.63);
+      border-color: #e0b050;
+    }
+  }
+
+  .gi-member {
+    height: 25px;
+    padding: 0 9px 0 8px;
+    line-height: 23px;
+    color: #807a72;
+
+    > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &.online {
+      .gi-gem {
+        background: #7ef074;
+      }
+
+      .gi-member-name {
+        color: #e6e2c8;
+      }
+
+      .gi-member-rank {
+        color: #b8b0a0;
+      }
+
+      .gi-member-server {
+        color: #7ef074;
+      }
+
+      &.officer .gi-member-name,
+      &.officer .gi-member-rank {
+        color: #ffcd3c;
+      }
+    }
+
+    &.selected .gi-member-name {
+      color: #fff;
+    }
+  }
+
+  .gi-gem {
+    flex: 0 0 7px;
+    height: 7px;
+    margin: 8px 9px 0 0;
+    box-sizing: border-box;
+    border: 1px solid #2a1e0e;
+    border-radius: 50%;
+    background: #5a5248;
+  }
+
+  .gi-member-name {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .gi-member-rank {
+    flex: 0 0 130px;
+    margin-left: 8px;
+  }
+
+  .gi-member-server {
+    flex: 0 0 84px;
+    margin-left: 8px;
+    text-align: right;
+  }
+
+  .gi-bar {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    margin-top: 5px;
+  }
+
+  .gi-bar-target {
+    flex: 1 1 0;
+    min-width: 0;
+    line-height: 29px;
+    padding: 0 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #ffcd3c;
+  }
+
+  .acct-btn.gi-act {
+    width: 100px;
+  }
+
+  .acct-btn.gi-act-wide {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .acct-btn.gi-danger:not(.disabled) {
+    color: #ff8070;
+  }
+
+  // Alliance: a guild as a card, at the left of the guilds to invite.
+  .gi-alliance {
+    display: flex;
+    width: 100%;
+  }
+
+  .gi-own {
+    flex: 1 1 0;
+    min-width: 0;
+
+    &.manages {
+      flex: 0 0 280px;
+      margin-right: 8px;
+    }
+  }
+
+  .gi-invite {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .gi-union {
+    height: 48px;
+    padding: 6px 10px 0 8px;
+  }
+
+  .gi-union-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .gi-union-text {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: 11px;
+  }
+
+  .gi-union-name {
+    height: 19px;
+    line-height: 19px;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .gi-union-count {
+    color: #b8b0a0;
+  }
+
+  .gi-union-tags {
+    max-width: 116px;
+    line-height: 17px;
+    text-align: right;
+  }
+
+  .gi-union-leads {
+    color: #ffcd3c;
+  }
+
+  .gi-union-own {
+    color: #7ef074;
+  }
+
+  .gi-note,
+  .gi-none {
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.51);
+    border: 1px solid #6e5630;
+  }
+
+  .gi-note {
+    height: 235px;
+    padding: 62px 16px 0;
+  }
+
+  .gi-none {
+    height: 333px;
+    padding: 90px 110px 0;
+    overflow-y: auto;
+  }
+
+  .gi-none-title {
+    line-height: 28px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffe196;
+  }
+
+  .gi-none-text {
+    margin: 6px 0 10px;
+    line-height: 18px;
+    color: #b8b0a0;
+  }
+
+  .gi-join {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3px;
+  }
+
+  .gi-foot {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .gi-foot-space {
+    flex: 1 1 0;
+  }
+}

@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': '战盟战争',
-  'guildBrowser.allianceTitle': '战盟联盟',
   'guildBrowser.columnGuild': '战盟',
   'guildBrowser.columnOnline': '在线',
   'guildBrowser.columnScore': '积分',

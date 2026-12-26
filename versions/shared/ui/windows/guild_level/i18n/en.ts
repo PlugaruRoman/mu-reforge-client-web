@@ -1,22 +1,12 @@
 /** English text of the `guild_level` window. See src/i18n/readme.md. */
 
 const en = {
-  'guildLevel.title': 'Guild Development',
-  'guildLevel.plateSkills': 'Guild skills',
   'guildLevel.loading': 'Loading...',
   'guildLevel.level': 'Guild level {level} / {max}',
   'guildLevel.experience': 'Experience: {exp} / {next}',
   'guildLevel.experienceMax': 'Experience: {exp} (maximum level)',
-  'guildLevel.today': 'Today: {exp} / {cap}',
-  'guildLevel.todayUnlimited': 'Today: {exp} (no daily cap)',
-  'guildLevel.stats': 'Members {members}   War wins {wars}   Siege wins {sieges}',
-  'guildLevel.seals': 'Guild Seals in your inventory: {n}',
   'guildLevel.tabLevels': 'Levels',
   'guildLevel.tabPerks': 'Perks',
-  'guildLevel.tabSkills': 'Skills',
-  'guildLevel.columnLevel': 'Lv',
-  'guildLevel.columnExperience': 'Experience',
-  'guildLevel.columnCondition': 'Condition',
   'guildLevel.condition.members': '{n} members',
   'guildLevel.condition.bossTier2': 'Kill a tier 2 boss',
   'guildLevel.condition.siege': 'Take part in a castle or fort siege',
@@ -28,7 +18,6 @@ const en = {
   'guildLevel.levelUpConfirm': 'Raise the guild to level {level}? It takes {n} Guild Seals from your inventory.',
   'guildLevel.levelUpConfirmButton': 'Raise the level',
   'guildLevel.perksHint': 'Every member gets these automatically while the guild has the level.',
-  'guildLevel.noPerks': 'No perks yet.',
   'guildLevel.perkLevel': 'Lv {level}',
   'guildLevel.perk.cohesion': 'Cohesion: +{n}% experience',
   'guildLevel.perk.bankPages': 'Guild bank: {n} pages',
@@ -56,6 +45,14 @@ const en = {
   'guildLevel.skillRank': 'Not for your rank',
   'guildLevel.skillCooldown': 'Ready in {time}',
   'guildLevel.skillNoSeals': 'Not enough seals',
+  'guildLevel.rowExperience': '{exp} exp',
+  'guildLevel.conditionMet': 'done',
+  'guildLevel.conditionNotMet': 'not yet',
+  'guildLevel.chipToday': 'Today',
+  'guildLevel.chipMembers': 'Members',
+  'guildLevel.chipWars': 'Wars won',
+  'guildLevel.chipSieges': 'Sieges won',
+  'guildLevel.chipSeals': 'Seals',
 };
 
 export default en;

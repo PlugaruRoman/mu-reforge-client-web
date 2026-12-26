@@ -16,8 +16,6 @@ export {
   type WarList,
 } from './state';
 export {
-  GUILD_ALLIANCE_WINDOW,
-  GUILD_WARS_WINDOW,
   actOnGuild,
   actOnTyped,
   answerRequest,

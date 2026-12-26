@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Guerres de clans',
-  'guildBrowser.allianceTitle': 'Aliança de clans',
   'guildBrowser.columnGuild': 'CLAN',
   'guildBrowser.columnOnline': 'EN LÍNIA',
   'guildBrowser.columnScore': 'PUNTS',

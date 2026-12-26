@@ -1,8 +1,37 @@
-// The guild browsers (our client's themes/legacy/reforge_guild_browser.rcss) in the reforge shell, in dp.
-.gw-shell {
-  // The content box is 365 high; the rcss stacks its parts without the shell's 2 px gap.
-  .rf-content {
-    gap: 0;
+// The guild browsers (our client's themes/legacy/reforge_guild_browser.rcss) in the guild window, in dp.
+.gw-page {
+  display: flex;
+  width: 100%;
+  height: 100%;
+
+  .gw-main {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  // Wars: the own war and the typed challenge at the right; the banner's lines wrap there.
+  .gw-side {
+    flex: 0 0 190px;
+    width: 190px;
+    margin-left: 8px;
+
+    .gw-banner {
+      height: auto;
+      min-height: 72px;
+      padding: 6px 8px;
+    }
+
+    .gw-banner-line1,
+    .gw-banner-line2 {
+      height: auto;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .gw-footer {
+      height: auto;
+      text-align: center;
+    }
   }
 
   .gw-plate {

@@ -9,7 +9,8 @@ import { Ecs } from '@/ecs/current';
 import { t, type TextKey } from '@/i18n';
 import { cleanName } from '../chat/chat';
 import { playerNameById } from '../scope/objects';
-import { runInAction } from 'mobx';
+import { reaction, runInAction } from 'mobx';
+import { moduleOn } from '../module';
 
 /**
  * The hero is out of a guild: `ReceiveGuildLeave` clears the window, the
@@ -52,6 +53,23 @@ const GUILD_JOIN_RESULTS: Record<GuildJoinResponseGuildJoinRequestResultEnum, Te
 
 /** Registers this module's packet listeners (see ../module.ts). */
 export function installNet(): void {
+  // `OpenningProcess`: opening the window asks for the members; Mu Reforge's opens on them.
+  reaction(
+    () => Social.guildWindowEnabled && !!Social.myGuild,
+    shown => {
+      if (!shown) return;
+      if (moduleOn('guild_bank')) Social.selectGuildTab('members');
+      else Social.requestGuildList();
+    }
+  );
+  // `LeaveMasterTab`: the last two pages are the guild master's.
+  reaction(
+    () => Social.guildWindowEnabled && !Social.isGuildMaster && (Social.guildTab === 'wars' || Social.guildTab === 'settings'),
+    lost => {
+      if (lost) Social.selectGuildTab('members');
+    }
+  );
+
   /**
    * GuildInformation: the original's `GuildMark[]` table (`ReceiveGuildViewport`),
    * keyed by guild id so AssignCharacterToGuild members can print `[Guild]`

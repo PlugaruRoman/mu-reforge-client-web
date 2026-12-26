@@ -1,20 +1,20 @@
 # guild_browser
 
-Mu Reforge's two guild browsers, opened by the guild master from the plates on the guild window: Guild
+Mu Reforge's two guild browsers, tabs of the guild master in the guild window: Guild
 Wars (every guild online on this game server, a war declared on it in one click) and Guild Alliance
 (the same guilds, each asked into the own alliance). A port of our client's
-`UI/GuildWar/GuildBrowserWindow.cpp`, `GameLogic/Reforge/ReforgeGuildBrowser.cpp` and
+`UI/GuildWar/GuildBrowserPage.cpp`, `GameLogic/Reforge/ReforgeGuildBrowser.cpp` and
 `Network/Reforge/GuildPackets.cpp`. Reforge only (`versions/shared/reforgeOnlyModules.ts`); it requires
 `guild_war`, whose stock packets carry the answers.
 
 ## Public API
 - `GuildBrowser` (`state.ts`): the last war list and alliance list. The rules `canDeclare(On)`,
   `canInvite(To)`, `canStop`, `matchesFilter`, `matchesNoGuild`; `WarState`, `AllianceState`.
-- Actions (`net.ts`): `requestList`, `actOnGuild`, `actOnTyped`, `answerRequest`, `stopWar`;
-  `GUILD_WARS_WINDOW` / `GUILD_ALLIANCE_WINDOW` (`guild_wars`, `guild_alliance`).
+- Actions (`net.ts`): `requestList`, `actOnGuild`, `actOnTyped`, `answerRequest`, `stopWar`,
+  `isListShown`.
 
 ## How it works
-- Opening a window asks for its list, then every 15 s while it stays open, and 1.5 s after an own
+- Opening a tab asks for its list, then every 15 s while it stays open, and 1.5 s after an own
   action or a stock war / alliance packet (the server answers the action first).
 - A war is declared with the chat command `/war <guild>` and ended (withdraw, cancel, surrender) with
   `/warstop`: the protocol has no packet for them. They go out as UTF-8 (`buildChatCommand`), since a

@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Mga Digmaan ng Guild',
-  'guildBrowser.allianceTitle': 'Alyansa ng Guild',
   'guildBrowser.columnGuild': 'GUILD',
   'guildBrowser.columnOnline': 'ONLINE',
   'guildBrowser.columnScore': 'ISKOR',

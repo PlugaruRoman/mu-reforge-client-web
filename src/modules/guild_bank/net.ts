@@ -69,4 +69,11 @@ export function installNet(): void {
     () => Social.guildWindowEnabled && !!Social.myGuild,
     shown => shown && GuildBank.askCastle()
   );
+  // Its Settings tab asks for the ranks' rights each time it opens.
+  reaction(
+    () => Social.guildWindowEnabled && Social.isGuildMaster && Social.guildTab === 'settings',
+    shown => {
+      if (shown !== GuildBank.settingsOpen) GuildBank.openSettings(shown);
+    }
+  );
 }

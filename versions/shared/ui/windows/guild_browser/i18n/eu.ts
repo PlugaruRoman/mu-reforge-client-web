@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Klan gerrak',
-  'guildBrowser.allianceTitle': 'Klan aliantza',
   'guildBrowser.columnGuild': 'KLANA',
   'guildBrowser.columnOnline': 'LINEAN',
   'guildBrowser.columnScore': 'PUNTUAK',

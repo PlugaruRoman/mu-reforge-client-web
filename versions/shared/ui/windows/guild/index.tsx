@@ -40,9 +40,8 @@ import {
   WIN_WIDTH,
 } from '@/controllers/interface/components/msg_window';
 import { useNearbyPlayers } from '../_shared/nearby_players';
-import { GuildReforgeButtons } from '../guild_bank';
-import { GuildNoticeField, GuildPositionPlate, GuildRankMenu, guildReforge, rankLabelKey } from './reforgeParts';
-import { Notices } from '@/modules/chat/notices';
+import { guildReforge } from './reforgeParts';
+import { GuildReforgeWindow } from './reforgeWindow';
 
 /**
  * `CNewUIGuildInfoWindow` (Guild/NewUIGuildInfoWindow.cpp) - the three tabs
@@ -59,6 +58,8 @@ import { Notices } from '@/modules/chat/notices';
  *   alliance and hostility offers a master can send to another master
  *   standing next to the hero (`SendGuildRelationShipChange`) and the two
  *   dissolve buttons.
+ *
+ * Our worlds draw every page in one window instead: `reforgeWindow.tsx`.
  *
  * Plus the two guild-master NPC dialogs: ShowGuildMasterDialog ("found a
  * guild?") and ShowGuildCreationDialog (name + 8x8 emblem, `CreateGuildMark`'s
@@ -84,8 +85,6 @@ const MARK_PX = 39;
 const STATS_BOX = { x: 10, y: 159, width: 171, height: 70 };
 const NOTICE_BOX = { x: 10, y: 260, width: 171, height: 88 };
 const NOTICE_TAB = { x: 11, y: 237, width: 63, height: 25 };
-/** [reforge] The list under the master's announcement field (guild_info.rcss: top 290, 54 high). */
-const NOTICE_LIST_UNDER_FIELD = { y: 290, height: 54 };
 const STATS_X = 22;
 const STATS_Y = 169;
 const STATS_STEP = 13;
@@ -97,10 +96,6 @@ const NEARBY_BOX = { x: 13, y: 262, width: 160, height: 86 };
 const BUTTON = { width: 64, height: 29 };
 const BUTTON_ROW_Y = 360;
 const UNION_BUTTON_Y = 230;
-/** [reforge] guild_info.rcss `#btn_free_position` / `#btn_get_out`: Dissolve and Release under the list. */
-const REFORGE_MEMBER_ROW_Y = 362;
-const REFORGE_DISSOLVE_X = 26;
-const REFORGE_RELEASE_X = 100;
 const EXIT_BUTTON = { x: 13, y: 392, width: 36, height: 29 };
 
 const EXIT_SPRITE = 'newui_exit_00.OZT';
@@ -117,9 +112,8 @@ const ROLE_LABEL_KEYS: Record<number, TextKey> = {
   [GuildMemberRoleEnum.NormalMember]: 'guild.role.member',
 };
 
-/** The member list's position; our server's ranks below the officers have their own names. */
 function roleLabel(role: number): string {
-  const key = ROLE_LABEL_KEYS[role] ?? (guildReforge() ? rankLabelKey(role) : undefined);
+  const key = ROLE_LABEL_KEYS[role];
   return key ? t(key) : '';
 }
 
@@ -195,7 +189,7 @@ const TabStrip = observer(() => (
           width: TAB_WIDTH,
           height: TAB.height,
         }}
-        onClick={uiClick(() => selectTab(tab.key))}
+        onClick={uiClick(() => Social.selectGuildTab(tab.key))}
       >
         {Social.guildTab === tab.key && (
           <MuSpriteFrame
@@ -211,22 +205,12 @@ const TabStrip = observer(() => (
   </>
 ));
 
-function selectTab(tab: GuildTab): void {
-  runInAction(() => {
-    Social.guildTab = tab;
-  });
-  if (tab === 'members') Social.requestGuildList();
-  if (tab === 'alliance') Social.requestAllianceList();
-}
-
 /** `Render_Guild_History` + the stats block of `Render_Text`. */
 const InfoTab = observer(() => {
   const mine = Social.myGuild!;
   const guild = GuildMarks.get(mine.id);
   const logo = guild?.logo ?? [];
   const war = Social.guildWar;
-  const reforge = guildReforge();
-  const noticeField = reforge && Social.isGuildMaster;
 
   const lines = [
     // GlobalText 1332 has no value in OpenMU's GuildList, so it prints the
@@ -280,17 +264,14 @@ const InfoTab = observer(() => {
         <span>{t('guild.notice')}</span>
       </MuSpriteFrame>
       {frameOf(NOTICE_BOX)}
-      {/* [reforge] the guild master's announcement field on the box's first row; the list starts under it
-          (guild_info.rcss `#gi_notice_list.reforge-with-notice-input`). */}
-      {noticeField && <GuildNoticeField />}
       <div
         className="guild-notice"
         data-no-drag="true"
         style={{
           left: NOTICE_BOX.x + 6,
-          top: noticeField ? NOTICE_LIST_UNDER_FIELD.y : NOTICE_BOX.y + 8,
+          top: NOTICE_BOX.y + 8,
           width: NOTICE_BOX.width - 12,
-          height: noticeField ? NOTICE_LIST_UNDER_FIELD.height : NOTICE_BOX.height - 16,
+          height: NOTICE_BOX.height - 16,
         }}
       >
         {war ? (
@@ -303,9 +284,6 @@ const InfoTab = observer(() => {
               {war.ownScore} : {war.enemyScore}
             </div>
           </>
-        ) : reforge ? (
-          // Our server sends the announcement (type 2) on entering the game and on each change.
-          Notices.guildNotice && <div className="guild-announcement">{Notices.guildNotice}</div>
         ) : (
           <div className="guild-hint">{t('guild.noAnnouncement')}</div>
         )}
@@ -328,10 +306,6 @@ const MembersTab = observer(() => {
   const [selected, setSelected] = useState('');
   const row = Social.guildMembers.find(m => m.name === selected);
   const canAct = master && !!row && row.name !== me;
-  // [reforge] Position is a plate off the left edge that opens a menu of every rank
-  // (ReforgeGuildButtons.cpp `OpenRankMenu`); Dissolve and Release share the row under the list.
-  const reforge = guildReforge();
-  const [rankMenu, setRankMenu] = useState(false);
 
   return (
     <>
@@ -364,10 +338,7 @@ const MembersTab = observer(() => {
               className={`guild-row${selected === m.name ? ' selected' : ''}${
                 online ? '' : ' offline'
               }`}
-              onClick={uiClick(() => {
-                setSelected(m.name);
-                setRankMenu(false);
-              })}
+              onClick={uiClick(() => setSelected(m.name))}
             >
               <span className={`guild-row-name${m.name === me ? ' me' : ''}`}>
                 {m.name}
@@ -382,30 +353,19 @@ const MembersTab = observer(() => {
       </div>
 
       {/* GlobalText 1307 / 1308 / 1309: appoint, demote, kick. */}
-      {reforge ? (
-        master && (
-          <GuildPositionPlate
-            active={rankMenu}
-            onClick={() => {
-              if (row && canAct && row.role !== GuildMemberRoleEnum.GuildMaster) setRankMenu(!rankMenu);
-            }}
-          />
-        )
-      ) : (
-        <GuildButton
-          x={3}
-          y={BUTTON_ROW_Y}
-          label={t('guild.position')}
-          title={t('guild.appointAssistant')}
-          disabled={!canAct}
-          onClick={() =>
-            Social.guildAssignRole(selected, GuildMemberRoleEnum.AssistantMaster)
-          }
-        />
-      )}
       <GuildButton
-        x={reforge ? REFORGE_DISSOLVE_X : 64}
-        y={reforge ? REFORGE_MEMBER_ROW_Y : BUTTON_ROW_Y}
+        x={3}
+        y={BUTTON_ROW_Y}
+        label={t('guild.position')}
+        title={t('guild.appointAssistant')}
+        disabled={!canAct}
+        onClick={() =>
+          Social.guildAssignRole(selected, GuildMemberRoleEnum.AssistantMaster)
+        }
+      />
+      <GuildButton
+        x={64}
+        y={BUTTON_ROW_Y}
         label={t('guild.dissolve')}
         title={t('guild.cannotAppoint')}
         disabled={!canAct}
@@ -414,8 +374,8 @@ const MembersTab = observer(() => {
         }
       />
       <GuildButton
-        x={reforge ? REFORGE_RELEASE_X : 125}
-        y={reforge ? REFORGE_MEMBER_ROW_Y : BUTTON_ROW_Y}
+        x={125}
+        y={BUTTON_ROW_Y}
         label={t('guild.release')}
         title={t('guild.kick', {
           name: selected || t('guild.selectedMember'),
@@ -423,10 +383,7 @@ const MembersTab = observer(() => {
         disabled={!canAct}
         onClick={() => Social.promptGuildKick(selected)}
       />
-      {rankMenu && row && canAct && (
-        <GuildRankMenu name={row.name} role={row.role} onClose={() => setRankMenu(false)} />
-      )}
-      {master && !reforge && (
+      {master && (
         <GuildButton
           x={3}
           y={BUTTON_ROW_Y - 31}
@@ -610,12 +567,10 @@ const NoGuild = observer(() => {
 });
 
 export const GuildWindow = observer(() => {
-  const toggle = () => {
+  const toggle = () =>
     runInAction(() => {
       Social.guildWindowEnabled = !Social.guildWindowEnabled;
     });
-    if (Social.guildWindowEnabled && Social.myGuild) Social.requestGuildList();
-  };
   const close = () =>
     runInAction(() => {
       Social.guildWindowEnabled = false;
@@ -626,6 +581,7 @@ export const GuildWindow = observer(() => {
   });
 
   if (!Social.guildWindowEnabled) return null;
+  if (guildReforge()) return <GuildReforgeWindow />;
 
   const mine = Social.myGuild;
   const guild = mine ? GuildMarks.get(mine.id) : undefined;
@@ -660,18 +616,14 @@ export const GuildWindow = observer(() => {
           {tab === 'info' && <InfoTab />}
           {tab === 'members' && <MembersTab />}
           {tab === 'alliance' && <AllianceTab />}
-          {/* [reforge] GuildInfoWindow.cpp: the master's Position on every tab; off Members it opens
-              that tab, where the member is picked. A plate off the left edge on our worlds. */}
-          {Social.isGuildMaster && tab !== 'members' && guildReforge() && (
-            <GuildPositionPlate onClick={() => selectTab('members')} />
-          )}
-          {Social.isGuildMaster && tab !== 'members' && !guildReforge() && (
+          {/* GuildInfoWindow.cpp: the master's Position on every tab; off Members it opens that tab. */}
+          {Social.isGuildMaster && tab !== 'members' && (
             <GuildButton
               x={3}
               y={BUTTON_ROW_Y}
               label={t('guild.position')}
               title={t('guild.appointAssistant')}
-              onClick={() => selectTab('members')}
+              onClick={() => Social.selectGuildTab('members')}
             />
           )}
         </>
@@ -699,8 +651,6 @@ export const GuildWindow = observer(() => {
           onClick={close}
         />
       </div>
-      {/* Mu Reforge: Settings and Castle beside Exit (guild_bank module; nothing when it is off). */}
-      <GuildReforgeButtons />
     </MuItemWindow>
   );
 });

@@ -12,12 +12,12 @@ export {
   remainingCooldown,
   sealLevelUpReady,
   skillState,
-  setTab,
+  perkSteps,
   type GuildLevelInfo,
-  type GuildLevelTab,
   type LevelEntry,
   type Perk,
+  type PerkStep,
   type SkillEntry,
   type SkillState,
 } from './state';
-export { GUILD_LEVEL_WINDOW, closeGuildLevel, raiseGuildLevel, toggleGuildLevel, useGuildSkill } from './net';
+export { raiseGuildLevel, useGuildSkill } from './net';

@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Войни на гилдии',
-  'guildBrowser.allianceTitle': 'Съюз на гилдии',
   'guildBrowser.columnGuild': 'ГИЛДИЯ',
   'guildBrowser.columnOnline': 'ОНЛАЙН',
   'guildBrowser.columnScore': 'ТОЧКИ',

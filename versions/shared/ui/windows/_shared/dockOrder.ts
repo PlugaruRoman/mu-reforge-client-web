@@ -11,7 +11,6 @@ export const REFORGE_DOCK_ORDER: readonly string[] = [
   'character-info',
   'mu-helper',
   'party-window',
-  'guild-window',
   'command-window',
   'npc-dialogue',
   'quest-progress',

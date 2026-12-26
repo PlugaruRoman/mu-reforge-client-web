@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { runInAction } from 'mobx';
 
 vi.hoisted(() => {
   const g = globalThis as Record<string, unknown>;
@@ -8,11 +9,12 @@ vi.hoisted(() => {
 // Skills first: they keep the app import cycle in order (versions/shared/skills/readme.md).
 await import('@versions/shared/skills/skillVisuals');
 const { EventBus } = await import('@/core/eventBus');
-const { MuWindows } = await import('@/controllers/interface/windowManager');
+const { GuildMemberRoleEnum } = await import('@versions/shared/packets/ServerToClientPackets');
 const { Session } = await import('../session');
-const { installNet, toggleGuildLevel, useGuildSkill, GUILD_LEVEL_WINDOW } = await import('./net');
+const { Social } = await import('../social/social');
+const { installNet, useGuildSkill } = await import('./net');
 const state = await import('./state');
-const { GuildLevel, GuildLevelCondition, GuildSkill, activePerks, buildLevelUp, nextLevelProgress, parseGuildLevelInfo, sealLevelUpReady, skillState } = state;
+const { GuildLevel, GuildLevelCondition, GuildSkill, activePerks, buildLevelUp, nextLevelProgress, perkSteps, parseGuildLevelInfo, sealLevelUpReady, skillState } = state;
 
 installNet();
 
@@ -110,10 +112,19 @@ describe('guild levels (DC 20-22)', () => {
     ]);
   });
 
-  it('asks for the window when it opens, uses a skill with DC 21, stores the answer', () => {
+  it('lists every step of every perk: active, replaced or not reached', () => {
+    const steps = perkSteps(9);
+    expect(steps).toHaveLength(13);
+    expect(steps.filter(s => s.perk === 'cohesion').map(s => s.state)).toEqual(['replaced', 'active', 'locked']);
+  });
+
+  it('asks for the info when a tab opens, uses a skill with DC 21, stores the answer', () => {
     const send = vi.spyOn(Session, 'sendToGS').mockImplementation(() => {});
-    toggleGuildLevel('skills');
-    expect(MuWindows.isOpen(GUILD_LEVEL_WINDOW)).toBe(true);
+    runInAction(() => {
+      Social.myGuild = { id: 1, role: GuildMemberRoleEnum.NormalMember };
+      Social.guildTab = 'skills';
+      Social.guildWindowEnabled = true;
+    });
     expect([...new Uint8Array(send.mock.calls[0][0].buffer)]).toEqual([0xc1, 0x04, 0xdc, 0x20]);
     useGuildSkill(GuildSkill.HuntingNight);
     expect([...new Uint8Array(send.mock.calls[1][0].buffer)]).toEqual([0xc1, 0x05, 0xdc, 0x21, 4]);
@@ -122,8 +133,12 @@ describe('guild levels (DC 20-22)', () => {
     expect(send).toHaveBeenCalledTimes(2);
     EventBus.emit('GuildLevelInfo', info({ level: 3, rank: 0, exp: 700, seals: 0 }, [], []));
     expect([GuildLevel.info?.level, GuildLevel.pending]).toEqual([3, false]);
-    toggleGuildLevel('skills');
-    expect(MuWindows.isOpen(GUILD_LEVEL_WINDOW)).toBe(false);
+    // Between the two tabs nothing is asked again; a change of the guild is.
+    runInAction(() => (Social.guildTab = 'development'));
+    expect(send).toHaveBeenCalledTimes(2);
+    EventBus.emit('GuildLevelChanged', new DataView(Uint8Array.from([0xc1, 0x04, 0xdc, 0x21]).buffer));
+    expect(send).toHaveBeenCalledTimes(3);
+    runInAction(() => (Social.guildWindowEnabled = false));
     send.mockRestore();
   });
 });

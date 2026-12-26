@@ -1,7 +1,6 @@
 import './style.less';
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { observer } from 'mobx-react-lite';
-import { runInAction } from 'mobx';
 import { t, type TextKey } from '@/i18n';
 import { MuWindows } from '@/controllers/interface/windowManager';
 import { MuButton } from '@/controllers/interface/components/mu_button';
@@ -34,7 +33,6 @@ import {
   WIN_WIDTH,
 } from '@/controllers/interface/components/msg_window';
 import { goldColor } from '@/controllers/item_rules';
-import { moduleOn } from '@/modules/module';
 import { Bag } from '@/modules/inventory';
 import { Hero } from '@/modules/hero';
 import { Social } from '@/modules/social/social';
@@ -54,18 +52,13 @@ import {
   BUTTON_HEIGHT,
   BUTTON_WIDTH,
   BUTTON_Y,
-  ALLIANCE_PLATE_TOP,
-  CASTLE_BUTTON,
   COLUMNS,
   DEPOSIT_SPRITE,
   DEPOSIT_X,
   GRID_X,
   GRID_Y,
-  GUILD_BUTTON,
-  GUILD_BUTTON_SPRITE,
   HEAD_CLOSE,
   HINT_Y,
-  LEVEL_PLATE_TOP,
   LOCKED_SPRITE,
   LOCK_X,
   MONEY_HEIGHT,
@@ -77,21 +70,15 @@ import {
   MONEY_Y,
   PAGER,
   ROWS,
-  SETTINGS_BUTTON,
-  SKILLS_PLATE_TOP,
   TITLE_Y,
   UNLOCKED_SPRITE,
   WITHDRAW_SPRITE,
-  WARS_PLATE_TOP,
   WITHDRAW_X,
 } from './layout';
-import { SidePlate } from '../_shared/sidePlates';
-import { GUILD_LEVEL_WINDOW, GuildLevel, toggleGuildLevel } from '@/modules/guild_level';
 import { playUiSound } from '@/controllers/sound/sfx';
-import { ReforgeShell, RfButton, RfFooter, RfList, RfTableHead } from '../_shared/reforgeShell';
+import { RfButton, RfFooter, RfList } from '../_shared/reforgeShell';
 
 const BANK_ID = 'guild_bank';
-const SETTINGS_ID = 'guild_settings';
 
 const IconButton = observer(({ x, file, hint, disabled, onClick }: { x: number; file: string; hint: string; disabled?: boolean; onClick: () => void }) => (
   <div className={`window-button${disabled ? ' disabled' : ''}`} data-no-drag="true" style={{ left: x, top: BUTTON_Y }}>
@@ -374,13 +361,11 @@ const Check = observer(({ on, readOnly, onClick }: { on: boolean; readOnly: bool
 ));
 
 /**
- * Our client's `CGuildSettingsWindow` (UI/GuildSettings/GuildSettingsWindow.cpp): which ranks may put
+ * The guild window's Settings tab (UI/GuildSettings/GuildSettingsPage.cpp): which ranks may put
  * items and zen into the bank and take them out. Edited here, sent on Save (DC 0E); the server's
  * answer (DC 0D) is the baseline Revert goes back to.
  */
-export const GuildSettingsWindow = observer(() => {
-  if (!GuildBank.settingsOpen) return null;
-  const close = () => GuildBank.openSettings(false);
+export const GuildSettingsPage = observer(() => {
   const readOnly = !Social.isGuildMaster;
   const status: TextKey = readOnly
     ? 'guildSettings.readOnly'
@@ -401,19 +386,10 @@ export const GuildSettingsWindow = observer(() => {
   const canSave = !readOnly && GuildBank.settingsDirty;
 
   return (
-    <ReforgeShell
-      id={SETTINGS_ID}
-      title={t('guildSettings.title')}
-      height={320}
-      open
-      closeButton={false}
-      className="guild-settings"
-      onClose={close}
-    >
-      <RfTableHead className="gs-section" columns={[{ label: t('guildSettings.bankAccess'), align: 'center' }]} />
-      <div className="gs-legend">{t('guildSettings.legend')}</div>
+    <div className="guild-settings">
+      <div className="gs-main">
       <div className="gs-columns">
-        <span className="gs-rank" />
+        <span className="gs-rank gs-section">{t('guildSettings.bankAccess')}</span>
         <span className={`gs-cell gs-head${readOnly ? ' locked' : ''}`} onClick={() => toggleColumn(false)}>
           {t('guildSettings.columnIn')}
         </span>
@@ -421,7 +397,7 @@ export const GuildSettingsWindow = observer(() => {
           {t('guildSettings.columnOut')}
         </span>
       </div>
-      <RfList height={140} className="gs-list">
+      <RfList height={207} className="gs-list">
         {ASSIGNABLE_RANKS.map(rank => (
           <div key={rank} className="rf-row gs-row">
             <span className="gs-rank">{t(RANK_TEXT[rank])}</span>
@@ -434,114 +410,15 @@ export const GuildSettingsWindow = observer(() => {
           </div>
         ))}
       </RfList>
-      <RfFooter className={`gs-status ${GuildBank.settingsDirty ? 'unsaved' : GuildBank.settingsSaved ? 'saved' : 'note'}`}>{t(status)}</RfFooter>
-      <div className="gs-actions">
-        <RfButton small label={t('guildSettings.save')} disabled={!canSave} onClick={() => GuildBank.saveSettings()} />
-        <RfButton small label={t('guildSettings.revert')} disabled={!canSave} onClick={() => GuildBank.revertSettings()} />
-        <RfButton small label={t('common.close')} onClick={close} />
       </div>
-    </ReforgeShell>
-  );
-});
-
-const GuildRowButton = observer(({ x, y, label, title, disabled, onClick }: { x: number; y: number; label: string; title?: string; disabled?: boolean; onClick: () => void }) => (
-  <div data-no-drag="true" title={title} style={{ position: 'absolute', left: x, top: y }}>
-    <MuButton
-      file={GUILD_BUTTON_SPRITE}
-      width={GUILD_BUTTON.width}
-      height={GUILD_BUTTON.height}
-      frames={{ up: 0, active: 1, down: 2 }}
-      color={TEXT_COLOR.brightGray}
-      activeColor={TEXT_COLOR.white}
-      label={label}
-      disabled={disabled}
-      onClick={onClick}
-      labelStyle={{ fontSize: 10 }}
-    />
-  </div>
-));
-
-/** The guild browser's two windows (versions/shared/ui/windows/guild_browser). */
-const GUILD_WARS_WINDOW = 'guild_wars';
-const GUILD_ALLIANCE_WINDOW = 'guild_alliance';
-
-const toggle = (id: string) => MuWindows.setOpen(id, !MuWindows.isOpen(id));
-
-/**
- * Our guild window's parts (UI/Reforge/ReforgeGuildButtons.cpp, guild_info.rml `#reforge_guild_parts`):
- * every member's Guild Development and Guild Skills plates (guild_level) and the guild master's Guild Wars
- * and Guild Alliance plates off the left edge (each toggles its window
- * of the guild browser), Settings beside Disband on the Guild tab, and Castle on the exit button's
- * row while the guild owns the castle (DC 0F). Nothing on a world without our guild bank.
- */
-export const GuildReforgeButtons = observer(() => {
-  if (!moduleOn('guild_bank') || !Social.myGuild) return null;
-  const master = Social.isGuildMaster;
-  const browser = master && moduleOn('guild_browser');
-  const levels = moduleOn('guild_level');
-  const levelOpen = MuWindows.isOpen(GUILD_LEVEL_WINDOW);
-  return (
-    <>
-      {levels && (
-        <>
-          <SidePlate
-            top={LEVEL_PLATE_TOP}
-            file="newui_guildinfo_btn_level.OZT"
-            title={t('guildLevel.title')}
-            active={levelOpen && GuildLevel.tab !== 'skills'}
-            onClick={() => toggleGuildLevel(levelOpen && GuildLevel.tab === 'skills' ? 'levels' : undefined)}
-          />
-          <SidePlate
-            top={SKILLS_PLATE_TOP}
-            file="newui_guildinfo_btn_skills.OZT"
-            title={t('guildLevel.plateSkills')}
-            active={levelOpen && GuildLevel.tab === 'skills'}
-            onClick={() => toggleGuildLevel('skills')}
-          />
-        </>
-      )}
-      {browser && (
-        <>
-          <SidePlate
-            top={WARS_PLATE_TOP}
-            file="newui_guildinfo_btn_wars.OZT"
-            title={t('guild.plateWars')}
-            description={t('guild.plateWarsTip')}
-            active={MuWindows.isOpen(GUILD_WARS_WINDOW)}
-            onClick={() => toggle(GUILD_WARS_WINDOW)}
-          />
-          <SidePlate
-            top={ALLIANCE_PLATE_TOP}
-            file="newui_guildinfo_btn_alliance.OZT"
-            title={t('guild.plateAlliance')}
-            description={t('guild.plateAllianceTip')}
-            active={MuWindows.isOpen(GUILD_ALLIANCE_WINDOW)}
-            onClick={() => toggle(GUILD_ALLIANCE_WINDOW)}
-          />
-        </>
-      )}
-      {master && Social.guildTab === 'info' && (
-        <GuildRowButton
-          x={SETTINGS_BUTTON.x}
-          y={SETTINGS_BUTTON.y}
-          label={t('guildSettings.button')}
-          onClick={() => GuildBank.openSettings(!GuildBank.settingsOpen)}
-        />
-      )}
-      {GuildBank.ownsCastle && (
-        <GuildRowButton
-          x={CASTLE_BUTTON.x}
-          y={CASTLE_BUTTON.y}
-          label={t('guildCastle.label')}
-          title={t('guildCastle.hint')}
-          onClick={() => {
-            GuildBank.warpToCastle();
-            runInAction(() => {
-              Social.guildWindowEnabled = false;
-            });
-          }}
-        />
-      )}
-    </>
+      <div className="gs-side">
+        <div className="gs-box">
+          <div className="gs-legend">{t('guildSettings.legend')}</div>
+          <RfFooter className={`gs-status ${GuildBank.settingsDirty ? 'unsaved' : GuildBank.settingsSaved ? 'saved' : 'note'}`}>{t(status)}</RfFooter>
+        </div>
+        <RfButton width="100%" label={t('guildSettings.save')} disabled={!canSave} onClick={() => GuildBank.saveSettings()} />
+        <RfButton width="100%" label={t('guildSettings.revert')} disabled={!canSave} onClick={() => GuildBank.revertSettings()} />
+      </div>
+    </div>
   );
 });

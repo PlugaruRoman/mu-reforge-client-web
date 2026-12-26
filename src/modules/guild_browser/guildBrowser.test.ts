@@ -9,7 +9,6 @@ vi.hoisted(() => {
 // Skills first: they keep the app import cycle in order (versions/shared/skills/readme.md).
 await import('@versions/shared/skills/skillVisuals');
 const { EventBus } = await import('@/core/eventBus');
-const { MuWindows } = await import('@/controllers/interface/windowManager');
 const { GuildMemberRoleEnum } = await import('@versions/shared/packets/ServerToClientPackets');
 const { GuildRelationshipTypeEnum } = await import('@versions/shared/packets/ClientToServerPackets');
 const { Session } = await import('../session');
@@ -137,6 +136,11 @@ describe('the rules (ReforgeGuildBrowser.cpp)', () => {
 
 describe('the actions', () => {
   let sent: number[][] = [];
+  const show = (tab: typeof Social.guildTab) =>
+    runInAction(() => {
+      Social.guildTab = tab;
+      Social.guildWindowEnabled = true;
+    });
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -153,8 +157,7 @@ describe('the actions', () => {
 
   afterEach(() => {
     runInAction(() => {
-      MuWindows.setOpen(N.GUILD_WARS_WINDOW, false);
-      MuWindows.setOpen(N.GUILD_ALLIANCE_WINDOW, false);
+      Social.guildWindowEnabled = false;
     });
     EventBus.emit('wsClosed', { socket: {} as WebSocket });
     vi.useRealTimers();
@@ -162,17 +165,17 @@ describe('the actions', () => {
   });
 
   it('asks for the list on open, then again every 15 s while open', () => {
-    runInAction(() => MuWindows.setOpen(N.GUILD_WARS_WINDOW, true));
+    show('wars');
     expect(sent).toEqual([[0xc1, 4, 0xdc, 0x10]]);
     vi.advanceTimersByTime(N.AUTO_REFRESH_MS);
     expect(sent).toHaveLength(2);
-    runInAction(() => MuWindows.setOpen(N.GUILD_WARS_WINDOW, false));
+    show('info');
     vi.advanceTimersByTime(N.AUTO_REFRESH_MS * 2);
     expect(sent).toHaveLength(2);
   });
 
   it('declares war on a row with /war, waits at once and asks again soon', () => {
-    runInAction(() => MuWindows.setOpen(N.GUILD_WARS_WINDOW, true));
+    show('wars');
     EventBus.emit('GuildWarList', warList(0, '', [FREE, BUSY]));
     sent = [];
     const [free, busy] = S.GuildBrowser.wars.guilds;
@@ -228,9 +231,11 @@ describe('the actions', () => {
     expect(Social.guildRelationRequest).toBeNull();
   });
 
-  it('closes both windows when the hero leaves the guild', () => {
-    runInAction(() => MuWindows.setOpen(N.GUILD_ALLIANCE_WINDOW, true));
-    runInAction(() => (Social.myGuild = null));
-    expect(MuWindows.isOpen(N.GUILD_ALLIANCE_WINDOW)).toBe(false);
+  it('asks for the alliance list on its tab, for the guild master only', () => {
+    show('alliance');
+    expect(sent).toEqual([[0xc1, 4, 0xdc, 0x12]]);
+    runInAction(() => (Social.myGuild = { id: 1, role: GuildMemberRoleEnum.NormalMember }));
+    vi.advanceTimersByTime(N.AUTO_REFRESH_MS * 2);
+    expect(sent).toHaveLength(1);
   });
 });

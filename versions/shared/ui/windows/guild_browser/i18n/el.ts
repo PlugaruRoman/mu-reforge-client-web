@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Πόλεμοι συντεχνιών',
-  'guildBrowser.allianceTitle': 'Συμμαχία συντεχνιών',
   'guildBrowser.columnGuild': 'ΣΥΝΤΕΧΝΙΑ',
   'guildBrowser.columnOnline': 'ONLINE',
   'guildBrowser.columnScore': 'ΠΟΝΤΟΙ',

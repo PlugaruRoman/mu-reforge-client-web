@@ -145,8 +145,8 @@ type SocialRequest = {
   requesterName: string;
 };
 
-/** `GuildConstants::GuildTab`. */
-export type GuildTab = 'info' | 'members' | 'alliance';
+/** `GuildConstants::GuildTab`; the last four are Mu Reforge's pages (wars and settings the guild master's). */
+export type GuildTab = 'info' | 'members' | 'alliance' | 'development' | 'skills' | 'wars' | 'settings';
 
 /** `PARTY_MAX`: a party holds five. */
 export const MAX_PARTY_MEMBERS = 5;
@@ -919,6 +919,15 @@ export const Social = new (class _Social {
     return this.myGuild?.role === GuildMemberRoleEnum.GuildMaster;
   }
 
+  /** Shows a page of the guild window and asks for what it lists. */
+  selectGuildTab(tab: GuildTab): void {
+    runInAction(() => {
+      this.guildTab = tab;
+    });
+    if (tab === 'members') this.requestGuildList();
+    if (tab === 'alliance') this.requestAllianceList();
+  }
+
   requestGuildList(): void {
     Session.sendToGS(GuildListRequestPacket.createPacket().buffer);
   }
@@ -1119,6 +1128,16 @@ export const Social = new (class _Social {
     runInAction(() => {
       this.guildRelationRequest = null;
     });
+  }
+
+  /** `BUTTON_UNION_OUT` (GuildInfoWindow.cpp): the own guild leaves its alliance, asked for the hero himself. */
+  leaveAlliance(): void {
+    if (!this.isGuildMaster || Hero.playerId === undefined) return;
+    const packet = GuildRelationshipChangeRequestPacket.createPacket();
+    packet.RelationshipType = GuildRelationshipTypeEnum.Alliance;
+    packet.RequestType = GuildRequestTypeEnum.Leave;
+    packet.TargetPlayerId = Hero.playerId;
+    Session.sendToGS(packet.buffer);
   }
 
   /** `SendRemoveAllianceGuildRequest` (NewUICommonMessageBox.cpp:3365). */

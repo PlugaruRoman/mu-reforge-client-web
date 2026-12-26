@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Războaie de breaslă',
-  'guildBrowser.allianceTitle': 'Alianța breslelor',
   'guildBrowser.columnGuild': 'BREASLĂ',
   'guildBrowser.columnOnline': 'ONLINE',
   'guildBrowser.columnScore': 'SCOR',

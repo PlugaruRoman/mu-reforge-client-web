@@ -33,7 +33,7 @@ describe('text golden', () => {
     const hashes = Object.fromEntries(i18n.languages.map(l => [l.code, languageHash(l.code)]));
     i18n.setLanguage(was);
 
-    expect(KEYS.length).toBe(4120);
+    expect(KEYS.length).toBe(4172);
     expect(hashes).toEqual({
       en: '231d85f7b4b4e593',
       bg: 'cc97e773fd8bb741',

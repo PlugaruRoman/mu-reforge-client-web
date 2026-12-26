@@ -210,13 +210,27 @@ export function activePerks(level: number): { level: number; perk: Perk; amount?
   return reached.filter(u => !reached.some(o => o.perk === u.perk && o.level > u.level));
 }
 
-export type GuildLevelTab = 'levels' | 'perks' | 'skills';
+export type PerkStep = { level: number; perk: Perk; amount?: number; state: 'active' | 'replaced' | 'locked' };
+
+/** Every step of every perk: active, replaced by a higher step of the same perk, or not reached yet. */
+export function perkSteps(level: number): PerkStep[] {
+  const active = activePerks(level);
+  return UNLOCKS.flatMap(u =>
+    u.perk
+      ? [{
+          level: u.level,
+          perk: u.perk,
+          amount: u.amount,
+          state: u.level > level ? 'locked' as const : active.some(a => a.level === u.level) ? 'active' as const : 'replaced' as const,
+        }]
+      : []
+  );
+}
 
 export const GuildLevel = observable(
   {
     info: null as GuildLevelInfo | null,
     infoAtMs: 0,
-    tab: 'levels' as GuildLevelTab,
     /** A Use or a level up was sent; its answer is a fresh info. */
     pending: false,
   },
@@ -229,12 +243,6 @@ export function setInfo(info: GuildLevelInfo, nowMs: number): void {
     GuildLevel.info = info;
     GuildLevel.infoAtMs = nowMs;
     GuildLevel.pending = false;
-  });
-}
-
-export function setTab(tab: GuildLevelTab): void {
-  runInAction(() => {
-    GuildLevel.tab = tab;
   });
 }
 

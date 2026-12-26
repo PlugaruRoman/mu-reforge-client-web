@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Chiến tranh bang hội',
-  'guildBrowser.allianceTitle': 'Liên minh bang hội',
   'guildBrowser.columnGuild': 'BANG HỘI',
   'guildBrowser.columnOnline': 'TRỰC TUYẾN',
   'guildBrowser.columnScore': 'ĐIỂM',

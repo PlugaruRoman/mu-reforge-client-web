@@ -1,189 +1,260 @@
-// The Guild Development window in the reforge shell (reforge_guild_level.rcss): the head, the master's level up,
-// the tabs (levels, perks, skills).
+// The Development and Skills tabs of the guild window (reforge_guild_level.rcss), in the 235 of its page.
 .guild-level {
-  .gl-loading,
-  .gl-empty {
-    padding: 20px 0;
-    text-align: center;
-    color: #afafb4;
+  width: 100%;
+}
+
+.gl-loading {
+  margin-top: 40px;
+  text-align: center;
+  color: #afafb4;
+}
+
+.guild-level {
+  // The level's badge, its experience, and the guild's figures as chips.
+  .gl-summary {
+    display: flex;
+    width: 100%;
+    height: 38px;
+    margin-bottom: 5px;
   }
 
-  .gl-head {
-    width: 100%;
+  .gl-badge {
+    flex: 0 0 34px;
+    height: 34px;
+    margin-right: 8px;
     box-sizing: border-box;
-    padding: 3px 8px 4px;
-    margin-bottom: 4px;
+    border: 2px solid #ffd927;
+    border-radius: 50%;
+    line-height: 30px;
     text-align: center;
-    background: rgba(0, 0, 0, 0.43);
-    border: 1px solid #5a4a2c;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffd927;
+    background: rgba(0, 0, 0, 0.67);
+  }
+
+  .gl-head-main {
+    flex: 0 0 200px;
+    white-space: nowrap;
   }
 
   .gl-level {
-    height: 16px;
-    line-height: 16px;
-    color: #ffe196;
+    height: 14px;
+    line-height: 14px;
     font-weight: bold;
+    color: #ffd927;
   }
 
   .gl-bar {
-    height: 6px;
-    margin: 2px 0 3px;
-    background: rgba(0, 0, 0, 0.6);
-    border: 1px solid #5a4a2c;
+    height: 7px;
+    margin: 3px 0 2px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(0, 0, 0, 0.63);
   }
 
   .gl-bar-fill {
     height: 100%;
-    background: linear-gradient(#f2cc6b, #b07a2a);
+    background: #ffd927;
   }
 
-  .gl-line {
-    height: 13px;
+  .gl-exp {
     line-height: 13px;
-    white-space: nowrap;
-    color: #e6e2c8;
-
-    &.dim {
-      color: #afafb4;
-    }
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #afafb4;
   }
 
-  .gl-levelup {
+  .gl-chips {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 4px;
-
-    &.confirming {
-      padding: 3px 6px;
-      background: rgba(0, 0, 0, 0.43);
-      border: 1px solid #8a6a36;
-    }
+    flex: 1 1 0;
+    gap: 3px;
+    min-width: 0;
+    margin: 2px 0 0 10px;
   }
 
-  .gl-levelup-text {
-    margin-bottom: 3px;
+  .gl-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 34px;
+    padding: 3px 0;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(0, 0, 0, 0.43);
     text-align: center;
-    color: #ffbe64;
+
+    &:first-child {
+      flex: 2 1 0;
+    }
   }
 
-  .gl-actions {
+  .gl-chip-value,
+  .gl-chip-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .gl-chip-value {
+    line-height: 14px;
+    font-weight: bold;
+    color: #e6e2c8;
+  }
+
+  .gl-chip-label {
+    line-height: 12px;
+    font-size: 9px;
+    color: #afafb4;
+  }
+
+  .gl-split {
     display: flex;
-    justify-content: space-between;
+    gap: 8px;
     width: 100%;
   }
 
-  .gl-level-row,
-  .gl-level {
-    white-space: nowrap;
-  }
-
-  .rf-row.gl-level {
-    height: 16px;
-    line-height: 16px;
-    font-weight: normal;
-    color: #afafb4;
-
-    &.reached {
-      color: #e6e2c8;
-    }
-
-    &.next {
-      background: rgba(107, 82, 31, 0.5);
-    }
-  }
-
-  .gl-col-level {
-    flex: 0 0 28px;
-    text-align: center;
-  }
-
-  .gl-col-exp {
-    flex: 0 0 62px;
-    text-align: right;
-    padding-right: 6px;
-  }
-
-  .gl-col-condition {
+  .gl-half {
     flex: 1 1 0;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-
-    &.met {
-      color: #96eb96;
-    }
-
-    &.unmet {
-      color: #ffbe64;
-    }
   }
 
-  .gl-hint {
-    margin-bottom: 3px;
-    text-align: center;
+  // Levels: the number, what it unlocks, its experience and condition below.
+  .gl-level-row,
+  .gl-perk-row,
+  .gl-skill-row {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 3px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     color: #afafb4;
   }
 
-  .gl-perk {
-    height: 16px;
-    line-height: 16px;
+  .gl-lv {
+    flex: 0 0 22px;
+    height: 22px;
+    margin-right: 7px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    line-height: 20px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .gl-level-text,
+  .gl-perk-text,
+  .gl-skill-text {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .gl-sub {
+    font-size: 10px;
+    color: #afafb4;
+  }
+
+  .gl-level-row.reached {
+    color: #e6e2c8;
+
+    .gl-lv {
+      border-color: #ffd927;
+      color: #ffd927;
+    }
+  }
+
+  .gl-level-row.current {
+    background: rgba(255, 200, 80, 0.1);
+
+    .gl-lv {
+      background: #ffd927;
+      color: rgb(30, 22, 10);
+      text-shadow: none;
+    }
+  }
+
+  .gl-state {
+    color: #ff6b5a;
+
+    &.met {
+      color: #7ef074;
+    }
+  }
+
+  // Perks: every step, lit while active, dim once a higher one replaced it.
+  .gl-hint {
+    padding: 2px 6px 4px;
+    font-size: 10px;
+    color: #afafb4;
+  }
+
+  .gl-perk-icon,
+  .gl-skill-icon {
+    position: relative;
+    flex: 0 0 20px;
+    height: 28px;
+    margin-right: 7px;
+    opacity: 0.35;
   }
 
   .gl-perk-level {
     flex: 0 0 40px;
-    color: #ffe196;
+    text-align: right;
+    font-size: 10px;
   }
 
-  .gl-perk-text {
-    flex: 1 1 0;
-    min-width: 0;
-    color: #96eb96;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+  .gl-perk-row.active {
+    color: #7ef074;
 
-  .gl-skill {
-    padding: 3px 6px;
-    border-bottom: 1px solid rgba(230, 194, 112, 0.3);
-
-    &.state-locked,
-    &.state-rank {
-      .gl-skill-name,
-      .gl-skill-desc {
-        color: #808080;
-      }
+    .gl-perk-icon {
+      opacity: 1;
     }
   }
 
-  .gl-skill-head,
-  .gl-skill-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .gl-perk-row.replaced {
+    color: #e6e2c8;
+
+    .gl-perk-icon {
+      opacity: 0.6;
+    }
+  }
+
+  // Skills: the icon, the texts, how it stands, the Use button.
+  .gl-skill-icon {
+    outline: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .gl-skill-row.unlocked .gl-skill-icon {
+    opacity: 1;
+    outline-color: #ffd927;
   }
 
   .gl-skill-name {
-    color: #ffe196;
     font-weight: bold;
-  }
-
-  .gl-skill-status {
-    color: #afafb4;
-  }
-
-  .state-ready .gl-skill-status {
-    color: #96eb96;
+    color: #ffd927;
   }
 
   .gl-skill-desc {
     color: #e6e2c8;
-    line-height: 13px;
   }
 
   .gl-skill-terms {
-    color: #afafb4;
     font-size: 10px;
+  }
+
+  .gl-skill-status {
+    flex: 0 0 150px;
+    margin-left: 8px;
+    text-align: right;
+    font-size: 10px;
+    color: #ffbe64;
+
+    &.ready {
+      color: #7ef074;
+    }
+  }
+
+  .gl-use {
+    margin: 0 4px 0 10px;
   }
 }

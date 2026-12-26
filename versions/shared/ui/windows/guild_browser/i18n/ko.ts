@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': '길드 전쟁',
-  'guildBrowser.allianceTitle': '길드 연합',
   'guildBrowser.columnGuild': '길드',
   'guildBrowser.columnOnline': '접속',
   'guildBrowser.columnScore': '점수',

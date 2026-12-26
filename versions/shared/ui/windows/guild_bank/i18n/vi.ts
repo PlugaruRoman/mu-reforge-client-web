@@ -21,8 +21,6 @@ export default {
   'guildBank.withdrawAsk': 'Enter the amount of Zen you would like to withdraw.',
   'guildBank.max': 'Max',
   'guildBank.moveHint': 'Click a free square to move the item.',
-  'guildSettings.title': 'Guild Settings',
-  'guildSettings.button': 'Settings',
   'guildSettings.bankAccess': 'Guild Bank Access',
   'guildSettings.legend': 'Who may put in / take out:',
   'guildSettings.columnIn': 'IN',

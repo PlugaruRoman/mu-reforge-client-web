@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Války gild',
-  'guildBrowser.allianceTitle': 'Aliance gild',
   'guildBrowser.columnGuild': 'GILDA',
   'guildBrowser.columnOnline': 'ONLINE',
   'guildBrowser.columnScore': 'SKÓRE',

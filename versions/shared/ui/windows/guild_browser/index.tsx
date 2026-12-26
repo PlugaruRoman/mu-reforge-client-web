@@ -7,8 +7,6 @@ import { playUiSound } from '@/controllers/sound/sfx';
 import { Social } from '@/modules/social/social';
 import {
   AllianceState,
-  GUILD_ALLIANCE_WINDOW,
-  GUILD_WARS_WINDOW,
   GuildBrowser,
   WarState,
   actOnGuild,
@@ -25,19 +23,19 @@ import {
   type BrowserKind,
   type OnlineGuild,
 } from '@/modules/guild_browser';
-import { ReforgeShell, RfButton, RfFooter, RfList } from '../_shared/reforgeShell';
+import { RfButton, RfFooter, RfList } from '../_shared/reforgeShell';
 import './style.less';
 
 /**
- * The guild browsers of our client (UI/GuildWar/GuildBrowserWindow.cpp, reforge_guild_browser.rml, one
- * document for both): 270 x 424 dp, centred. The banner carries the own war or alliance state and answers
+ * The guild browsers of our client (UI/GuildWar/GuildBrowserPage.cpp), the guild master's part of the guild
+ * window: the Wars tab, and the right half of the Alliance tab. The banner carries the own war or alliance state and answers
  * an incoming request (or ends a war); the search field filters the list and doubles as the by-name action
  * when it matches no listed guild; every row is a guild online on this game server with its emblem, name,
  * members online and score (or who it is busy with) and its own action plate.
  */
 
-const WIDTH = 270;
-const HEIGHT = 424;
+/** The list's height on each tab (themes/legacy/guild_info.rcss, in the 235 of the page). */
+const LIST_HEIGHT: Record<BrowserKind, number> = { wars: 183, alliance: 112 };
 /** "Twice a guild name: room for a Cyrillic name typed in full" (`OnBuilt`). */
 const FILTER_LENGTH = 16;
 
@@ -160,7 +158,8 @@ const GuildRow = observer(({ kind, guild, actHint }: { kind: BrowserKind; guild:
   );
 });
 
-const BrowserBody = observer(({ kind }: { kind: BrowserKind }) => {
+/** A tab's browser: the Wars tab keeps the banner and the typed action at the right of the list. */
+export const GuildBrowserPage = observer(({ kind }: { kind: BrowserKind }) => {
   const [filter, setFilter] = useState('');
   const master = isMaster();
   const guilds = kind === 'wars' ? GuildBrowser.wars.guilds : GuildBrowser.alliance.guilds;
@@ -199,8 +198,7 @@ const BrowserBody = observer(({ kind }: { kind: BrowserKind }) => {
           ? t('guildBrowser.countFiltered', { shown: shown.length, total: guilds.length })
           : t('guildBrowser.count', { count: guilds.length });
 
-  return (
-    <>
+  const bannerBox = (
       <div className={`gw-banner state-${state.state}`}>
         <div className="gw-banner-text">
           <div className="gw-banner-line1">{state.line1}</div>
@@ -214,7 +212,8 @@ const BrowserBody = observer(({ kind }: { kind: BrowserKind }) => {
         )}
         {state.showStop && <Plate file={STOP_ART} title={state.stopHint} onClick={() => stopWar()} />}
       </div>
-
+  );
+  const search = (
       <div className="gw-search-row">
         <input
           className="acct-field gw-search"
@@ -229,7 +228,8 @@ const BrowserBody = observer(({ kind }: { kind: BrowserKind }) => {
           <MuButton file={REFRESH_ART} width={36} height={29} frames={{ up: 0 }} onClick={() => requestList(kind)} />
         </div>
       </div>
-
+  );
+  const head = (
       <div className="rf-table-head gw-head">
         <span className="gw-mark" />
         <span className="gw-name">{t('guildBrowser.columnGuild')}</span>
@@ -237,14 +237,15 @@ const BrowserBody = observer(({ kind }: { kind: BrowserKind }) => {
         <span className="gw-score">{t('guildBrowser.columnScore')}</span>
         <span className="gw-action-gap" />
       </div>
-
-      <RfList className="gw-list" height={220}>
+  );
+  const list = (
+      <RfList className="gw-list" height={LIST_HEIGHT[kind]}>
         {shown.map(guild => (
           <GuildRow key={guild.name} kind={kind} guild={guild} actHint={actHint} />
         ))}
       </RfList>
-
-      {canTyped ? (
+  );
+  const action = canTyped ? (
         <RfButton
           className="gw-typed"
           width="100%"
@@ -253,22 +254,28 @@ const BrowserBody = observer(({ kind }: { kind: BrowserKind }) => {
         />
       ) : (
         <RfFooter className="gw-footer">{footer}</RfFooter>
-      )}
-    </>
+  );
+
+  return kind === 'wars' ? (
+    <div className="gw-page kind-wars">
+      <div className="gw-main">
+        {search}
+        {head}
+        {list}
+      </div>
+      <div className="gw-side">
+        {bannerBox}
+        {action}
+      </div>
+    </div>
+  ) : (
+    <div className="gw-page kind-alliance">
+      <div className="gw-main">
+        {bannerBox}
+        {search}
+        {list}
+        {action}
+      </div>
+    </div>
   );
 });
-
-const GuildBrowserWindow = observer(({ kind }: { kind: BrowserKind }) => (
-  <ReforgeShell
-    id={kind === 'wars' ? GUILD_WARS_WINDOW : GUILD_ALLIANCE_WINDOW}
-    title={t(kind === 'wars' ? 'guildBrowser.warsTitle' : 'guildBrowser.allianceTitle')}
-    width={WIDTH}
-    height={HEIGHT}
-    className={`gw-shell kind-${kind}`}
-  >
-    <BrowserBody kind={kind} />
-  </ReforgeShell>
-));
-
-export const GuildWarsWindow = observer(() => <GuildBrowserWindow kind="wars" />);
-export const GuildAllianceWindow = observer(() => <GuildBrowserWindow kind="alliance" />);

@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Céhháborúk',
-  'guildBrowser.allianceTitle': 'Céhszövetség',
   'guildBrowser.columnGuild': 'CÉH',
   'guildBrowser.columnOnline': 'ONLINE',
   'guildBrowser.columnScore': 'PONT',

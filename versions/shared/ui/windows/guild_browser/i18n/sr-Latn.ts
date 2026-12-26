@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Ratovi esnafa',
-  'guildBrowser.allianceTitle': 'Savez esnafa',
   'guildBrowser.columnGuild': 'ESNAF',
   'guildBrowser.columnOnline': 'ONLAJN',
   'guildBrowser.columnScore': 'POENI',

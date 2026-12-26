@@ -1,8 +1,6 @@
 /** English text of the guild browsers (our client's Reforge.en.resx `Guild wars *` / `Guild alliance *`). See src/i18n/readme.md. */
 
 const en = {
-  'guildBrowser.warsTitle': 'Guild Wars',
-  'guildBrowser.allianceTitle': 'Guild Alliance',
   'guildBrowser.columnGuild': 'GUILD',
   'guildBrowser.columnOnline': 'ONLINE',
   'guildBrowser.columnScore': 'SCORE',

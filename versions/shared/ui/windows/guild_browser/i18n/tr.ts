@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Lonca Savaşları',
-  'guildBrowser.allianceTitle': 'Lonca İttifakı',
   'guildBrowser.columnGuild': 'LONCA',
   'guildBrowser.columnOnline': 'ÇEVRİMİÇİ',
   'guildBrowser.columnScore': 'PUAN',

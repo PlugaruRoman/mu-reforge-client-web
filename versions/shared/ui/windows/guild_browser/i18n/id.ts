@@ -3,8 +3,6 @@
 import type en from './en';
 
 export default {
-  'guildBrowser.warsTitle': 'Perang Guild',
-  'guildBrowser.allianceTitle': 'Aliansi Guild',
   'guildBrowser.columnGuild': 'GUILD',
   'guildBrowser.columnOnline': 'ONLINE',
   'guildBrowser.columnScore': 'SKOR',

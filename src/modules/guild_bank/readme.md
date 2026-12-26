@@ -27,15 +27,15 @@ and `GuildPackets.cpp`.
 - Rearrange (DC 10): click a bank item, then a free square. Both need the withdraw right.
 - Zen (DC 05), page (DC 07), PIN unlock / set / remove (DC 0A / 09 / 0B, four digits, not all the
   same), close (DC 06; also on a walk, with the inventory).
-- Settings: the guild window's Settings button (guild master) opens the grid; DC 0D asks, DC 0E saves.
+- Settings: the guild window's Settings tab (guild master) opens the grid; DC 0D asks, DC 0E saves.
 - Castle: each time the guild window opens it sends DC 0F action 0; `GuildCastleWarpState` shows the
   Castle button, which sends action 1.
 
 ## Depends on / used by
 - uses: `social` (guild window state, `isGuildMaster`), `session`, `chat`, `controllers/item_rules`
   (`readItemList`), `versions/reforge/packets` (the DC classes).
-- used by: `versions/shared/ui/windows/guild_bank/` (bank, prompts, settings, the guild window's
-  buttons), `windows/inventory` (right-click deposit), `windows/guild` (the buttons).
+- used by: `versions/shared/ui/windows/guild_bank/` (bank, prompts, the settings page),
+  `windows/inventory` (right-click deposit), `windows/guild` (the settings page, the Castle button).
 
 ## Not yet
 - Dragging a bank item out onto the inventory (our client's `SendMoveOut`): use the right click.

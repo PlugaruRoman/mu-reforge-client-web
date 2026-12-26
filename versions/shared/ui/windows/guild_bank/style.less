@@ -1,15 +1,36 @@
-// The guild bank (the vault's twin), its message boxes and the guild settings window.
-.guild-bank,
+// The guild bank (the vault's twin), its message boxes and the guild window's Settings tab.
 .guild-settings {
-  .gs-legend {
-    width: 100%;
-    height: 16px;
-    line-height: 16px;
-    margin-top: 2px;
+  display: flex;
+  width: 100%;
+
+  .gs-main {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .gs-side {
+    flex: 0 0 190px;
+    width: 190px;
+    margin-left: 8px;
+  }
+
+  .gs-box {
+    height: 163px;
+    margin-bottom: 8px;
+    padding: 12px 10px 0;
+    box-sizing: border-box;
     text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    background: rgba(0, 0, 0, 0.51);
+    border: 1px solid #5a4a2c;
+  }
+
+  .gs-section {
+    font-weight: bold;
+    color: #ffd927;
+  }
+
+  .gs-legend {
+    line-height: 15px;
     color: #a8a8a8;
   }
 
@@ -17,13 +38,13 @@
   .gs-row {
     display: flex;
     width: 100%;
-    height: 22px;
-    line-height: 22px;
+    height: 25px;
+    line-height: 25px;
     white-space: nowrap;
   }
 
   .gs-columns {
-    margin-top: 4px;
+    margin-bottom: 3px;
   }
 
   .gs-row:nth-child(even) {
@@ -39,7 +60,7 @@
   }
 
   .gs-cell {
-    flex: 0 0 44px;
+    flex: 0 0 76px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -64,7 +85,11 @@
     }
   }
 
-  .gs-status {
+  .rf-footer.gs-status {
+    height: auto;
+    margin-top: 12px;
+    white-space: normal;
+
     &.note {
       color: #a0a0a0;
     }
@@ -76,13 +101,6 @@
     &.saved {
       color: #7ef074;
     }
-  }
-
-  .gs-actions {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 6px;
   }
 
   .gs-check {
