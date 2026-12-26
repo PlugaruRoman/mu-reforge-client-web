@@ -145,4 +145,5 @@ export default {
   'eventTimer.loot.grade': 'Ранг {rank}',
   'eventTimer.noServerList': 'Этот сервер не присылает списки монстров и наград.',
   'eventTimer.noRewards': 'Сервер не указал здесь наград.',
+  'eventTimer.join': 'Вступить',
 } satisfies Partial<Record<keyof typeof en, string>>;

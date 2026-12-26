@@ -1,16 +1,30 @@
 import './style.less';
-import { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t } from '@/i18n';
 import { Ecs } from '@/ecs/current';
 import { ENUM_WORLD } from '@/core/types';
 import { MuWindows } from '@/controllers/interface';
-import { serverNow } from '@/controllers/net/serverTime';
 import { MuText, TEXT_COLOR } from '@/controllers/interface/components/mu_text';
 import { useUiStageScale, UI_STAGE_WIDTH } from '@/controllers/interface/components/ui_stage';
 import { TVT_TIMETABLE, stateAt, utcMomentOf } from '@/modules/event_list';
-import { BLUE_TEAM, RED_TEAM, TVT_WINDOW, Tvt, closeTvtWindow, joinTvt, tvtSecondsLeft } from '@/modules/tvt';
+import {
+  BLUE_TEAM,
+  NEXUS,
+  RED_TEAM,
+  STRUCTURE_ATTACKABLE,
+  STRUCTURE_FALLEN,
+  TVT_WINDOW,
+  Tvt,
+  canJoinTvt,
+  closeTvtWindow,
+  joinTvt,
+  liveStructures,
+  tvtSecondsLeft,
+} from '@/modules/tvt';
+import { EventBanner } from '../_shared/eventBanner';
 import { ReforgeShell, RfButton, RfList, RfTableHead } from '../_shared/reforgeShell';
+import { TvtResultWindow } from './result';
+import { useNow } from './useNow';
 
 /**
  * Team vs Team: the Battle Master's window (our client's UI/Tvt/TvtWindow.cpp, reforge_tvt.rml) and
@@ -24,17 +38,8 @@ const RED = 'rgb(255, 80, 70)';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-function useNow(): number {
-  const [now, setNow] = useState(() => serverNow());
-  useEffect(() => {
-    const id = setInterval(() => setNow(serverNow()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  return now;
-}
-
 /**
- * `CTvtWindow` (reforge_tvt.rml), 230 x 330: the status box, the "Schedule" grid (two slots a row), the
+ * `CTvtWindow` (reforge_tvt.rml), the arena's picture, the status box, the "Schedule" grid (two slots a row), the
  * "Arena" box (three lines), Join | Close.
  */
 const Window = observer(() => {
@@ -47,13 +52,14 @@ const Window = observer(() => {
   const nextMinute = open ? -1 : Math.floor((utc.secondOfDay + toStart) / 60) % 1440;
 
   return (
-    <ReforgeShell id={TVT_WINDOW} title={t('tvt.title')} height={330} closeButton={false} className="tvt-window" onClose={closeTvtWindow}>
+    <ReforgeShell id={TVT_WINDOW} title={t('tvt.title')} height={424} closeButton={false} className="tvt-window" onClose={closeTvtWindow}>
+      <EventBanner name="tvt_base" height={106} className="tvt-banner" />
       <div className={`tvt-status${open ? ' open' : ''}`}>
         <div className="tvt-status-caption">{t(open ? 'tvt.registrationOpen' : 'tvt.nextBattle')}</div>
-        <div className="tvt-status-value">{open ? t('tvt.joinHint') : countdown}</div>
+        <div className="tvt-status-value">{!open ? countdown : canJoinTvt() ? t('tvt.joinHint') : t('tvt.onServer', { n: Tvt.registrationServer })}</div>
       </div>
       <RfTableHead columns={[{ label: t('tvt.scheduleTitle'), align: 'center' }]} />
-      <RfList height={40} className="tvt-schedule">
+      <RfList height={21} className="tvt-schedule">
         {TVT_TIMETABLE.times.map(minute => (
           <div key={minute} className={`tvt-slot${minute === nextMinute ? ' next' : ''}`}>
             {`${pad(Math.floor(minute / 60))}:${pad(minute % 60)}`}
@@ -67,10 +73,31 @@ const Window = observer(() => {
         <div className="tvt-arena-line tvt-requirement">{t('tvt.requiresLevel')}</div>
       </div>
       <div className="tvt-actions">
-        <RfButton className="tvt-join" label={t('tvt.join')} disabled={!open} onClick={joinTvt} />
+        <RfButton className="tvt-join" label={t('tvt.join')} disabled={!canJoinTvt()} onClick={joinTvt} />
         <RfButton small label={t('common.close')} onClick={closeTvtWindow} />
       </div>
     </ReforgeShell>
+  );
+});
+
+/** The towers and the nexus of a team, under its score; dimmed while the nexus takes no hit yet. */
+const Arena = observer(({ team, now }: { team: number; now: number }) => {
+  const structures = liveStructures(now).filter(s => s.team === team);
+  if (structures.length === 0) return null;
+  const nexus = structures.find(s => s.index === NEXUS);
+  const health = nexus && nexus.state !== STRUCTURE_FALLEN ? nexus.health : 0;
+  const guarded = health > 0 && nexus?.state !== STRUCTURE_ATTACKABLE;
+  return (
+    <div className={`tvt-arena-row ${team === BLUE_TEAM ? 'blue' : 'red'}${guarded ? ' guarded' : ''}`}>
+      {[0, 1, 2].map(i => {
+        const tower = structures.find(s => s.index === i);
+        return <span key={i} className={`tvt-tower${tower && tower.state !== STRUCTURE_FALLEN ? '' : ' fallen'}`} />;
+      })}
+      <span className="tvt-nexus">
+        <span className="tvt-nexus-fill" style={{ width: `${health}%` }} />
+        <span className="tvt-nexus-text">{t('tvt.nexusHealth', { n: health })}</span>
+      </span>
+    </div>
   );
 });
 
@@ -87,7 +114,9 @@ const ScoreHud = observer(() => {
     <div className="tvt-score" style={{ right: offsetX + 8 * scale, top: 120 * scale, transform: `scale(${scale})` }}>
       <MuText face="bold" className="tvt-score-title" text={t('tvt.hud')} color={TEXT_COLOR.brightYellow} />
       <MuText face="bold" className={`tvt-score-team${own === BLUE_TEAM ? ' own' : ''}`} text={t('tvt.scoreBlue', { n: match.blueScore })} color={BLUE} />
+      <Arena team={BLUE_TEAM} now={now} />
       <MuText face="bold" className={`tvt-score-team${own === RED_TEAM ? ' own' : ''}`} text={t('tvt.scoreRed', { n: match.redScore })} color={RED} />
+      <Arena team={RED_TEAM} now={now} />
       <MuText face="bold" className="tvt-score-time" text={`${pad(Math.floor(left / 60))}:${pad(left % 60)}`} color={left < 60 ? RED : TEXT_COLOR.white} />
     </div>
   );
@@ -97,6 +126,7 @@ const ScoreHud = observer(() => {
 export const TvtWindows = observer(() => (
   <>
     <ScoreHud />
+    <TvtResultWindow />
     {MuWindows.isOpen(TVT_WINDOW) && Tvt.battleMaster && <Window />}
   </>
 ));

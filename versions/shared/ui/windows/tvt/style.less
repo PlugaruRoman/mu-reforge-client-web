@@ -1,7 +1,11 @@
 @import (reference) '@/controllers/interface/components/mu_text/style.less';
-// Team vs Team: the Battle Master's window in the reforge shell (reforge_tvt.rcss, 230 x 330), and the
-// arena's score board.
+// Team vs Team: the Battle Master's window in the reforge shell (reforge_tvt.rcss), the arena's score
+// board (reforge_tvt_score.rcss) and the result of a match (reforge_tvt_result.rcss).
 .tvt-window {
+  .tvt-banner {
+    margin-bottom: 4px;
+  }
+
   .tvt-status {
     width: 100%;
     box-sizing: border-box;
@@ -49,7 +53,7 @@
   }
 
   .tvt-slot {
-    width: 50%;
+    width: 33.33%;
     height: 19px;
     line-height: 19px;
     text-align: center;
@@ -118,8 +122,302 @@
     text-decoration: underline;
   }
 
+  // The living arena: a mark per tower, empty once it has fallen, and the nexus bar.
+  .tvt-arena-row {
+    display: flex;
+    align-items: center;
+    width: 128px;
+    height: 16px;
+  }
+
+  .tvt-tower {
+    flex: none;
+    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
+    margin-right: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.27);
+  }
+
+  .tvt-nexus {
+    position: relative;
+    flex: 1 1 0;
+    box-sizing: border-box;
+    height: 14px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.67);
+    border: 1px solid rgba(255, 255, 255, 0.27);
+  }
+
+  .tvt-nexus-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+  }
+
+  .tvt-nexus-text {
+    position: absolute;
+    inset: 0;
+    font-size: 10px;
+    line-height: 12px;
+    white-space: nowrap;
+    color: #fff;
+  }
+
+  .blue .tvt-tower {
+    background: #78aaff;
+  }
+
+  .blue .tvt-nexus-fill {
+    background: #2f5cb0;
+  }
+
+  .red .tvt-tower {
+    background: #ff8278;
+  }
+
+  .red .tvt-nexus-fill {
+    background: #a83a32;
+  }
+
+  .tvt-arena-row .tvt-tower.fallen {
+    background: transparent;
+  }
+
+  .guarded .tvt-nexus-fill {
+    opacity: 0.45;
+  }
+
+  .guarded .tvt-nexus-text {
+    color: #b4b4b4;
+  }
+
   .tvt-score-time {
     margin-top: 2px;
     font-size: 13px;
+  }
+}
+
+.tvt-result {
+  .tr-banner {
+    position: relative;
+    box-sizing: border-box;
+    height: 54px;
+    overflow: hidden;
+    background: linear-gradient(90deg, rgba(150, 110, 50, 0.5), rgba(150, 110, 50, 0.08)), rgba(0, 0, 0, 0.47);
+    border: 1px solid #6e5630;
+
+    &.victory {
+      background: linear-gradient(90deg, rgba(50, 130, 50, 0.5), rgba(150, 110, 50, 0.16)), rgba(0, 0, 0, 0.47);
+      border-color: #4e9a48;
+    }
+
+    &.defeat {
+      background: linear-gradient(90deg, rgba(130, 36, 26, 0.5), rgba(90, 76, 60, 0.12)), rgba(0, 0, 0, 0.47);
+      border-color: #6a3a30;
+    }
+
+    // The picture at the right, its left edge fading into the banner.
+    .event-picture {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      border: 0;
+    }
+
+    .tr-shade {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 100%;
+      background: linear-gradient(90deg, rgb(20, 15, 8), rgba(20, 15, 8, 0) 60%);
+    }
+  }
+
+  .tr-outcome {
+    position: absolute;
+    top: 5px;
+    left: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 26px;
+    white-space: nowrap;
+    color: #ffe196;
+  }
+
+  .victory .tr-outcome {
+    color: #a4ff9a;
+  }
+
+  .defeat .tr-outcome {
+    color: #ff7a70;
+  }
+
+  .tr-time {
+    position: absolute;
+    top: 32px;
+    left: 12px;
+    line-height: 15px;
+    color: #c8c4ba;
+  }
+
+  .tr-teams {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .tr-team {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .tr-caption {
+    display: flex;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 26px;
+    padding: 0 8px;
+    line-height: 25px;
+    white-space: nowrap;
+  }
+
+  .blue .tr-caption {
+    color: #9cc8ff;
+    background: linear-gradient(90deg, rgba(40, 80, 150, 0.6), rgba(40, 80, 150, 0.16));
+  }
+
+  .red .tr-caption {
+    color: #ff9a8c;
+    background: linear-gradient(90deg, rgba(150, 44, 32, 0.6), rgba(150, 44, 32, 0.16));
+  }
+
+  .tr-team-name {
+    font-weight: bold;
+  }
+
+  .tr-team-own {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: #c8c4ba;
+  }
+
+  .tr-team-score {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .tr-row {
+    display: flex;
+    box-sizing: border-box;
+    height: 21px;
+    padding: 0 5px 0 4px;
+    line-height: 20px;
+    white-space: nowrap;
+    color: #e6e2c8;
+
+    &:nth-child(even) {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    &:hover {
+      background: rgba(210, 160, 70, 0.24);
+    }
+
+    &.own {
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(90deg, rgba(214, 158, 66, 0.67), rgba(190, 140, 60, 0.16));
+    }
+  }
+
+  .tr-rank {
+    color: #a6a29a;
+  }
+
+  .tr-name-cell {
+    display: flex;
+    align-items: center;
+  }
+
+  .tr-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tr-mvp {
+    flex: none;
+    height: 13px;
+    margin-left: 3px;
+    padding: 0 3px;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 13px;
+    color: #2a1a04;
+    background: #ffcd3c;
+  }
+
+  .tr-points {
+    font-weight: bold;
+    color: #ffcd3c;
+  }
+
+  .tr-foot {
+    display: flex;
+    height: 47px;
+    margin-top: 6px;
+  }
+
+  .tr-gains {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-right: 8px;
+  }
+
+  .tr-foot-label {
+    height: 13px;
+    font-weight: bold;
+    line-height: 12px;
+    color: #e6c88c;
+  }
+
+  .tr-rewards {
+    display: flex;
+
+    .reward-slot {
+      flex: 0 0 25%;
+    }
+
+    .reward-text {
+      white-space: pre-line;
+    }
+  }
+
+  .tr-no-rewards {
+    line-height: 32px;
+    color: #c8c4ba;
+  }
+
+  .tr-leave {
+    display: flex;
+    flex: 0 0 150px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .tr-countdown {
+    height: 17px;
+    line-height: 15px;
+    white-space: nowrap;
+    color: #ffcd3c;
+  }
+
+  .acct-btn.tr-leave-button {
+    font-weight: bold;
+    color: #8cf082;
   }
 }

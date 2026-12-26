@@ -12,3 +12,25 @@
     object-fit: contain;
   }
 }
+
+// The picture across a window's width (eventBanner.tsx).
+.event-banner {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  background: #000 0 0 / 100% auto no-repeat;
+  border: 1px solid #5a4a2c;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.6));
+  }
+
+  > * {
+    z-index: 1;
+  }
+}

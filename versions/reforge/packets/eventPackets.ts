@@ -74,18 +74,52 @@ export class TvtScorePacket {
   }
 }
 
-/** S RemoteView/Tvt/TvtScoreViewPlugIn.cs `ShowTvtRegistrationAsync`: `[C1][05][E2][02][open]`. */
+/** S RemoteView/Tvt/TvtScoreViewPlugIn.cs `ShowTvtRegistrationAsync`: `[C1][len][E2][02][open][server]`, 5 bytes from an older server. */
 export class TvtRegistrationPacket {
   buffer!: DataView;
   static readonly Name = 'TvtRegistration';
   static readonly HeaderType = 'C1HeaderWithSubCode';
   static readonly HeaderCode = 0xc1;
   static readonly Direction = SERVER;
-  static readonly Length = 5;
+  static readonly Length = undefined;
   static readonly LengthSize = 1;
   static readonly DataOffset = 2;
   static readonly Code = 0xe2;
   static readonly SubCode = 0x02;
+  constructor(buffer?: DataView) {
+    if (buffer) this.buffer = buffer;
+  }
+}
+
+/** S RemoteView/Tvt: the result of a match, 24 bytes + the fighters + the items. */
+export class TvtResultPacket {
+  buffer!: DataView;
+  static readonly Name = 'TvtResult';
+  static readonly HeaderType = 'C2HeaderWithSubCode';
+  static readonly HeaderCode = 0xc2;
+  static readonly Direction = SERVER;
+  static readonly Length = undefined;
+  static readonly LengthSize = 2;
+  static readonly DataOffset = 3;
+  static readonly Code = 0xe2;
+  static readonly SubCode = 0x03;
+  constructor(buffer?: DataView) {
+    if (buffer) this.buffer = buffer;
+  }
+}
+
+/** S RemoteView/Tvt: the towers and nexuses of the living arena, 6 bytes + 9 each. */
+export class TvtStructuresPacket {
+  buffer!: DataView;
+  static readonly Name = 'TvtStructures';
+  static readonly HeaderType = 'C1HeaderWithSubCode';
+  static readonly HeaderCode = 0xc1;
+  static readonly Direction = SERVER;
+  static readonly Length = undefined;
+  static readonly LengthSize = 1;
+  static readonly DataOffset = 2;
+  static readonly Code = 0xe2;
+  static readonly SubCode = 0x06;
   constructor(buffer?: DataView) {
     if (buffer) this.buffer = buffer;
   }
@@ -217,6 +251,8 @@ export const EVENT_PACKETS = [
   EventDetailsPacket,
   TvtScorePacket,
   TvtRegistrationPacket,
+  TvtResultPacket,
+  TvtStructuresPacket,
   DeepDungeonFloorSelectionPacket,
   DeepDungeonCountdownPacket,
   TimeZoneListPacket,

@@ -1,5 +1,5 @@
 import './style.less';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
 import type { Item } from '@/ecs/world';
@@ -27,8 +27,8 @@ import {
   type DeathRecord,
   type OlympiadBoard,
 } from '@/modules/olympiad';
-import { ItemTooltip } from '../../components/item_tooltip';
 import { eventPictureFile } from '../_shared/eventPicture';
+import { ItemSpot } from '../_shared/itemSpot';
 import { ReforgeShell, RfButton, RfFooter, RfList, RfTableHead, columnStyle } from '../_shared/reforgeShell';
 
 /**
@@ -129,17 +129,6 @@ const Panel = observer(({ title, rows }: { title?: string; rows: Row[] }) =>
       ))}
     </div>
   ));
-
-/** A box that shows the item's tooltip while the pointer is on it (it follows the pointer by itself). */
-const ItemSpot = observer(({ item, className, onClick, children }: { item: Item; className: string; onClick?: () => void; children: ReactNode }) => {
-  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
-  return (
-    <div className={className} onClick={onClick} onPointerEnter={e => setAt({ x: e.clientX, y: e.clientY })} onPointerLeave={() => setAt(null)}>
-      {children}
-      {at && <ItemTooltip item={item} x={at.x} y={at.y} context="plain" linkable={false} />}
-    </div>
-  );
-});
 
 /** The Duel Place over the main page (`Data-reforge/Interface/Events/olympiad_base.OZJ`). */
 export const Banner = observer(() => {

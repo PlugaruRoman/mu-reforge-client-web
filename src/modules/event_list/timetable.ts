@@ -74,8 +74,8 @@ const WEDNESDAY = 3;
 const FRIDAY = 5;
 const SATURDAY = 6;
 
-/** TvT: 3 minutes of registration and the 10-minute battle (the Battle Master's window shows it too). */
-export const TVT_TIMETABLE = dailyAt([at(2, 0), at(10, 0), at(18, 0), at(22, 0)], 13);
+/** TvT: 5 minutes of registration and the 10-minute battle (the Battle Master's window shows it too). */
+export const TVT_TIMETABLE = dailyAt([at(10, 15), at(18, 34), at(22, 15)], 15);
 
 /** Blood Castle at :01, Devil Square right after it at :28, in 16 hours of the day (server: BloodCastleStartConfiguration.RunHours). */
 const MINI_GAME_HOURS = [0, 1, 3, 5, 7, 8, 9, 11, 12, 13, 14, 15, 17, 19, 21, 23];

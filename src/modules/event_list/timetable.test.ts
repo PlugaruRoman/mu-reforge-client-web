@@ -41,8 +41,9 @@ describe('the Event Timer timetable (EventTimerEntries.cpp)', () => {
   it('runs a weekly timetable on its days only', () => {
     // Fort Siege: Tuesday and Friday 16:00. From Wednesday 16:00, Friday is two days off.
     expect(stateAt(entry('fortSiege').timetable, utcMomentOf(at(16, 0))).secondsToStart).toBe(2 * 86_400);
-    // TvT: 02:00, 10:00, 18:00, 22:00.
-    expect(stateAt(TVT_TIMETABLE, utcMomentOf(at(9, 0))).secondsToStart).toBe(3600);
+    // TvT: 10:15, 18:34, 22:15.
+    expect(stateAt(TVT_TIMETABLE, utcMomentOf(at(9, 15))).secondsToStart).toBe(3600);
+    expect(stateAt(TVT_TIMETABLE, utcMomentOf(at(10, 29))).running).toBe(true);
   });
 
   it('runs the Crywolf battle on Saturday 18:00 for 33 minutes (S CrywolfEventDefinition)', () => {

@@ -14,6 +14,8 @@ import { teamvsteamLayer } from '../teamvsteam';
  */
 export const timezoneLayer: MapLayer = {
   ...teamvsteamLayer,
+  // No match is fought here: the statues are plain objects.
+  create: undefined,
   name: 'timezone',
   worlds: [ENUM_WORLD.WD_97TIME_ZONE],
   assetWorld: ENUM_WORLD.WD_87TEAM_VS_TEAM + 1,

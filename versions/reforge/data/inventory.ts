@@ -40,6 +40,7 @@ export const REFORGE_DATA_FILES: readonly string[] = [
   'interface/events/roshan.ozj',
   'interface/events/selupan.ozj',
   'interface/events/skeleton_king.ozj',
+  'interface/events/tvt_base.ozj',
   'interface/events/tvt_battle.ozj',
   'interface/events/vharzul.ozj',
   'interface/events/white_wizard.ozj',

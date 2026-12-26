@@ -9,22 +9,22 @@ import { reforgeMonsters } from './all';
 const ROOT = resolve(__dirname, '../../..');
 
 /**
- * Our client's table (mu-reforge-client-next, World/Reforge/ReforgeMonsters.cpp): 86 rows, 63 of
+ * Our client's table (mu-reforge-client-next, World/Reforge/ReforgeMonsters.cpp): 92 rows, 65 of
  * them drawn from our own art (`Monster<file>.bmd`, loaded into slot `file - 1`).
  */
 describe('reforge monsters', () => {
   it('has every row of our client table', () => {
     const numbers = reforgeMonsters.map(m => m.Numb).sort((a, b) => a - b);
-    expect(numbers).toHaveLength(86);
+    expect(numbers).toHaveLength(92);
     expect(numbers.slice(0, 4)).toEqual([523, 600, 601, 602]);
     expect(numbers).not.toContain(731);
     expect(numbers).not.toContain(764);
-    expect(numbers.at(-1)).toBe(778);
+    expect(numbers.at(-1)).toBe(795);
   });
 
   it('draws our own art from the converted tree', () => {
     const own = reforgeMonsters.filter(m => m.model && m.model.type >= 217);
-    expect(own).toHaveLength(63);
+    expect(own).toHaveLength(65);
     const missing = own
       .flatMap(m => (m.model ? [monsterModelFile(m.model.type)] : []))
       .filter(file => !existsSync(resolve(ROOT, 'public/game-assets-reforge', file)));

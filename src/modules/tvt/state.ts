@@ -47,8 +47,13 @@ export function parseTvtScore(view: DataView): TvtMatch | null {
   };
 }
 
-/** `[C1][05][E2][02][open]` (S TvtScoreViewPlugIn.ShowTvtRegistrationAsync). */
-export const parseTvtRegistration = (view: DataView): boolean => view.byteLength >= 5 && view.getUint8(4) !== 0;
+export type TvtRegistration = { open: boolean; /** The game server that takes it; 0 = this one, also from a server that does not say. */ server: number };
+
+/** `[C1][len][E2][02][open][server]` (S TvtScoreViewPlugIn.ShowTvtRegistrationAsync). */
+export const parseTvtRegistration = (view: DataView): TvtRegistration => ({
+  open: view.byteLength >= 5 && view.getUint8(4) !== 0,
+  server: view.byteLength >= 6 ? view.getUint8(5) : 0,
+});
 
 const NO_MATCH: TvtMatch = { active: false, blueScore: 0, redScore: 0, secondsRemaining: 0, ownTeam: 0xff, teamByKey: new Map() };
 
@@ -59,6 +64,8 @@ export const Tvt = observable(
     receivedAtMs: 0,
     /** The server's word on the registration (it decides the Battle Master's Join button). */
     registrationOpen: false,
+    /** The game server it is open on when not this one; 0 otherwise. */
+    registrationServer: 0,
     /** The Battle Master the window was opened for: Join talks to him. */
     battleMaster: null as { netId: number; name: string; npcType: number } | null,
   },
@@ -73,14 +80,21 @@ export function setTvtMatch(match: TvtMatch, nowMs: number): void {
   });
 }
 
-export function setTvtRegistration(open: boolean): void {
-  runInAction(() => (Tvt.registrationOpen = open));
+export function setTvtRegistration({ open, server }: TvtRegistration): void {
+  runInAction(() => {
+    Tvt.registrationOpen = open;
+    Tvt.registrationServer = server;
+  });
 }
+
+/** Whether Join would be taken: open, and on this game server. */
+export const canJoinTvt = (): boolean => Tvt.registrationOpen && Tvt.registrationServer === 0;
 
 export function forgetTvt(): void {
   runInAction(() => {
     Tvt.match = NO_MATCH;
     Tvt.registrationOpen = false;
+    Tvt.registrationServer = 0;
     Tvt.battleMaster = null;
   });
 }

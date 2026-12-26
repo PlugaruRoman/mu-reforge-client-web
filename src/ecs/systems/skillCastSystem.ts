@@ -34,6 +34,7 @@ import {
 import { beginTeleport, endTeleport, teleportBusy } from './teleportSystem';
 import { Social } from '../../modules/social/social';
 import {
+  approachPoint,
   isAttackableEntity,
   isAttackablePlayer,
   isOtherPlayer,
@@ -644,8 +645,9 @@ export const SkillCastSystem: ISystemFactory = world => {
         tx = heroPos.x;
         ty = heroPos.z;
       } else if (target) {
-        tx = target.transform!.pos.x;
-        ty = target.transform!.pos.z;
+        const at = approachPoint(target);
+        tx = at.x;
+        ty = at.z;
       } else if ((area || req.forced) && req.point) {
         // Forced cast with nothing near the cursor still fires at the
         // ground point instead of silently returning.

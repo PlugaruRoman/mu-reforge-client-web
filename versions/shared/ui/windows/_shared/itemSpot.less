@@ -1,0 +1,45 @@
+// An item in a stone slot with its text beside it (itemSpot.tsx).
+.reward-slot {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 34px;
+
+  .reward-box {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    margin-right: 5px;
+    overflow: hidden;
+    font-weight: bold;
+    color: #ffe196;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #5a4a2c;
+
+    .item-icon {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &:hover .reward-box {
+    border-color: #ffd927;
+  }
+
+  .reward-text {
+    flex: 1 1 0;
+    min-width: 0;
+    max-height: 33px;
+    padding-right: 3px;
+    overflow: hidden;
+    font-size: 10px;
+    line-height: 11px;
+    text-align: left;
+    color: #dcdce4;
+  }
+}

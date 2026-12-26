@@ -10,8 +10,10 @@ await import('@versions/shared/skills/skillVisuals');
 const { EventBus } = await import('@/core/eventBus');
 const { MuWindows } = await import('@/controllers/interface/windowManager');
 const { Merchant, takeNpcClick } = await import('../npc_shop');
-const { installNet, joinTvt, TVT_WINDOW } = await import('./net');
-const { Tvt, tvtSecondsLeft, tvtTeamOf, BLUE_TEAM, RED_TEAM } = await import('./state');
+const { installNet, joinTvt, joinTvtFromAnywhere, leaveTvtResult, TVT_WINDOW } = await import('./net');
+const { TvtResults, secondsToReturn } = await import('./result');
+const { Session } = await import('../session');
+const { Tvt, canJoinTvt, tvtSecondsLeft, tvtTeamOf, BLUE_TEAM, RED_TEAM } = await import('./state');
 
 installNet();
 
@@ -32,7 +34,7 @@ function score(active: boolean, blue: number, red: number, seconds: number, own:
   return v;
 }
 
-const registration = (open: boolean) => new DataView(Uint8Array.from([0xc1, 0x05, 0xe2, 0x02, open ? 1 : 0]).buffer);
+const registration = (open: boolean, server = 0) => new DataView(Uint8Array.from([0xc1, 0x06, 0xe2, 0x02, open ? 1 : 0, server]).buffer);
 
 describe('Team vs Team (C1 E2)', () => {
   it('reads the score, the time and the roster (E2 01)', () => {
@@ -42,6 +44,44 @@ describe('Team vs Team (C1 E2)', () => {
     expect(tvtTeamOf(0x0099, true)).toBe(RED_TEAM);
     expect(tvtTeamOf(0x0099, false)).toBeNull();
     expect(tvtSecondsLeft(Tvt.receivedAtMs + 40_500)).toBe(500);
+  });
+
+  it('joins from anywhere only on this game server (E2 02, CC 05)', () => {
+    const send = vi.spyOn(Session, 'sendToGS').mockImplementation(() => {});
+    EventBus.emit('TvtRegistration', registration(true, 3));
+    expect([Tvt.registrationOpen, Tvt.registrationServer, canJoinTvt()]).toEqual([true, 3, false]);
+    joinTvtFromAnywhere();
+    expect(send).not.toHaveBeenCalled();
+    // An older server sends no server number.
+    EventBus.emit('TvtRegistration', new DataView(Uint8Array.from([0xc1, 0x05, 0xe2, 0x02, 1]).buffer));
+    expect(canJoinTvt()).toBe(true);
+    joinTvtFromAnywhere();
+    expect([...new Uint8Array(send.mock.calls[0][0].buffer as ArrayBuffer)]).toEqual([0xc1, 4, 0xcc, 5]);
+    EventBus.emit('TvtRegistration', registration(false));
+    send.mockRestore();
+  });
+
+  it('keeps the result until it is closed or another match starts (E2 03, CC 04)', () => {
+    const send = vi.spyOn(Session, 'sendToGS').mockImplementation(() => {});
+    const packet = () => {
+      const v = new DataView(new ArrayBuffer(24));
+      [0xc2, 0, 24, 0xe2, 0x03, 1, 1, 0, 0].forEach((b, i) => v.setUint8(i, b));
+      v.setUint16(15, 30, true);
+      v.setUint8(21, 22);
+      return v;
+    };
+    EventBus.emit('TvtScore', score(false, 0, 0, 0, 0, []));
+    EventBus.emit('TvtResult', packet());
+    expect(TvtResults.last?.outcome).toBe('victory');
+    expect(secondsToReturn(TvtResults.receivedAtMs + 10_000)).toBe(20);
+    leaveTvtResult();
+    expect([...new Uint8Array(send.mock.calls[0][0].buffer as ArrayBuffer)]).toEqual([0xc1, 4, 0xcc, 4]);
+    expect(TvtResults.last).toBeNull();
+
+    EventBus.emit('TvtResult', packet());
+    EventBus.emit('TvtScore', score(true, 0, 0, 600, 0, []));
+    expect(TvtResults.last).toBeNull();
+    send.mockRestore();
   });
 
   it('opens the window on the Battle Master instead of talking, and joins only while registration is open', () => {

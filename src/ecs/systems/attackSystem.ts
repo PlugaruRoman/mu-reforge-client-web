@@ -40,6 +40,7 @@ import { monsterRegistry } from '../../controllers/monsters';
 import { isOn } from '../../controllers/fidelity';
 import { isSliding } from './positionSlideSystem';
 import { isSanctuaryMap } from '../../modules/sanctuary';
+import { isTvtEnemy, mayAttackInTvt, structureReach } from '../../modules/tvt';
 
 /**
  * Left-click basic attack (`Action()` MOVEMENT_ATTACK, ZzzInterface.cpp:3283-3356):
@@ -57,12 +58,22 @@ export function truncatePathForAttack(
   path: { x: number; y: number }[],
   target: Entity
 ): void {
+  const at = approachPoint(target);
   truncatePathWithinRange(
     path,
-    ~~target.transform!.pos.x,
-    ~~target.transform!.pos.z,
+    ~~at.x,
+    ~~at.z,
     combat.attackRange(Ecs.world?.playerEntity?.charAppearance)
   );
+}
+
+/** Where a target is reached: its position, or the near edge of a Team vs Team structure. */
+export function approachPoint(target: Entity): { x: number; z: number } {
+  const at = target.transform!.pos;
+  const world = Ecs.world;
+  const from = world?.playerEntity?.transform?.pos;
+  if (!world || !from) return at;
+  return structureReach(target.npcType, at, from, (x, y) => world.isWalkable(x, y)) ?? at;
 }
 
 const APPROACH_INTERVAL = 0.4;
@@ -133,6 +144,8 @@ export function isAttackableEntity(
   // A player-rig monster dies through `dying` / PLAYER_DIE1 instead.
   if (e.monsterAnimation?.action === MonsterActionType.Die || e.dying) return false;
   if (isNpcOrTrapType(e.npcType)) return false;
+  // MU Reforge: the towers, nexuses and minions of the hero's own Team vs Team side, or not open yet.
+  if (!mayAttackInTvt(e.npcType, e.netId)) return false;
 
   const player = world.playerEntity;
   if (player?.attributeSystem.isAboveZero('inSafeZone')) return false;
@@ -192,7 +205,7 @@ export function canAttackPlayer(
     isAttackablePlayer(world, e) &&
     isHostilePlayer(e, {
       duelEnemyId: duelEnemyId(),
-      ctrl,
+      ctrl: ctrl || isTvtEnemy(e.netId!),
       protectedAlly: isProtectedGuildAlly(world.mapIndex, e),
     })
   );
@@ -290,8 +303,9 @@ export const AttackSystem: ISystemFactory = world => {
       // monster (the path is cleared mid-step on entering range), so the
       // approach branch ran instead of the facing/swing branch and the
       // hero stood shuffling with a stale walk yaw.
-      const dx = ~~targetPos.x - ~~playerPos.x;
-      const dz = ~~targetPos.z - ~~playerPos.z;
+      const reach = approachPoint(target);
+      const dx = ~~reach.x - ~~playerPos.x;
+      const dz = ~~reach.z - ~~playerPos.z;
       const distSquared = dx * dx + dz * dz;
       const range = combat.attackRange(hands);
 
@@ -316,8 +330,8 @@ export const AttackSystem: ISystemFactory = world => {
         if (approachDelay <= 0) {
           approachDelay = APPROACH_INTERVAL;
           const moveTo = playerEntity.playerMoveTo;
-          moveTo.point.x = targetPos.x;
-          moveTo.point.y = targetPos.z;
+          moveTo.point.x = reach.x;
+          moveTo.point.y = reach.z;
           moveTo.handled = false;
           moveTo.sendToServer = true;
           stopTile = null;

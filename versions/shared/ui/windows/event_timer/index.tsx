@@ -26,9 +26,10 @@ import { playUiSound } from '@/controllers/sound/sfx';
 import { Hero } from '@/modules/hero';
 import { isMasterClass } from '@/modules/hero/characterStats';
 import { monsterDisplayName } from '@versions/shared/monsters/monstersDatabase';
-import { EventPicture, eventPictureFile } from '../_shared/eventPicture';
+import { EventPicture, monsterPicture } from '../_shared/eventPicture';
 import { entranceFacts, heroOf, mapText, rewardGroups, tierHint } from './details_text';
-import { ReforgeShell, RfFooter, RfList, RfTableHead, RfTabs } from '../_shared/reforgeShell';
+import { ReforgeShell, RfButton, RfFooter, RfList, RfTableHead, RfTabs } from '../_shared/reforgeShell';
+import { Tvt, canJoinTvt, joinTvtFromAnywhere } from '@/modules/tvt';
 import { Invasions, findRunning, isTownInvasion, requestInvasionStatus, secondsSinceDefeat } from '@/modules/invasions';
 
 /**
@@ -158,11 +159,11 @@ function useNow(): number {
 
 /** One kind of monster on one map: how many live while the run is on, how many come otherwise. */
 const MonsterLine = observer(({ monster, picked, onPick }: { monster: EventMonster; picked: boolean; onPick: () => void }) => {
-  const file = `monster_${monster.number}`;
+  const picture = monsterPicture(monster.number);
   const state = !monster.running ? '' : monster.alive > 0 ? ' alive' : ' dead';
   return (
     <div className={`rf-row we-monster${state}${monster.boss ? ' boss' : ''}${picked ? ' picked' : ''}`} onClick={onPick}>
-      {eventPictureFile(file) && <EventPicture name={file} size={22} />}
+      {picture && <EventPicture name={picture} size={22} />}
       <span className="we-monster-name">
         {monsterDisplayName(monster.number)}
         <small>{monster.level > 0 ? `${t('skills.levelShort', { level: monster.level })}  -  ${mapText(monster.map)}` : mapText(monster.map)}</small>
@@ -225,6 +226,15 @@ const Details = observer(({ row, shown, now }: { row: TimerRow; shown: Shown; no
           <div className="we-state">{`${shown.when}  ${shown.time}`}</div>
           <div className="we-where">{hoverDetail(row, now)}</div>
         </div>
+        {entry.id === 'tvt' && Tvt.registrationOpen && (
+          <RfButton
+            small
+            label={t('eventTimer.join')}
+            title={canJoinTvt() ? undefined : t('eventTimer.onServer', { n: Tvt.registrationServer })}
+            disabled={!canJoinTvt()}
+            onClick={joinTvtFromAnywhere}
+          />
+        )}
       </div>
       <RfTabs tabs={PAGES.map(id => ({ id, label: t(PAGE_KEYS[id]) }))} active={page} onSelect={setPage} />
       <RfList height={LIST_HEIGHT - 63} className="we-page">
