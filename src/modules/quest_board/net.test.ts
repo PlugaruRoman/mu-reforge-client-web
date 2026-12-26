@@ -45,9 +45,37 @@ describe('the quest board (C2 DF)', () => {
   it('reads the server layout', () => {
     const quests = S.parseQuestBoard(board(1, [DONE, ACTIVE, LOCKED])) ?? [];
     expect(quests).toHaveLength(3);
-    expect(quests[1]).toEqual({ number: 2, state: 2, monsterNumber: 4, requiredKills: 300, currentKills: 120, name: 'Budge Dragons', reward: '1.2M Zen + 30 Points + 3x Bless' });
+    expect(quests[1]).toEqual({ number: 2, state: 2, monsterNumber: 4, requiredKills: 300, currentKills: 120, name: 'Budge Dragons', reward: '1.2M Zen + 30 Points + 3x Bless', map: null, rewards: [] });
     expect(S.currentQuest(quests)).toBe(1);
     expect([S.canAccept(quests[1]), S.canClaim(quests[1]), S.progress(quests[1])]).toEqual([false, false, 0.4]);
+  });
+
+  it('reads the reward data behind the quests, and keeps the summary without it', () => {
+    const withData = (tail: number[]) => {
+      const whole = Uint8Array.from([...new Uint8Array(board(1, [DONE, ACTIVE]).buffer), ...tail]);
+      whole[1] = whole.length >> 8;
+      whole[2] = whole.length & 0xff;
+      return S.parseQuestBoard(new DataView(whole.buffer))!;
+    };
+    // A newer server may append to each reward: 14 bytes here. Kind 9 is unknown.
+    const reward = (kind: number, group: number, num: number, amount: number) => [kind, group, num, 0, 0, ...Array.from({ length: 8 }, (_, i) => Math.floor(amount / 256 ** i) & 0xff), 77];
+    const data = [1, 14, 0, 0, 1, ...reward(1, 0, 0, 5_000_000_000), 2, 0, 3, ...reward(4, 0, 0, 30), ...reward(9, 0, 0, 1), ...reward(5, 14, 13, 3)];
+    const [first, second] = withData(data);
+    expect([first.map, first.rewards]).toEqual([0, [{ kind: 1, group: 0, num: 0, lvl: 0, amount: 5_000_000_000 }]]);
+    expect([second.map, second.rewards.map(r => [r.kind, r.group, r.num, r.amount])]).toEqual([2, [[4, 0, 0, 30], [5, 14, 13, 3]]]);
+    // Cut in the second quest's rewards: the first one keeps its data, the second its text.
+    expect(withData(data.slice(0, -5)).map(q => q.rewards.length)).toEqual([1, 0]);
+    expect(withData([1, 12, 0, 0, 0, 0, 0, 0])[0].map).toBeNull();
+  });
+
+  it('names the stage of a quest and the one shown first', () => {
+    const quests = S.parseQuestBoard(board(1, [DONE, ACTIVE, LOCKED]))!;
+    expect(quests.map(S.stageOf)).toEqual(['done', 'inProgress', 'locked']);
+    expect(S.stageOf({ ...quests[1], currentKills: 300 })).toBe('ready');
+    expect(S.stageOf({ ...quests[1], state: 1 })).toBe('notAccepted');
+    expect([S.firstShownQuest(quests), S.firstShownQuest(quests.slice(0, 1)), S.firstShownQuest([])]).toEqual([1, 0, -1]);
+    expect([S.progressPercent(quests[1]), S.killsLeft(quests[1])]).toEqual([40, 180]);
+    expect([999, 560_000, 1_250_000, 3_400_000_000].map(S.rewardAmount)).toEqual(['999', '560K', '1.2M', '3.4B']);
   });
 
   it('drops a UTF-8 character the 28-byte field cut in two, and a quest past the frame', () => {

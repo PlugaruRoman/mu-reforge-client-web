@@ -1,89 +1,311 @@
-// Captain Slough's quest board in the reforge shell (reforge_quest_board.rcss, 230 x 214).
+// Captain Slough's quest board in the reforge shell (reforge_quest_board.rcss, 330 x 419).
+@gold: #f2cc6b;
+@done: #78eb78;
+@border: #5a4a2c;
+
 .quest-board {
-  .qb-quest,
-  .qb-empty {
-    width: 100%;
-    box-sizing: border-box;
-    height: 112px;
-    text-align: center;
+  .qb-chain {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 5px;
   }
 
-  .qb-step {
-    height: 14px;
-    line-height: 14px;
+  // Done quests green, the current one gold (green once its reward waits), the shown one framed.
+  .qb-link {
+    flex: 1 1 0;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 20px;
+    line-height: 16px;
+    text-align: center;
+    cursor: pointer;
+    color: #b4b4b4;
+    background: rgba(0, 0, 0, 0.43);
+    border: 1px solid @border;
+    border-bottom-width: 2px;
+
+    &.current {
+      font-weight: bold;
+      color: @gold;
+      border-bottom-color: @gold;
+    }
+
+    &.done {
+      color: @done;
+      border-bottom-color: @done;
+    }
+
+    &:hover {
+      border-color: @gold;
+    }
+
+    &.shown {
+      color: #ffeea1;
+      background: rgba(107, 82, 31, 0.7);
+      border-color: @gold;
+    }
+  }
+
+  .qb-hunt {
+    display: flex;
+    gap: 9px;
+    height: 100px;
+    margin-bottom: 5px;
+  }
+
+  .locked .event-picture {
+    filter: brightness(0.5);
+  }
+
+  .ready .event-picture {
+    border-color: @done;
+  }
+
+  .qb-facts {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .qb-head {
+    display: flex;
+    justify-content: space-between;
+    height: 18px;
+    margin-bottom: 2px;
+    line-height: 18px;
+    white-space: nowrap;
+    border-bottom: 1px solid @border;
+  }
+
+  .qb-step,
+  .qb-stage,
+  .qb-fact-label {
     color: #b4b4b4;
   }
 
+  .qb-stage {
+    font-weight: bold;
+  }
+
+  .notAccepted .qb-stage {
+    color: #ffbe64;
+  }
+
+  .inProgress .qb-stage {
+    color: @gold;
+  }
+
+  .ready .qb-stage,
+  .done .qb-stage {
+    color: @done;
+  }
+
   .qb-name {
-    height: 18px;
-    line-height: 18px;
+    height: 34px;
+    margin-bottom: 7px;
+    overflow: hidden;
+    font-weight: bold;
+    line-height: 17px;
+    color: #ffd278;
+  }
+
+  .qb-fact {
+    display: flex;
+    line-height: 17px;
     white-space: nowrap;
+  }
+
+  .qb-fact-label {
+    flex: 0 0 52px;
+  }
+
+  .qb-fact-value {
     overflow: hidden;
     text-overflow: ellipsis;
-    color: #ffd278;
-    font-weight: bold;
+    color: #e6e2c8;
+  }
+
+  .qb-panel {
+    box-sizing: border-box;
+    padding: 4px 9px;
+    background: rgba(0, 0, 0, 0.43);
+    border: 1px solid @border;
   }
 
   .qb-progress {
-    height: 26px;
-    margin: 2px 8px 4px;
-
-    &.done {
-      .qb-progress-text {
-        color: #78eb78;
-      }
-
-      .qb-bar > div {
-        background: #6ee05a;
-      }
-    }
+    height: 65px;
+    margin-bottom: 5px;
   }
 
-  .qb-progress-text {
-    height: 14px;
-    line-height: 14px;
-    color: #dcdcdc;
+  .qb-progress-line {
+    display: flex;
+    justify-content: space-between;
+    line-height: 16px;
+    color: #e6e2c8;
+  }
+
+  .qb-percent {
+    font-weight: bold;
+    color: @gold;
   }
 
   .qb-bar {
-    width: 100%;
     box-sizing: border-box;
-    height: 6px;
-    margin-top: 2px;
+    height: 11px;
+    margin: 1px 0 3px;
     background: #000;
-    border: 1px solid #6a5030;
+    border: 1px solid @border;
 
     > div {
       height: 100%;
-      background: #c89632;
+      background: @gold;
     }
+  }
+
+  .ready,
+  .done {
+    .qb-bar > div {
+      background: @done;
+    }
+
+    .qb-percent {
+      color: @done;
+    }
+  }
+
+  .qb-advice {
+    height: 26px;
+    overflow: hidden;
+    line-height: 13px;
+    text-align: center;
+    color: #c8c8c8;
+  }
+
+  .notAccepted .qb-advice {
+    color: #ffbe64;
+  }
+
+  .ready .qb-advice {
+    font-weight: bold;
+    color: @done;
+  }
+
+  .qb-rewards {
+    height: 119px;
+    text-align: center;
   }
 
   .qb-reward-label {
-    height: 14px;
-    line-height: 14px;
-    color: #ffd927;
     font-weight: bold;
+    line-height: 16px;
+    color: @gold;
+  }
+
+  .qb-figures {
+    display: flex;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .qb-figure {
+    flex: 1 1 0;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 34px;
+    padding-top: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid @border;
+
+    &:hover {
+      border-color: @gold;
+    }
+
+    &.kind-1 .qb-figure-amount {
+      color: @gold;
+    }
+
+    &.kind-2 .qb-figure-amount {
+      color: @done;
+    }
+
+    &.kind-3 .qb-figure-amount {
+      color: #ffbe64;
+    }
+
+    &.kind-4 .qb-figure-amount {
+      color: #a8c8ff;
+    }
+  }
+
+  .qb-figure-amount {
+    font-weight: bold;
+    line-height: 16px;
+  }
+
+  .qb-figure-label {
+    line-height: 13px;
+    color: #b4b4b4;
+  }
+
+  .qb-items {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  .qb-slot {
+    box-sizing: border-box;
+    width: 36px;
+    height: 36px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid @border;
+
+    &:hover {
+      border-color: #fff;
+    }
+
+    .item-icon {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .qb-count {
+    font-weight: bold;
+    line-height: 14px;
+    color: #e6e2c8;
   }
 
   .qb-reward {
-    line-height: 13px;
-    color: #c8c8ff;
+    margin-top: 8px;
+    line-height: 16px;
+    color: #a8c8ff;
   }
 
   .qb-empty {
-    padding-top: 44px;
+    box-sizing: border-box;
+    height: 319px;
+    padding-top: 130px;
+    text-align: center;
     color: #c8c8c8;
-
-    &.done {
-      color: #78eb78;
-    }
   }
 
   .qb-actions {
     display: flex;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 6px;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 7px;
+  }
+
+  .acct-btn.qb-act {
+    font-weight: bold;
+    color: #ffeea1;
+
+    &.claim {
+      color: @done;
+    }
   }
 }

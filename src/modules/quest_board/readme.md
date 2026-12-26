@@ -7,7 +7,8 @@ client's `GameLogic/Reforge/ReforgeQuestBoard.cpp`, `Network/Reforge/QuestBoardP
 
 ## Public API
 - `QuestBoard`: the last board (`board`, DF 01) and the active quests of every chain (`active`, DF 05).
-- `QUEST_STATE`, `currentQuest`, `canAccept`, `canClaim`, `goalReached`, `progress`: the rules.
+- `stageOf`, `firstShownQuest`, `progressPercent`, `killsLeft`, `rewardAmount`: what the window shows.
+- `QUEST_STATE`, `REWARD_KIND`, `currentQuest`, `canAccept`, `canClaim`, `goalReached`, `progress`: the rules.
 - `acceptQuest()`, `claimQuest()`, `closeQuestBoard()`, `QUEST_BOARD_WINDOW`, `QUEST_MASTER_NPC`.
 
 ## How it works
@@ -21,7 +22,8 @@ client's `GameLogic/Reforge/ReforgeQuestBoard.cpp`, `Network/Reforge/QuestBoardP
 ## Packets
 - in: `QuestBoardList` (C2 DF 01) and `QuestBoardActiveList` (C2 DF 05), `versions/reforge/packets/questBoard.ts`:
   S `RemoteView/Quest/QuestBoardViewPlugIn.cs`, 6-byte header + 100 bytes a quest (number, state,
-  monster u16, required u16, current u16 LE, name[28], reward[64] UTF-8 zero padded).
+  monster u16, required u16, current u16 LE, name[28], reward[64] UTF-8 zero padded). Behind the quests follow the map of the chain and the
+  rewards as data (`readRewards`); an older server sends none and the summary text stays.
 - out, hand-built: DF 01 board, DF 02 accept (number), DF 03 claim, DF 04 active quests
   (S `MessageHandler/QuestBoard/*`).
 
