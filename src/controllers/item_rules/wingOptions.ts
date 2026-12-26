@@ -30,6 +30,14 @@ const BY_OPTION_TYPE: Readonly<Record<string, Partial<Record<number, WingOptionK
   [key(12, 40)]: { 0: 'life', 2: 'defense', 3: 'damage' }, // Cape of Emperor
   [key(12, 50)]: { 0: 'life', 2: 'defense', 3: 'damage' }, // Cape of Overrule
   [key(12, 43)]: { 0: 'life', 2: 'curse', 3: 'wizardry' }, // Wing of Dimension
+  // Mu Reforge's fourth wings and cloaks (ReforgeItemAttributes.cpp; S Wings.CreateFourthClassWings).
+  [key(12, 51)]: { 0: 'life', 2: 'defense', 3: 'wizardry' }, // Heavenly Wings
+  [key(12, 52)]: { 0: 'life', 2: 'defense', 3: 'damage' }, // Avatar Wings
+  [key(12, 53)]: { 0: 'life', 2: 'defense', 3: 'damage' }, // Orb Wings
+  [key(12, 54)]: { 0: 'life', 2: 'wizardry', 3: 'damage' }, // Fall Wings
+  [key(12, 55)]: { 0: 'life', 2: 'defense', 3: 'damage' }, // Control Cloak
+  [key(12, 56)]: { 0: 'life', 2: 'curse', 3: 'wizardry' }, // The Wings
+  [key(12, 57)]: { 0: 'life', 2: 'defense', 3: 'damage' }, // Referre Cloak
   // Mu Reforge's Olympiad Hero wings and capes, stage 2 and stage 1 (ReforgeItemAttributes.cpp; S Wings.CreateHeroWings).
   [key(12, 58)]: { 0: 'life', 2: 'wizardry', 3: 'damage' },
   [key(12, 59)]: { 0: 'life', 2: 'defense', 3: 'damage' },
@@ -39,8 +47,8 @@ const BY_OPTION_TYPE: Readonly<Record<string, Partial<Record<number, WingOptionK
 
 const SECOND = new Set([key(12, 3), key(12, 4), key(12, 5), key(12, 6), key(12, 42)]);
 const CAPES = new Set([key(13, 30), key(12, 49)]);
-/** The Hero wings and capes carry the third wings' options. */
-const THIRD = new Set([36, 37, 38, 39, 40, 43, 50, 58, 59, 66, 67].map(num => key(12, num)));
+/** The fourth wings and the Hero wings and capes carry the third wings' options. */
+const THIRD = new Set([36, 37, 38, 39, 40, 43, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 66, 67].map(num => key(12, num)));
 
 /** Wings and capes: their excellent byte holds wing options and the option's kind, never excellent options. */
 export function isOptionWing(group: number, num: number): boolean {
