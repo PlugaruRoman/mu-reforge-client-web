@@ -41,7 +41,7 @@ export class TvtStatueObject extends MapTileObject {
   #crash(): void {
     const at = this.node.position.clone();
     for (const model of [MODEL.stone, MODEL.stone2]) {
-      effects.spawn('debris', this.scene, at, { model, count: FALL_STONES / 2, scatterCm: [70, 70, 250], blendMesh: -1 });
+      effects.spawn('debris', this.node.getScene(), at, { model, count: FALL_STONES / 2, scatterCm: [70, 70, 250], blendMesh: -1 });
     }
     playCombat('Sound/eExplosion', at);
   }
