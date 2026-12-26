@@ -11,3 +11,4 @@ export {
   type DeathRecord,
   type OlympiadBoard,
 } from './board';
+export { heroStageRows } from './heroItems';

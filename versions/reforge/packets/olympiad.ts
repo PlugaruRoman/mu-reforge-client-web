@@ -1,7 +1,7 @@
 /**
  * C2 EE 01 - the board of the Olympiad's Battle Statue window. Hand-written on our server
  * (S GameServer/RemoteView/Olympiad/OlympiadViewPlugIn.cs), not in its XML: a 43-byte status after
- * the 5-byte header, then four counted lists (rewards, Heroes, matches, token shop). Read by
+ * the 5-byte header (byte 41: the current Hero item stage, 0 from an older server), then four counted lists (rewards, Heroes, matches, token shop). Read by
  * `modules/olympiad/board.ts`; our client reads it in Network/Reforge/OlympiadPackets.cpp.
  */
 export class OlympiadBoardPacket {

@@ -1,8 +1,11 @@
 import './style.less';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { t, type TextKey } from '@/i18n';
+import type { Item } from '@/ecs/world';
 import { MuWindows } from '@/controllers/interface';
+import { ItemIcon } from '@/controllers/interface/components/item_icon';
+import { useMuSprite } from '@/controllers/interface/components/mu_sprite';
 import { togglesWindow } from '@/controllers/interface/components/module_window';
 import { useEventBus } from '@/controllers/interface/hooks';
 import { guildMarkDataUrl, packGuildMark } from '@/core/guildMark';
@@ -16,6 +19,7 @@ import {
   NO_END,
   OLYMPIAD_WINDOW,
   Olympiad,
+  heroStageRows,
   holdsRewardWeapon,
   pageCount,
   watchMatchesPerPage,
@@ -23,6 +27,8 @@ import {
   type DeathRecord,
   type OlympiadBoard,
 } from '@/modules/olympiad';
+import { ItemTooltip } from '../../components/item_tooltip';
+import { eventPictureFile } from '../_shared/eventPicture';
 import { ReforgeShell, RfButton, RfFooter, RfList, RfTableHead, columnStyle } from '../_shared/reforgeShell';
 
 /**
@@ -124,6 +130,73 @@ const Panel = observer(({ title, rows }: { title?: string; rows: Row[] }) =>
     </div>
   ));
 
+/** A box that shows the item's tooltip while the pointer is on it (it follows the pointer by itself). */
+const ItemSpot = observer(({ item, className, onClick, children }: { item: Item; className: string; onClick?: () => void; children: ReactNode }) => {
+  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  return (
+    <div className={className} onClick={onClick} onPointerEnter={e => setAt({ x: e.clientX, y: e.clientY })} onPointerLeave={() => setAt(null)}>
+      {children}
+      {at && <ItemTooltip item={item} x={at.x} y={at.y} context="plain" linkable={false} />}
+    </div>
+  );
+});
+
+/** The Duel Place over the main page (`Data-reforge/Interface/Events/olympiad_base.OZJ`). */
+export const Banner = observer(() => {
+  const sprite = useMuSprite(eventPictureFile('olympiad_base'));
+  return <div className="ol-banner" style={{ backgroundImage: sprite ? `url(${sprite.url})` : undefined }} />;
+});
+
+/** The Hero items of the player's class, a row per stage, the one handed out now lit (`SyncHeroItems`). */
+export const HeroItems = observer(({ board }: { board: OlympiadBoard }) => {
+  // One item object per board: the tooltip and the icon keep theirs through the window's clock ticks.
+  const stages = useMemo(() => heroStageRows(board), [board]);
+  if (stages.length === 0) return null;
+  return (
+    <div className="ol-panel ol-items">
+      <div className="ol-panel-title">{t('olympiad.heroItemsOf', { name: className(board.classIndex) })}</div>
+      {stages.map(({ stage, isCurrent, items }) => (
+        <div key={stage} className={`ol-stage${isCurrent ? ' current' : ''}`}>
+          <div className="ol-stage-name">
+            <div title={t('olympiad.stage', { stage })}>{t('olympiad.stage', { stage })}</div>
+            {isCurrent && (
+              <div className="ol-stage-note" title={t('olympiad.stageNow')}>
+                {t('olympiad.stageNow')}
+              </div>
+            )}
+          </div>
+          <div className="ol-stage-items">
+            {items.map(({ item, isHeld }) => (
+              <ItemSpot key={`${item.group}/${item.num}`} item={item} className={`ol-item${isHeld ? ' held' : ''}`}>
+                <ItemIcon item={item} />
+              </ItemSpot>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+});
+
+/** A token shop row: its item with the tooltip over the whole row; a click buys it. */
+export const ShopRow = observer(({ item, price, affordable, onBuy }: { item: Item; price: number; affordable: boolean; onBuy: () => void }) => (
+  <ItemSpot
+    item={item}
+    className={`rf-row ol-shop-columns ol-shop-row${affordable ? '' : ' locked'}`}
+    onClick={() => {
+      if (!affordable) return;
+      playUiSound('click');
+      onBuy();
+    }}
+  >
+    <span className="ol-shop-icon">
+      <ItemIcon item={item} />
+    </span>
+    <span className="ol-shop-name">{itemLevelName(item.group, item.num, item.lvl ?? 0)}</span>
+    <span className="ol-shop-price">{price}</span>
+  </ItemSpot>
+));
+
 /** The page's buttons (reforge_olympiad.rcss `.ol-btn`): two in a row, or one wide (96%). */
 const Buttons = observer(({ buttons }: { buttons: Button[] }) => (
   <div className="ol-buttons">
@@ -166,7 +239,8 @@ const OlympiadWindow = observer(() => {
   let footer: Line[] = [];
   let buttons: Button[] = [];
   let heroes: OlympiadBoard['heroes'] = [];
-  let shop: { name: string; price: number; index: number; affordable: boolean; line: OlympiadBoard['shop'][number] }[] | null = null;
+  let shop: { index: number; affordable: boolean; line: OlympiadBoard['shop'][number]; item: Item }[] | null = null;
+  const shopItems = useMemo(() => (board?.shop ?? []).map(({ group, number, level }): Item => ({ group, num: number, lvl: level })), [board]);
 
   const back = (to: Page): Button => ({ label: t('olympiad.back'), onClick: () => go(to) });
   const left = (seconds: number) => Math.max(0, seconds - Math.floor((now - Olympiad.receivedAt) / 1000));
@@ -314,11 +388,10 @@ const OlympiadWindow = observer(() => {
     const pages = pageCount(entries.length, perPage);
     const p = Math.min(listPage, pages - 1);
     shop = entries.slice(p * perPage, (p + 1) * perPage).map(({ line, index }) => ({
-      name: itemLevelName(line.group, line.number, line.level),
-      price: line.price,
       index,
       affordable: board.tokens >= line.price,
       line,
+      item: shopItems[index],
     }));
     if (entries.length > 0) footer = [{ text: t('olympiad.clickToBuy'), tone: 'muted' }];
     buttons = [...pageButtons(p, pages, setListPage), back('tokens')];
@@ -344,7 +417,8 @@ const OlympiadWindow = observer(() => {
   }
 
   return (
-    <ReforgeShell id={OLYMPIAD_WINDOW} title={title} width={250} height={420} closeButton={false} onClose={close} className="olympiad">
+    <ReforgeShell id={OLYMPIAD_WINDOW} title={title} width={250} height={436} closeButton={false} onClose={close} className="olympiad">
+      {board && page === 'main' && <Banner />}
       {status.length > 0 && (
         <div className="ol-panel ol-status">
           <Lines lines={status} />
@@ -352,6 +426,7 @@ const OlympiadWindow = observer(() => {
       )}
       <Lines lines={text} />
       <Panel title={panelTitle} rows={rows} />
+      {board && (page === 'hero' || page === 'reward' || page === 'tokens') && <HeroItems board={board} />}
       {heroes.length > 0 && (
         <div className="ol-heroes">
           <div className="rf-table-head ol-hero-columns">
@@ -375,23 +450,13 @@ const OlympiadWindow = observer(() => {
       {shop && (
         <div className="ol-shop">
           <div className="rf-table-head ol-shop-columns">
+            <span className="ol-shop-icon" />
             <span className="ol-shop-name">{t('olympiad.colItem')}</span>
             <span className="ol-shop-price">{t('olympiad.colTokens')}</span>
           </div>
           {shop.length === 0 && <div className="ol-shop-empty">{t('olympiad.nothingOnSale')}</div>}
           {shop.map(row => (
-            <div
-              key={row.index}
-              className={`rf-row ol-shop-columns ol-shop-row${row.affordable ? '' : ' locked'}`}
-              onClick={() => {
-                if (!row.affordable) return;
-                playUiSound('click');
-                Olympiad.buy(row.index, row.line);
-              }}
-            >
-              <span className="ol-shop-name">{row.name}</span>
-              <span className="ol-shop-price">{row.price}</span>
-            </div>
+            <ShopRow key={row.index} item={row.item} price={row.line.price} affordable={row.affordable} onBuy={() => Olympiad.buy(row.index, row.line)} />
           ))}
         </div>
       )}

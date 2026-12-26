@@ -34,6 +34,7 @@ export const REFORGE_DATA_FILES: readonly string[] = [
   'interface/events/malgruth.ozj',
   'interface/events/monster_43.ozj',
   'interface/events/olympiad.ozj',
+  'interface/events/olympiad_base.ozj',
   'interface/events/pharaoh.ozj',
   'interface/events/red_dragon.ozj',
   'interface/events/roshan.ozj',

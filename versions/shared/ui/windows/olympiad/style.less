@@ -1,6 +1,25 @@
-// The Battle Statue window (250 x 420, reforge_olympiad.rcss) and the Death Records (316 x 392,
+// The Battle Statue window (250 x 436, reforge_olympiad.rcss) and the Death Records (316 x 392,
 // reforge_death_records.rcss), in the reforge shell.
 .olympiad {
+  // The 512x290 shot at its own aspect over the column's width, the sign in the middle of the strip, darkened
+  // towards the status under it.
+  .ol-banner {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 88px;
+    margin-bottom: 2px;
+    background: #000 0 -24px / 100% auto no-repeat;
+    border: 1px solid #5a4a2c;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.6));
+    }
+  }
+
   .ol-panel {
     width: 100%;
     box-sizing: border-box;
@@ -113,6 +132,94 @@
     height: 18px;
     line-height: 18px;
     white-space: nowrap;
+  }
+
+  .ol-shop-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin: 1px 0 0 3px;
+    overflow: hidden;
+  }
+
+  .ol-shop-icon .item-icon,
+  .ol-item .item-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  // The Hero items: a row per stage, its name left and its item slots right.
+  .ol-items {
+    padding: 3px 4px;
+  }
+
+  .ol-stage {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    margin-top: 2px;
+    padding: 2px 2px 2px 5px;
+    color: #a0a0aa;
+    border: 1px solid transparent;
+
+    &.current {
+      color: #ffcd3c;
+      font-weight: bold;
+      background: rgba(223, 191, 103, 0.16);
+      border-color: #dfbf67;
+    }
+
+    &:not(.current) .item-icon {
+      opacity: 0.55;
+    }
+  }
+
+  .ol-stage-name {
+    flex: 1 1 0;
+    min-width: 0;
+    line-height: 14px;
+    white-space: nowrap;
+
+    > div {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .ol-stage-note {
+    color: #96eb96;
+  }
+
+  .ol-stage-items {
+    display: flex;
+    flex: none;
+  }
+
+  .ol-item {
+    box-sizing: border-box;
+    width: 30px;
+    height: 30px;
+    margin: 0 1px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #5a4a2c;
+
+    // What a Hero holds already.
+    &.held {
+      border-color: #ffb90a;
+    }
+
+    &:hover {
+      border-color: #fff;
+    }
+
+    &:hover .item-icon {
+      opacity: 1 !important;
+    }
   }
 
   .ol-shop-name {

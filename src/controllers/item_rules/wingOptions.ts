@@ -30,11 +30,17 @@ const BY_OPTION_TYPE: Readonly<Record<string, Partial<Record<number, WingOptionK
   [key(12, 40)]: { 0: 'life', 2: 'defense', 3: 'damage' }, // Cape of Emperor
   [key(12, 50)]: { 0: 'life', 2: 'defense', 3: 'damage' }, // Cape of Overrule
   [key(12, 43)]: { 0: 'life', 2: 'curse', 3: 'wizardry' }, // Wing of Dimension
+  // Mu Reforge's Olympiad Hero wings and capes, stage 2 and stage 1 (ReforgeItemAttributes.cpp; S Wings.CreateHeroWings).
+  [key(12, 58)]: { 0: 'life', 2: 'wizardry', 3: 'damage' },
+  [key(12, 59)]: { 0: 'life', 2: 'defense', 3: 'damage' },
+  [key(12, 66)]: { 0: 'life', 2: 'wizardry', 3: 'damage' },
+  [key(12, 67)]: { 0: 'life', 2: 'defense', 3: 'damage' },
 };
 
 const SECOND = new Set([key(12, 3), key(12, 4), key(12, 5), key(12, 6), key(12, 42)]);
 const CAPES = new Set([key(13, 30), key(12, 49)]);
-const THIRD = new Set([key(12, 36), key(12, 37), key(12, 38), key(12, 39), key(12, 40), key(12, 43), key(12, 50)]);
+/** The Hero wings and capes carry the third wings' options. */
+const THIRD = new Set([36, 37, 38, 39, 40, 43, 50, 58, 59, 66, 67].map(num => key(12, num)));
 
 /** Wings and capes: their excellent byte holds wing options and the option's kind, never excellent options. */
 export function isOptionWing(group: number, num: number): boolean {

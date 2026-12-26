@@ -58,6 +58,8 @@ export type OlympiadBoard = {
   secondsToNextWindow: number;
   /** The game server of the battles when it is another one (flag bit 3); 0 here. */
   battleServer: number;
+  /** The stage of the Hero items the server hands out now, 1 or 2; 0 from an older server (`currentHeroStage`). */
+  heroStage: number;
   rewards: RewardOption[];
   heroes: HeroLine[];
   matches: MatchLine[];
@@ -94,6 +96,7 @@ export function readOlympiadBoard(view: DataView): OlympiadBoard | null {
     heroSecondsLeft: view.getUint32(s + 32, true),
     secondsToNextWindow: view.getUint32(s + 36, true),
     battleServer: (flags & 8) !== 0 ? view.getUint8(s + 40) : 0,
+    heroStage: view.getUint8(s + 41),
     rewards: [],
     heroes: [],
     matches: [],
