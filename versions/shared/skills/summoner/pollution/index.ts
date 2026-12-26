@@ -170,6 +170,6 @@ export default defineSkill({
     enhanced: { cast: seq(summonCast(CAST_POLLUTION), summonCastGrace(CAST_POLLUTION)), area: pollutionOf(true) },
   },
   sound: 'Sound/Rargle', // Pollution (SOUND_SUMMOM_RARGLE)
-  delayMs: 4000, // Pollution
+  // No cooldown since FIX8 (2026-12-26, server update 472): skill_eng.bmd has none, a short one was a wall on the speed.
   clip: SUMMON_CLIPS, // Pollution
 });

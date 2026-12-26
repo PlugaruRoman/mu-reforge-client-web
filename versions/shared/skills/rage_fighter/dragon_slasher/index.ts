@@ -279,7 +279,7 @@ export default defineSkill({
   // Rage_Dragonkick is the effect's, with a target only: the hero's click plays it, everyone else's effect.
   visual: { cast: dragonKick },
   targetSound: KICK_SOUND,
-  delayMs: 3000, // Dragon Slasher
+  // No cooldown since FIX8 (2026-12-26, server update 472): skill_eng.bmd has none, a short one was a wall on the speed.
   clip: { ground: A.PLAYER_SKILL_DRAGONKICK }, // Dragon Slasher
   stepIn: 'midClip',
 });

@@ -86,6 +86,8 @@ export const EARTH_PRISON_ENHANCED: Omit<SkillLight, 'enhanced'> = {
 export default defineSkill({
   id: 495,
   name: "Earth Prison",
+  // The 10 s cooldown of skill_eng.bmd, which the server enforces since FIX8 (2026-12-26, update 472, SkillCooldowns).
+  delayMs: 10000,
   // Master numbers with no row of their own that draw as this skill (SKILL_REPLACEMENTS).
   lookAliases: [497],
   // Wizardry on our server since 2026-12-23 (SkillsInitializer), with no clip in the original; a Grand Master casts it.

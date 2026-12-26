@@ -80,6 +80,8 @@ const bloodStormPlus: Step = (at, c) => {
 export default defineSkill({
   id: 344,
   name: "Blood Storm",
+  // The 10 s cooldown of skill_eng.bmd, which the server enforces since FIX8 (2026-12-26, update 472, SkillCooldowns).
+  delayMs: 10000,
   // Master numbers with no row of their own that draw as this skill (SKILL_REPLACEMENTS).
   lookAliases: [346],
   // 344 Blood Storm (346 Strengthener by alias): no original; a renewed look from original art (bloodStorm).

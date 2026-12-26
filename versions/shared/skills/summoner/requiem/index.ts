@@ -150,6 +150,6 @@ export default defineSkill({
     74: () => ({ neilSparks: true }),
   },
   sound: 'Sound/SE_Ch_summoner_skill06_requiem01', // Requiem (SOUND_SUMMON_NEIL)
-  delayMs: 4000, // Requiem
+  // No cooldown since FIX8 (2026-12-26, server update 472): skill_eng.bmd has none, a short one was a wall on the speed.
   clip: SUMMON_CLIPS, // Requiem
 });

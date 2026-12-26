@@ -296,7 +296,7 @@ export default defineSkill({
   // 262 Chain Drive: the sword effect at the caster, two blows on the swing's keys; see chainDrive.
   visual: { cast: chainDrive },
   sound: 'Sound/Ragefighter/Rage_Giantswing', // Chain Drive (MonkSystem.cpp:1125)
-  delayMs: 700, // Chain Drive
+  // No cooldown since FIX8 (2026-12-26, server update 472): skill_eng.bmd has none, a short one was a wall on the speed.
   clip: { ground: A.PLAYER_SKILL_GIANTSWING }, // Chain Drive
   stepIn: 'midClip',
 });

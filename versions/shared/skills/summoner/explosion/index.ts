@@ -214,6 +214,6 @@ export default defineSkill({
   },
   // The summons play their summoning sound at the cast; explosion03 and requiem02 come later with the effect (skillVisuals.ts).
   sound: 'Sound/SE_Ch_summoner_skill05_explosion01', // Explosion (SOUND_SUMMON_SAHAMUTT)
-  delayMs: 4000, // Explosion
+  // No cooldown since FIX8 (2026-12-26, server update 472): skill_eng.bmd has none, a short one was a wall on the speed.
   clip: SUMMON_CLIPS, // Explosion
 });

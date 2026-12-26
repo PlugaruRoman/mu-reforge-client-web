@@ -22,6 +22,8 @@ export const venomHit: Step = seq(flash(TEX.flare, RGBS.venom, 1.1, 0.5), partic
 export default defineSkill({
   id: 427,
   name: "Poison Arrow",
+  // The 10 s cooldown of skill_eng.bmd, which the server enforces since FIX8 (2026-12-26, update 472, SkillCooldowns).
+  delayMs: 10000,
   // 427/434 Poison Arrow
   visual: { travel: { ...arrow(), bowArrow: true, trail: { recipe: VENOM_MOTES, rate: 30 } }, impact: venomHit },
 });

@@ -9,7 +9,7 @@ export default defineSkill({
   id: 519,
   name: "Electric Spark Streng",
   othersSee: OTHERS_SEE_FLASH,
-  delayMs: 10000, // Electric Spark Strengthener
+  // No cooldown since FIX8 (2026-12-26, server update 472): skill_eng.bmd has none, a short one was a wall on the speed.
   clip: { ground: A.PLAYER_SKILL_FLASH, ...MOUNTED_FLASH }, // Electric Spike Str
   light: ELECTRIC_SPIKE_LIGHT,
 });

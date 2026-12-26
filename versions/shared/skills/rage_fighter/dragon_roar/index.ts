@@ -599,7 +599,7 @@ export default defineSkill({
   visual: { area: dragonRoar, impact: roarHit },
   magicIsHit: true, // ReceiveMagic draws its 0x19 as a hit, no clip or sound (WSclient.cpp:5130-5143)
   sound: 'Sound/Ragefighter/Rage_Dragonlower', // Dragon Roar
-  delayMs: 700, // Dragon Roar
+  // No cooldown since FIX8 (2026-12-26, server update 472): skill_eng.bmd has none, a short one was a wall on the speed.
   clip: { ground: A.PLAYER_SKILL_DRAGONLORE }, // Dragon Roar
   // BITMAP_LIGHT_RED sub4's AddTerrainLight: (1, 0.2, 0.2) + 0-0.04, range 4, as it is made, then lightRed, range 3, each of its
   // 50 moves (ZzzEffect.cpp:6046-6055, MoveHandlers.cpp:9640-9650).

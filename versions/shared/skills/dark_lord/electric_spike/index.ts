@@ -238,7 +238,7 @@ export default defineSkill({
       ),
     },
   },
-  delayMs: 5000, // Electric Spike
+  // No cooldown since FIX8 (2026-12-26, server update 472): skill_eng.bmd has none, a short one was a wall on the speed.
   clip: { ground: A.PLAYER_SKILL_FLASH, ...MOUNTED_FLASH }, // Electric Spike
   // Electric Spike (519): the original lights nothing. The arc is ours, kept for the graded tiers.
   light: ELECTRIC_SPIKE_LIGHT,
