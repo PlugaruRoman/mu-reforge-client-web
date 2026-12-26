@@ -51,18 +51,21 @@ const pct = (primaryMax: number, milestones: number[], multiplies: boolean, redu
  */
 export const SOUL_DEFINITIONS: readonly SoulDefinition[] = [
   pct(0.15, [0.02, 0.03, 0.05], true),
-  pct(0.1, [0.08, 0.16, 0.25], false),
+  // Excellent: larger milestones than the critical card since FIX7 (server update 467).
+  pct(0.1, [0.1, 0.2, 0.32], false),
   pct(0.1, [0.08, 0.16, 0.25], false),
   // Attack speed again since 2026-12-23 (a double hit chance while the speed had a ceiling): +45, milestones 5/10/15.
   { cap: 60, thresholds: [20, 40, 60], flat: true, primaryMax: 45, milestones: [5, 10, 15], reduction: false, multiplies: false },
-  pct(0.15, [0.05, 0.1, 0.15], true),
+  // Defense: a share of the own defense since FIX7 (Stats.SoulDefenseShare), the milestone adds to it.
+  pct(0.15, [0.05, 0.1, 0.15], false),
   pct(0.04, [0.005, 0.01, 0.02], false),
   pct(0.2, [0.06, 0.12, 0.2], true),
-  pct(0.03, [0.005, 0.01, 0.015], true, true),
-  pct(0.1, [0.01, 0.03, 0.06], false),
-  pct(0.1, [0.01, 0.03, 0.06], false),
+  pct(0.06, [0.01, 0.02, 0.03], true, true),
+  pct(0.2, [0.02, 0.05, 0.1], false),
+  pct(0.2, [0.02, 0.05, 0.1], false),
   pct(0.1, [0.02, 0.04, 0.06], true),
-  { cap: 60, thresholds: [20, 40, 60], flat: true, primaryMax: 180, milestones: [30, 60, 90], reduction: false, multiplies: false },
+  // All stats: a share of every base stat since FIX7 (SoulBonusKind.PercentOfBaseStat), 1.2 % plus 0.3 / 0.6 / 1.2 %.
+  { cap: 60, thresholds: [20, 40, 60], flat: false, primaryMax: 0.012, milestones: [0.003, 0.006, 0.012], reduction: false, multiplies: false },
   pct(0.1, [0.03, 0.06, 0.09], true),
   pct(0.025, [0.005, 0.01, 0.015], true),
   pct(0.025, [0.01, 0.015, 0.02], true),

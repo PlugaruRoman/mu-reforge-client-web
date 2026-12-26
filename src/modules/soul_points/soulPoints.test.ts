@@ -78,6 +78,7 @@ describe('Soul Points (C1 DE)', () => {
   it('knows the milestones and the bonus of our server table', () => {
     expect(reachedMilestone(0, 69)).toBe(0);
     expect(reachedMilestone(3, 60)).toBe(2);
-    expect(primaryValue(11, 30)).toBe(90);
+    // All stats: 1.2 % of every base stat at the cap since FIX7 (server update 467), half of it at 30 of 60.
+    expect(primaryValue(11, 30)).toBeCloseTo(0.006);
   });
 });
