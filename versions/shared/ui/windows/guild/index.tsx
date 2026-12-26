@@ -11,6 +11,7 @@ import {
   GUILD_SECURITY_CODE_MAX,
   Social,
   type GuildTab,
+  canAcceptGuildMembers,
 } from '@/modules/social/social';
 import { useEventBus } from '@/controllers/interface/hooks';
 import { playUiSound, uiClick } from '@/controllers/sound/sfx';
@@ -566,11 +567,11 @@ const AllianceTab = observer(() => {
   );
 });
 
-/** `RenderNoneGuild`: GlobalText 185-187, plus the masters we can ask. */
+/** `RenderNoneGuild`: GlobalText 185-187, plus the masters and assistant masters we can ask. */
 const NoGuild = observer(() => {
   const players = useNearbyPlayers();
   const masters = players.filter(
-    p => p.guildRole === GuildMemberRoleEnum.GuildMaster && p.guildId !== undefined
+    p => canAcceptGuildMembers(p.guildRole) && p.guildId !== undefined
   );
 
   return (

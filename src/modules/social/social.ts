@@ -169,6 +169,11 @@ export function setLocalCommands(commands: LocalCommands): void {
   localCommands = commands;
 }
 
+/** The ranks which take in new members, as `GuildPositionExtensions.CanAcceptMembers` on the server. */
+export function canAcceptGuildMembers(role: GuildMemberRoleEnum | undefined): boolean {
+  return role === GuildMemberRoleEnum.GuildMaster || role === GuildMemberRoleEnum.AssistantMaster;
+}
+
 /**
  * Chat, party and guild state - the client side of the original's
  * `CNewUIChatLogWindow` / `CNewUIChatInputBox`, `CNewUIPartyInfoWindow` and
@@ -918,7 +923,7 @@ export const Social = new (class _Social {
     Session.sendToGS(GuildListRequestPacket.createPacket().buffer);
   }
 
-  /** `CommandGuild`: ask a guild master standing next to the hero. */
+  /** `CommandGuild`: ask a guild master or assistant guild master standing next to the hero. */
   guildJoin(master: {
     netId: number;
     name: string;
@@ -928,7 +933,7 @@ export const Social = new (class _Social {
       this.systemMessage(t('guild.alreadyInGuild'));
       return;
     }
-    if (master.role !== GuildMemberRoleEnum.GuildMaster) {
+    if (!canAcceptGuildMembers(master.role)) {
       this.systemMessage(t('guild.notGuildMaster'));
       return;
     }
