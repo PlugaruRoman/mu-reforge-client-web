@@ -19,8 +19,8 @@ const { QuickPanel, toggleQuickPanel } = await import('./state');
 const { MissionState, MissionType, setMissionBoard } = await import('@/modules/missions');
 const { SoulPoints } = await import('@/modules/soul_points');
 
-/** 2026-12-24 (a Thursday) 01:58:00 UTC: the TvT battle starts at 02:00. */
-const NOW = Date.UTC(2026, 11, 24, 1, 58, 0);
+/** 2026-12-24 (a Thursday) 10:13:00 UTC: the TvT battle starts at 10:15. */
+const NOW = Date.UTC(2026, 11, 24, 10, 13, 0);
 const board = (state: number) => ({
   secondsToNextDay: 0, secondsToNextWeek: 0, requiredMonsterLevel: 0,
   missions: [{ number: 1, type: MissionType.KillBosses, weekly: false, state, progress: 1, goal: 1, zen: 0, wCoinP: 0, tickets: 0, ticketLevel: 0, jewels: [] }],
