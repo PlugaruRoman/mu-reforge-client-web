@@ -29,6 +29,9 @@ import {
   type Urgency,
   type Zone,
 } from '@/modules/time_zone';
+import { monsterDisplayName } from '@versions/shared/monsters/monstersDatabase';
+import { EventBanner } from '../_shared/eventBanner';
+import { EventPicture, monsterPicture } from '../_shared/eventPicture';
 import { ReforgeShell, RfButton, RfList } from '../_shared/reforgeShell';
 
 /**
@@ -53,13 +56,20 @@ function nextEntryText(seconds: number): string {
   return days > 0 ? t('timeZone.nextEntryDays', { days, time }) : t('timeZone.nextEntry', { time });
 }
 
-/** `CTimeZoneWindow` (reforge_time_zone.rml): the status, the zones, the selected zone's details, Enter | Close. */
+/** `GoldenMonsters`: six of the golden monsters that end the waves. */
+const GOLDENS = [43, 54, 81, 83, 497, 500] as const;
+
+/**
+ * `CTimeZoneWindow` (reforge_time_zone.rml), 230 x 390, 440 with the list of the zones: the arena's picture, the
+ * status, the selected zone's details, the golden monsters, Enter | Close.
+ */
 const Window = observer(() => {
   const now = useNow();
   const [selected, setSelected] = useState(0);
   const zones = TimeZone.zones;
   if (!zones || zones.length === 0) return null;
   const zone: Zone = zones[Math.min(selected, zones.length - 1)];
+  const several = zones.length > 1;
   const level = Hero.level;
   const left = secondsLeft(zone.secondsUntilNextEntry, now - TimeZone.zonesAtMs);
   const ready = cooldownOver(zone, left);
@@ -80,34 +90,36 @@ const Window = observer(() => {
   };
 
   return (
-    <ReforgeShell id={TIME_ZONE_WINDOW} title={t('timeZone.title')} height={330} closeButton={false} className="time-zone" onClose={closeTimeZone}>
+    <ReforgeShell id={TIME_ZONE_WINDOW} title={t('timeZone.title')} height={several ? 440 : 390} closeButton={false} className="time-zone" onClose={closeTimeZone}>
+      <EventBanner name="time_zone" height={104} offset={4} className="tz-banner" />
       <div className={`tz-status${ready ? ' ready' : ''}`}>
         <div className="tz-timer">{ready ? t('timeZone.ready') : nextEntryText(left)}</div>
         <div className="tz-hint">{ready ? t('timeZone.hintReady') : t('timeZone.hintCooldown')}</div>
       </div>
-      <RfList height={84} className="tz-zones">
-        <div>
-          {zones.map((z, i) => (
-            <div
-              key={z.id}
-              className={`rf-row tz-zone${i === selected ? ' selected' : ''}${levelFits(level, z) ? '' : ' blocked'}`}
-              onClick={() => {
-                if (i !== selected) playUiSound('click');
-                setSelected(i);
-              }}
-              onDoubleClick={() => {
-                setSelected(i);
-                tryEnter(z);
-              }}
-            >
-              <span className="tz-zone-label">{t('timeZone.zone', { n: z.id })}</span>
-              <span className="tz-zone-level">{t('timeZone.zoneLevel', { level: z.minimumLevel })}</span>
-            </div>
-          ))}
-        </div>
-      </RfList>
+      {several && (
+        <RfList height={46} className="tz-zones">
+          <div>
+            {zones.map((z, i) => (
+              <div
+                key={z.id}
+                className={`rf-row tz-zone${i === selected ? ' selected' : ''}${levelFits(level, z) ? '' : ' blocked'}`}
+                onClick={() => {
+                  if (i !== selected) playUiSound('click');
+                  setSelected(i);
+                }}
+                onDoubleClick={() => {
+                  setSelected(i);
+                  tryEnter(z);
+                }}
+              >
+                <span className="tz-zone-label">{t('timeZone.zone', { n: z.id })}</span>
+                <span className="tz-zone-level">{t('timeZone.zoneLevel', { level: z.minimumLevel })}</span>
+              </div>
+            ))}
+          </div>
+        </RfList>
+      )}
       <div className="tz-details">
-        <div className="tz-detail-head">{t('timeZone.zone', { n: zone.id })}</div>
         <div className={`tz-detail-row${levelOk ? '' : ' blocked'}`}>
           <span className="tz-detail-label">{t('timeZone.levelLabel')}</span>
           <span className="tz-detail-value">
@@ -126,7 +138,16 @@ const Window = observer(() => {
           <span className="tz-detail-label">{t('timeZone.cooldownLabel')}</span>
           <span className="tz-detail-value">{zone.cooldownDays <= 1 ? t('timeZone.everyDay') : t('timeZone.everyDays', { n: zone.cooldownDays })}</span>
         </div>
+      </div>
+      <div className="tz-goldens">
         <div className="tz-about">{t('timeZone.about')}</div>
+        <div className="tz-golden-row">
+          {GOLDENS.map(number => (
+            <div key={number} title={monsterDisplayName(number)}>
+              <EventPicture name={monsterPicture(number) ?? ''} size={28} />
+            </div>
+          ))}
+        </div>
       </div>
       <div className="tz-actions">
         <RfButton width={120} className="tz-enter" label={t('timeZone.enter')} disabled={!canEnter} onRefused={() => tryEnter(zone)} onClick={() => tryEnter(zone)} />

@@ -29,7 +29,13 @@
     color: #afafb4;
   }
 
+  .tz-banner {
+    margin-bottom: 4px;
+    background-size: 100% 118px;
+  }
+
   .tz-zones {
+    margin-bottom: 4px;
     padding: 1px 0;
   }
 
@@ -79,27 +85,19 @@
   .tz-details {
     width: 100%;
     box-sizing: border-box;
-    height: 112px;
-    margin-top: 4px;
+    height: 64px;
     padding: 3px 8px 0;
     background: rgba(0, 0, 0, 0.43);
     border: 1px solid #5a4a2c;
   }
 
-  .tz-detail-head {
-    height: 16px;
-    line-height: 16px;
-    margin-bottom: 3px;
-    font-weight: bold;
-    color: #ffe196;
-    border-bottom: 1px solid #8a6a36;
-  }
-
   .tz-detail-row {
     display: flex;
     height: 14px;
+    box-sizing: border-box;
     line-height: 14px;
     white-space: nowrap;
+    border-bottom: 1px solid rgba(138, 106, 54, 0.43);
 
     &.blocked .tz-detail-value {
       color: #ff7878;
@@ -116,13 +114,36 @@
     color: #e6e2c8;
   }
 
-  .tz-about {
+  .tz-goldens {
+    width: 100%;
+    box-sizing: border-box;
+    height: 68px;
     margin-top: 4px;
-    padding-top: 2px;
+    padding: 3px 6px 0;
+    background: rgba(0, 0, 0, 0.43);
+    border: 1px solid #5a4a2c;
+  }
+
+  .tz-about {
+    height: 26px;
     line-height: 13px;
     text-align: center;
+    overflow: hidden;
     color: #e6c878;
-    border-top: 1px solid rgba(230, 194, 112, 0.45);
+  }
+
+  .tz-golden-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3px;
+
+    > div {
+      pointer-events: auto;
+    }
+
+    > div:hover .event-picture {
+      border-color: #f2cc6b;
+    }
   }
 
   .tz-actions {

@@ -21,6 +21,8 @@ export type FloorInfo = {
   /** The last floor has no upper bound. */
   resetsMax: number;
   difficulty: Difficulty;
+  /** `MonstersOf`: its monsters, the most common first, the strongest last. */
+  monsters: readonly number[];
 };
 
 /**
@@ -28,11 +30,11 @@ export type FloorInfo = {
  * reset bracket it is tuned for), as our client keeps it: only shown, updated by hand.
  */
 export const FLOORS: readonly FloorInfo[] = [
-  { monsterLevelMin: 105, monsterLevelMax: 112, resetsMin: 1, resetsMax: 10, difficulty: 'easy' },
-  { monsterLevelMin: 115, monsterLevelMax: 122, resetsMin: 11, resetsMax: 20, difficulty: 'normal' },
-  { monsterLevelMin: 125, monsterLevelMax: 132, resetsMin: 21, resetsMax: 30, difficulty: 'hard' },
-  { monsterLevelMin: 135, monsterLevelMax: 140, resetsMin: 31, resetsMax: 40, difficulty: 'veryHard' },
-  { monsterLevelMin: 142, monsterLevelMax: 148, resetsMin: 41, resetsMax: 50, difficulty: 'extreme' },
+  { monsterLevelMin: 105, monsterLevelMax: 112, resetsMin: 1, resetsMax: 10, difficulty: 'easy', monsters: [735, 739, 743, 747, 751] },
+  { monsterLevelMin: 115, monsterLevelMax: 122, resetsMin: 11, resetsMax: 20, difficulty: 'normal', monsters: [755, 736, 740, 744, 748] },
+  { monsterLevelMin: 125, monsterLevelMax: 132, resetsMin: 21, resetsMax: 30, difficulty: 'hard', monsters: [752, 756, 737, 741, 745] },
+  { monsterLevelMin: 135, monsterLevelMax: 140, resetsMin: 31, resetsMax: 40, difficulty: 'veryHard', monsters: [749, 753, 757, 738, 742] },
+  { monsterLevelMin: 142, monsterLevelMax: 148, resetsMin: 41, resetsMax: 50, difficulty: 'extreme', monsters: [746, 750, 754, 758] },
 ];
 
 export type FloorSelection = { floorCount: number; minimumLevel: number; remainingSeconds: number };

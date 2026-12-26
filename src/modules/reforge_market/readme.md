@@ -9,7 +9,7 @@ stays off for reforge.
 
 ## Public API
 - `ReforgeMarket` (`state.ts`): the filter, the search field (`draft`), the page the server sent,
-  the selected offer, the open board, the teleport refusal, the price ceilings and the E8 06 store
+  the selected offer, the open board, `isFiltered` (an empty list then offers to clear the filters), the teleport refusal, the price ceilings and the E8 06 store
   currencies; actions `open`, `close`, `requestSearch`, `resetFilters`, `toggleBoard`,
   `pickCategory`, `pickCurrency`, `toggleSort`, `toggleTier`, `turnPage`, `select`, `walk`.
 - `MARKET_WINDOW`: the window id. The rules (`rules.ts`): the server's enums and currency values.

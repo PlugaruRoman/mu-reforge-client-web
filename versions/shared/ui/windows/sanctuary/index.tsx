@@ -28,11 +28,12 @@ import {
   type Urgency,
   type ZoneState,
 } from '@/modules/sanctuary';
+import { EventBanner } from '../_shared/eventBanner';
 import { ReforgeShell, RfButton } from '../_shared/reforgeShell';
 
 /**
- * The sanctuaries: the Sanctuary Keeper's window the server opens in Noria (C1 E3 20), a row per zone with its own
- * ticket (+1 Icarus, +2 Karutan), its state and Enter (E3 21), and the time-left HUD inside a sanctuary (E3 22),
+ * The sanctuaries: the Sanctuary Keeper's window the server opens in Noria (C1 E3 20), a card per zone with its
+ * picture, its own ticket (+1 Icarus, +2 Karutan), its state and Enter (E3 21), and the time-left HUD inside a sanctuary (E3 22),
  * counted down between the server's pushes.
  */
 
@@ -74,7 +75,10 @@ function zoneName(map: number): string {
   return t('sanctuary.zone', { n: map });
 }
 
-/** The Sanctuary Keeper's window: the rates, the daily time, the zones with their ticket, state and Enter, Close. */
+/** `sanctuary_icarus` / `sanctuary_karutan` (Data-reforge/Interface/Events). */
+const pictureOf = (map: number) => (map === KARUTAN_SANCTUARY_MAP ? 'sanctuary_karutan' : 'sanctuary_icarus');
+
+/** `CSanctuaryWindow` (reforge_sanctuary.rml), 452 x 376: the rates, the daily time, two cards in a row, Close. */
 const Window = observer(() => {
   const keeper = Sanctuary.window;
   if (!keeper) return null;
@@ -92,7 +96,7 @@ const Window = observer(() => {
   };
 
   return (
-    <ReforgeShell id={SANCTUARY_WINDOW} title={t('sanctuary.title')} closeButton={false} className="sanctuary" onClose={closeSanctuary}>
+    <ReforgeShell id={SANCTUARY_WINDOW} title={t('sanctuary.title')} width={452} height={376} closeButton={false} className="sanctuary" onClose={closeSanctuary}>
       <div className="sn-about">{t('sanctuary.about')}</div>
       <div className="sn-status">
         <div className="sn-hint">
@@ -104,20 +108,14 @@ const Window = observer(() => {
           const levelOk = level >= zone.minimumLevel;
           return (
             <div key={zone.mapNumber} className={`sn-zone${levelOk ? '' : ' blocked'}`}>
-              <div className="sn-zone-row">
-                <span className="sn-zone-name">{zoneName(zone.mapNumber)}</span>
-                <span className="sn-zone-ticket">{t('sanctuary.ticket', { n: ticketLevelOf(zone.mapNumber) })}</span>
-                <span className="sn-zone-level">{t('sanctuary.level', { level: zone.minimumLevel })}</span>
-                <RfButton
-                  small
-                  className="sn-enter"
-                  label={t('sanctuary.enter')}
-                  disabled={!zone.canEnter}
-                  onRefused={() => tryEnter(zone)}
-                  onClick={() => tryEnter(zone)}
-                />
+              <EventBanner name={pictureOf(zone.mapNumber)} height={108} className="sn-picture">
+                <div className="sn-zone-name">{zoneName(zone.mapNumber)}</div>
+              </EventBanner>
+              <div className="sn-zone-level">
+                {t('sanctuary.level', { level: zone.minimumLevel })} - <span>{t('sanctuary.ticket', { n: ticketLevelOf(zone.mapNumber) })}</span>
               </div>
               <div className={`sn-zone-state ${STATE_CLASS[zoneState(zone)]}`}>{stateText(zone)}</div>
+              <RfButton width={130} className="sn-enter" label={t('sanctuary.enter')} disabled={!zone.canEnter} onRefused={() => tryEnter(zone)} onClick={() => tryEnter(zone)} />
             </div>
           );
         })}

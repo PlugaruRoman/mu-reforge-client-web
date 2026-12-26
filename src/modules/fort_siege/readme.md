@@ -6,12 +6,13 @@ Fortress Herald's registration window (`CFortSiegeWindow`, NPC 767) and the crys
 
 ## Public API
 - `FortSiege` (`state.ts`): the registration state, the capture line, the battle's sides, area and
-  fighters, the owner buff, and the Herald's actions (`register`, `handInSigns`, `withdraw`).
-- `codec.ts`: the readers of EF 01-06, the Herald request bytes and the rules of ReforgeFortHerald.cpp.
+  fighters, the owner buff, `noAnswer(now)`, and the Herald's actions (`register`, `handInSigns`, `withdraw`).
+- `codec.ts`: the readers of EF 01-06, the Herald request bytes and the rules of ReforgeFortHerald.cpp
+  (`signsNeeded`: what the guild still lacks to attack, null when the listed five do not tell).
 
 ## How it works
 - A click on the Herald opens the window (waiting for the state) and sends the talk; the server answers
-  with EF 04. The buttons send C1 EF 01 [fort] / 02 / 03 (S FortHeraldRequestHandlerPlugIn reads the
+  with EF 04. Without it in four seconds the window says that the siege is not available. The buttons send C1 EF 01 [fort] / 02 / 03 (S FortHeraldRequestHandlerPlugIn reads the
   sub-code at 3 and the fort at 4); the server answers in the chat and with a new state.
 - The capture line shows on the map it came on until its time and 5 s grace ran out.
 - EF 02 (the capturer's own state) is read by no one, as in our client.
@@ -26,7 +27,7 @@ Fortress Herald's registration window (`CFortSiegeWindow`, NPC 767) and the crys
 
 ## Depends on / used by
 - uses: `npc_shop` (`registerNpcClick`), `session`.
-- used by: `versions/shared/ui/windows/reforge_events`.
+- used by: `versions/shared/ui/windows/reforge_events` (`heraldWindow.tsx`).
 
 ## Tests
 - `codec.test.ts`: every reader against bytes laid out as FortSiegeViewPlugIn writes them, the request bytes, the rules.

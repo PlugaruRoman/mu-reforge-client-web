@@ -82,4 +82,9 @@ export default {
   'marketBoard.box700kk': 'Коробка 700kk',
   'marketBoard.box1000kk': 'Коробка 1000kk',
   'marketBoard.box2000kk': 'Коробка 2000kk',
+  'marketBoard.cheapest': 'Дешёвые',
+  'marketBoard.priciest': 'Дорогие',
+  'marketBoard.noOffers': 'Сейчас никто ничего не продаёт.',
+  'marketBoard.noOffersHint': 'Откройте личную лавку, и ваши вещи появятся здесь.',
+  'marketBoard.clearFilters': 'Сбросить фильтры',
 } satisfies Partial<Record<keyof typeof en, string>>;

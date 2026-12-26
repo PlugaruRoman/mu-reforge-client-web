@@ -24,7 +24,10 @@ import {
   windowUrgency,
   type Urgency,
 } from '@/modules/deep_dungeon';
-import { ReforgeShell, RfButton, RfList } from '../_shared/reforgeShell';
+import { monsterDisplayName } from '@versions/shared/monsters/monstersDatabase';
+import { EventBanner } from '../_shared/eventBanner';
+import { EventPicture, monsterPicture } from '../_shared/eventPicture';
+import { ReforgeShell, RfButton } from '../_shared/reforgeShell';
 
 /**
  * The Deep Dungeon: the floor selection the server opens at the Dungeon Guide (C1 E3 01, our client's
@@ -50,13 +53,15 @@ const DIFFICULTY_TIER: Record<string, number> = { easy: 0, normal: 1, hard: 2, v
 const URGENCY_CLASS: Record<Urgency, string> = { calm: '', soon: ' soon', last: ' last' };
 
 /**
- * `CDeepDungeonWindow` (reforge_deep_dungeon.rml), 230 x 346: the status box (time left, the level asked
- * for), the floors (104 high, rows of 20, a notch on the one that fits the character's resets), the
- * details of the hovered or selected floor (92 high), Enter | Close.
+ * `CDeepDungeonWindow` (reforge_deep_dungeon.rml), 230 x 408: the status box (time left, the level asked
+ * for), the floors as pictures of their strongest monsters (a gold corner on the one that fits the
+ * character's resets), the hovered or selected floor with its monsters, Enter | Close.
  */
+const pictureOf = (monster: number) => monsterPicture(monster) ?? '';
+
 const Window = observer(() => {
   const now = useNow();
-  const [selected, setSelected] = useState(0);
+  const [picked, setPicked] = useState(-1);
   const [hovered, setHovered] = useState(-1);
   // Mounted only while there is a selection; read after the hooks so their order never changes.
   const selection = DeepDungeon.selection;
@@ -65,12 +70,13 @@ const Window = observer(() => {
   const level = Hero.level;
   const levelOk = level >= selection.minimumLevel;
   const canEnter = levelOk && left > 0;
+  // The notch: only once the server told the character's resets (the Reset window's answer). It opens on that floor.
+  const resets = Resets.reset?.currentResets;
+  const suggested = resets === undefined ? -1 : suggestedFloor(resets, selection.floorCount);
+  const selected = picked >= 0 ? picked : Math.max(0, suggested);
   const shown = hovered >= 0 && hovered < selection.floorCount ? hovered : selected;
   const info = FLOORS[shown];
   const last = shown === selection.floorCount - 1;
-  // The notch: only once the server told the character's resets (the Reset window's answer).
-  const resets = Resets.reset?.currentResets;
-  const suggested = resets === undefined ? -1 : suggestedFloor(resets, selection.floorCount);
   const fit = suggested < 0 || shown === suggested ? '' : shown > suggested ? ' harder' : ' easier';
 
   const tryEnter = () => {
@@ -86,7 +92,7 @@ const Window = observer(() => {
     <ReforgeShell
       id={DEEP_DUNGEON_WINDOW}
       title={t('deepDungeon.title')}
-      height={346}
+      height={408}
       closeButton={false}
       className="deep-dungeon"
       onClose={closeDeepDungeon}
@@ -101,33 +107,40 @@ const Window = observer(() => {
             : t('deepDungeon.requiresLevelYou', { level: selection.minimumLevel, you: level })}
         </div>
       </div>
-      <RfList height={104} className={`dd-floors${canEnter ? '' : ' locked'}`}>
-        <div onPointerLeave={() => setHovered(-1)}>
-          {FLOORS.slice(0, selection.floorCount).map((floor, i) => (
-            <div
-              key={i}
-              className={`rf-row dd-floor tier-${DIFFICULTY_TIER[floor.difficulty] ?? 0}${i === selected ? ' selected' : ''}${i === suggested ? ' suggested' : ''}`}
-              onPointerEnter={() => setHovered(i)}
-              onClick={() => {
-                if (i !== selected) playUiSound('click');
-                setSelected(i);
-              }}
-              onDoubleClick={() => {
-                setSelected(i);
-                if (canEnter) enterDeepDungeon(i + 1);
-              }}
-            >
-              <span className="dd-notch" />
-              <span className="dd-floor-label">{t('deepDungeon.floor', { n: i + 1 })}</span>
-              <span className="dd-floor-difficulty">{t(`deepDungeon.difficulty.${floor.difficulty}` as TextKey)}</span>
+      <div className={`dd-floors${canEnter ? '' : ' locked'}`} onPointerLeave={() => setHovered(-1)}>
+        {FLOORS.slice(0, selection.floorCount).map((floor, i) => (
+          <div
+            key={i}
+            className={`dd-floor tier-${DIFFICULTY_TIER[floor.difficulty] ?? 0}${i === selected ? ' selected' : ''}`}
+            onPointerEnter={() => setHovered(i)}
+            onClick={() => {
+              if (i !== selected) playUiSound('click');
+              setPicked(i);
+            }}
+            onDoubleClick={() => {
+              setPicked(i);
+              if (canEnter) enterDeepDungeon(i + 1);
+            }}
+          >
+            <EventPicture name={pictureOf(floor.monsters[floor.monsters.length - 1])} size={38} />
+            <div className="dd-floor-number">{i + 1}</div>
+            {i === suggested && <span className="dd-notch" />}
+          </div>
+        ))}
+      </div>
+      <div className={`dd-details tier-${DIFFICULTY_TIER[info.difficulty] ?? 0}`}>
+        <EventBanner name={pictureOf(info.monsters[info.monsters.length - 1])} height={74} offset={58} className="dd-hero">
+          <div className="dd-detail-head">
+            <span className="dd-detail-title">{t('deepDungeon.floor', { n: shown + 1 })}</span>
+            <span className="dd-detail-difficulty">{t(`deepDungeon.difficulty.${info.difficulty}` as TextKey)}</span>
+          </div>
+        </EventBanner>
+        <div className="dd-monsters">
+          {info.monsters.map(number => (
+            <div key={number} title={monsterDisplayName(number)}>
+              <EventPicture name={pictureOf(number)} size={32} />
             </div>
           ))}
-        </div>
-      </RfList>
-      <div className={`dd-details tier-${DIFFICULTY_TIER[info.difficulty] ?? 0}`}>
-        <div className="dd-detail-head">
-          <span className="dd-detail-title">{t('deepDungeon.floor', { n: shown + 1 })}</span>
-          <span className="dd-detail-difficulty">{t(`deepDungeon.difficulty.${info.difficulty}` as TextKey)}</span>
         </div>
         <div className="dd-detail-row">
           <span className="dd-detail-label">{t('deepDungeon.monstersLabel')}</span>

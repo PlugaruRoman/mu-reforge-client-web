@@ -34,7 +34,7 @@ import {
  * of Mu Reforge, a search over every open personal store. A 564 x 440 table panel centred on the
  * stage: the search line, the category and currency boards, sort and tier chips, a page of offer
  * cards (four a row) with Walk, the status line, the exit plate and the pager, at our client's
- * places (`layout.ts`). Opened by the market keeper (NPC 568, E8 05); nothing is bought here.
+ * places (`layout.ts`); an empty board shows its twelve places behind the reason. Opened by the market keeper (NPC 568, E8 05); nothing is bought here.
  */
 
 const tierOf = (item: Listing['item']): string =>
@@ -138,14 +138,14 @@ export const ReforgeMarketWindow = observer(() => {
           title={t('marketBoard.sortCheapest')}
           onClick={() => m.toggleSort(SortOrder.PriceAscending)}
         >
-          ▲
+          <i>▲</i> {t('marketBoard.cheapest')}
         </button>
         <button
           className={`mk-sort mk-desc${filter.sortOrder === SortOrder.PriceDescending ? ' active' : ''}`}
           title={t('marketBoard.sortPriciest')}
           onClick={() => m.toggleSort(SortOrder.PriceDescending)}
         >
-          ▼
+          <i>▼</i> {t('marketBoard.priciest')}
         </button>
         <div className="mk-chips">
           {[Quality.Any, ...TIERS].map(tier => (
@@ -189,10 +189,24 @@ export const ReforgeMarketWindow = observer(() => {
           ))}
         </div>
         {page.listings.length === 0 && (
-          <div className="mk-empty">
-            <div className="mk-empty-line">{t(m.searching ? 'marketBoard.searching' : 'marketBoard.empty')}</div>
-            {!m.searching && <div className="mk-empty-hint">{t('marketBoard.emptyHint')}</div>}
-          </div>
+          <>
+            <div className="mk-cards mk-ghosts">
+              {Array.from({ length: 12 }, (_, i) => (
+                <div key={i} className="mk-card">
+                  <div className="mk-card-well" />
+                </div>
+              ))}
+            </div>
+            <div className="mk-empty">
+              <div className="mk-empty-line">{t(m.searching ? 'marketBoard.searching' : m.isFiltered ? 'marketBoard.empty' : 'marketBoard.noOffers')}</div>
+              {!m.searching && <div className="mk-empty-hint">{t(m.isFiltered ? 'marketBoard.emptyHint' : 'marketBoard.noOffersHint')}</div>}
+              {!m.searching && m.isFiltered && (
+                <button className="mk-clear" onClick={() => m.resetFilters()}>
+                  {t('marketBoard.clearFilters')}
+                </button>
+              )}
+            </div>
+          </>
         )}
       </div>
 
@@ -230,9 +244,9 @@ export const ReforgeMarketWindow = observer(() => {
       )}
 
       <div className="mk-status">
-        <span className="mk-count">{page.totalCount > 0 ? t('marketBoard.offerCount', { count: page.totalCount }) : ''}</span>
-        <span className="mk-location">{location}</span>
+        {m.refusal === null ? <span className="mk-location">{location}</span> : <span className="mk-message">{t(teleportText(m.refusal))}</span>}
       </div>
+      <div className="mk-footer" />
       <MuSpriteFrame
         file="newui_exit_00.OZT"
         width={36}
@@ -256,7 +270,7 @@ export const ReforgeMarketWindow = observer(() => {
           ▶
         </button>
       </div>
-      {m.refusal !== null && <div className="mk-message">{t(teleportText(m.refusal))}</div>}
+      <div className="mk-count">{page.totalCount > 0 ? t('marketBoard.offerCount', { count: page.totalCount }) : ''}</div>
 
       {hovered?.item && hover && <ItemTooltip item={hovered.item} x={hover.x} y={hover.y} context="plain" />}
       <PhoneClose scale={chrome.scale} onClose={() => ReforgeMarket.close()} />

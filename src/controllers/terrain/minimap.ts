@@ -78,7 +78,7 @@ function hasMinimap(map: ENUM_WORLD): boolean {
 }
 
 function minimapImagePath(map: ENUM_WORLD): string {
-  return `World${assetWorldNum(map)}/mini_map.OZT`;
+  return `${maps.layerFor(map)?.minimap || `World${assetWorldNum(map)}`}/mini_map.OZT`;
 }
 
 export function loadWorldMinimap(map: ENUM_WORLD): Promise<WorldMinimap | null> {

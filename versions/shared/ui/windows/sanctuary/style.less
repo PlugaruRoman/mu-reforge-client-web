@@ -27,42 +27,75 @@
   }
 
   .sn-zones {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: space-between;
     width: 100%;
-    box-sizing: border-box;
-    padding: 1px 0;
-    background: rgba(0, 0, 0, 0.43);
-    border: 1px solid #5a4a2c;
+    height: 214px;
+    overflow: hidden auto;
   }
 
   .sn-zone {
-    padding: 0 4px 3px 8px;
+    box-sizing: border-box;
+    width: 49%;
+    height: 210px;
+    margin-bottom: 4px;
+    padding: 3px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.47);
+    border: 1px solid #6e5630;
 
-    &:nth-child(even) {
-      background: rgba(0, 0, 0, 0.3);
+    &:hover {
+      border-color: #f2cc6b;
     }
 
     &.blocked .sn-zone-name,
-    &.blocked .sn-zone-ticket,
-    &.blocked .sn-zone-level {
+    &.blocked .sn-zone-level span {
       color: #808080;
     }
   }
 
-  .sn-zone-row {
-    display: flex;
-    align-items: center;
-    height: 24px;
+  .sn-picture {
+    background-size: 100% 100%;
+    border: 0;
+
+    &::after {
+      background: linear-gradient(rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.84));
+    }
   }
 
-  .sn-zone-ticket {
-    flex: 0 0 auto;
-    margin-left: 4px;
-    color: #ffcc19;
+  .sn-zone-name {
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 100%;
+    line-height: 20px;
+    font-size: 1.15em;
+    font-weight: bold;
     white-space: nowrap;
+    overflow: hidden;
+    color: #ffe196;
+  }
+
+  .sn-zone-level {
+    height: 16px;
+    margin-top: 5px;
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #afafb4;
+
+    span {
+      color: #ffcc19;
+    }
   }
 
   .sn-zone-state {
-    line-height: 13px;
+    height: 30px;
+    margin-top: 2px;
+    line-height: 15px;
+    overflow: hidden;
     color: #afafb4;
 
     &.open {
@@ -78,23 +111,8 @@
     }
   }
 
-  .sn-zone-name {
-    flex: 1 1 0;
-    min-width: 0;
-    color: #e6e2c8;
-    font-weight: bold;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-
-  .sn-zone-level {
-    flex: 0 0 64px;
-    margin-right: 4px;
-    text-align: right;
-    color: #82d282;
-  }
-
   .acct-btn.sn-enter {
+    margin: 5px auto 0;
     color: #ffeea1;
     font-weight: bold;
   }

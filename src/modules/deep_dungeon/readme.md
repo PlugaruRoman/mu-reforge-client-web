@@ -16,17 +16,14 @@ Mu Reforge only. Our server's Deep Dungeon event: five floors on server maps 90-
 - Talking to the Dungeon Guide (NPC 766, Lorencia) is an ordinary talk; while the event runs the
   server answers with E3 01 and the window opens. Otherwise it answers with chat lines.
 - Inside, E3 03 comes every few seconds; the HUD counts down between them and hides at 0.
-- `FLOORS` is a copy of the server's ladder (monster levels, reset brackets), shown only.
+- `FLOORS` is a copy of the server's ladder (monsters, their levels, reset brackets), shown only. The window opens on the floor that
+  fits the character's resets once the Reset window's answer told them (`resets`), else on the first.
 - The window closes on a walk: the server refuses an entry away from the Guide.
 
 ## Packets
 - `DeepDungeonFloorSelection` (C1 E3 01, 8 or 10 bytes) and `DeepDungeonCountdown` (C1 E3 03),
   `versions/reforge/packets/eventPackets.ts`: S `RemoteView/DeepDungeon/DeepDungeonViewPlugIn.cs`.
 - out: E3 02 (S `MessageHandler/DeepDungeon/DeepDungeonEnterHandlerPlugIn.cs`), hand-built.
-
-## Not yet
-- The floor that fits the character's resets: Babylon has no reset count yet, so no floor is
-  picked out as "suggested" (our client opens on it).
 
 ## Depends on / used by
 - uses: `session`, `controllers/interface` (`MuWindows`), `controllers/net/serverTime`.

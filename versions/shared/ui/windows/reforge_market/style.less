@@ -34,11 +34,30 @@
     padding: 0;
   }
 
+  // Gold hairlines under the title and over the footer.
+  .mk-title::after,
+  .mk-footer {
+    content: '';
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 18px;
+    height: 1px;
+    background: rgba(200, 160, 80, 0.47);
+  }
+
+  .mk-footer {
+    left: 18px;
+    right: 18px;
+    top: 393px;
+    background: rgb(110, 90, 50);
+  }
+
   .mk-title {
     position: absolute;
     left: 0;
     right: 0;
-    top: 11px;
+    top: 9px;
     text-align: center;
     font-weight: bold;
     white-space: nowrap;
@@ -50,6 +69,7 @@
   .mk-filter,
   .mk-sort,
   .mk-chip,
+  .mk-clear,
   .mk-page-btn,
   .mk-walk {
     background: rgba(0, 0, 0, 0.55);
@@ -108,7 +128,7 @@
     }
   }
 
-  // The filter row at (18, 64): category 170 at 0, currency 130 at 176, sort 30 x 22 at 312 / 346,
+  // The filter row at (18, 64): category 184 at 0, currency 144 at 188, the two orders 94 x 22 at 336 / 434,
   // the tier chips (84 x 22) under them at 28.
   .mk-filters {
     position: absolute;
@@ -131,12 +151,12 @@
 
     &.mk-category {
       left: 0;
-      width: 170px;
+      width: 184px;
     }
 
     &.mk-pay-filter {
-      left: 176px;
-      width: 130px;
+      left: 188px;
+      width: 144px;
     }
 
     &.open {
@@ -152,20 +172,32 @@
   .mk-sort {
     position: absolute;
     top: 0;
-    width: 30px;
+    width: 94px;
     height: 22px;
+    padding: 0 4px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgb(190, 180, 160);
+
+    i {
+      font-size: 8px;
+      font-style: normal;
+    }
 
     &.mk-asc {
-      left: 312px;
+      left: 336px;
     }
 
     &.mk-desc {
-      left: 346px;
+      left: 434px;
     }
 
     &.active {
       color: rgb(255, 220, 150);
-      border-bottom: 2px solid rgb(255, 200, 80);
+      background: rgba(217, 158, 51, 0.27);
+      border-color: rgb(200, 160, 80);
     }
   }
 
@@ -176,7 +208,7 @@
     width: 528px;
     height: 22px;
     display: flex;
-    gap: 4px;
+    justify-content: space-between;
   }
 
   .mk-chip {
@@ -358,12 +390,27 @@
     line-height: 16px;
   }
 
+  // Nothing to show: the empty places, faint, and a plate over them which says why.
+  .mk-ghosts {
+    opacity: 0.45;
+    pointer-events: none;
+
+    .mk-card {
+      background: rgba(0, 0, 0, 0.55);
+      border-color: rgb(80, 70, 50);
+    }
+  }
+
   .mk-empty {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: 96px;
+    left: 64px;
+    top: 74px;
+    width: 400px;
+    box-sizing: border-box;
+    padding: 16px 10px;
     text-align: center;
+    background: rgba(12, 10, 6, 0.88);
+    border: 1px solid rgb(200, 160, 80);
 
     .mk-empty-line {
       color: rgb(255, 220, 150);
@@ -372,7 +419,14 @@
 
     .mk-empty-hint {
       margin-top: 6px;
-      color: rgb(150, 150, 150);
+      color: rgb(170, 170, 170);
+    }
+
+    .mk-clear {
+      width: 150px;
+      height: 20px;
+      margin-top: 12px;
+      color: rgb(255, 220, 150);
     }
   }
 
@@ -493,30 +547,35 @@
     }
   }
 
-  // The status line at (18, 379): the offer count, the selected seller's place right-aligned from 110.
+  // The status line at (18, 379): the selected seller's place, or the server's refusal instead of it.
   .mk-status {
     position: absolute;
     left: 18px;
     top: 379px;
     width: 528px;
-    height: 16px;
+    height: 13px;
+    text-align: center;
     white-space: nowrap;
-
-    .mk-count {
-      position: absolute;
-      left: 2px;
-      color: rgb(170, 170, 170);
-    }
+    overflow: hidden;
+    text-overflow: ellipsis;
 
     .mk-location {
-      position: absolute;
-      left: 110px;
-      right: 2px;
-      text-align: right;
-      overflow: hidden;
-      text-overflow: ellipsis;
       color: rgb(255, 220, 150);
     }
+
+    .mk-message {
+      color: #ff8c7a;
+    }
+  }
+
+  // The number of offers at the footer's right.
+  .mk-count {
+    position: absolute;
+    right: 22px;
+    top: 398px;
+    line-height: 22px;
+    white-space: nowrap;
+    color: rgb(170, 170, 170);
   }
 
   // The exit plate on the bottom border at (18, 395).
@@ -531,10 +590,10 @@
     }
   }
 
-  // The pager at (446, 398), 100 x 22.
+  // The pager in the footer's middle, (232, 398), 100 x 22.
   .mk-pager {
     position: absolute;
-    left: 446px;
+    left: 232px;
     top: 398px;
     width: 100px;
     height: 22px;
@@ -553,18 +612,5 @@
       font-weight: bold;
       color: rgb(255, 220, 150);
     }
-  }
-
-  // The answer line at (60, 409), 380 wide.
-  .mk-message {
-    position: absolute;
-    left: 60px;
-    top: 409px;
-    width: 380px;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: #ff8c7a;
   }
 }

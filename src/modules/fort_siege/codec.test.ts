@@ -10,6 +10,7 @@ import {
   readRegistrationState,
   readSides,
   readWarps,
+  signsNeeded,
   wouldAttack,
 } from './codec';
 
@@ -77,6 +78,13 @@ describe('fort siege frames (EF)', () => {
     expect(ownRank(s)).toBe(2); // Rival has more signs
     expect(wouldAttack(s)).toBe(true);
     expect(readRegistrationState(view(bytes.slice(0, 40)))).toBeNull();
+
+    // What the guild still lacks: nothing in the top, else the minimum or one more than the last in the top.
+    expect(signsNeeded(s)).toBe(0);
+    expect(signsNeeded({ ...s, signs: 4 })).toBe(6);
+    const forts = [s.forts[0], { ...s.forts[1], guilds: [...s.forts[1].guilds].reverse() }];
+    expect(signsNeeded({ ...s, forts, maximumAttackers: 1 })).toBe(19);
+    expect(signsNeeded({ ...s, forts, maximumAttackers: 3, rank: 7 })).toBeNull();
   });
 
   it('builds the Herald requests as FortHeraldRequestHandlerPlugIn reads them', () => {

@@ -1,5 +1,5 @@
 @import (reference) '@/controllers/interface/components/mu_text/style.less';
-// The Deep Dungeon: the floor selection in the reforge shell (reforge_deep_dungeon.rcss, 230 x 346),
+// The Deep Dungeon: the floor selection in the reforge shell (reforge_deep_dungeon.rcss, 230 x 408),
 // and the countdown on the floors.
 .deep-dungeon {
   .dd-status {
@@ -39,116 +39,143 @@
     }
   }
 
+  // The five floors: the picture over the number, underlined in the colour of its difficulty.
   .dd-floors {
-    padding: 1px 0;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    height: 60px;
   }
 
   .dd-floor {
-    height: 20px;
-    line-height: 20px;
-    padding: 0 8px 0 10px;
+    position: relative;
+    box-sizing: border-box;
+    width: 19%;
+    height: 60px;
     cursor: pointer;
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.47);
+    border: 1px solid #5a4a2c;
 
-    &:nth-child(even) {
-      background: rgba(0, 0, 0, 0.3);
+    .event-picture {
+      width: 100% !important;
+      border-width: 0 0 1px;
+      filter: brightness(0.75);
+    }
+
+    &:hover,
+    &.selected {
+      border-color: #f2cc6b;
+
+      .event-picture {
+        filter: none;
+      }
     }
 
     &.selected {
       background: rgba(107, 82, 31, 0.7);
-      outline: 1px solid #f2cc6b;
-      outline-offset: -1px;
 
-      .dd-floor-label {
+      .dd-floor-number {
         color: #ffeea1;
       }
     }
-
-    &:hover .dd-floor-label {
-      color: #fff;
-    }
-
-    &.suggested .dd-notch {
-      display: block;
-    }
   }
 
-  .dd-floor-label {
-    flex: 1 1 0;
-    min-width: 0;
-    color: #e6e2c8;
+  .dd-floor-number {
+    box-sizing: border-box;
+    height: 20px;
+    line-height: 18px;
+    text-align: center;
     font-weight: bold;
-  }
-
-  .dd-floor-difficulty {
-    flex: 0 0 70px;
-    text-align: right;
+    color: #e6e2c8;
+    border-bottom: 2px solid var(--tier);
   }
 
   .dd-notch {
     position: absolute;
-    left: 3px;
-    top: 4px;
-    width: 3px;
+    top: 1px;
+    right: 1px;
+    width: 12px;
     height: 12px;
-    padding: 0;
-    display: none;
-    background: #f2cc6b;
+    background: linear-gradient(45deg, transparent 50%, #f2cc6b 50%);
   }
 
   .dd-floors.locked {
-    .dd-floor-label,
-    .dd-floor-difficulty {
+    .event-picture {
+      filter: brightness(0.35);
+    }
+
+    .dd-floor-number {
       color: #808080;
     }
 
     .dd-notch {
-      background: #7a6a40;
+      opacity: 0.5;
     }
   }
 
-  .dd-floor-difficulty,
-  .dd-detail-difficulty {
-    color: #82d282;
+  .tier-0 {
+    --tier: #82d282;
   }
 
-  .tier-1 .dd-floor-difficulty,
-  .tier-1 .dd-detail-difficulty,
-  .tier-1.dd-floor .dd-floor-difficulty {
-    color: #8cc8f5;
+  .tier-1 {
+    --tier: #8cc8f5;
   }
 
-  .tier-2 .dd-floor-difficulty,
-  .tier-2 .dd-detail-difficulty {
-    color: #ffd76e;
+  .tier-2 {
+    --tier: #ffd76e;
   }
 
-  .tier-3 .dd-floor-difficulty,
-  .tier-3 .dd-detail-difficulty {
-    color: #ffa055;
+  .tier-3 {
+    --tier: #ffa055;
   }
 
-  .tier-4 .dd-floor-difficulty,
-  .tier-4 .dd-detail-difficulty {
-    color: #ff6969;
+  .tier-4 {
+    --tier: #ff6969;
   }
 
   .dd-details {
     width: 100%;
     box-sizing: border-box;
-    height: 92px;
+    height: 178px;
     margin-top: 4px;
     padding: 3px 8px 0;
     background: rgba(0, 0, 0, 0.43);
     border: 1px solid #5a4a2c;
   }
 
+  .dd-hero {
+    background-size: 100% 190px;
+
+    &::after {
+      background: linear-gradient(rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.84));
+    }
+  }
+
   .dd-detail-head {
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    left: 0;
     display: flex;
-    height: 16px;
+    padding: 0 5px;
     line-height: 16px;
-    margin-bottom: 3px;
     font-weight: bold;
-    border-bottom: 1px solid #8a6a36;
+  }
+
+  // Every monster of the floor; the name shows under the pointer.
+  .dd-monsters {
+    display: flex;
+    justify-content: space-between;
+    margin: 3px 0;
+
+    > div {
+      pointer-events: auto;
+    }
+
+    > div:hover .event-picture {
+      border-color: #f2cc6b;
+    }
   }
 
   .dd-detail-title {
@@ -161,6 +188,7 @@
     flex: 0 0 80px;
     text-align: right;
     overflow: hidden;
+    color: var(--tier);
   }
 
   .dd-detail-row {

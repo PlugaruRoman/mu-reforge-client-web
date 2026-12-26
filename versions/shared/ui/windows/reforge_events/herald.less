@@ -1,0 +1,588 @@
+// The Fortress Herald window (heraldWindow.tsx), after themes/legacy/reforge_fort_siege.rcss.
+.fort-herald {
+  .fs-wait {
+    height: 305px;
+    padding-top: 110px;
+    text-align: center;
+    color: #a0a0aa;
+  }
+
+  .fs-wait-title {
+    height: 18px;
+    line-height: 18px;
+    color: #c8c8c8;
+  }
+
+  .fs-wait.failed .fs-wait-title {
+    font-weight: bold;
+    color: #ffaa46;
+  }
+
+  // The battle clock.
+  .fs-phase {
+    --phase: #a4ff9a;
+    display: flex;
+    flex: none;
+    box-sizing: border-box;
+    width: 100%;
+    height: 50px;
+    margin-bottom: 6px;
+    padding: 0 12px;
+    white-space: nowrap;
+    border: 1px solid #4e9a48;
+    background: linear-gradient(90deg, rgba(50, 130, 50, 0.5), rgba(150, 110, 50, 0.16)), rgba(0, 0, 0, 0.47);
+
+    &.phase-1 {
+      --phase: #ffaa46;
+      border-color: #6e5630;
+      background: linear-gradient(90deg, rgba(150, 110, 50, 0.5), rgba(150, 110, 50, 0.08)), rgba(0, 0, 0, 0.47);
+    }
+
+    &.phase-2 {
+      --phase: #ff7a70;
+      border-color: #8a4030;
+      background: linear-gradient(90deg, rgba(130, 36, 26, 0.6), rgba(90, 76, 60, 0.12)), rgba(0, 0, 0, 0.47);
+    }
+  }
+
+  .fs-phase-text {
+    flex: 0 0 206px;
+    overflow: hidden;
+  }
+
+  .fs-phase-title {
+    height: 24px;
+    margin-top: 4px;
+    line-height: 24px;
+    font-size: 1.35em;
+    font-weight: bold;
+    color: var(--phase);
+  }
+
+  .fs-phase-note {
+    height: 15px;
+    line-height: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #c8c8c8;
+  }
+
+  .fs-stages {
+    display: flex;
+    flex: 1 1 0;
+    gap: 3px;
+    min-width: 0;
+    margin: 13px 12px 0;
+  }
+
+  .fs-stage {
+    flex: 1 1 0;
+    min-width: 0;
+    line-height: 15px;
+    text-align: center;
+    color: #a0a0aa;
+
+    &.past {
+      color: #c8c8c8;
+    }
+
+    &.now {
+      font-weight: bold;
+      color: #e6e2c8;
+    }
+  }
+
+  .fs-stage-bar {
+    height: 4px;
+    margin-bottom: 3px;
+    background: #4a4030;
+  }
+
+  .past .fs-stage-bar {
+    background: #a0a0aa;
+  }
+
+  .now .fs-stage-bar {
+    background: var(--phase);
+  }
+
+  .fs-clock {
+    flex: 0 0 112px;
+    text-align: right;
+  }
+
+  .fs-clock-label {
+    height: 14px;
+    margin-top: 5px;
+    line-height: 14px;
+    color: #c8c8c8;
+  }
+
+  .fs-clock-time {
+    height: 24px;
+    line-height: 24px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffe196;
+  }
+
+  .fs-page {
+    flex: none;
+    width: 100%;
+    height: 249px;
+    overflow: hidden;
+  }
+
+  // Wells, value rows and lines in their tones.
+  .fs-panel {
+    box-sizing: border-box;
+    padding: 3px 8px;
+    background: rgba(0, 0, 0, 0.43);
+    border: 1px solid #5a4a2c;
+  }
+
+  .fs-panel-title {
+    height: 16px;
+    margin-bottom: 3px;
+    line-height: 16px;
+    text-align: center;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #ffe196;
+    border-bottom: 1px solid #8a6a36;
+  }
+
+  .tone-normal {
+    --tone: #e6e2c8;
+  }
+
+  .tone-good {
+    --tone: #78e678;
+  }
+
+  .tone-warn {
+    --tone: #ffaa46;
+  }
+
+  .tone-gold {
+    --tone: #ffd25a;
+  }
+
+  .tone-muted {
+    --tone: #8c8c96;
+  }
+
+  .fs-row {
+    display: flex;
+    height: 13px;
+    line-height: 13px;
+    white-space: nowrap;
+  }
+
+  .fs-label {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #afafb4;
+  }
+
+  .fs-value {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding-left: 4px;
+    font-weight: bold;
+    color: var(--tone);
+  }
+
+  .fs-line {
+    width: 100%;
+    height: 13px;
+    line-height: 13px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--tone);
+  }
+
+  .fs-hint {
+    width: 100%;
+    margin-top: 3px;
+    line-height: 14px;
+    text-align: center;
+    color: #a0a0aa;
+  }
+
+  .fs-mark {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-right: 3px;
+    vertical-align: middle;
+    image-rendering: pixelated;
+  }
+
+  .fs-place {
+    flex: 0 0 18px;
+    font-weight: bold;
+    color: #ffcd3c;
+  }
+
+  // A fortress: its 2:1 picture with the name on the shaded foot.
+  .fs-cards {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .fs-card {
+    flex: 1 1 0;
+    min-width: 0;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.47);
+    border: 1px solid #6e5630;
+
+    &.own {
+      border-color: #ffcd3c;
+    }
+
+    &.target {
+      border-color: #4e9a48;
+    }
+  }
+
+  .fs-picture {
+    position: relative;
+    height: 78px;
+    overflow: hidden;
+  }
+
+  .fs-image {
+    position: absolute;
+    inset: 0;
+    background: #000 center / cover no-repeat;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(12, 8, 4, 0) 35%, rgba(12, 8, 4, 0.9));
+    }
+  }
+
+  .off .fs-image {
+    opacity: 0.35;
+  }
+
+  .fs-fort-name {
+    position: absolute;
+    left: 8px;
+    bottom: 3px;
+    line-height: 18px;
+    font-size: 1.15em;
+    font-weight: bold;
+    color: #ffe196;
+  }
+
+  .fs-badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    padding: 0 7px;
+    line-height: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    color: #2a1a04;
+    background: #ffcd3c;
+  }
+
+  .target .fs-badge {
+    color: #fff;
+    background: rgba(46, 110, 40, 0.9);
+  }
+
+  .fs-card-text {
+    padding: 3px 8px;
+  }
+
+  .fs-owner {
+    height: 16px;
+    line-height: 16px;
+  }
+
+  .fs-bonus-title,
+  .fs-bonus {
+    height: 13px;
+    line-height: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #afafb4;
+  }
+
+  .fs-bonus {
+    color: #78e678;
+  }
+
+  .fs-maps {
+    color: #c8c8c8;
+  }
+
+  .fs-halves {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+
+    .fs-panel {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 76px;
+      overflow: hidden;
+    }
+  }
+
+  .fs-step {
+    display: flex;
+    height: 13px;
+    line-height: 13px;
+    white-space: nowrap;
+    color: #c8c8c8;
+  }
+
+  // Register.
+  .fs-headline {
+    height: 15px;
+    font-weight: bold;
+  }
+
+  .fs-choices {
+    margin-top: 3px;
+
+    .fs-picture {
+      height: 82px;
+    }
+  }
+
+  .fs-count {
+    height: 14px;
+    line-height: 14px;
+    color: #afafb4;
+  }
+
+  .fs-card-register,
+  .fs-withdraw,
+  .fs-hand-in {
+    display: block;
+    margin: 3px auto 0;
+  }
+
+  .fs-needs {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 6px;
+
+    .fs-panel-title {
+      width: 100%;
+    }
+  }
+
+  .fs-need {
+    display: flex;
+    align-items: center;
+    width: 50%;
+    height: 15px;
+    white-space: nowrap;
+    color: #ffaa46;
+
+    &.met {
+      color: #c8c8c8;
+    }
+  }
+
+  .fs-need-dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin: 0 6px 0 2px;
+    background: #ff5a46;
+
+    .met > & {
+      background: #78e678;
+    }
+  }
+
+  // Registered and Guilds: pictures at the left, the well at the right.
+  .fs-sides {
+    display: flex;
+    gap: 8px;
+    height: 100%;
+  }
+
+  .fs-target {
+    flex: 0 0 232px;
+
+    .fs-picture {
+      height: 115px;
+    }
+  }
+
+  .fs-withdraw {
+    margin-top: 10px;
+  }
+
+  .fs-standing {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 5px 14px;
+
+    .fs-panel-title {
+      margin-bottom: 8px;
+    }
+
+    .fs-row {
+      height: 20px;
+      line-height: 20px;
+    }
+  }
+
+  .fs-progress {
+    box-sizing: border-box;
+    height: 10px;
+    margin-top: 8px;
+    background: rgba(0, 0, 0, 0.63);
+    border: 1px solid #6e5630;
+
+    > div {
+      height: 100%;
+      background: #d69e42;
+    }
+
+    &.enough > div {
+      background: #5aa84e;
+    }
+  }
+
+  .fs-verdict {
+    height: 16px;
+    margin-top: 5px;
+    line-height: 16px;
+    font-weight: bold;
+  }
+
+  .fs-hand-in {
+    margin-top: 14px;
+  }
+
+  .fs-picks {
+    display: flex;
+    flex: 0 0 162px;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .fs-pick {
+    position: relative;
+    box-sizing: border-box;
+    height: 79px;
+    overflow: hidden;
+    cursor: pointer;
+    pointer-events: auto;
+    border: 1px solid #6e5630;
+
+    .fs-image {
+      filter: brightness(0.57);
+    }
+
+    &:hover {
+      border-color: #c8a050;
+    }
+
+    &:hover .fs-image,
+    &.selected .fs-image {
+      filter: none;
+    }
+
+    &.selected {
+      border-color: #ffcd3c;
+    }
+
+    .fs-fort-name {
+      bottom: 15px;
+    }
+  }
+
+  .fs-pick-count {
+    position: absolute;
+    left: 8px;
+    bottom: 2px;
+    line-height: 14px;
+    white-space: nowrap;
+    color: #c8c8c8;
+  }
+
+  .fs-guilds {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .fs-defender {
+    height: 22px;
+    line-height: 22px;
+  }
+
+  .fs-listed {
+    height: 21px;
+    line-height: 21px;
+    padding: 0 6px;
+    color: #c8c8c8;
+
+    &:nth-child(even) {
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    &.attacks {
+      color: #8ceb8c;
+      background: rgba(26, 82, 31, 0.4);
+    }
+
+    &.own {
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(90deg, rgba(214, 158, 66, 0.67), rgba(190, 140, 60, 0.16));
+    }
+  }
+
+  .fs-listed-guild {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .fs-listed-signs {
+    flex: 0 0 70px;
+    text-align: right;
+  }
+
+  .fs-empty {
+    padding-top: 40px;
+    line-height: 18px;
+    text-align: center;
+    color: #a0a0aa;
+
+    b {
+      color: #e6e2c8;
+    }
+  }
+
+  .fs-legend {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    left: 8px;
+  }
+}

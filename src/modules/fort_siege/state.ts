@@ -15,6 +15,8 @@ import {
 export const HERALD_WINDOW = 'fort_herald';
 /** `HeraldNumber`: the Fortress Herald, in every town. */
 export const HERALD_NUMBER = 767;
+/** `NoAnswerMs`: the Herald answers a talk at once. */
+const NO_ANSWER_MS = 4000;
 /** `ExpiryGraceMs`: a capture line whose time ran out stays this long for the server's end. */
 const EXPIRY_GRACE_MS = 5000;
 
@@ -29,6 +31,8 @@ export const FortSiege = new (class _FortSiege {
   registrationAt = 0;
   /** The talk went out and no state came back yet. */
   awaiting = false;
+  /** `performance.now()` of the talk. */
+  askedAt = 0;
 
   capture: CaptureLine | null = null;
   captureAt = 0;
@@ -45,9 +49,15 @@ export const FortSiege = new (class _FortSiege {
     makeAutoObservable(this);
   }
 
+  /** `NoAnswer`: the siege is off, or the hero stood too far; the server's chat line says which. */
+  noAnswer(now: number): boolean {
+    return this.awaiting && now - this.askedAt > NO_ANSWER_MS;
+  }
+
   /** `OpenHeraldWindow`: no live buttons until the answer (the state may be another character's), then the talk. */
   openHerald(npcId: number): void {
     this.awaiting = true;
+    this.askedAt = performance.now();
     MuWindows.setOpen(HERALD_WINDOW, true);
     const packet = TalkToNpcRequestPacket.createPacket();
     packet.NpcId = npcId;

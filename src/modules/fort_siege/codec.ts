@@ -194,6 +194,22 @@ export function ownRank(s: RegistrationState): number {
 export const wouldAttack = (s: RegistrationState) =>
   s.rank > 0 ? s.selected : ownRank(s) <= s.maximumAttackers && s.signs >= s.minimumSigns;
 
+/**
+ * `SignsNeeded`: the Signs of Lord the hero's guild still lacks to attack; 0 when it would. Null when it lacks
+ * some, but the list (the first five) is too short to tell how many.
+ */
+export function signsNeeded(s: RegistrationState): number | null {
+  if (wouldAttack(s)) return 0;
+  let target = s.minimumSigns;
+  if (ownRank(s) > s.maximumAttackers) {
+    // The last guild in the top: on a tie the earlier registration goes first, so one sign more is safe.
+    const last = s.forts[s.registeredFort]?.guilds[Math.max(s.maximumAttackers, 1) - 1];
+    if (!last) return null;
+    target = Math.max(target, last.signs + 1);
+  }
+  return target > s.signs ? target - s.signs : null;
+}
+
 /** `ListedGuildAttacks`: in the top and with enough signs. */
 export const listedGuildAttacks = (s: RegistrationState, place: number, signs: number) =>
   place < s.maximumAttackers && signs >= s.minimumSigns;

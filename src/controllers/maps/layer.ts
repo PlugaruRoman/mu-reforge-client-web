@@ -53,8 +53,11 @@ export interface MapLayer {
    */
   readonly area?: MapArea;
 
-  /** False: the map has no minimap, though its `assetWorld` folder holds one (Ignaroth's Nest). */
-  readonly minimap?: false;
+  /**
+   * False: the map has no minimap, though its `assetWorld` folder holds one (Ignaroth's Nest). A name: the
+   * `Data` folder of the picture of its own (`TimeZone`).
+   */
+  readonly minimap?: false | string;
 
   /**
    * Tile textures by slot - 0 Grass01, 1 Grass02, 2 Ground01, 3 Ground02,

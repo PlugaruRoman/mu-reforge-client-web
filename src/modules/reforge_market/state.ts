@@ -119,6 +119,13 @@ export const ReforgeMarket = new (class {
     this.draft = text;
   }
 
+  /** The search text or a filter narrows the list; then an empty list offers to clear them. */
+  get isFiltered(): boolean {
+    const { text, category, currency, quality } = this.filter;
+    const none = defaultFilter();
+    return text !== none.text || category !== none.category || currency !== none.currency || quality !== none.quality;
+  }
+
   resetFilters(): void {
     playUiSound('click');
     this.filter = defaultFilter();

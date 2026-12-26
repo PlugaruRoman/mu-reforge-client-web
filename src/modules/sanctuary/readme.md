@@ -14,13 +14,13 @@ Sanctuary Scrap 14/182 + Keeper's Key 14/183 of the same level + a Jewel of Chao
   (`timeLeft`, at `timeLeftAtMs`, on the shared clock).
 - `secondsLeft`, `hoursMinutes`, `wholeHours`, `hudUrgency`, `isSanctuaryMap`, `STALE_TIME_MS`.
 - `ticketLevelOf(map)` (the ticket level a zone takes) and `zoneState(zone)` (`open`, `ticket`, `usedUp`,
-  `needTicket`: what a zone's row says).
+  `needTicket`: what a zone's card says).
 - `enterSanctuary(map)` (C1 E3 21), `closeSanctuary()`, `SANCTUARY_WINDOW`, `ICARUS_SANCTUARY_MAP`,
   `KARUTAN_SANCTUARY_MAP`.
 
 ## How it works
 - Talking to the Sanctuary Keeper is an ordinary talk; the server answers with E3 20 and the window opens.
-  Each zone row carries its own flags (can enter, today's pass used, a ticket of the zone in the bag) and
+  Each zone carries its own flags (can enter, today's pass used, a ticket of the zone in the bag) and
   time left. Refusals (level, no ticket, no time left) come back as blue messages.
 - Inside, E3 22 comes about every 10 s and after a ticket is used; the HUD counts down between pushes,
   only on the map the push named, and hides after 30 s of silence.
