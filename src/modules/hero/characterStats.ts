@@ -627,12 +627,13 @@ export interface SupportBuff {
 /**
  * The Fairy Elf's support buffs (server PercentageBuffs, 2026-12-24, DESIGN1b; the new client's ClassFormulas): the
  * canon's flat part - 3 + energy / 7, 2 + energy / 8, 5 + energy / 5 - and a share of the target's own hit, defense
- * and maximum life, 0.00033 % / 0.00033 % / 0.00017 % per energy point, ever slower above 8 % / 8 % / 4 % (softGrow).
+ * and maximum life, 0.00065 % / 0.00033 % / 0.00017 % per energy point, ever slower above 14 % / 8 % / 4 % (softGrow;
+ * Greater Damage's share was 0.00033 % above 8 % until FIX8, 2026-12-26).
  * Their master skills raise both parts by their percentage (`boostPercent`, `CSkillTreeInfo::GetSkillValue`).
  */
 export function elfGreaterDamage(energy: number, boostPercent = 0): SupportBuff {
   const e = Math.max(0, energy), f = 1 + boostPercent / 100;
-  return { flat: (3 + e / 7) * f, share: softGrow(e * 0.0000033, 0.08) * f };
+  return { flat: (3 + e / 7) * f, share: softGrow(e * 0.0000065, 0.14) * f };
 }
 
 /** See `elfGreaterDamage`: 2 + energy / 8 and the same share of the target's defense. */

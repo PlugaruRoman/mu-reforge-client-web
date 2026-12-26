@@ -122,7 +122,7 @@ describe('the character window skill damage', () => {
     expect(skillDamagePercent(BaseClass.Wizard, stats(5000))).toBe(89);
     // A4ELF: the elf's own buffs in its energy block, as the server casts them (3 + energy / 7, share past 8 % ever slower).
     expect(Math.trunc(elfGreaterDamage(14535).flat)).toBe(2079);
-    expect(elfGreaterDamage(14535).share).toBeCloseTo(0.048, 4);
+    expect(elfGreaterDamage(14535).share).toBeCloseTo(0.0945, 4);
     expect(Math.trunc(elfGreaterDamage(7000, 10).flat)).toBe(1103);
     expect(Math.trunc(elfHeal(10000).flat)).toBe(2005);
   });
