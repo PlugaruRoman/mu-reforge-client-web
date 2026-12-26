@@ -48,6 +48,12 @@ describe.skipIf(!existsSync(MIX))('the chaos machine recipes', () => {
     expect(check.requiredZen).toBe(check.successRate * 10000);
   });
 
+  it('takes a second chaos weapon as an extra of the first wings, also an identical one', () => {
+    const staff = (lvl: number): Item => ({ group: 5, num: 7, lvl, durability: 20, optionLevel: 1 });
+    expect(checkMix(goblin, [staff(4), staff(6), chaos]).recipe?.mixId).toBe(11);
+    expect(checkMix(goblin, [staff(4), staff(4), chaos]).recipe?.mixId).toBe(11);
+  });
+
   it('takes only what some recipe can use', () => {
     const empty = checkMix(goblin, []);
     expect(isMixSource(goblin, chaos, empty)).toBe(true);
