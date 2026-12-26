@@ -14,7 +14,7 @@ export default defineItem({
   ItemName: 'Royal Gloves',
   ItemLvl: 101,
   Def: 34,
-  DefRate: 0,
+  DefRate: 10,
   Dur: 86,
   ReqLvl: 380,
   Str: 105,

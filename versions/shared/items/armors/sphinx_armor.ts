@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Sphinx Armor',
   ItemLvl: 38,
-  Def: 17,
+  Def: 19,
   DefRate: 0,
   Dur: 36,
   ReqLvl: 0,

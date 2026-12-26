@@ -14,7 +14,7 @@ export default defineItem({
   ItemName: 'Imperial Shield',
   ItemLvl: 104,
   Def: 17,
-  DefRate: 82,
+  DefRate: 83,
   Dur: 51,
   ReqLvl: 0,
   Str: 105,

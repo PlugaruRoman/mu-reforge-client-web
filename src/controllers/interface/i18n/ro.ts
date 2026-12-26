@@ -181,7 +181,7 @@ export default {
   'item.setOpt.shieldDefense': 'Crește apărarea cu scut {value}%',
   'item.setOpt.twoHanded': 'Crește daunele cu arme cu două mâini +{value}%',
   'item.attributeDamage': 'Crește daunele elementale',
-  'item.pet.demon': 'Crește puterea de atac și magia cu 40%',
+  'item.pet.demon': 'Crește puterea de atac și magia cu 35%',
   'item.pet.attackSpeed10': 'Crește viteza de atac cu 10',
   'item.pet.guardianDamage': 'Reduce daunele monștrilor cu 30%',
   'item.pet.guardianLife': 'Crește viața maximă cu 50',

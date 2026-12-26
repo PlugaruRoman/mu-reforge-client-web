@@ -180,7 +180,7 @@ export default {
   'item.setOpt.shieldDefense': 'Aumenta la defensa con escudo {value}%',
   'item.setOpt.twoHanded': 'Aumenta el daño con armas a dos manos +{value}%',
   'item.attributeDamage': 'Aumenta el daño elemental',
-  'item.pet.demon': 'Aumenta el poder de ataque y la magia un 40%',
+  'item.pet.demon': 'Aumenta el poder de ataque y la magia un 35%',
   'item.pet.attackSpeed10': 'Aumenta la velocidad de ataque en 10',
   'item.pet.guardianDamage': 'Reduce el daño de los monstruos un 30%',
   'item.pet.guardianLife': 'Aumenta la vida máxima en 50',

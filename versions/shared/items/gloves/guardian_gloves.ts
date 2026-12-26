@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Guardian Gloves',
   ItemLvl: 50,
   Def: 15,
-  DefRate: 6,
+  DefRate: 10,
   Dur: 45,
   ReqLvl: 0,
   Str: 40,

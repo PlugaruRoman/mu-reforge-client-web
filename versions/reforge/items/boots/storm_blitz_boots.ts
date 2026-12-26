@@ -13,7 +13,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Storm Blitz Boots',
   ItemLvl: 95,
-  Def: 38,
+  Def: 50,
   DefRate: 0,
   Dur: 75,
   ReqLvl: 380,

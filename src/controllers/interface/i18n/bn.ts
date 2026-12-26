@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'ঢাল ব্যবহারে প্রতিরক্ষা বৃদ্ধি {value}%',
   'item.setOpt.twoHanded': 'দুই হাতের অস্ত্র ব্যবহারে ক্ষতি বৃদ্ধি +{value}%',
   'item.attributeDamage': 'মৌলিক ক্ষতি বৃদ্ধি',
-  'item.pet.demon': 'আক্রমণ শক্তি ও জাদুশক্তি 40% বাড়ায়',
+  'item.pet.demon': 'আক্রমণ শক্তি ও জাদুশক্তি 35% বাড়ায়',
   'item.pet.attackSpeed10': 'আক্রমণের গতি 10 বাড়ায়',
   'item.pet.guardianDamage': 'দানবের ক্ষতি 30% কমায়',
   'item.pet.guardianLife': 'সর্বোচ্চ জীবন 50 বাড়ায়',

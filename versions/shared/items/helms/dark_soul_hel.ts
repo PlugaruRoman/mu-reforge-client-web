@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Dark Soul Hel',
   ItemLvl: 110,
-  Def: 36,
+  Def: 41,
   DefRate: 0,
   Dur: 75,
   ReqLvl: 0,

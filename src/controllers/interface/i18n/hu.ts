@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Védelem növelése pajzzsal {value}%',
   'item.setOpt.twoHanded': 'Sebzés növelése kétkezes fegyverrel +{value}%',
   'item.attributeDamage': 'Elemi sebzés növelése',
-  'item.pet.demon': 'Támadóerő és varázssebzés +40%',
+  'item.pet.demon': 'Támadóerő és varázssebzés +35%',
   'item.pet.attackSpeed10': 'Támadási sebesség +10',
   'item.pet.guardianDamage': 'Szörnyek sebzése -30%',
   'item.pet.guardianLife': 'Maximális életerő +50',

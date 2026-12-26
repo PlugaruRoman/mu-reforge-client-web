@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Faith Helm',
   ItemLvl: 104,
-  Def: 44,
+  Def: 45,
   DefRate: 0,
   Dur: 86,
   ReqLvl: 0,

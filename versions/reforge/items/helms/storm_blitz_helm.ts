@@ -13,7 +13,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Storm Blitz Helm',
   ItemLvl: 110,
-  Def: 43,
+  Def: 47,
   DefRate: 0,
   Dur: 75,
   ReqLvl: 380,

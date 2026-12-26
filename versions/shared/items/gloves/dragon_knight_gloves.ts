@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Dragon Knight Gloves',
   ItemLvl: 114,
   Def: 60,
-  DefRate: 7,
+  DefRate: 10,
   Dur: 90,
   ReqLvl: 380,
   Str: 170,

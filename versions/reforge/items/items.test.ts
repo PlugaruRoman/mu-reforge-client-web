@@ -152,11 +152,11 @@ describe('reforge items', () => {
         Speed: 40, RequiredLvl: 380, Strength: 105, Agi: 50, RF: 1, 'DK/BK': 0, szModelName: 'ImperialClaw.glb',
       });
       expect(ItemsDatabase.getItem(5, 24)).toMatchObject({
-        ItemName: 'Imperial Book', X: 1, Y: 2, ItemSlot: 1, Skill: 225, ItemLvl: 103, MagicDur: 55, Speed: 25, MagicPwr: 70,
+        ItemName: 'Imperial Book', X: 1, Y: 2, ItemSlot: 1, Skill: 225, ItemLvl: 103, MagicDur: 55, Speed: 25, MagicPwr: 82,
         Agi: 30, Ene: 210, SUM: 1, 'DW/SM': 0, szModelName: 'ImperialBook.glb',
       });
       expect(ItemsDatabase.getItem(6, 22)).toMatchObject({
-        ItemName: 'Imperial Shield', X: 2, Y: 2, ItemSlot: 1, Skill: 18, ItemLvl: 104, Dur: 51, Def: 17, DefRate: 82,
+        ItemName: 'Imperial Shield', X: 2, Y: 2, ItemSlot: 1, Skill: 18, ItemLvl: 104, Dur: 51, Def: 17, DefRate: 83,
         Str: 105, Agi: 45, DL: 1, 'DK/BK': 0, szModelName: 'ImperialShield.glb',
       });
     });

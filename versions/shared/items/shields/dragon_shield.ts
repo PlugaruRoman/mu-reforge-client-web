@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Dragon Shield',
   ItemLvl: 60,
-  Def: 14,
+  Def: 15,
   DefRate: 60,
   Dur: 60,
   ReqLvl: 0,

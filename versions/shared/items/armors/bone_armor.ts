@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Bone Armor',
   ItemLvl: 22,
-  Def: 13,
+  Def: 15,
   DefRate: 0,
   Dur: 30,
   ReqLvl: 0,

@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Valiant Boots',
   ItemLvl: 98,
-  Def: 29,
+  Def: 55,
   DefRate: 0,
   Dur: 81,
   ReqLvl: 0,

@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Seraphim Gloves',
   ItemLvl: 100,
   Def: 43,
-  DefRate: 7,
+  DefRate: 10,
   Dur: 86,
   ReqLvl: 0,
   Str: 55,

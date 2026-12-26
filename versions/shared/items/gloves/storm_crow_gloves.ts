@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Storm Crow Gloves',
   ItemLvl: 70,
   Def: 20,
-  DefRate: 6,
+  DefRate: 10,
   Dur: 80,
   ReqLvl: 0,
   Str: 150,

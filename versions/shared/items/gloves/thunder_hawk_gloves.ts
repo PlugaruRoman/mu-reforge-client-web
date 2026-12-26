@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Thunder Hawk Gloves',
   ItemLvl: 88,
   Def: 34,
-  DefRate: 7,
+  DefRate: 10,
   Dur: 82,
   ReqLvl: 0,
   Str: 150,

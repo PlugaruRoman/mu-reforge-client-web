@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Tăng phòng thủ khi dùng khiên {value}%',
   'item.setOpt.twoHanded': 'Tăng sát thương khi dùng vũ khí hai tay +{value}%',
   'item.attributeDamage': 'Tăng sát thương thuộc tính',
-  'item.pet.demon': 'Tăng sức tấn công và phép thuật 40%',
+  'item.pet.demon': 'Tăng sức tấn công và phép thuật 35%',
   'item.pet.attackSpeed10': 'Tăng tốc độ tấn công thêm 10',
   'item.pet.guardianDamage': 'Giảm sát thương từ quái vật 30%',
   'item.pet.guardianLife': 'Tăng sinh lực tối đa thêm 50',

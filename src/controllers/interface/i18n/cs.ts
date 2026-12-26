@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Zvýšení obrany při použití štítu {value}%',
   'item.setOpt.twoHanded': 'Zvýšení poškození obouručními zbraněmi +{value}%',
   'item.attributeDamage': 'Zvýšení elementálního poškození',
-  'item.pet.demon': 'Zvyšuje útočnou sílu a magické poškození o 40%',
+  'item.pet.demon': 'Zvyšuje útočnou sílu a magické poškození o 35%',
   'item.pet.attackSpeed10': 'Zvyšuje rychlost útoku o 10',
   'item.pet.guardianDamage': 'Snižuje poškození od příšer o 30%',
   'item.pet.guardianLife': 'Zvyšuje maximální život o 50',

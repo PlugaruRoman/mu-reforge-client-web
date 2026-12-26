@@ -180,7 +180,7 @@ export default {
   'item.setOpt.shieldDefense': 'เพิ่มพลังป้องกันเมื่อใช้โล่ {value}%',
   'item.setOpt.twoHanded': 'เพิ่มดาเมจเมื่อใช้อาวุธสองมือ +{value}%',
   'item.attributeDamage': 'เพิ่มดาเมจธาตุ',
-  'item.pet.demon': 'เพิ่มพลังโจมตีและเวทมนตร์ 40%',
+  'item.pet.demon': 'เพิ่มพลังโจมตีและเวทมนตร์ 35%',
   'item.pet.attackSpeed10': 'เพิ่มความเร็วโจมตี 10',
   'item.pet.guardianDamage': 'ลดดาเมจจากมอนสเตอร์ 30%',
   'item.pet.guardianLife': 'เพิ่ม HP สูงสุด 50',

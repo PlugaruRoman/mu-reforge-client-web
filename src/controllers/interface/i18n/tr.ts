@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Kalkan kullanırken savunma artışı {value}%',
   'item.setOpt.twoHanded': 'Çift elli silah kullanırken hasar artışı +{value}%',
   'item.attributeDamage': 'Element hasarı artışı',
-  'item.pet.demon': 'Saldırı Gücünü ve Büyüyü %40 artırır',
+  'item.pet.demon': 'Saldırı Gücünü ve Büyüyü %35 artırır',
   'item.pet.attackSpeed10': 'Saldırı Hızını 10 artırır',
   'item.pet.guardianDamage': 'Canavar hasarını %30 azaltır',
   'item.pet.guardianLife': 'Maksimum Canı 50 artırır',

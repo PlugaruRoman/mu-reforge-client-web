@@ -18,7 +18,7 @@ export default defineItem({
   Speed: 30,
   Durability: 0,
   MagicDur: 100,
-  MagicPwr: 106,
+  MagicPwr: 118,
   RequiredLvl: 380,
   Str: 57,
   Agi: 13,

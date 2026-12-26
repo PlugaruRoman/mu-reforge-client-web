@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Zwiększa obronę z tarczą {value}%',
   'item.setOpt.twoHanded': 'Zwiększa obrażenia bronią dwuręczną +{value}%',
   'item.attributeDamage': 'Zwiększa obrażenia od żywiołu',
-  'item.pet.demon': 'Zwiększa siłę ataku i magię o 40%',
+  'item.pet.demon': 'Zwiększa siłę ataku i magię o 35%',
   'item.pet.attackSpeed10': 'Zwiększa szybkość ataku o 10',
   'item.pet.guardianDamage': 'Zmniejsza obrażenia od potworów o 30%',
   'item.pet.guardianLife': 'Zwiększa maksymalne życie o 50',

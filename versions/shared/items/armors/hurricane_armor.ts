@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Hurricane Armor',
   ItemLvl: 128,
-  Def: 73,
+  Def: 78,
   DefRate: 0,
   Dur: 90,
   ReqLvl: 0,

@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Faith Boots',
   ItemLvl: 92,
-  Def: 35,
+  Def: 40,
   DefRate: 0,
   Dur: 86,
   ReqLvl: 0,

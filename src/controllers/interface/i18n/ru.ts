@@ -184,7 +184,7 @@ export default {
   'item.setOpt.shieldDefense': 'Увеличение защиты со щитом {value}%',
   'item.setOpt.twoHanded': 'Увеличение урона двуручным оружием +{value}%',
   'item.attributeDamage': 'Увеличение урона стихией',
-  'item.pet.demon': 'Увеличивает силу атаки и магию на 40%',
+  'item.pet.demon': 'Увеличивает силу атаки и магию на 35%',
   'item.pet.attackSpeed10': 'Увеличивает скорость атаки на 10',
   'item.pet.guardianDamage': 'Снижает урон от монстров на 30%',
   'item.pet.guardianLife': 'Увеличивает максимальную жизнь на 50',

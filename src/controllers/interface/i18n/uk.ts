@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Захист зі щитом {value}%',
   'item.setOpt.twoHanded': 'Шкода дворучною зброєю +{value}%',
   'item.attributeDamage': 'Збільшення стихійної шкоди',
-  'item.pet.demon': 'Сила атаки й магічна шкода +40%',
+  'item.pet.demon': 'Сила атаки й магічна шкода +35%',
   'item.pet.attackSpeed10': 'Швидкість атаки +10',
   'item.pet.guardianDamage': 'Зменшує шкоду від монстрів на 30%',
   'item.pet.guardianLife': 'Максимум здоров’я +50',

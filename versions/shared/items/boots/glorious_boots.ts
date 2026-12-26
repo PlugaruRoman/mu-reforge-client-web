@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Glorious Boots',
   ItemLvl: 98,
-  Def: 29,
+  Def: 34,
   DefRate: 0,
   Dur: 74,
   ReqLvl: 0,

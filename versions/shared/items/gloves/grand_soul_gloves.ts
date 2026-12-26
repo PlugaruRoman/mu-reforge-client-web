@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Grand Soul Gloves',
   ItemLvl: 70,
   Def: 20,
-  DefRate: 5,
+  DefRate: 6,
   Dur: 67,
   ReqLvl: 0,
   Str: 49,

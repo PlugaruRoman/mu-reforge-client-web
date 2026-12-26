@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'ڈھال کے ساتھ دفاع میں اضافہ {value}%',
   'item.setOpt.twoHanded': 'دو ہاتھ والے ہتھیار سے نقصان میں اضافہ +{value}%',
   'item.attributeDamage': 'عنصری نقصان میں اضافہ',
-  'item.pet.demon': 'حملے کی طاقت اور جادو میں 40% اضافہ',
+  'item.pet.demon': 'حملے کی طاقت اور جادو میں 35% اضافہ',
   'item.pet.attackSpeed10': 'حملے کی رفتار میں 10 اضافہ',
   'item.pet.guardianDamage': 'مونسٹر کا نقصان 30% کم کرتا ہے',
   'item.pet.guardianLife': 'زیادہ سے زیادہ HP میں 50 اضافہ',

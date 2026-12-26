@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Ashcrow Gloves',
   ItemLvl: 61,
   Def: 18,
-  DefRate: 6,
+  DefRate: 10,
   Dur: 72,
   ReqLvl: 0,
   Str: 160,

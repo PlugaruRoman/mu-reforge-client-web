@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Αύξηση άμυνας με ασπίδα {value}%',
   'item.setOpt.twoHanded': 'Αύξηση ζημιάς με όπλα δύο χεριών +{value}%',
   'item.attributeDamage': 'Αύξηση στοιχειακής ζημιάς',
-  'item.pet.demon': 'Αυξάνει την επίθεση και τη μαγεία κατά 40%',
+  'item.pet.demon': 'Αυξάνει την επίθεση και τη μαγεία κατά 35%',
   'item.pet.attackSpeed10': 'Αυξάνει την ταχύτητα επίθεσης κατά 10',
   'item.pet.guardianDamage': 'Μειώνει τη ζημιά από τέρατα κατά 30%',
   'item.pet.guardianLife': 'Αυξάνει τη μέγιστη ζωή κατά 50',

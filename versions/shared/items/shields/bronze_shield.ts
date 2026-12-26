@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Bronze Shield',
   ItemLvl: 54,
-  Def: 13,
+  Def: 14,
   DefRate: 54,
   Dur: 52,
   ReqLvl: 0,

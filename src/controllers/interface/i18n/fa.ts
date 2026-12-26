@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'افزایش دفاع هنگام استفاده از سپر {value}%',
   'item.setOpt.twoHanded': 'افزایش آسیب هنگام استفاده از سلاح دودستی +{value}%',
   'item.attributeDamage': 'افزایش آسیب عنصری',
-  'item.pet.demon': 'توان حمله و جادو را 40% افزایش می‌دهد',
+  'item.pet.demon': 'توان حمله و جادو را 35% افزایش می‌دهد',
   'item.pet.attackSpeed10': 'سرعت حمله را 10 واحد افزایش می‌دهد',
   'item.pet.guardianDamage': 'آسیب هیولاها را 30% کاهش می‌دهد',
   'item.pet.guardianLife': 'حداکثر جان را 50 واحد افزایش می‌دهد',

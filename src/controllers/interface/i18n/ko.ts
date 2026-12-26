@@ -180,7 +180,7 @@ export default {
   'item.setOpt.shieldDefense': '방패 장착 시 방어력 증가 {value}%',
   'item.setOpt.twoHanded': '양손 무기 장착 시 공격력 증가 +{value}%',
   'item.attributeDamage': '속성 공격력 증가',
-  'item.pet.demon': '공격력과 마력 40% 증가',
+  'item.pet.demon': '공격력과 마력 35% 증가',
   'item.pet.attackSpeed10': '공격 속도 10 증가',
   'item.pet.guardianDamage': '몬스터 공격력 30% 감소',
   'item.pet.guardianLife': '최대 생명 50 증가',

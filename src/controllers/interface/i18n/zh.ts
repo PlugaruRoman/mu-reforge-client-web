@@ -180,7 +180,7 @@ export default {
   'item.setOpt.shieldDefense': '装备盾牌时增加防御 {value}%',
   'item.setOpt.twoHanded': '装备双手武器时增加攻击力 +{value}%',
   'item.attributeDamage': '增加属性攻击力',
-  'item.pet.demon': '攻击力和魔法攻击力增加40%',
+  'item.pet.demon': '攻击力和魔法攻击力增加35%',
   'item.pet.attackSpeed10': '攻击速度增加10',
   'item.pet.guardianDamage': '受到怪物的伤害减少30%',
   'item.pet.guardianLife': '最大生命增加50',

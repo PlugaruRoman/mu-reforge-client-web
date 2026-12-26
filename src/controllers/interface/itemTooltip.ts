@@ -339,7 +339,7 @@ const REFORGE_WING_PERCENTAGES: Readonly<Record<number, readonly [number, number
   58: [54, 47],
   59: [54, 47],
   66: [27, 28],
-  67: [28, 14],
+  67: [28, 28],
 };
 
 function wingLines(out: Lines, def: ItemDef, level: number) {
@@ -363,8 +363,8 @@ function wingLines(out: Lines, def: ItemDef, level: number) {
     out.add(t('item.increaseSpeed'));
   } else if (isCapeOfLord(def) || isCapeOfFighter(def)) {
     out.add(t('item.increaseDamage', { value: 20 + level * 2 }));
-    // Both capes use the server's wing absorb table, 2 % a level (WingsInitializerBase).
-    out.add(t('item.absorbDamage', { value: 10 + level * 2 }));
+    // Both capes absorb 25 % (Wings.SecondCapeDamageAbsorb, update 468), 2 % a level (WingsInitializerBase).
+    out.add(t('item.absorbDamage', { value: 25 + level * 2 }));
   }
   // Mu Reforge (FIX6): the third tier and above carry life and mana, their lord's capes command, as base values.
   if (isHigherTierWing(def.group, def.index)) {

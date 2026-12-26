@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Scale Boots',
   ItemLvl: 22,
-  Def: 8,
+  Def: 10,
   DefRate: 8,
   Dur: 40,
   ReqLvl: 0,

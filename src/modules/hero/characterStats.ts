@@ -1390,10 +1390,10 @@ type Range = { min: number; max: number };
 
 /**
  * A damage range after the pet, as the server applies it: the gold Fenrir adds total level / 12 to damage and total
- * level / 25 to wizardry and curse (Stats.PhysicalBaseDmg / WizardryBaseDmg, Pets.cs), then the Demon adds 40% and the
- * Skeleton 5% (both unless expired; the base damage attributes), then `between` - the flat buffs, which the server
- * adds to the hit after the base damage (GreaterDamageBonus, the Berserker bonus) - and the Imp 30% of every hit
- * (Stats.AttackDamageIncrease), the curse included.
+ * level / 25 to wizardry and curse (Stats.PhysicalBaseDmg / WizardryBaseDmg, Pets.cs), then the Skeleton adds 5% (unless
+ * expired; the base damage attributes), then `between` - the flat buffs, which the server adds to the hit after the base
+ * damage (GreaterDamageBonus, the Berserker bonus) - and the Imp 30% and the Demon 35% (unless expired) of every hit
+ * (Stats.AttackDamageIncrease, Pets.DemonAttackDamageIncrease since update 468), the curse included.
  */
 function withPet<T extends Range>(range: T, pet: Item | null, kind: 'damage' | 'wizardry' | 'curse', totalLevel: number, between: (range: T) => T = r => r): T {
   if (pet?.group !== GROUP_HELPER) return between(range);
@@ -1404,10 +1404,11 @@ function withPet<T extends Range>(range: T, pet: Item | null, kind: 'damage' | '
     max += flat;
   }
   const live = !periodExpired(pet);
-  const rate = pet.num === PET.demon && live ? 0.4 : pet.num === PET.skeleton && live ? 0.05 : 0;
+  const rate = pet.num === PET.skeleton && live ? 0.05 : 0;
   const scaled = between({ ...range, min: min + Math.trunc(min * rate), max: max + Math.trunc(max * rate) });
-  if (pet.num !== PET.imp) return scaled;
-  return { ...scaled, min: scaled.min + Math.trunc(scaled.min * 0.3), max: scaled.max + Math.trunc(scaled.max * 0.3) };
+  const hit = pet.num === PET.imp ? 0.3 : pet.num === PET.demon && live ? 0.35 : 0;
+  if (hit === 0) return scaled;
+  return { ...scaled, min: scaled.min + Math.trunc(scaled.min * hit), max: scaled.max + Math.trunc(scaled.max * hit) };
 }
 
 /**

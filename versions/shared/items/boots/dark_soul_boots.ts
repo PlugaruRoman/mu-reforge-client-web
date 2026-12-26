@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Dark Soul Boots',
   ItemLvl: 95,
-  Def: 31,
+  Def: 34,
   DefRate: 0,
   Dur: 75,
   ReqLvl: 0,

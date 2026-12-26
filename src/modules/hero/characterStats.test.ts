@@ -22,8 +22,8 @@ describe('the character window with a pet', () => {
   const bareSummoner = stats(null, CharacterClassNumber.Summoner);
 
   // The server's Pets.cs: the Demon x1.4, the Pet Skeleton x1.05 (RebalanceCashShopRingsUpdateSeason6), the Imp x1.3.
-  it('adds the Demon 40%, the Skeleton 5% and the Imp 30% to damage and wizardry', () => {
-    for (const [num, rate] of [[64, 0.4], [123, 0.05], [1, 0.3]]) {
+  it('adds the Demon 35%, the Skeleton 5% and the Imp 30% to damage and wizardry', () => {
+    for (const [num, rate] of [[64, 0.35], [123, 0.05], [1, 0.3]]) {
       const with_ = stats(helper(num));
       expect(with_.damageMin).toBe(bare.damageMin + Math.trunc(bare.damageMin * rate));
       expect(with_.damageMax).toBe(bare.damageMax + Math.trunc(bare.damageMax * rate));
@@ -44,7 +44,7 @@ describe('the character window with a pet', () => {
 
   // The Imp's Stats.AttackDamageIncrease multiplies every hit, the curse included.
   it('adds the Demon, the Skeleton and the Imp to curse', () => {
-    expect(stats(helper(64), CharacterClassNumber.Summoner).curseMax).toBe(bareSummoner.curseMax + Math.trunc(bareSummoner.curseMax * 0.4));
+    expect(stats(helper(64), CharacterClassNumber.Summoner).curseMax).toBe(bareSummoner.curseMax + Math.trunc(bareSummoner.curseMax * 0.35));
     expect(stats(helper(123), CharacterClassNumber.Summoner).curseMax).toBe(bareSummoner.curseMax + Math.trunc(bareSummoner.curseMax * 0.05));
     expect(stats(helper(1), CharacterClassNumber.Summoner).curseMax).toBe(bareSummoner.curseMax + Math.trunc(bareSummoner.curseMax * 0.3));
   });
@@ -671,7 +671,7 @@ describe('the character window with a transformation ring', () => {
   });
 
   it('adds the ring before the pet multiplies', () => {
-    expect(withRings([helper(76), null], CharacterClassNumber.DarkKnight, helper(64)).damageMin).toBe(Math.trunc((bare.damageMin + 10) * 1.4));
+    expect(withRings([helper(76), null], CharacterClassNumber.DarkKnight, helper(64)).damageMin).toBe(bare.damageMin + 10 + Math.trunc((bare.damageMin + 10) * 0.35));
   });
 });
 

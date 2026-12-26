@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Povećava odbranu uz štit {value}%',
   'item.setOpt.twoHanded': 'Povećava štetu dvoručnim oružjem +{value}%',
   'item.attributeDamage': 'Povećava štetu elementa',
-  'item.pet.demon': 'Povećava snagu napada i magijsku štetu za 40%',
+  'item.pet.demon': 'Povećava snagu napada i magijsku štetu za 35%',
   'item.pet.attackSpeed10': 'Povećava brzinu napada za 10',
   'item.pet.guardianDamage': 'Smanjuje štetu od čudovišta za 30%',
   'item.pet.guardianLife': 'Povećava maksimalni život za 50',

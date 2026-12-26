@@ -14,7 +14,7 @@ export default defineItem({
   ItemName: 'Phantom Gloves',
   ItemLvl: 101,
   Def: 49,
-  DefRate: 0,
+  DefRate: 10,
   Dur: 86,
   ReqLvl: 380,
   Str: 212,

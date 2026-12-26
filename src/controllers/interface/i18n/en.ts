@@ -186,7 +186,7 @@ const en = {
   'item.setOpt.shieldDefense': 'Increase defensive skill when using shield weapons {value}%',
   'item.setOpt.twoHanded': 'Increase damage when using two handed weapons +{value}%',
   'item.attributeDamage': 'Increase attribute damage',
-  'item.pet.demon': 'Increases Attack Power and Wizardry by 40%',
+  'item.pet.demon': 'Increases Attack Power and Wizardry by 35%',
   'item.pet.attackSpeed10': 'Increases Attack Speed by 10',
   'item.pet.guardianDamage': "Alleviates monster's damage by 30%",
   'item.pet.guardianLife': 'Increases Maximum Life by 50',

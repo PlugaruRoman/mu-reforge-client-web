@@ -181,7 +181,7 @@ export default {
   'item.setOpt.shieldDefense': 'Увеличава защитата с щит {value}%',
   'item.setOpt.twoHanded': 'Увеличава щетите с двуръчно оръжие +{value}%',
   'item.attributeDamage': 'Увеличава щетите от стихия',
-  'item.pet.demon': 'Увеличава атаката и магията с 40%',
+  'item.pet.demon': 'Увеличава атаката и магията с 35%',
   'item.pet.attackSpeed10': 'Увеличава скоростта на атака с 10',
   'item.pet.guardianDamage': 'Намалява щетите от чудовища с 30%',
   'item.pet.guardianLife': 'Увеличава максималния живот с 50',

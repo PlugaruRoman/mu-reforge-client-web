@@ -181,7 +181,7 @@ export default {
   'item.setOpt.shieldDefense': 'Augmente la défense avec un bouclier {value}%',
   'item.setOpt.twoHanded': 'Augmente les dégâts des armes à deux mains +{value}%',
   'item.attributeDamage': 'Augmente les dégâts élémentaires',
-  'item.pet.demon': "Augmente la puissance d'attaque et la magie de 40%",
+  'item.pet.demon': "Augmente la puissance d'attaque et la magie de 35%",
   'item.pet.attackSpeed10': "Augmente la vitesse d'attaque de 10",
   'item.pet.guardianDamage': 'Réduit les dégâts des monstres de 30%',
   'item.pet.guardianLife': 'Augmente la vie maximale de 50',

@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'ढाल इस्तेमाल करते समय रक्षा में बढ़त {value}%',
   'item.setOpt.twoHanded': 'दो हाथों वाले हथियार से नुकसान में बढ़त +{value}%',
   'item.attributeDamage': 'तत्व नुकसान में बढ़त',
-  'item.pet.demon': 'आक्रमण शक्ति और जादुई नुकसान 40% बढ़ाता है',
+  'item.pet.demon': 'आक्रमण शक्ति और जादुई नुकसान 35% बढ़ाता है',
   'item.pet.attackSpeed10': 'हमले की गति 10 बढ़ाता है',
   'item.pet.guardianDamage': 'मॉन्स्टर का नुकसान 30% घटाता है',
   'item.pet.guardianLife': 'अधिकतम HP 50 बढ़ाता है',

@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'زيادة الدفاع عند استخدام ترس {value}%',
   'item.setOpt.twoHanded': 'زيادة الضرر عند استخدام سلاح بكلتا اليدين +{value}%',
   'item.attributeDamage': 'زيادة ضرر العنصر',
-  'item.pet.demon': 'يزيد قوة الهجوم والضرر السحري بنسبة 40%',
+  'item.pet.demon': 'يزيد قوة الهجوم والضرر السحري بنسبة 35%',
   'item.pet.attackSpeed10': 'يزيد سرعة الهجوم بمقدار 10',
   'item.pet.guardianDamage': 'يقلل ضرر الوحوش بنسبة 30%',
   'item.pet.guardianLife': 'يزيد الحياة القصوى بمقدار 50',

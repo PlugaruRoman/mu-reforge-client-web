@@ -181,7 +181,7 @@ export default {
   'item.setOpt.shieldDefense': 'Verteidigung mit Schild {value}%',
   'item.setOpt.twoHanded': 'Schaden mit Zweihandwaffen +{value}%',
   'item.attributeDamage': 'Elementarschaden erhöht',
-  'item.pet.demon': 'Erhöht Angriffskraft und Magie um 40%',
+  'item.pet.demon': 'Erhöht Angriffskraft und Magie um 35%',
   'item.pet.attackSpeed10': 'Erhöht die Angriffsgeschwindigkeit um 10',
   'item.pet.guardianDamage': 'Verringert den Schaden durch Monster um 30%',
   'item.pet.guardianLife': 'Erhöht das maximale Leben um 50',

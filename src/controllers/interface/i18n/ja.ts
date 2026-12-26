@@ -180,7 +180,7 @@ export default {
   'item.setOpt.shieldDefense': '盾装備時の防御力 {value}%',
   'item.setOpt.twoHanded': '両手武器装備時の攻撃力 +{value}%',
   'item.attributeDamage': '属性ダメージ増加',
-  'item.pet.demon': '攻撃力と魔力が40%上昇',
+  'item.pet.demon': '攻撃力と魔力が35%上昇',
   'item.pet.attackSpeed10': '攻撃速度が10上昇',
   'item.pet.guardianDamage': 'モンスターから受けるダメージを30%軽減',
   'item.pet.guardianLife': '最大生命が50上昇',

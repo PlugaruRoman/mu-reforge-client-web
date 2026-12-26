@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Menambah Pertahanan saat memakai perisai {value}%',
   'item.setOpt.twoHanded': 'Menambah damage saat memakai senjata dua tangan +{value}%',
   'item.attributeDamage': 'Menambah damage elemen',
-  'item.pet.demon': 'Menambah Daya Serang dan Sihir sebesar 40%',
+  'item.pet.demon': 'Menambah Daya Serang dan Sihir sebesar 35%',
   'item.pet.attackSpeed10': 'Menambah Kecepatan Serang sebesar 10',
   'item.pet.guardianDamage': 'Mengurangi damage dari monster sebesar 30%',
   'item.pet.guardianLife': 'Menambah HP Maksimum sebesar 50',

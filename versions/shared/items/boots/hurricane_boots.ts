@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Hurricane Boots',
   ItemLvl: 110,
-  Def: 50,
+  Def: 54,
   DefRate: 0,
   Dur: 90,
   ReqLvl: 0,

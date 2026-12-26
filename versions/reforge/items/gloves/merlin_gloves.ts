@@ -14,7 +14,7 @@ export default defineItem({
   ItemName: 'Merlin Gloves',
   ItemLvl: 118,
   Def: 56,
-  DefRate: 0,
+  DefRate: 8,
   Dur: 88,
   ReqLvl: 380,
   Str: 66,

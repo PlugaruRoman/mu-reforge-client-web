@@ -98,7 +98,7 @@ describe('a pet tooltip', () => {
 
   it('names what the Demon and the Spirit of Guardian give', () => {
     expect(pet(64).slice(0, 2)).toMatchObject([
-      { text: 'Increases Attack Power and Wizardry by 40%', color: 'blue' },
+      { text: 'Increases Attack Power and Wizardry by 35%', color: 'blue' },
       { text: 'Increases Attack Speed by 10', color: 'purple' },
     ]);
     expect(pet(65).slice(0, 2)).toMatchObject([

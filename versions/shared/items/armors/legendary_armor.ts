@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Legendary Armor',
   ItemLvl: 56,
-  Def: 22,
+  Def: 30,
   DefRate: 0,
   Dur: 42,
   ReqLvl: 0,

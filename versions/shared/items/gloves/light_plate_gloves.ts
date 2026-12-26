@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Light Plate Gloves',
   ItemLvl: 42,
   Def: 12,
-  DefRate: 7,
+  DefRate: 10,
   Dur: 42,
   ReqLvl: 0,
   Str: 70,

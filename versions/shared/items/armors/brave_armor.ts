@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Brave Armor',
   ItemLvl: 128,
-  Def: 62,
+  Def: 76,
   DefRate: 0,
   Dur: 86,
   ReqLvl: 0,

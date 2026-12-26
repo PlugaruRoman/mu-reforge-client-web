@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Bone Gloves',
   ItemLvl: 14,
-  Def: 5,
+  Def: 7,
   DefRate: 0,
   Dur: 30,
   ReqLvl: 0,

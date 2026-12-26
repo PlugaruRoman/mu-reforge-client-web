@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Dagdag na depensa kapag may kalasag {value}%',
   'item.setOpt.twoHanded': 'Dagdag na pinsala sa armas na dalawang kamay +{value}%',
   'item.attributeDamage': 'Dagdag na pinsala ng elemento',
-  'item.pet.demon': 'Itinataas ang Lakas ng Atake at Mahika nang 40%',
+  'item.pet.demon': 'Itinataas ang Lakas ng Atake at Mahika nang 35%',
   'item.pet.attackSpeed10': 'Itinataas ang Bilis ng Atake nang 10',
   'item.pet.guardianDamage': 'Binabawasan ang pinsala ng halimaw nang 30%',
   'item.pet.guardianLife': 'Itinataas ang Max HP nang 50',

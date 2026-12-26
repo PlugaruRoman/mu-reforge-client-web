@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Augmenta la defensa amb escut {value}%',
   'item.setOpt.twoHanded': 'Augmenta el dany amb armes a dues mans +{value}%',
   'item.attributeDamage': 'Augmenta el dany elemental',
-  'item.pet.demon': 'Augmenta la potència d\'atac i el dany màgic un 40%',
+  'item.pet.demon': 'Augmenta la potència d\'atac i el dany màgic un 35%',
   'item.pet.attackSpeed10': 'Augmenta la velocitat d\'atac en 10',
   'item.pet.guardianDamage': 'Redueix el dany dels monstres un 30%',
   'item.pet.guardianLife': 'Augmenta la vida màxima en 50',

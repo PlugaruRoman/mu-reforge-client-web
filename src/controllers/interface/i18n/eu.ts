@@ -175,7 +175,7 @@ export default {
   'item.setOpt.shieldDefense': 'Ezkutua erabiltzean defentsa handitzen du {value}%',
   'item.setOpt.twoHanded': 'Bi eskuko armekin kaltea handitzen du +{value}%',
   'item.attributeDamage': 'Elementu-kaltea handitzen du',
-  'item.pet.demon': 'Eraso-indarra eta magia 40% handitzen ditu',
+  'item.pet.demon': 'Eraso-indarra eta magia 35% handitzen ditu',
   'item.pet.attackSpeed10': 'Eraso-abiadura 10 handitzen du',
   'item.pet.guardianDamage': 'Munstroen kaltea 30% arintzen du',
   'item.pet.guardianLife': 'Bizitza maximoa 50 handitzen du',

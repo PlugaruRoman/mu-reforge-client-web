@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Volcano Gloves',
   ItemLvl: 127,
   Def: 55,
-  DefRate: 7,
+  DefRate: 10,
   Dur: 95,
   ReqLvl: 380,
   Str: 145,
