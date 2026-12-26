@@ -221,8 +221,9 @@ function matches(recipe: MixRecipe, items: MixItem[]): { level: number; type: nu
     const source = recipe.sources[j];
     if (source.countMin !== 0) found = false;
     for (const item of items) {
-      if (!fits(source, item) || wrongSphere(recipe, item) || item.testCount <= 0 || source.countMax < taken[j] + item.testCount) continue;
-      const take = Math.min(item.testCount, source.countMax);
+      if (!fits(source, item) || wrongSphere(recipe, item) || item.testCount <= 0 || source.countMax <= taken[j]) continue;
+      // Two identical items are one entry with a count of 2: the source takes what it needs, the rest is for the next ones.
+      const take = Math.min(item.testCount, source.countMax - taken[j]);
       taken[j] += take;
       item.testCount -= take;
       found = true;
