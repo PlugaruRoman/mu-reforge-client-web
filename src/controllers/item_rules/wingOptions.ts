@@ -88,3 +88,27 @@ export function wingOptions(item: Item): { option: WingOption; value: number }[]
   }
   return out;
 }
+
+/**
+ * Mu Reforge (FIX6, server update 466): every wing of the third tier and above - the third wings, the fourth wings and the
+ * Olympiad Hero wings and capes - gives 50 + 5 x level life and mana as a base value, the lord's capes of those tiers
+ * (Cape of Emperor, Control Cloak, both Hero Capes) 10 + 5 x level command (server Wings.AddHigherTierWingBonuses): what a
+ * second wing's options and the Cape of Lord's option give, so a higher tier never gives less. Same as the desktop client.
+ */
+const HIGHER_TIER_WINGS = new Set([36, 37, 38, 39, 40, 43, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 66, 67]);
+const HIGHER_TIER_COMMAND_CAPES = new Set([40, 55, 59, 67]);
+
+export const isHigherTierWing = (group: number, num: number): boolean => group === 12 && HIGHER_TIER_WINGS.has(num);
+export const isHigherTierCommandCape = (group: number, num: number): boolean => group === 12 && HIGHER_TIER_COMMAND_CAPES.has(num);
+export const higherWingLifeAndMana = (level: number): number => 50 + level * 5;
+export const higherCapeCommand = (level: number): number => 10 + level * 5;
+
+/**
+ * The command the worn wing slot adds to the hero's: the Cape of Lord's option (`PlusSpecial` of
+ * `AT_SET_OPTION_IMPROVE_CHARISMA`, ZzzInfomation.cpp) and the higher capes' base value; nothing while broken.
+ */
+export function wingCommand(item: Item | null | undefined): number {
+  if (!item || (item.durability ?? 1) <= 0) return 0;
+  const option = wingOptions(item).find(o => o.option === 'command')?.value ?? 0;
+  return option + (isHigherTierCommandCape(item.group, item.num) ? higherCapeCommand(item.lvl ?? 0) : 0);
+}

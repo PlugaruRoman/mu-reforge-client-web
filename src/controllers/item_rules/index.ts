@@ -23,6 +23,6 @@ export { socketOptionValue, socketStatusBonus } from './socketBonus';
 export type { SocketMaxima, SocketStatusBonus } from './socketBonus';
 export { hasSpecial, optionSpecials } from './itemSpecials';
 export type { OptionSpecial } from './itemSpecials';
-export { isOptionWing, wingOptionKind, wingOptions } from './wingOptions';
+export { higherCapeCommand, higherWingLifeAndMana, isHigherTierCommandCape, isHigherTierWing, isOptionWing, wingCommand, wingOptionKind, wingOptions } from './wingOptions';
 export type { WingOption, WingOptionKind } from './wingOptions';
 export { isPackedJewel, stackCount } from './packedJewels';

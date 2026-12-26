@@ -6,7 +6,7 @@ import type { Item } from '../../ecs/world';
 // `IsGeneralBowItem` / `IsGeneralCrossbowItem` (CharacterManager.cpp:84-96), with an item file's `Launcher`:
 // Mu Reforge's Hero bows 4/25, 27 and crossbows 26, 28 (server `IsBowEquipped` / `IsCrossBowEquipped`, Weapons.cs).
 import { isBow, isCrossbow } from '@/controllers/actors/weaponClass';
-import { activeSetOptions, classCanUse, wornStatBonus, classOf, harmonyBonus, harmonyNeedCut, hasGuardianOption, itemDef, periodExpired, itemStats, optionSpecials, socketStatusBonus, type OptionSpecial, type SetOptionLine, type SocketStatusBonus } from '@/controllers/item_rules';
+import { activeSetOptions, classCanUse, wingCommand, wornStatBonus, classOf, harmonyBonus, harmonyNeedCut, hasGuardianOption, itemDef, periodExpired, itemStats, optionSpecials, socketStatusBonus, type OptionSpecial, type SetOptionLine, type SocketStatusBonus } from '@/controllers/item_rules';
 import type { ItemOptionTables, ItemSetTables } from '@/controllers/assets';
 
 export enum StatType {
@@ -1488,7 +1488,7 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   // Every formula and requirement check reads Strength + AddStrength and the rest (ZzzInfomation.cpp:2550-2553, :2851, :3108-3110).
   const add = wornStatBonus(items, bare.sets ?? null);
   buffStats(bare, add);
-  const input = { ...bare, strength: bare.strength + add.str, agility: bare.agility + add.agi, vitality: bare.vitality + add.vit, energy: bare.energy + add.ene, leadership: bare.leadership + add.cmd };
+  const input = { ...bare, strength: bare.strength + add.str, agility: bare.agility + add.agi, vitality: bare.vitality + add.vit, energy: bare.energy + add.ene, leadership: bare.leadership + add.cmd + wingCommand(equipped(items, InventoryConstants.WingsSlot)) };
   const lines = input.sets ? activeSetOptions(items, hero, input.sets) : [];
   const socket = socketStatusBonus(items, { level, masterLevel: input.masterLevel, maxLife: input.maxLife, maxMana: input.maxMana }, input.options ?? null);
   const setDamage = setByStat(lines, SET.byAgi, input.agility) + setByStat(lines, SET.byStr, input.strength);

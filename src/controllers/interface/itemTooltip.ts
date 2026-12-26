@@ -48,6 +48,7 @@ import {
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
 import { isPackedJewel, itemLevelName, stackCount } from '@/controllers/item_rules';
 import { learnableSkill } from '@/controllers/item_rules';
+import { higherCapeCommand, higherWingLifeAndMana, isHigherTierCommandCape, isHigherTierWing } from '@/controllers/item_rules';
 import { itemOptionTables, skillDisplayName, type SocketOption } from '@/controllers/assets';
 
 /**
@@ -364,6 +365,12 @@ function wingLines(out: Lines, def: ItemDef, level: number) {
     out.add(t('item.increaseDamage', { value: 20 + level * 2 }));
     // Both capes use the server's wing absorb table, 2 % a level (WingsInitializerBase).
     out.add(t('item.absorbDamage', { value: 10 + level * 2 }));
+  }
+  // Mu Reforge (FIX6): the third tier and above carry life and mana, their lord's capes command, as base values.
+  if (isHigherTierWing(def.group, def.index)) {
+    out.add(t('item.wing.maxHp', { value: higherWingLifeAndMana(level) }));
+    out.add(t('item.wing.maxMana', { value: higherWingLifeAndMana(level) }));
+    if (isHigherTierCommandCape(def.group, def.index)) out.add(t('item.setOpt.command', { value: higherCapeCommand(level) }));
   }
 }
 
