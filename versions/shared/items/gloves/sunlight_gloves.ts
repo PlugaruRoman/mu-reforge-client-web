@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Sunlight Gloves',
   ItemLvl: 110,
   Def: 40,
+  Speed: 10,
   DefRate: 10,
   Dur: 82,
   ReqLvl: 380,

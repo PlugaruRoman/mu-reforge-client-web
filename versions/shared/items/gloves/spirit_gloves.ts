@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Spirit Gloves',
   ItemLvl: 38,
   Def: 9,
+  Speed: 10,
   DefRate: 10,
   Dur: 38,
   ReqLvl: 0,

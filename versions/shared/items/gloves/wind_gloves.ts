@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Wind Gloves',
   ItemLvl: 26,
   Def: 6,
+  Speed: 10,
   DefRate: 10,
   Dur: 32,
   ReqLvl: 0,

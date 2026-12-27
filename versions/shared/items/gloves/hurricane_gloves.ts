@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Hurricane Gloves',
   ItemLvl: 102,
   Def: 50,
+  Speed: 10,
   DefRate: 10,
   Dur: 90,
   ReqLvl: 0,

@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Scale Gloves',
   ItemLvl: 22,
   Def: 8,
+  Speed: 10,
   DefRate: 10,
   Dur: 40,
   ReqLvl: 0,

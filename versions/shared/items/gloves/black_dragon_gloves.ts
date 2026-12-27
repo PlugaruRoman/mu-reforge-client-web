@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Black Dragon Gloves',
   ItemLvl: 76,
   Def: 22,
+  Speed: 10,
   DefRate: 10,
   Dur: 74,
   ReqLvl: 0,

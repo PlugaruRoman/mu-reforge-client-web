@@ -14,6 +14,7 @@ export default defineItem({
   ItemName: 'Storm Blitz Gloves',
   ItemLvl: 87,
   Def: 45,
+  Speed: 8,
   DefRate: 8,
   Dur: 75,
   ReqLvl: 380,

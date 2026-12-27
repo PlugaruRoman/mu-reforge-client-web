@@ -20,7 +20,6 @@ import { isWingItem } from '../../controllers/actors/wings';
 import { mountKind } from '@/controllers/pets';
 import { playBowShotVisual } from '@versions/shared/skills/skillVisuals';
 import { combat } from '../../controllers/combat';
-import { MOUSE_UPDATE_SECONDS_MAX } from '../../controllers/combat/inputGate';
 import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
 import { truncatePathWithinRange } from '../../controllers/actors/approachPath';
 import { isHostilePlayer } from '../../controllers/combat/playerTarget';
@@ -415,12 +414,15 @@ export const AttackSystem: ISystemFactory = world => {
         if (held) sendHit();
         if (fill > 0 && model) anim.swingFill = { serial: model.actionSerial, scale: fill };
       }, clipSeconds);
-      combat.consumeInputGate();
 
-      // MouseUpdateTimeMax (0.24 s), the hit key of this swing, and the
-      // server's anti-speedhack interval - whichever is the latest.
+      // The whole swing at its play speed (the server's ClientSwingModel: a plain hit is never faster than its
+      // swing), the hit key of this swing, and the old anti-speedhack line - whichever is the latest. VER8
+      // 2026-12-27: MouseUpdateTimeMax (0.24 s) was in this list and the swing closed the input gate for it, so a
+      // plain hit never came faster than every 0.24 s - from an attack speed of about 230 on, more agility added
+      // nothing on the web. The C++ client opens the gate on a swing (ZzzInterface.cpp Action, MouseUpdateTime =
+      // MouseUpdateTimeMax) and plays the swing out.
       attackCooldown = Math.max(
-        MOUSE_UPDATE_SECONDS_MAX,
+        clipSeconds ?? 0,
         hitDelay,
         serverMinAttackInterval(playerEntity.attributeSystem?.getValue('attackSpeed') ?? 0, serverAttackSpeedCap(Hero.charClass))
       );

@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Sylphid Ray Gloves',
   ItemLvl: 111,
   Def: 50,
+  Speed: 10,
   DefRate: 10,
   Dur: 86,
   ReqLvl: 380,

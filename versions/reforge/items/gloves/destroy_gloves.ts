@@ -14,6 +14,7 @@ export default defineItem({
   ItemName: 'Destroy Gloves',
   ItemLvl: 99,
   Def: 40,
+  Speed: 10,
   DefRate: 10,
   Dur: 86,
   ReqLvl: 380,

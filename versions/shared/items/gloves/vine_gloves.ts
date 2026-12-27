@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Vine Gloves',
   ItemLvl: 4,
   Def: 2,
+  Speed: 4,
   DefRate: 4,
   Dur: 22,
   ReqLvl: 0,

@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Adamantine Gloves',
   ItemLvl: 57,
   Def: 18,
+  Speed: 10,
   DefRate: 10,
   Dur: 56,
   ReqLvl: 0,

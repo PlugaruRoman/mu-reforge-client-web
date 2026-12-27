@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Titan Gloves',
   ItemLvl: 100,
   Def: 56,
+  Speed: 10,
   DefRate: 10,
   Dur: 86,
   ReqLvl: 0,

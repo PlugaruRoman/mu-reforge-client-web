@@ -287,7 +287,7 @@ describe("the character window with Mu Reforge's jewelry upgrades and master per
     check({ 0: { group: 3, num: 10, durability: 255 } }, 5); // Dragon Spear
     check({ 0: { group: 2, num: 8, durability: 255 } }, 3); // Battle Scepter
     check({ 0: { group: 0, num: 32, durability: 255 } }, 7); // Sacred Glove
-    check({ 0: { group: 2, num: 6, durability: 255 } }, 0); // Chaos Dragon Axe: no kind
+    check({ 0: { group: 2, num: 6, durability: 255 } }, 8); // Chaos Dragon Axe: a two-handed sword by kind (update 468)
     check({ 0: { group: 0, num: 17, durability: 0 } }, 0); // broken
   });
 

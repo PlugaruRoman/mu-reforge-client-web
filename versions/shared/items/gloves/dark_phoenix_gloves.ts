@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Dark Phoenix Gloves',
   ItemLvl: 86,
   Def: 37,
+  Speed: 10,
   DefRate: 10,
   Dur: 80,
   ReqLvl: 0,

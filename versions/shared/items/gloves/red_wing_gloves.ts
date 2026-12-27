@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Red Wing Gloves',
   ItemLvl: 44,
   Def: 13,
+  Speed: 8,
   DefRate: 8,
   Dur: 42,
   ReqLvl: 0,

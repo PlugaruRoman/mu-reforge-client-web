@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Eclipse Gloves',
   ItemLvl: 61,
   Def: 15,
+  Speed: 6,
   DefRate: 6,
   Dur: 54,
   ReqLvl: 0,

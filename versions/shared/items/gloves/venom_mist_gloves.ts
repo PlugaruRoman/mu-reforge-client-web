@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Venom Mist Gloves',
   ItemLvl: 111,
   Def: 44,
+  Speed: 7,
   DefRate: 7,
   Dur: 86,
   ReqLvl: 380,

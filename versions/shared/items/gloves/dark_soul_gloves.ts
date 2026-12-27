@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Dark Soul Gloves',
   ItemLvl: 87,
   Def: 30,
+  Speed: 6,
   DefRate: 6,
   Dur: 75,
   ReqLvl: 0,

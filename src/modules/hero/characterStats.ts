@@ -824,7 +824,7 @@ function elfWeaponStrengthenerFactor(input: CharacterStatsInput): number {
 
 /**
  * `PhysicalWeaponStrengthenerFactor` (the new client's ReforgeCharacterStats.cpp), by the weapon kinds of the server's
- * Weapons.cs: a sword (and the Crystal Sword, 2/5) by its width, the Rage Fighter's claws (0/30, 0/32-35, 0/38), the
+ * Weapons.cs: a sword (and the Crystal Sword 2/5 and the Chaos Dragon Axe 2/6) by its width, the Rage Fighter's claws (0/30, 0/32-35, 0/38), the
  * knight's maces (2/0-4), the Force Wave scepters (2/8-15, 2/17-20) and every spear. A bow comes first (its own
  * strengthener), then the two-handed sword, the spear, the scepter, the claw; a sword and a mace give the average.
  */
@@ -834,7 +834,8 @@ function weaponStrengthenerFactor(input: CharacterStatsInput): number {
   const held = { oneHandedSword: false, twoHandedSword: false, mace: false, spear: false, scepter: false, claw: false };
   for (const item of hands) {
     if (!item || item.durability === 0) continue;
-    if (item.group === GROUP_SWORD || (item.group === GROUP_MACE && item.num === 5)) {
+    // The Chaos Dragon Axe (2/6) is a two-handed sword by its kind like the Crystal Sword (S Weapons.cs, update 468).
+    if (item.group === GROUP_SWORD || (item.group === GROUP_MACE && (item.num === 5 || item.num === 6))) {
       if (item.group === GROUP_SWORD && (item.num === 30 || (item.num >= 32 && item.num <= 35) || item.num === 38)) held.claw = true;
       else if ((itemDef(item.group, item.num)?.width ?? 1) === 1) held.oneHandedSword = true;
       else held.twoHandedSword = true;

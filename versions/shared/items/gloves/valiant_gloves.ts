@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Valiant Gloves',
   ItemLvl: 91,
   Def: 34,
+  Speed: 10,
   DefRate: 10,
   Dur: 81,
   ReqLvl: 0,

@@ -25,7 +25,7 @@ import { isSocialAction } from '../actors/weaponClass';
  * file per action; update on purpose.
  */
 const ENUM_HASH = 'efca3df993fae228e4d27e410d96f07ea30cfcf4c0bc0f57fc96b5a5a715bcd0';
-const SPEED_HASH = '238529d75f0a9327f5a57829f0c8dcd221849474cdee4876fcbfec5e0019d9d1';
+const SPEED_HASH = '893627acfe1cef0992982b51afad36b7204dda1a9d4364b8be56a7bf0099ceba';
 const FRAME_HASH = 'd910837c3501746ffd2eaa923c96de756dc4c3214a658cb46b6370567693680e';
 const FLAGS_HASH = 'aa89d1d4e6d53b5a3d7bbb65791d70add96cc77cc653a3c1ec29d502aa328ce5';
 

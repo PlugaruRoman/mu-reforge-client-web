@@ -14,6 +14,7 @@ export default defineItem({
   ItemName: 'Eternal Wing Gloves',
   ItemLvl: 82,
   Def: 45,
+  Speed: 8,
   DefRate: 8,
   Dur: 80,
   ReqLvl: 380,
