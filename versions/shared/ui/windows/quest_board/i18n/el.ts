@@ -27,5 +27,6 @@ export default {
   'questBoard.advice.locked': 'Opens when the quests before it are completed.',
   'questBoard.experience': 'Experience',
   'questBoard.masterLevel': 'Master level',
+  'questBoard.masterLevelLimit': 'Max. master level',
   'questBoard.statPoints': 'Stat points',
 } satisfies Partial<Record<keyof typeof en, string>>;

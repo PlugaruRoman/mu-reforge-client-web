@@ -13,7 +13,7 @@ import {
   CompareTooltips,
 } from '@/controllers/item_rules';
 import { GameOptions } from '@/controllers/settings';
-import { type HeroStats } from '@/controllers/item_rules';
+import { effectiveMasterLevel, type HeroStats } from '@/controllers/item_rules';
 import { PET_GROUP } from '@versions/shared/items/petItems';
 import { PetTypeEnum } from '@versions/shared/packets/ClientToServerPackets';
 import { t } from '@/i18n';
@@ -337,9 +337,9 @@ export const ItemTooltip = observer(
       all.push(...ancientSoulStoneLines(item));
       all.push(...jewelOfNightmareLines(item));
       // A muun pet: the Gold Fenrir's bonuses by the hero's total level, and its own (`AddMuunPetLines`).
-      all.push(...muunPetLines(item, hero.level + maxima.masterLevel));
+      all.push(...muunPetLines(item, hero.level + effectiveMasterLevel(maxima.masterLevel)));
       // A Divine Horse: the same, the bonus of the muun pet in its place, and that the Dark Lord rides it (`AddDivineHorseLines`).
-      all.push(...divineHorseLines(item, hero.level + maxima.masterLevel));
+      all.push(...divineHorseLines(item, hero.level + effectiveMasterLevel(maxima.masterLevel)));
       all.push(...rental);
       return all;
       // Tracked observables (shop, repair mode, pet info) re-run the observer,

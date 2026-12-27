@@ -54,6 +54,7 @@ const FIGURE_TEXT: Readonly<Record<number, TextKey>> = {
   [REWARD_KIND.experience]: 'questBoard.experience',
   [REWARD_KIND.masterLevel]: 'questBoard.masterLevel',
   [REWARD_KIND.statPoints]: 'questBoard.statPoints',
+  [REWARD_KIND.masterLevelLimit]: 'questBoard.masterLevelLimit',
 };
 
 function advice(quest: BoardQuest, chainDone: boolean): string {
@@ -74,7 +75,7 @@ function advice(quest: BoardQuest, chainDone: boolean): string {
 const Figure = observer(({ reward }: { reward: QuestReward }) => {
   const label = t(FIGURE_TEXT[reward.kind]);
   // Levels and points are added to what the character has.
-  const sign = reward.kind === REWARD_KIND.masterLevel || reward.kind === REWARD_KIND.statPoints ? '+' : '';
+  const sign = reward.kind === REWARD_KIND.masterLevel || reward.kind === REWARD_KIND.statPoints || reward.kind === REWARD_KIND.masterLevelLimit ? '+' : '';
   return (
     <div className={`qb-figure kind-${reward.kind}`} title={`${label}: ${sign}${reward.amount.toLocaleString('en-US')}`}>
       <div className="qb-figure-amount">{sign + rewardAmount(reward.amount)}</div>

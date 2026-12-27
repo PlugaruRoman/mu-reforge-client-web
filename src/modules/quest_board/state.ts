@@ -11,7 +11,7 @@ import { observable, runInAction } from 'mobx';
 export const QUEST_STATE = { locked: 0, available: 1, active: 2, completed: 3 } as const;
 
 /** S `QuestBoardRewardKind`, a wire contract. */
-export const REWARD_KIND = { zen: 1, experience: 2, masterLevel: 3, statPoints: 4, item: 5 } as const;
+export const REWARD_KIND = { zen: 1, experience: 2, masterLevel: 3, statPoints: 4, item: 5, masterLevelLimit: 6 } as const;
 
 export type QuestReward = {
   kind: number;
@@ -73,7 +73,7 @@ function readRewards(view: DataView, start: number, end: number, quests: BoardQu
     for (let i = 0; i < count; i++, o += size) {
       const kind = view.getUint8(o);
       // A kind this client does not know is left out.
-      if (kind < REWARD_KIND.zen || kind > REWARD_KIND.item) continue;
+      if (kind < REWARD_KIND.zen || kind > REWARD_KIND.masterLevelLimit) continue;
       quest.rewards.push({ kind, group: view.getUint8(o + 1), num: view.getUint16(o + 2, true), lvl: view.getUint8(o + 4), amount: Number(view.getBigInt64(o + 5, true)) });
     }
   }

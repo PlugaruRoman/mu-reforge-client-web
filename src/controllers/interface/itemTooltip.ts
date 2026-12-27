@@ -47,7 +47,7 @@ import {
 } from '@/controllers/item_rules';
 import { itemBaseName } from '@versions/shared/items/itemsDatabase';
 import { isPackedJewel, itemLevelName, stackCount } from '@/controllers/item_rules';
-import { learnableSkill } from '@/controllers/item_rules';
+import { effectiveMasterLevel, learnableSkill } from '@/controllers/item_rules';
 import { itemOptionTables, skillDisplayName, type SocketOption } from '@/controllers/assets';
 
 /**
@@ -633,7 +633,7 @@ export function buildItemTooltip(
   const cut = requirementCut(item, hero, extras);
   petLines(out, def);
   equipmentLines(out, item, stats, have, worn, cut);
-  fenrirLines(out, def, item, hero.level + (extras?.masterLevel ?? 0));
+  fenrirLines(out, def, item, hero.level + effectiveMasterLevel(extras?.masterLevel));
   setOptionBlock(out, item, hero, extras);
   socketLines(out, item, hero, extras);
 

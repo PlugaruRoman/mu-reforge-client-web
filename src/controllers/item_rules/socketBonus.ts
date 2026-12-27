@@ -2,13 +2,21 @@ import type { Item } from '../../ecs/world';
 import { itemOptionTables, type ItemOptionTables } from '../assets/mu';
 import { isSocketItem, socketBonusOf, socketsOf } from './itemOptions';
 
+/** The master level up to which the server's class formulas and level options grow. */
+const FULL_POWER_MASTER_LEVEL = 200;
+
+/** The master level inside `Stats.TotalLevel`: the levels above 200 (the Swamp quests) pay master points only. */
+export function effectiveMasterLevel(masterLevel: number | undefined): number {
+  return Math.min(FULL_POWER_MASTER_LEVEL, Math.max(0, masterLevel ?? 0));
+}
+
 /** What a socket value reads: the hero's level plus master level, max life and max mana. */
 export type SocketMaxima = { level: number; masterLevel?: number; maxLife?: number; maxMana?: number };
 
 /** `CalcSocketOptionValue` (SocketSystem.cpp:141-180): 1 flat, 2 percent, 3 per level, 4 per max life, 5 per max mana. */
 export function socketOptionValue(type: number, value: number, maxima: SocketMaxima): number {
   if (type === 1 || type === 2) return value;
-  if (type === 3) return Math.trunc((maxima.level + (maxima.masterLevel ?? 0)) / value);
+  if (type === 3) return Math.trunc((maxima.level + effectiveMasterLevel(maxima.masterLevel)) / value);
   if (type === 4) return Math.trunc((maxima.maxLife ?? 0) / value);
   if (type === 5) return Math.trunc((maxima.maxMana ?? 0) / value);
   return 0;
