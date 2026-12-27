@@ -6,7 +6,7 @@ import type { Item } from '../../ecs/world';
 // `IsGeneralBowItem` / `IsGeneralCrossbowItem` (CharacterManager.cpp:84-96), with an item file's `Launcher`:
 // Mu Reforge's Hero bows 4/25, 27 and crossbows 26, 28 (server `IsBowEquipped` / `IsCrossBowEquipped`, Weapons.cs).
 import { isBow, isCrossbow } from '@/controllers/actors/weaponClass';
-import { activeSetOptions, classCanUse, wingCommand, wornStatBonus, classOf, harmonyBonus, harmonyNeedCut, hasGuardianOption, itemDef, periodExpired, itemStats, optionSpecials, socketStatusBonus, type OptionSpecial, type SetOptionLine, type SocketStatusBonus } from '@/controllers/item_rules';
+import { activeSetOptions, classCanUse, effectiveMasterLevel, wingCommand, wornStatBonus, classOf, harmonyBonus, harmonyNeedCut, hasGuardianOption, itemDef, periodExpired, itemStats, optionSpecials, socketStatusBonus, type OptionSpecial, type SetOptionLine, type SocketStatusBonus } from '@/controllers/item_rules';
 import type { ItemOptionTables, ItemSetTables } from '@/controllers/assets';
 
 export enum StatType {
@@ -245,7 +245,7 @@ function formulaStats(input: CharacterStatsInput): FormulaStats {
     vitality: input.vitality,
     energy: input.energy,
     leadership: input.leadership,
-    totalLevel: input.level + Math.max(0, input.masterLevel ?? 0),
+    totalLevel: input.level + effectiveMasterLevel(input.masterLevel),
   };
 }
 
@@ -1188,7 +1188,7 @@ function excellentBits(item: Item | null, input: CharacterStatsInput, magic = tr
   if (!(pendant || item.group <= GROUP_STAFF) || magical !== magic || !requiresMet(item, input)) return none;
   const flags = item.excellentFlags ?? 0;
   // Stats.TotalLevel / 20 on the server (ExcellentOptions): the level plus the master level.
-  const totalLevel = input.level + Math.max(0, input.masterLevel ?? 0);
+  const totalLevel = input.level + effectiveMasterLevel(input.masterLevel);
   return { level: (flags >> 4) & 1 ? Math.trunc(totalLevel / 20) : 0, percent: (flags >> 3) & 1 ? 2 : 0 };
 }
 
@@ -1500,7 +1500,7 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
   };
   const pet = equipped(items, InventoryConstants.PetSlot);
   // Stats.TotalLevel: the gold Fenrir reads the level plus the master level.
-  const totalLevel = level + Math.max(0, bare.masterLevel ?? 0);
+  const totalLevel = level + effectiveMasterLevel(bare.masterLevel);
   const damage = withPet(withRing(calculateDamage(input, base, flat), items, 'damage'), pet, 'damage', totalLevel, r => windowBuffs(r, input, 'damage'));
   // CalculateMagicDamage (ZzzInfomation.cpp:3005-3035).
   const magic = calculateWizardry(input);

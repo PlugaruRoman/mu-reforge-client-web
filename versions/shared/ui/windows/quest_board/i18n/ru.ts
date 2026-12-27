@@ -27,5 +27,6 @@ export default {
   'questBoard.advice.locked': 'Откроется после предыдущих заданий.',
   'questBoard.experience': 'Опыт',
   'questBoard.masterLevel': 'Мастер-уровень',
+  'questBoard.masterLevelLimit': 'Макс. мастер-уровень',
   'questBoard.statPoints': 'Очки статов',
 } satisfies Partial<Record<keyof typeof en, string>>;

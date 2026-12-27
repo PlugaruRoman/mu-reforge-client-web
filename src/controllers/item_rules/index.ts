@@ -19,7 +19,7 @@ export { archangelWeapon, dropModelProxy } from './dropModelProxy';
 export { activeSetOptions, ancientSetOf, setOptionLines, withWornStats, wornSetPieces, wornStatBonus } from './ancientSets';
 export type { SetOptionLine, WornStats } from './ancientSets';
 export { harmonyBonus, harmonyKindOf, harmonyNeedCut, harmonyOf, hasGuardianOption, isSocketItem, periodExpired, socketBonusOf, socketsOf } from './itemOptions';
-export { socketOptionValue, socketStatusBonus } from './socketBonus';
+export { effectiveMasterLevel, socketOptionValue, socketStatusBonus } from './socketBonus';
 export type { SocketMaxima, SocketStatusBonus } from './socketBonus';
 export { hasSpecial, optionSpecials } from './itemSpecials';
 export type { OptionSpecial } from './itemSpecials';
