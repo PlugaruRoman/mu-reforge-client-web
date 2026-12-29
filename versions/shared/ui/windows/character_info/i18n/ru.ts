@@ -46,7 +46,7 @@ export default {
   'charInfo.hintSkillsAgility': 'Fire Slash, Power Slash, Flame Strike: +{value} за удар',
   'charInfo.hintSkillsEnergy': 'Заклинания (Evil Spirit, Hellfire, Inferno, Mana Rays, Gigantic Storm): +{value} за удар',
   'charInfo.hintSpiralSlashPercent': 'Урон Spiral Slash: +{value}%',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash и Spiral Slash против монстров: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Против монстров: Fire Slash +{fire}%, Spiral Slash +{spiral}%',
   'charInfo.hintAgilitySkillPercent': 'Урон Fire Slash, Flame Strike: +{value}% (Power Slash +{power}%)',
   'charInfo.hintAttackRate': 'Точность: +{pvm} (PvM) / +{pvp} (PvP)',
   'charInfo.hintDefense': 'Защита: +{value}',
