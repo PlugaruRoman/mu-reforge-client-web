@@ -13,7 +13,7 @@ export default defineItem({
   ItemName: 'Hades Gloves',
   ItemLvl: 100,
   Def: 31,
-  Speed: 7,
+  Speed: 10,
   DefRate: 7,
   Dur: 86,
   ReqLvl: 0,

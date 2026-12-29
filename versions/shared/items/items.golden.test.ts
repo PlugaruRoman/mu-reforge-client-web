@@ -6,7 +6,7 @@ import { items } from './all';
  * The item files are the old items.json split one per item. This hash is that table's, in (group, index)
  * order, so any change to an item's data shows here: update it on purpose, in the same commit.
  */
-const ITEMS_HASH = '0850befc0b1b89adf04208378344859621df3baecc07a556e8f03ae183061f30';
+const ITEMS_HASH = 'e7eff4932ee6b0b0895663a47937bd6f1839779696d3f7551e6f1e81fb957183';
 
 describe('item files', () => {
   it('hold every item, unchanged', () => {

@@ -796,12 +796,16 @@ function equipmentLines(
   }
 
   // The weapon damage rise of a physical weapon (S ItemPowerUpFactory.GetWeaponRise): its average damage with the
-  // excellent bonus (minimum x 25 / drop level + 5 on both ends, as the server adds it), without the + level, ancient
+  // excellent bonus (minimum x 25 / drop level + 5 on both ends, as the server adds it), without the ancient
   // set and option, divided by 9 - the percentage it raises the physical damage of stats and skill by, as the staff
-  // rise does for the wizardry. Two weapons wielded double average. Arrows and bolts have no damage.
+  // rise does for the wizardry. Two weapons wielded double average. Arrows and bolts have no damage. The + level counts
+  // since FIX12 (2026-12-28): the level's bonus to the minimum damage (3 a level up to +9, then 4, 5, 6 ... more) times
+  // 2.7 (S ItemPowerUpFactory.WeaponLevelRiseWeight).
   if (def.group < ItemGroup.Staff && def.damageMin + def.damageMax > 0) {
     let averageDamage = (def.damageMin + def.damageMax) / 2;
     if (item.isExcellent === true && def.level > 0) averageDamage += Math.trunc((def.damageMin * 25) / def.level) + 5;
+    const riseLevel = Math.max(0, Math.min(15, level));
+    averageDamage += (3 * Math.min(9, riseLevel) + (riseLevel >= 10 ? ((riseLevel - 9) * (riseLevel - 8)) / 2 + 3 * (riseLevel - 9) : 0)) * 2.7;
     out.blank();
     out.add(t('item.weaponDamageRise', { value: (averageDamage / 9).toFixed(1) }), 'blue', true);
   }
@@ -1022,7 +1026,9 @@ function guardianOptionLines(out: Lines, item: Item) {
   out.blank();
   for (const [option, value] of options) {
     const key = ADD_OPTION_TEXT[option];
-    if (key) out.add(t(key, { value }), 'redPurple', true);
+    // FIX14: the 380 options 1-3, 5 and 6 are percentages on the server (GuardianOptions); option 4's text carries its own.
+    const suffix = option >= 1 && option <= 6 && option !== 4 ? '%' : '';
+    if (key) out.add(`${t(key, { value })}${suffix}`, 'redPurple', true);
   }
   out.blank();
 }
@@ -1045,8 +1051,11 @@ function harmonyLines(out: Lines, item: Item, def: ItemDef, level: number) {
   const entry = itemOptionTables()?.harmony[kind]?.[harmony.option - 1];
   if (!entry) return;
   out.blank();
-  const percent = kind === 2 && harmony.option === 7 ? '%' : '';
-  out.add(`${entry.name} +${entry.values[harmony.level] ?? 0}${percent}`, level >= harmony.level ? 'yellow' : 'gray', true);
+  // FIX14: the armour's damage decrease (option 7) is in tenths of a percent, 0.5 % at level 0 to 7 % at 13
+  // (server HarmonyOptions.DamageDecreaseByLevel, Data-reforge JewelOfHarmonyOption_*.bmd).
+  const raw = entry.values[harmony.level] ?? 0;
+  const shown = kind === 2 && harmony.option === 7 ? `${(raw / 10).toFixed(1)}%` : `${raw}`;
+  out.add(`${entry.name} +${shown}`, level >= harmony.level ? 'yellow' : 'gray', true);
   out.blank();
 }
 

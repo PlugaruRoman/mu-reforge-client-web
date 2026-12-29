@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Bone Gloves',
   ItemLvl: 14,
   Def: 7,
+  Speed: 8,
   DefRate: 0,
   Dur: 30,
   ReqLvl: 0,

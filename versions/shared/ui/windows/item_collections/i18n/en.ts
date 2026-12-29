@@ -14,7 +14,7 @@ const en = {
   'itemCollections.bonus.2': 'Max HP',
   'itemCollections.bonus.3': 'Max SD',
   'itemCollections.bonus.4': 'Max SD',
-  'itemCollections.bonus.5': 'Defense',
+  'itemCollections.bonus.5': 'Defense (1/4 of it off monster hits)',
   'itemCollections.bonus.6': 'Damage',
   'itemCollections.bonus.7': 'Exc. DMG Rate',
   'itemCollections.bonus.8': 'Crit. DMG Rate',

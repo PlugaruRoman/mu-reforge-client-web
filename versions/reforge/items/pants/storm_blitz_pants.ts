@@ -13,7 +13,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Storm Blitz Pants',
   ItemLvl: 117,
-  Def: 51,
+  Def: 52,
   DefRate: 0,
   Dur: 75,
   ReqLvl: 380,

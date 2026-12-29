@@ -40,6 +40,11 @@ const en = {
   'buff.value.31': 'Damage taken',
   'buff.value.32': 'Defense from agility',
   'buff.value.33': 'Damage reflection against players',
+  'buff.value.34': 'Damage against monsters',
+  'buff.value.35': 'Critical damage against monsters',
+  'buff.value.36': 'Damage reduction against players',
+  'buff.value.37': 'Damage against players',
+  'buff.value.38': 'Critical damage against players',
 };
 
 export default en;

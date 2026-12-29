@@ -77,6 +77,8 @@ export function gladiatorStatHint(stat: HintStat, value: number, classFactor: nu
   // The skill multipliers which grow with the stat (SchoolMultipliers, update 462): Spiral Slash + STR / 24000, Fire Slash
   // and Flame Strike + AGI / 16000, Power Slash + AGI / 40000.
   if (stat === 'str') lines.push(t('charInfo.hintSpiralSlashPercent', { value: Math.trunc((value * 100) / 24000) }));
+  // AUDC2 (FIX14): strength / 30000 more on Fire Slash and Spiral Slash against monsters only (BuildIdentitySkillScaling.PvmSchoolTerms).
+  if (stat === 'str') lines.push(t('charInfo.hintSlashesPvmPercent', { value: Math.trunc((value * 100) / 30000) }));
   if (stat === 'agi') lines.push(t('charInfo.hintAgilitySkillPercent', { value: Math.trunc((value * 100) / 16000), power: Math.trunc((value * 100) / 40000) }));
   if (stat === 'str' || stat === 'agi') lines.push(t('charInfo.hintAttackRate', { pvm: attackRatePvm(base, only), pvp: attackRatePvp(base, only) }));
   // Stats.DefenseFinal is half of the stat defense.

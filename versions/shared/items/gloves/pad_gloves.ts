@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Pad Gloves',
   ItemLvl: 3,
   Def: 2,
+  Speed: 4,
   DefRate: 0,
   Dur: 28,
   ReqLvl: 0,

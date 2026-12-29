@@ -143,9 +143,10 @@ describe('a pet tooltip', () => {
   });
 });
 
-const HARMONY = 'Data/Local/Eng/JewelOfHarmonyOption_eng.bmd';
+// FIX14: the Reforge overlay's harmony and 380 tables, as the reforge client reads them (FIX14I-bmd-patch.py).
+const HARMONY = 'Data-reforge/Local/Eng/JewelOfHarmonyOption_eng.bmd';
 const SOCKETS = 'Data/Local/Eng/socketitem_eng.bmd';
-const ADD_OPTIONS = 'Data/Local/ItemAddOption.bmd';
+const ADD_OPTIONS = 'Data-reforge/Local/ItemAddOption.bmd';
 const NO_OPTIONS = !existsSync(HARMONY) || !existsSync(SOCKETS) || !existsSync(ADD_OPTIONS);
 const raw = (bytes: Partial<Record<number, number>>) => Array.from({ length: 12 }, (_, i) => bytes[i] ?? (i >= 7 ? 0xff : 0));
 
@@ -156,8 +157,9 @@ describe.skipIf(NO_OPTIONS)('the extra options in the tooltip', () => {
   it('lists a 380 item option from ItemAddOption.bmd', () => {
     const text = lines({ group: 0, num: 22, durability: 50, raw: raw({ 0: 22, 5: 0x08 }) });
     expect(text.filter(l => l.color === 'redPurple')).toMatchObject([
-      { text: 'Additional Damage +200', bold: true },
-      { text: 'Attack success rate increase +10', bold: true },
+      // FIX14: percentages on the server (GuardianOptions): +5 % PvP damage, +10 % PvP attack rate.
+      { text: 'Additional Damage +5%', bold: true },
+      { text: 'Attack success rate increase +10%', bold: true },
     ]);
     expect(lines({ group: 0, num: 22, durability: 50 }).some(l => l.color === 'redPurple')).toBe(false);
   });
@@ -168,7 +170,8 @@ describe.skipIf(NO_OPTIONS)('the extra options in the tooltip', () => {
     expect(kris(9).find(l => l.text === 'Min. attack increase +7')).toMatchObject({ color: 'yellow', bold: true });
     expect(kris(3).find(l => l.text === 'Min. attack increase +7')?.color).toBe('gray');
     const armor = lines({ group: 8, num: 5, lvl: 13, durability: 30, socketBonus: (7 << 4) | 13 });
-    expect(armor.some(l => l.text === 'Damage decrement increase +7%')).toBe(true);
+    // FIX14: the damage decrease in tenths of a percent, 7 % at level 13 (HarmonyOptions.DamageDecreaseByLevel).
+    expect(armor.some(l => l.text === 'Damage decrement increase +7.0%')).toBe(true);
   });
 
   // AttachToolTipForSocketItem (SocketSystem.cpp:218-266); level = byte / 50 + 1 (NewUIItemMng.cpp:182).

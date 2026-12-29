@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Sphinx Gloves',
   ItemLvl: 28,
   Def: 9,
+  Speed: 10,
   DefRate: 0,
   Dur: 36,
   ReqLvl: 0,

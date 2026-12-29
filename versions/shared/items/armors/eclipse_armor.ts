@@ -12,7 +12,7 @@ export default defineItem({
   Drop: 1,
   ItemName: 'Eclipse Armor',
   ItemLvl: 75,
-  Def: 29,
+  Def: 30,
   DefRate: 0,
   Dur: 54,
   ReqLvl: 0,

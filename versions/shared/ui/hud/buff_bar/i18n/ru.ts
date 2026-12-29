@@ -41,4 +41,9 @@ export default {
   'buff.value.31': 'Получаемый урон',
   'buff.value.32': 'Защита от ловкости',
   'buff.value.33': 'Отражение урона против игроков',
+  'buff.value.34': 'Урон по монстрам',
+  'buff.value.35': 'Критический урон по монстрам',
+  'buff.value.36': 'Снижение урона от игроков',
+  'buff.value.37': 'Урон по игрокам',
+  'buff.value.38': 'Критический урон по игрокам',
 } satisfies Partial<Record<keyof typeof en, string>>;

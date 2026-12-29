@@ -120,9 +120,10 @@ describe('the character window skill damage', () => {
     expect(skillDamagePercent(BaseClass.DarkLord, stats(0))).toBe(139);
     expect(skillDamagePercent(BaseClass.MagicGladiator, stats(5000))).toBe(86);
     expect(skillDamagePercent(BaseClass.Wizard, stats(5000))).toBe(89);
-    // A4ELF: the elf's own buffs in its energy block, as the server casts them (3 + energy / 7, share past 8 % ever slower).
+    // A4ELF: the elf's own buffs in its energy block, as the server casts them (3 + energy / 7 flat, the energy part against
+    // monsters only since FIX14; share past 18 % ever slower).
     expect(Math.trunc(elfGreaterDamage(14535).flat)).toBe(2079);
-    expect(elfGreaterDamage(14535).share).toBeCloseTo(0.0945, 4);
+    expect(elfGreaterDamage(14535).share).toBeCloseTo(0.188, 4);
     expect(Math.trunc(elfGreaterDamage(7000, 10).flat)).toBe(1103);
     expect(Math.trunc(elfHeal(10000).flat)).toBe(2005);
   });
@@ -792,13 +793,17 @@ describe('the character window with harmony and 380 options', () => {
     expect(plain.attackRatePvpBonus).toBe(0);
     expect(knight({ 0: kris({ socketBonus: 0x82 }) }).attackRatePvpBonus).toBe(42);
     expect(knight({ 0: { group: 5, num: 0, durability: 20, lvl: 5, socketBonus: 0x73 } }).attackRatePvpBonus).toBe(53);
-    expect(knight({ 0: kris({ raw: [0, 0, 0, 0, 0, 0x08] }) }).attackRatePvpBonus).toBe(7);
+    // The 380 attack is a percent of the whole PvP attack rate since FIX14 (AUDC2).
+    const alone = knight({});
+    expect(knight({ 0: kris({ raw: [0, 0, 0, 0, 0, 0x08] }) }).attackRatePvpBonus).toBe(Math.trunc(alone.attackRatePvp * (1 + 7 / 100 - 1)));
   });
 
   it("adds the armour's harmony defense rate and the 380 defense to the PvP defense rate's (+N)", () => {
     expect(plain.defenseRatePvpBonus).toBe(0);
     expect(knight({ 3: armour({ socketBonus: 0x61 }) }).defenseRatePvpBonus).toBe(71);
-    expect(knight({ 3: armour({ raw: [0, 0, 0, 0, 0, 0x08] }) }).defenseRatePvpBonus).toBe(9);
+    // The 380 defense is a percent of the whole PvP defense rate since FIX14 (AUDC2).
+    const alone = knight({});
+    expect(knight({ 3: armour({ raw: [0, 0, 0, 0, 0, 0x08] }) }).defenseRatePvpBonus).toBe(Math.trunc(alone.defenseRatePvp * (1 + 9 / 100 - 1)));
   });
 
   it("adds the armour's harmony defense to the defense line and keeps it apart for the full set's (+N)", () => {

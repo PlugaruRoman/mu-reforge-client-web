@@ -16,7 +16,7 @@ export default {
   'itemCollections.bonus.2': 'Макс. HP',
   'itemCollections.bonus.3': 'Макс. SD',
   'itemCollections.bonus.4': 'Макс. SD',
-  'itemCollections.bonus.5': 'Защита',
+  'itemCollections.bonus.5': 'Защита (1/4 от неё - урон монстров)',
   'itemCollections.bonus.6': 'Урон',
   'itemCollections.bonus.7': 'Шанс Exc. урона',
   'itemCollections.bonus.8': 'Шанс крит. урона',

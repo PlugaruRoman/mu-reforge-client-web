@@ -13,6 +13,7 @@ export default defineItem({
   ItemName: 'Legendary Gloves',
   ItemLvl: 44,
   Def: 13,
+  Speed: 10,
   DefRate: 0,
   Dur: 42,
   ReqLvl: 0,

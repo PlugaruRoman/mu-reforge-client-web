@@ -41,4 +41,9 @@ export default {
   'buff.value.31': 'Daune primite',
   'buff.value.32': 'Apărare din agilitate',
   'buff.value.33': 'Reflectarea daunelor împotriva jucătorilor',
+  'buff.value.34': 'Daune împotriva monștrilor',
+  'buff.value.35': 'Daune critice împotriva monștrilor',
+  'buff.value.36': 'Reducerea daunelor primite de la jucători',
+  'buff.value.37': 'Daune împotriva jucătorilor',
+  'buff.value.38': 'Daune critice împotriva jucătorilor',
 } satisfies Partial<Record<keyof typeof en, string>>;

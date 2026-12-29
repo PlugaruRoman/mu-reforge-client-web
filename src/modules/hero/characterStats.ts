@@ -626,14 +626,16 @@ export interface SupportBuff {
 
 /**
  * The Fairy Elf's support buffs (server PercentageBuffs, 2026-12-24, DESIGN1b; the new client's ClassFormulas): the
- * canon's flat part - 3 + energy / 7, 2 + energy / 8, 5 + energy / 5 - and a share of the target's own hit, defense
- * and maximum life, 0.00065 % / 0.00033 % / 0.00017 % per energy point, ever slower above 14 % / 8 % / 4 % (softGrow;
- * Greater Damage's share was 0.00033 % above 8 % until FIX8, 2026-12-26).
+ * canon's flat part - 3, 2 + energy / 8, 5 + energy / 5 - and a share of the target's own hit, defense
+ * and maximum life, 0.0013 % / 0.00033 % / 0.00017 % per energy point, ever slower above 18 % / 8 % / 4 % (softGrow;
+ * Greater Damage's share was 0.00033 % above 8 % until FIX8, 2026-12-26, and 0.00065 % above 14 % until FIX11, 2026-12-28;
+ * its flat part is 3 on every hit and energy / 7 more on hits on monsters only (FIX11 took the energy part away, FIX14 gave it
+ * back against monsters, server Stats.GreaterDamageBonusPvm).
  * Their master skills raise both parts by their percentage (`boostPercent`, `CSkillTreeInfo::GetSkillValue`).
  */
 export function elfGreaterDamage(energy: number, boostPercent = 0): SupportBuff {
   const e = Math.max(0, energy), f = 1 + boostPercent / 100;
-  return { flat: (3 + e / 7) * f, share: softGrow(e * 0.0000065, 0.14) * f };
+  return { flat: (3 + e / 7) * f, share: softGrow(e * 0.000013, 0.18) * f };
 }
 
 /** See `elfGreaterDamage`: 2 + energy / 8 and the same share of the target's defense. */
@@ -1260,7 +1262,8 @@ function calculateWizardry(input: CharacterStatsInput): {
   if (!right || !(isStaff(right) || rightKind(right, num => MAGIC_SWORDS.has(num)) === 'damage')) return { ...range, percent: null };
   const power = Math.fround(itemMagicPower(right) / 100);
   const magicPercent = Math.fround(power - Math.fround(power * durabilityPercent(right, false, true)));
-  return { ...range, percent: magicPercent };
+  // AUDC2 (FIX14): the staff's wizardry harmony adds its value to the staff rise (server ItemPowerUpFactory.HarmonyStaffRiseWeight = 1).
+  return { ...range, percent: magicPercent + windowHarmony(input).magic / 100 };
 }
 
 /**
@@ -1269,7 +1272,8 @@ function calculateWizardry(input: CharacterStatsInput): {
  * (:612-629) and defense (:928-942); the 380 attack and defense (:631-668).
  */
 function windowHarmony(input: CharacterStatsInput) {
-  const sum = { magic: 0, min: 0, max: 0, attackRate: 0, defenseRate: 0, defense: 0 };
+  // attack380 / defense380: the 380 options are percentages of the whole PvP rate on the server (GuardianOptions, FIX14).
+  const sum = { magic: 0, min: 0, max: 0, attackRate: 0, defenseRate: 0, defense: 0, attack380: 1, defense380: 1 };
   input.items.slice(0, 12).forEach((item, slot) => {
     if (!item) return;
     const bonus = harmonyBonus(item, input.options);
@@ -1287,9 +1291,11 @@ function windowHarmony(input: CharacterStatsInput) {
       if (bonus.option === 6) sum.defenseRate += value;
     }
     if (!hasGuardianOption(item)) return;
+    // A one-handed weapon or a book in the second hand adds no 380 attack (ItemPowerUpFactory, FIX14); a bow there keeps it.
+    const secondHandWeapon = slot === InventoryConstants.RightHandSlot && (item.group <= 3 || item.group === 5);
     for (const [option, add] of input.options?.addOptions[item.group * 512 + item.num] ?? []) {
-      if (option === 1) sum.attackRate += add;
-      if (option === 3) sum.defenseRate += add;
+      if (option === 1 && !secondHandWeapon) sum.attack380 *= 1 + add / 100;
+      if (option === 3) sum.defense380 *= 1 + add / 100;
     }
   });
   return sum;
@@ -1566,13 +1572,13 @@ export function deriveCharacterStats(bare: CharacterStatsInput): DerivedStats {
     damageBlue: damage.blue,
     petEvent: petEvent(pet, input),
     ...rates,
-    attackRatePvpBonus: harmony.attackRate,
+    attackRatePvpBonus: harmony.attackRate + Math.trunc((rates.attackRatePvp + harmony.attackRate) * (harmony.attack380 - 1)),
     defense: defense + (eliteRing ? Math.trunc(defense / 10) : 0) + petDefense,
     harmonyDefense,
     defenseRate,
     blockingBuff: buffBlocking(input),
     defenseRatePvp: calculateDefenseRatePvp(input, base),
-    defenseRatePvpBonus: harmony.defenseRate,
+    defenseRatePvpBonus: harmony.defenseRate + Math.trunc((calculateDefenseRatePvp(input, base) + harmony.defenseRate) * (harmony.defense380 - 1)),
     wizardryMin: shared(shown(wizardry.min + maxMg)),
     wizardryMax: shared(shown(wizardry.max + maxMg)),
     // (int)((iMagicDamageMaxInitial + maxMg) * magicPercent) (:1352).

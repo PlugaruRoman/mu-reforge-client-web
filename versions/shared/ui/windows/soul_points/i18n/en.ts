@@ -29,7 +29,7 @@ const en = {
   'soul.what.1': 'chance to deal excellent damage',
   'soul.what.2': 'chance to deal critical damage',
   'soul.what.3': 'chance to deal double damage',
-  'soul.what.4': 'defense',
+  'soul.what.4': 'defense (and 12% of this value off monster hits)',
   'soul.what.5': 'of the damage taken reflected',
   'soul.what.6': 'maximum health',
   'soul.what.7': 'damage taken',

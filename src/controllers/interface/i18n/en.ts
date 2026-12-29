@@ -210,7 +210,7 @@ const en = {
   'item.opt380.attackRate': 'Attack success rate increase +{value}',
   'item.opt380.damage': 'Additional Damage +{value}',
   'item.opt380.defenseRate': 'Defense success rate increase +{value}',
-  'item.opt380.defense': 'Defensive skill +{value}',
+  'item.opt380.defense': 'Damage taken from players -{value}%',
   'item.opt380.maxHp': 'Max. HP increase +{value}',
   'item.opt380.maxSd': 'Max. SD increase +{value}',
   'item.opt380.sdAuto': 'SD auto recovery',

@@ -197,7 +197,7 @@ export default {
   'item.opt380.attackRate': 'Precizie +{value}',
   'item.opt380.damage': 'Daune suplimentare +{value}',
   'item.opt380.defenseRate': 'Rată de apărare +{value}',
-  'item.opt380.defense': 'Apărare +{value}',
+  'item.opt380.defense': 'Daune primite de la jucători -{value}%',
   'item.opt380.maxHp': 'HP max. +{value}',
   'item.opt380.maxSd': 'SD max. +{value}',
   'item.opt380.sdAuto': 'Refacere automată SD',

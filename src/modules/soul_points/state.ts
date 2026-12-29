@@ -57,10 +57,10 @@ export const SOUL_DEFINITIONS: readonly SoulDefinition[] = [
   // Attack speed again since 2026-12-23 (a double hit chance while the speed had a ceiling): +45, milestones 5/10/15.
   { cap: 60, thresholds: [20, 40, 60], flat: true, primaryMax: 45, milestones: [5, 10, 15], reduction: false, multiplies: false },
   // Defense: a share of the own defense since FIX7 (Stats.SoulDefenseShare), the milestone adds to it.
-  pct(0.15, [0.05, 0.1, 0.15], false),
+  pct(0.45, [0.15, 0.3, 0.45], false), // FIX11: three times the defense share
   pct(0.04, [0.005, 0.01, 0.02], false),
   pct(0.2, [0.06, 0.12, 0.2], true),
-  pct(0.06, [0.01, 0.02, 0.03], true, true),
+  pct(0.1, [0.02, 0.03, 0.05], true, true), // FIX11: 6 % and 1/2/3 % until 2026-12-28
   pct(0.2, [0.02, 0.05, 0.1], false),
   pct(0.2, [0.02, 0.05, 0.1], false),
   pct(0.1, [0.02, 0.04, 0.06], true),
