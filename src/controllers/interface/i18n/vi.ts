@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Tỉ lệ đánh trúng +{value}',
   'item.opt380.damage': 'Sát thương thêm +{value}',
   'item.opt380.defenseRate': 'Tỉ lệ phòng thủ +{value}',
-  'item.opt380.defense': 'Phòng thủ +{value}',
+  'item.opt380.defense': 'Sát thương nhận từ người chơi -{value}%',
   'item.opt380.maxHp': 'HP tối đa +{value}',
   'item.opt380.maxSd': 'SD tối đa +{value}',
   'item.opt380.sdAuto': 'Tự hồi phục SD',

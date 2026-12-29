@@ -196,7 +196,7 @@ export default {
   'item.opt380.attackRate': 'Tasa de acierto +{value}',
   'item.opt380.damage': 'Daño adicional +{value}',
   'item.opt380.defenseRate': 'Tasa de defensa +{value}',
-  'item.opt380.defense': 'Defensa +{value}',
+  'item.opt380.defense': 'Daño recibido de jugadores -{value}%',
   'item.opt380.maxHp': 'HP máx. +{value}',
   'item.opt380.maxSd': 'SD máx. +{value}',
   'item.opt380.sdAuto': 'Recuperación automática de SD',

@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'مقاومت در برابر یخ',
   'buff.value.29': 'مقاومت در برابر صاعقه',
   'buff.value.30': 'آسیب نفرین',
+  'buff.value.34': 'آسیب علیه هیولاها',
+  'buff.value.35': 'آسیب بحرانی علیه هیولاها',
+  'buff.value.36': 'کاهش آسیب از بازیکنان',
+  'buff.value.37': 'آسیب علیه بازیکنان',
+  'buff.value.38': 'آسیب بحرانی علیه بازیکنان',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'İsabet oranı artışı +{value}',
   'item.opt380.damage': 'Ek Hasar +{value}',
   'item.opt380.defenseRate': 'Savunma oranı artışı +{value}',
-  'item.opt380.defense': 'Savunma +{value}',
+  'item.opt380.defense': 'Oyunculardan alınan hasar -{value}%',
   'item.opt380.maxHp': 'Maks. Can artışı +{value}',
   'item.opt380.maxSd': 'Maks. SD artışı +{value}',
   'item.opt380.sdAuto': 'Otomatik SD yenilenmesi',

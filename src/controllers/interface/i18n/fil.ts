@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Dagdag na katumpakan ng atake +{value}',
   'item.opt380.damage': 'Dagdag na Pinsala +{value}',
   'item.opt380.defenseRate': 'Dagdag na antas ng depensa +{value}',
-  'item.opt380.defense': 'Depensa +{value}',
+  'item.opt380.defense': 'Damage na natatanggap mula sa mga player -{value}%',
   'item.opt380.maxHp': 'Dagdag na Max. HP +{value}',
   'item.opt380.maxSd': 'Dagdag na Max. SD +{value}',
   'item.opt380.sdAuto': 'Kusang pagbawi ng SD',

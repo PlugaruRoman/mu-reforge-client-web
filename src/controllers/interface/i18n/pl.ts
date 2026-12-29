@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Celność +{value}',
   'item.opt380.damage': 'Dodatkowe obrażenia +{value}',
   'item.opt380.defenseRate': 'Skuteczność obrony +{value}',
-  'item.opt380.defense': 'Obrona +{value}',
+  'item.opt380.defense': 'Obrażenia otrzymywane od graczy -{value}%',
   'item.opt380.maxHp': 'Maks. HP +{value}',
   'item.opt380.maxSd': 'Maks. SD +{value}',
   'item.opt380.sdAuto': 'Automatyczne odnawianie SD',

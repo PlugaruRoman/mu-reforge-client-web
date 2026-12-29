@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Resistència al gel',
   'buff.value.29': 'Resistència al llamp',
   'buff.value.30': 'Dany de maledicció',
+  'buff.value.34': 'Dany contra monstres',
+  'buff.value.35': 'Dany crític contra monstres',
+  'buff.value.36': 'Reducció del dany dels jugadors',
+  'buff.value.37': 'Dany contra jugadors',
+  'buff.value.38': 'Dany crític contra jugadors',
 } satisfies Partial<Record<keyof typeof en, string>>;

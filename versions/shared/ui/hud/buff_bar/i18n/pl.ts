@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Odporność na lód',
   'buff.value.29': 'Odporność na błyskawice',
   'buff.value.30': 'Obrażenia klątw',
+  'buff.value.34': 'Obrażenia przeciw potworom',
+  'buff.value.35': 'Obrażenia krytyczne przeciw potworom',
+  'buff.value.36': 'Redukcja obrażeń od graczy',
+  'buff.value.37': 'Obrażenia przeciw graczom',
+  'buff.value.38': 'Obrażenia krytyczne przeciw graczom',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Стійкість до льоду',
   'buff.value.29': 'Стійкість до блискавки',
   'buff.value.30': 'Шкода прокльонів',
+  'buff.value.34': 'Шкода по монстрах',
+  'buff.value.35': 'Критична шкода по монстрах',
+  'buff.value.36': 'Зниження шкоди від гравців',
+  'buff.value.37': 'Шкода по гравцях',
+  'buff.value.38': 'Критична шкода по гравцях',
 } satisfies Partial<Record<keyof typeof en, string>>;

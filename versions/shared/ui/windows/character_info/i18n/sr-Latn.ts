@@ -47,4 +47,5 @@ export default {
   'charInfo.plateAddStatsTip': 'Potroši mnogo poena odjednom ili pusti server da ih troši umesto tebe.',
   'charInfo.plateResetTip': 'Počinje lika iznova na nižem nivou i dodaje jedan reset.',
   'charInfo.plateGrandResetTip': 'Menja ceo krug resetova za jedan grand reset i počinje ih iznova.',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash i Spiral Slash protiv čudovišta: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

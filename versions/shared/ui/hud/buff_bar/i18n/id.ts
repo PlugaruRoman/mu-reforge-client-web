@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Ketahanan es',
   'buff.value.29': 'Ketahanan petir',
   'buff.value.30': 'Damage kutukan',
+  'buff.value.34': 'Damage terhadap monster',
+  'buff.value.35': 'Damage kritis terhadap monster',
+  'buff.value.36': 'Pengurangan damage dari pemain',
+  'buff.value.37': 'Damage terhadap pemain',
+  'buff.value.38': 'Damage kritis terhadap pemain',
 } satisfies Partial<Record<keyof typeof en, string>>;

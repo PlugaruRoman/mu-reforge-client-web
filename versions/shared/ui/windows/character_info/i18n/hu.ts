@@ -47,4 +47,5 @@ export default {
   'charInfo.plateAddStatsTip': 'Költs el egyszerre sok szintpontot, vagy hagyd, hogy a szerver költse el helyetted.',
   'charInfo.plateResetTip': 'Alacsonyabb szintről újrakezdi a karaktert, és eggyel növeli a resetjeid számát.',
   'charInfo.plateGrandResetTip': 'Egy teljes reset-sorozatot egy grand resetre cserél, és újrakezdi őket.',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash és Spiral Slash szörnyek ellen: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

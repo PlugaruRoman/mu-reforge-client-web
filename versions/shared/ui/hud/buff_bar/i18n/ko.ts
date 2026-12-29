@@ -38,4 +38,9 @@ export default {
   'buff.value.28': '얼음 저항',
   'buff.value.29': '번개 저항',
   'buff.value.30': '저주력',
+  'buff.value.34': '몬스터 대상 데미지',
+  'buff.value.35': '몬스터 대상 크리티컬 데미지',
+  'buff.value.36': '플레이어에게 받는 데미지 감소',
+  'buff.value.37': '플레이어 대상 데미지',
+  'buff.value.38': '플레이어 대상 크리티컬 데미지',
 } satisfies Partial<Record<keyof typeof en, string>>;

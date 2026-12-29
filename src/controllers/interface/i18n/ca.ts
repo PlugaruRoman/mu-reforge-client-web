@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Augmenta la taxa d\'atac +{value}',
   'item.opt380.damage': 'Dany addicional +{value}',
   'item.opt380.defenseRate': 'Augmenta la taxa de defensa +{value}',
-  'item.opt380.defense': 'Defensa +{value}',
+  'item.opt380.defense': 'Dany rebut de jugadors -{value}%',
   'item.opt380.maxHp': 'Augmenta els PV màx. +{value}',
   'item.opt380.maxSd': 'Augmenta l\'SD màx. +{value}',
   'item.opt380.sdAuto': 'Recuperació automàtica d\'SD',

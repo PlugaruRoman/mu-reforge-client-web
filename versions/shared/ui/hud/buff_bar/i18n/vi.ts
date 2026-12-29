@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Kháng băng',
   'buff.value.29': 'Kháng sét',
   'buff.value.30': 'Sát thương nguyền rủa',
+  'buff.value.34': 'Sát thương lên quái vật',
+  'buff.value.35': 'Sát thương chí mạng lên quái vật',
+  'buff.value.36': 'Giảm sát thương từ người chơi',
+  'buff.value.37': 'Sát thương lên người chơi',
+  'buff.value.38': 'Sát thương chí mạng lên người chơi',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Zvýšení úspěšnosti útoku +{value}',
   'item.opt380.damage': 'Doplňkové poškození +{value}',
   'item.opt380.defenseRate': 'Zvýšení úspěšnosti obrany +{value}',
-  'item.opt380.defense': 'Obrana +{value}',
+  'item.opt380.defense': 'Poškození od hráčů -{value}%',
   'item.opt380.maxHp': 'Zvýšení max. HP +{value}',
   'item.opt380.maxSd': 'Zvýšení max. SD +{value}',
   'item.opt380.sdAuto': 'Automatická obnova SD',

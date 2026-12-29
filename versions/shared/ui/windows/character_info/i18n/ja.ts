@@ -49,4 +49,5 @@ export default {
   'charInfo.plateAddStatsTip': 'レベルアップポイントをまとめて振る、またはサーバーに自動で振らせます。',
   'charInfo.plateResetTip': 'キャラクターを低いレベルからやり直し、リセット回数を1増やします。',
   'charInfo.plateGrandResetTip': 'リセット一巡をグランドリセット1回と交換し、リセットを最初からやり直します。',
+  'charInfo.hintSlashesPvmPercent': '対モンスター Fire Slash・Spiral Slash：+{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

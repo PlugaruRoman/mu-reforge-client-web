@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Устойчивост на лед',
   'buff.value.29': 'Устойчивост на мълния',
   'buff.value.30': 'Щета от проклятия',
+  'buff.value.34': 'Щета срещу чудовища',
+  'buff.value.35': 'Критична щета срещу чудовища',
+  'buff.value.36': 'Намаляване на щетата от играчи',
+  'buff.value.37': 'Щета срещу играчи',
+  'buff.value.38': 'Критична щета срещу играчи',
 } satisfies Partial<Record<keyof typeof en, string>>;

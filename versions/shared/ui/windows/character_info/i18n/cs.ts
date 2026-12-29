@@ -47,4 +47,5 @@ export default {
   'charInfo.plateAddStatsTip': 'Utrať mnoho bodů za úroveň najednou, nebo je nech utratit server za tebe.',
   'charInfo.plateResetTip': 'Začne postavu znovu na nižší úrovni a přičte jeden reset.',
   'charInfo.plateGrandResetTip': 'Vymění celou řadu resetů za jeden grand reset a začne je znovu.',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash a Spiral Slash proti monstrům: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -197,7 +197,7 @@ export default {
   'item.opt380.attackRate': 'Précision +{value}',
   'item.opt380.damage': 'Dégâts supplémentaires +{value}',
   'item.opt380.defenseRate': 'Taux de défense +{value}',
-  'item.opt380.defense': 'Défense +{value}',
+  'item.opt380.defense': 'Dégâts subis des joueurs -{value}%',
   'item.opt380.maxHp': 'PV max. +{value}',
   'item.opt380.maxSd': 'SD max. +{value}',
   'item.opt380.sdAuto': 'Récupération automatique de SD',

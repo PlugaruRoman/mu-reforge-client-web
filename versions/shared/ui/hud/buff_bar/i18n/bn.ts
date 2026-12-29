@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'বরফ প্রতিরোধ',
   'buff.value.29': 'বজ্র প্রতিরোধ',
   'buff.value.30': 'অভিশাপ ক্ষতি',
+  'buff.value.34': 'দানবদের বিরুদ্ধে ক্ষতি',
+  'buff.value.35': 'দানবদের বিরুদ্ধে ক্রিটিক্যাল ক্ষতি',
+  'buff.value.36': 'খেলোয়াড়দের থেকে ক্ষতি হ্রাস',
+  'buff.value.37': 'খেলোয়াড়দের বিরুদ্ধে ক্ষতি',
+  'buff.value.38': 'খেলোয়াড়দের বিরুদ্ধে ক্রিটিক্যাল ক্ষতি',
 } satisfies Partial<Record<keyof typeof en, string>>;

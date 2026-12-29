@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Jégellenállás',
   'buff.value.29': 'Villámellenállás',
   'buff.value.30': 'Átoksebzés',
+  'buff.value.34': 'Sebzés szörnyek ellen',
+  'buff.value.35': 'Kritikus sebzés szörnyek ellen',
+  'buff.value.36': 'Játékosoktól kapott sebzés csökkentése',
+  'buff.value.37': 'Sebzés játékosok ellen',
+  'buff.value.38': 'Kritikus sebzés játékosok ellen',
 } satisfies Partial<Record<keyof typeof en, string>>;

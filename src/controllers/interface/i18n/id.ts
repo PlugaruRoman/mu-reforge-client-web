@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Akurasi Serangan naik +{value}',
   'item.opt380.damage': 'Damage tambahan +{value}',
   'item.opt380.defenseRate': 'Tingkat Pertahanan naik +{value}',
-  'item.opt380.defense': 'Pertahanan +{value}',
+  'item.opt380.defense': 'Damage yang diterima dari pemain -{value}%',
   'item.opt380.maxHp': 'HP Maks. naik +{value}',
   'item.opt380.maxSd': 'SD Maks. naik +{value}',
   'item.opt380.sdAuto': 'Pemulihan SD otomatis',

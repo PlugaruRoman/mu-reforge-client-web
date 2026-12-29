@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'برف کے خلاف مزاحمت',
   'buff.value.29': 'بجلی کے خلاف مزاحمت',
   'buff.value.30': 'لعنت کا نقصان',
+  'buff.value.34': 'راکشسوں کے خلاف نقصان',
+  'buff.value.35': 'راکشسوں کے خلاف کریٹیکل نقصان',
+  'buff.value.36': 'کھلاڑیوں سے نقصان میں کمی',
+  'buff.value.37': 'کھلاڑیوں کے خلاف نقصان',
+  'buff.value.38': 'کھلاڑیوں کے خلاف کریٹیکل نقصان',
 } satisfies Partial<Record<keyof typeof en, string>>;

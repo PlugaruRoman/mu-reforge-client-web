@@ -47,4 +47,5 @@ export default {
   'charInfo.plateAddStatsTip': 'Birçok seviye puanını tek seferde harca ya da sunucunun senin yerine harcamasına izin ver.',
   'charInfo.plateResetTip': 'Karakteri daha düşük bir seviyeden yeniden başlatır ve reset sayına bir ekler.',
   'charInfo.plateGrandResetTip': 'Tam bir reset turunu tek bir grand reset ile değiştirir ve onları yeniden başlatır.',
+  'charInfo.hintSlashesPvmPercent': 'Canavarlara karşı Fire Slash ve Spiral Slash: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

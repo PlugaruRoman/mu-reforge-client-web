@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'बर्फ प्रतिरोध',
   'buff.value.29': 'बिजली प्रतिरोध',
   'buff.value.30': 'शाप डैमेज',
+  'buff.value.34': 'राक्षसों के विरुद्ध डैमेज',
+  'buff.value.35': 'राक्षसों के विरुद्ध क्रिटिकल डैमेज',
+  'buff.value.36': 'खिलाड़ियों से डैमेज में कमी',
+  'buff.value.37': 'खिलाड़ियों के विरुद्ध डैमेज',
+  'buff.value.38': 'खिलाड़ियों के विरुद्ध क्रिटिकल डैमेज',
 } satisfies Partial<Record<keyof typeof en, string>>;

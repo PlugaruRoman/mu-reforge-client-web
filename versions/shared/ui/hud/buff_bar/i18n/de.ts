@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Eisresistenz',
   'buff.value.29': 'Blitzresistenz',
   'buff.value.30': 'Fluchschaden',
+  'buff.value.34': 'Schaden gegen Monster',
+  'buff.value.35': 'Kritischer Schaden gegen Monster',
+  'buff.value.36': 'Schadensreduktion gegen Spieler',
+  'buff.value.37': 'Schaden gegen Spieler',
+  'buff.value.38': 'Kritischer Schaden gegen Spieler',
 } satisfies Partial<Record<keyof typeof en, string>>;

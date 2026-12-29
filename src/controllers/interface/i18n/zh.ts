@@ -196,7 +196,7 @@ export default {
   'item.opt380.attackRate': '攻击成功率增加 +{value}',
   'item.opt380.damage': '追加伤害 +{value}',
   'item.opt380.defenseRate': '防御成功率增加 +{value}',
-  'item.opt380.defense': '防御力 +{value}',
+  'item.opt380.defense': '受到玩家伤害 -{value}%',
   'item.opt380.maxHp': '最大生命增加 +{value}',
   'item.opt380.maxSd': '最大SD增加 +{value}',
   'item.opt380.sdAuto': 'SD自动恢复',

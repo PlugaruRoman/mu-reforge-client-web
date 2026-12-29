@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'आक्रमण सफलता दर में बढ़त +{value}',
   'item.opt380.damage': 'अतिरिक्त नुकसान +{value}',
   'item.opt380.defenseRate': 'रक्षा सफलता दर में बढ़त +{value}',
-  'item.opt380.defense': 'रक्षा +{value}',
+  'item.opt380.defense': 'खिलाड़ियों से मिलने वाला डैमेज -{value}%',
   'item.opt380.maxHp': 'अधिकतम HP में बढ़त +{value}',
   'item.opt380.maxSd': 'अधिकतम SD में बढ़त +{value}',
   'item.opt380.sdAuto': 'SD की अपने आप रिकवरी',

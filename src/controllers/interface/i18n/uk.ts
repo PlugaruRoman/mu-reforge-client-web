@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Влучність +{value}',
   'item.opt380.damage': 'Додаткова шкода +{value}',
   'item.opt380.defenseRate': 'Шанс захисту +{value}',
-  'item.opt380.defense': 'Захист +{value}',
+  'item.opt380.defense': 'Шкода від гравців -{value}%',
   'item.opt380.maxHp': 'Максимум HP +{value}',
   'item.opt380.maxSd': 'Максимум SD +{value}',
   'item.opt380.sdAuto': 'Автовідновлення SD',

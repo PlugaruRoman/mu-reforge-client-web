@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Találati arány növelése +{value}',
   'item.opt380.damage': 'Kiegészítő sebzés +{value}',
   'item.opt380.defenseRate': 'Védési arány növelése +{value}',
-  'item.opt380.defense': 'Védelem +{value}',
+  'item.opt380.defense': 'Játékosoktól kapott sebzés -{value}%',
   'item.opt380.maxHp': 'Max. HP növelése +{value}',
   'item.opt380.maxSd': 'Max. SD növelése +{value}',
   'item.opt380.sdAuto': 'Automatikus SD-visszatöltés',

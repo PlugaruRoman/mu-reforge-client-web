@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Odolnost vůči ledu',
   'buff.value.29': 'Odolnost vůči blesku',
   'buff.value.30': 'Poškození kletbami',
+  'buff.value.34': 'Poškození proti monstrům',
+  'buff.value.35': 'Kritické poškození proti monstrům',
+  'buff.value.36': 'Snížení poškození od hráčů',
+  'buff.value.37': 'Poškození proti hráčům',
+  'buff.value.38': 'Kritické poškození proti hráčům',
 } satisfies Partial<Record<keyof typeof en, string>>;

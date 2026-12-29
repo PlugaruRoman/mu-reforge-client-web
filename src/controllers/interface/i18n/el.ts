@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Αύξηση ευστοχίας +{value}',
   'item.opt380.damage': 'Πρόσθετη ζημιά +{value}',
   'item.opt380.defenseRate': 'Αύξηση αποφυγής +{value}',
-  'item.opt380.defense': 'Άμυνα +{value}',
+  'item.opt380.defense': 'Ζημιά από παίκτες -{value}%',
   'item.opt380.maxHp': 'Αύξηση μέγ. HP +{value}',
   'item.opt380.maxSd': 'Αύξηση μέγ. SD +{value}',
   'item.opt380.sdAuto': 'Αυτόματη ανάκτηση SD',

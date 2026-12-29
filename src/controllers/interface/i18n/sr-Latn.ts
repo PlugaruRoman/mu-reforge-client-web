@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Povećanje preciznosti napada +{value}',
   'item.opt380.damage': 'Dodatna šteta +{value}',
   'item.opt380.defenseRate': 'Povećanje stope odbrane +{value}',
-  'item.opt380.defense': 'Odbrana +{value}',
+  'item.opt380.defense': 'Primljena šteta od igrača -{value}%',
   'item.opt380.maxHp': 'Povećanje maks. HP +{value}',
   'item.opt380.maxSd': 'Povećanje maks. SD +{value}',
   'item.opt380.sdAuto': 'Automatska obnova SD',

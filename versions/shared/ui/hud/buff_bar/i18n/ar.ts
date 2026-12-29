@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'مقاومة الجليد',
   'buff.value.29': 'مقاومة البرق',
   'buff.value.30': 'ضرر اللعنات',
+  'buff.value.34': 'الضرر ضد الوحوش',
+  'buff.value.35': 'الضرر الحرج ضد الوحوش',
+  'buff.value.36': 'تقليل الضرر من اللاعبين',
+  'buff.value.37': 'الضرر ضد اللاعبين',
+  'buff.value.38': 'الضرر الحرج ضد اللاعبين',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -49,4 +49,5 @@ export default {
   'charInfo.plateAddStatsTip': 'Viele Levelpunkte auf einmal verteilen oder den Server für dich verteilen lassen.',
   'charInfo.plateResetTip': 'Startet den Charakter auf einer niedrigeren Stufe neu und erhöht deine Resets um eins.',
   'charInfo.plateGrandResetTip': 'Tauscht eine volle Reihe Resets gegen einen Grand Reset und beginnt sie von vorn.',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash und Spiral Slash gegen Monster: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

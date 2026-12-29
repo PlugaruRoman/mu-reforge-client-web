@@ -196,7 +196,7 @@ export default {
   'item.opt380.attackRate': 'อัตราโจมตีโดน +{value}',
   'item.opt380.damage': 'ดาเมจเพิ่มเติม +{value}',
   'item.opt380.defenseRate': 'อัตราป้องกัน +{value}',
-  'item.opt380.defense': 'พลังป้องกัน +{value}',
+  'item.opt380.defense': 'ความเสียหายที่ได้รับจากผู้เล่น -{value}%',
   'item.opt380.maxHp': 'HP สูงสุด +{value}',
   'item.opt380.maxSd': 'SD สูงสุด +{value}',
   'item.opt380.sdAuto': 'ฟื้น SD อัตโนมัติ',

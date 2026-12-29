@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'افزایش نرخ موفقیت حمله +{value}',
   'item.opt380.damage': 'آسیب اضافی +{value}',
   'item.opt380.defenseRate': 'افزایش نرخ موفقیت دفاع +{value}',
-  'item.opt380.defense': 'دفاع +{value}',
+  'item.opt380.defense': 'آسیب دریافتی از بازیکنان -{value}%',
   'item.opt380.maxHp': 'افزایش حداکثر HP +{value}',
   'item.opt380.maxSd': 'افزایش حداکثر SD +{value}',
   'item.opt380.sdAuto': 'بازیابی خودکار SD',

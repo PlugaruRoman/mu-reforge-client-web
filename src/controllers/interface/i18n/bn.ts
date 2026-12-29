@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'আক্রমণ সাফল্যের হার বৃদ্ধি +{value}',
   'item.opt380.damage': 'অতিরিক্ত ক্ষতি +{value}',
   'item.opt380.defenseRate': 'প্রতিরক্ষা সাফল্যের হার বৃদ্ধি +{value}',
-  'item.opt380.defense': 'প্রতিরক্ষা +{value}',
+  'item.opt380.defense': 'খেলোয়াড়দের থেকে প্রাপ্ত ক্ষতি -{value}%',
   'item.opt380.maxHp': 'সর্বোচ্চ HP বৃদ্ধি +{value}',
   'item.opt380.maxSd': 'সর্বোচ্চ SD বৃদ্ধি +{value}',
   'item.opt380.sdAuto': 'SD স্বয়ংক্রিয় পুনরুদ্ধার',

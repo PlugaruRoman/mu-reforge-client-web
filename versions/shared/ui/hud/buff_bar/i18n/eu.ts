@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Izotzarekiko erresistentzia',
   'buff.value.29': 'Tximistarekiko erresistentzia',
   'buff.value.30': 'Madarikazio-kaltea',
+  'buff.value.34': 'Kaltea munstroen aurka',
+  'buff.value.35': 'Kalte kritikoa munstroen aurka',
+  'buff.value.36': 'Jokalarien kaltearen murrizketa',
+  'buff.value.37': 'Kaltea jokalarien aurka',
+  'buff.value.38': 'Kalte kritikoa jokalarien aurka',
 } satisfies Partial<Record<keyof typeof en, string>>;

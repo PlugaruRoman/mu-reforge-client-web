@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'حملے کی درستی میں اضافہ +{value}',
   'item.opt380.damage': 'اضافی نقصان +{value}',
   'item.opt380.defenseRate': 'بچاؤ کی شرح میں اضافہ +{value}',
-  'item.opt380.defense': 'دفاع +{value}',
+  'item.opt380.defense': 'کھلاڑیوں سے ملنے والا نقصان -{value}%',
   'item.opt380.maxHp': 'زیادہ سے زیادہ HP میں اضافہ +{value}',
   'item.opt380.maxSd': 'زیادہ سے زیادہ SD میں اضافہ +{value}',
   'item.opt380.sdAuto': 'SD کی خودکار بحالی',

@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Αντίσταση στον πάγο',
   'buff.value.29': 'Αντίσταση στον κεραυνό',
   'buff.value.30': 'Ζημιά κατάρας',
+  'buff.value.34': 'Ζημιά κατά τεράτων',
+  'buff.value.35': 'Κρίσιμη ζημιά κατά τεράτων',
+  'buff.value.36': 'Μείωση ζημιάς από παίκτες',
+  'buff.value.37': 'Ζημιά κατά παικτών',
+  'buff.value.38': 'Κρίσιμη ζημιά κατά παικτών',
 } satisfies Partial<Record<keyof typeof en, string>>;

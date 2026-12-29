@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'ต้านทานน้ำแข็ง',
   'buff.value.29': 'ต้านทานสายฟ้า',
   'buff.value.30': 'พลังคำสาป',
+  'buff.value.34': 'ความเสียหายต่อมอนสเตอร์',
+  'buff.value.35': 'ความเสียหายคริติคอลต่อมอนสเตอร์',
+  'buff.value.36': 'ลดความเสียหายจากผู้เล่น',
+  'buff.value.37': 'ความเสียหายต่อผู้เล่น',
+  'buff.value.38': 'ความเสียหายคริติคอลต่อผู้เล่น',
 } satisfies Partial<Record<keyof typeof en, string>>;

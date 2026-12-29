@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Resistensya sa yelo',
   'buff.value.29': 'Resistensya sa kidlat',
   'buff.value.30': 'Curse damage',
+  'buff.value.34': 'Damage laban sa mga halimaw',
+  'buff.value.35': 'Critical damage laban sa mga halimaw',
+  'buff.value.36': 'Bawas sa damage mula sa mga player',
+  'buff.value.37': 'Damage laban sa mga player',
+  'buff.value.38': 'Critical damage laban sa mga player',
 } satisfies Partial<Record<keyof typeof en, string>>;

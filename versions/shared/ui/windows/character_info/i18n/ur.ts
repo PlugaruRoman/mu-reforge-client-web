@@ -47,4 +47,5 @@ export default {
   'charInfo.plateAddStatsTip': 'ایک ساتھ کئی لیول اپ پوائنٹس خرچ کریں، یا سرور کو آپ کے لیے خرچ کرنے دیں۔',
   'charInfo.plateResetTip': 'کردار کو کم لیول سے دوبارہ شروع کرتا ہے اور آپ کے ری سیٹ میں ایک جوڑتا ہے۔',
   'charInfo.plateGrandResetTip': 'ری سیٹ کی پوری باری کو ایک گرینڈ ری سیٹ سے بدلتا ہے، اور انہیں دوبارہ شروع کرتا ہے۔',
+  'charInfo.hintSlashesPvmPercent': 'راکشسوں کے خلاف Fire Slash اور Spiral Slash: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

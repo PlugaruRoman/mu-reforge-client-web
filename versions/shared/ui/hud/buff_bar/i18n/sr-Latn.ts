@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Otpornost na led',
   'buff.value.29': 'Otpornost na munju',
   'buff.value.30': 'Šteta od kletvi',
+  'buff.value.34': 'Šteta protiv čudovišta',
+  'buff.value.35': 'Kritična šteta protiv čudovišta',
+  'buff.value.36': 'Smanjenje štete od igrača',
+  'buff.value.37': 'Šteta protiv igrača',
+  'buff.value.38': 'Kritična šteta protiv igrača',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Resistenza al ghiaccio',
   'buff.value.29': 'Resistenza al fulmine',
   'buff.value.30': 'Danno da maledizione',
+  'buff.value.34': 'Danno contro i mostri',
+  'buff.value.35': 'Danno critico contro i mostri',
+  'buff.value.36': 'Riduzione del danno dai giocatori',
+  'buff.value.37': 'Danno contro i giocatori',
+  'buff.value.38': 'Danno critico contro i giocatori',
 } satisfies Partial<Record<keyof typeof en, string>>;

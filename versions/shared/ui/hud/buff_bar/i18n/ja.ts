@@ -38,4 +38,9 @@ export default {
   'buff.value.28': '氷耐性',
   'buff.value.29': '雷耐性',
   'buff.value.30': '呪いダメージ',
+  'buff.value.34': '対モンスターダメージ',
+  'buff.value.35': '対モンスタークリティカルダメージ',
+  'buff.value.36': '対プレイヤー被ダメージ減少',
+  'buff.value.37': '対プレイヤーダメージ',
+  'buff.value.38': '対プレイヤークリティカルダメージ',
 } satisfies Partial<Record<keyof typeof en, string>>;

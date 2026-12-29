@@ -197,7 +197,7 @@ export default {
   'item.opt380.attackRate': 'Точност на атаката +{value}',
   'item.opt380.damage': 'Допълнителни щети +{value}',
   'item.opt380.defenseRate': 'Точност на защитата +{value}',
-  'item.opt380.defense': 'Защита +{value}',
+  'item.opt380.defense': 'Получена щета от играчи -{value}%',
   'item.opt380.maxHp': 'Макс. HP +{value}',
   'item.opt380.maxSd': 'Макс. SD +{value}',
   'item.opt380.sdAuto': 'Автоматично възстановяване на SD',

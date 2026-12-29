@@ -38,4 +38,9 @@ export default {
   'buff.value.28': 'Buz direnci',
   'buff.value.29': 'Yıldırım direnci',
   'buff.value.30': 'Lanet hasarı',
+  'buff.value.34': 'Canavarlara karşı hasar',
+  'buff.value.35': 'Canavarlara karşı kritik hasar',
+  'buff.value.36': 'Oyunculardan gelen hasarın azaltılması',
+  'buff.value.37': 'Oyunculara karşı hasar',
+  'buff.value.38': 'Oyunculara karşı kritik hasar',
 } satisfies Partial<Record<keyof typeof en, string>>;

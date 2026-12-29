@@ -191,7 +191,7 @@ export default {
   'item.opt380.attackRate': 'Eraso-tasaren igoera +{value}',
   'item.opt380.damage': 'Kalte gehigarria +{value}',
   'item.opt380.defenseRate': 'Defentsa-tasaren igoera +{value}',
-  'item.opt380.defense': 'Defentsa +{value}',
+  'item.opt380.defense': 'Jokalariengandik jasotako kaltea -{value}%',
   'item.opt380.maxHp': 'HP maximoaren igoera +{value}',
   'item.opt380.maxSd': 'SD maximoaren igoera +{value}',
   'item.opt380.sdAuto': 'SD berreskuratze automatikoa',

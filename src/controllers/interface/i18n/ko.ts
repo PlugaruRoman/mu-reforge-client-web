@@ -196,7 +196,7 @@ export default {
   'item.opt380.attackRate': '공격 성공률 증가 +{value}',
   'item.opt380.damage': '추가 공격력 +{value}',
   'item.opt380.defenseRate': '방어 성공률 증가 +{value}',
-  'item.opt380.defense': '방어력 +{value}',
+  'item.opt380.defense': '플레이어에게 받는 데미지 -{value}%',
   'item.opt380.maxHp': '최대 HP 증가 +{value}',
   'item.opt380.maxSd': '최대 SD 증가 +{value}',
   'item.opt380.sdAuto': 'SD 자동 회복',
