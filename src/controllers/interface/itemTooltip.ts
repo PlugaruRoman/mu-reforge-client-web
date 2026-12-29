@@ -338,8 +338,8 @@ const REFORGE_WING_PERCENTAGES: Readonly<Record<number, readonly [number, number
   57: [45, 45],
   58: [54, 47],
   59: [54, 47],
-  66: [27, 28],
-  67: [28, 28],
+  66: [31, 28],
+  67: [33, 28],
 };
 
 function wingLines(out: Lines, def: ItemDef, level: number) {
@@ -348,7 +348,8 @@ function wingLines(out: Lines, def: ItemDef, level: number) {
     out.add(t('item.absorbDamage', { value: 12 + level * 2 }));
     out.add(t('item.increaseSpeed'));
   } else if (isSecondWing(def)) {
-    out.add(t('item.increaseDamage', { value: 32 + level }));
+    // Mu Reforge (FIX16G): the second wings start at 36 % (Wings.SecondWingDamageIncrease, update 476), 1 % a level.
+    out.add(t('item.increaseDamage', { value: 36 + level }));
     out.add(t('item.absorbDamage', { value: 25 + level * 2 }));
     out.add(t('item.increaseSpeed'));
   } else if (isThirdWing(def)) {
@@ -362,7 +363,8 @@ function wingLines(out: Lines, def: ItemDef, level: number) {
     out.add(t('item.absorbDamage', { value: absorb + level * 2 }));
     out.add(t('item.increaseSpeed'));
   } else if (isCapeOfLord(def) || isCapeOfFighter(def)) {
-    out.add(t('item.increaseDamage', { value: 20 + level * 2 }));
+    // Mu Reforge (FIX16G): both capes start at 25 % damage (Wings.SecondCapeDamageIncrease, update 476), 2 % a level.
+    out.add(t('item.increaseDamage', { value: 25 + level * 2 }));
     // Both capes absorb 25 % (Wings.SecondCapeDamageAbsorb, update 468), 2 % a level (WingsInitializerBase).
     out.add(t('item.absorbDamage', { value: 25 + level * 2 }));
   }
