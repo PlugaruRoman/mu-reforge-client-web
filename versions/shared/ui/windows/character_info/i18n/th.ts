@@ -49,5 +49,6 @@ export default {
   'charInfo.plateAddStatsTip': 'ใช้แต้มเลเวลอัปจำนวนมากในครั้งเดียว หรือให้เซิร์ฟเวอร์ใช้แทนคุณ',
   'charInfo.plateResetTip': 'เริ่มตัวละครใหม่ที่เลเวลต่ำลงและเพิ่มจำนวนรีเซ็ตหนึ่งครั้ง',
   'charInfo.plateGrandResetTip': 'แลกรีเซ็ตครบหนึ่งรอบเป็นแกรนด์รีเซ็ตหนึ่งครั้ง แล้วเริ่มนับใหม่',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash และ Spiral Slash ต่อมอนสเตอร์: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash และ Spiral Slash ต่อมอนสเตอร์: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash ต่อมอนสเตอร์: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

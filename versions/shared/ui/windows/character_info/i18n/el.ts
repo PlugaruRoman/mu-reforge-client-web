@@ -47,5 +47,6 @@ export default {
   'charInfo.plateAddStatsTip': 'Ξόδεψε πολλούς πόντους επιπέδου μαζί ή άφησε τον διακομιστή να τους ξοδέψει για σένα.',
   'charInfo.plateResetTip': 'Ξεκινά τον χαρακτήρα από χαμηλότερο επίπεδο και προσθέτει ένα στα reset σου.',
   'charInfo.plateGrandResetTip': 'Ανταλλάσσει μια πλήρη σειρά reset με ένα grand reset και τα ξεκινά ξανά.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash και Spiral Slash κατά τεράτων: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash και Spiral Slash κατά τεράτων: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash κατά τεράτων: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -49,5 +49,6 @@ export default {
   'charInfo.plateAddStatsTip': 'Spendi molti punti livello in una volta, o lascia che li spenda il server per te.',
   'charInfo.plateResetTip': 'Fa ripartire il personaggio da un livello più basso e aggiunge uno ai tuoi reset.',
   'charInfo.plateGrandResetTip': 'Scambia una serie completa di reset con un grand reset e li fa ripartire.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash e Spiral Slash contro i mostri: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash e Spiral Slash contro i mostri: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash contro i mostri: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -49,5 +49,6 @@ export default {
   'charInfo.plateAddStatsTip': 'Cheltuie multe puncte de nivel deodată sau lasă serverul să le cheltuie pentru tine.',
   'charInfo.plateResetTip': 'Reia personajul de la un nivel mai mic și adaugă unu la numărul de reseturi.',
   'charInfo.plateGrandResetTip': 'Schimbă o serie completă de reseturi pe un grand reset și le reia de la capăt.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash și Spiral Slash împotriva monștrilor: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash și Spiral Slash împotriva monștrilor: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash împotriva monștrilor: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

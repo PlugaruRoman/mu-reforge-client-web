@@ -47,5 +47,6 @@ export default {
   'charInfo.plateAddStatsTip': 'Wydaj wiele punktów poziomu naraz albo pozwól, by serwer wydał je za ciebie.',
   'charInfo.plateResetTip': 'Zaczyna postać od nowa na niższym poziomie i dodaje jeden do licznika resetów.',
   'charInfo.plateGrandResetTip': 'Wymienia pełną serię resetów na jeden wielki reset i zaczyna je od nowa.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash i Spiral Slash przeciw potworom: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash i Spiral Slash przeciw potworom: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash przeciw potworom: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

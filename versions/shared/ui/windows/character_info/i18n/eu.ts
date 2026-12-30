@@ -47,5 +47,6 @@ export default {
   'charInfo.plateAddStatsTip': 'Gastatu maila-puntu asko batera, edo utzi zerbitzariari zure ordez gastatzen.',
   'charInfo.plateResetTip': 'Pertsonaia maila baxuago batetik hasten du berriz eta reset bat gehitzen dizu.',
   'charInfo.plateGrandResetTip': 'Reset sorta oso bat grand reset baten truke aldatzen du, eta berriz hasten ditu.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash eta Spiral Slash munstroen aurka: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash eta Spiral Slash munstroen aurka: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash munstroen aurka: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

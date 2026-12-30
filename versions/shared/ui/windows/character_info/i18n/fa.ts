@@ -47,5 +47,6 @@ export default {
   'charInfo.plateAddStatsTip': 'امتیازهای زیادی را یک‌جا خرج کن یا بگذار سرور به جای تو خرجشان کند.',
   'charInfo.plateResetTip': 'شخصیت را از سطح پایین‌تری دوباره شروع می‌کند و یکی به تعداد ریست‌هایت اضافه می‌کند.',
   'charInfo.plateGrandResetTip': 'یک دور کامل ریست را با یک ریست بزرگ عوض می‌کند و آن‌ها را از نو شروع می‌کند.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash و Spiral Slash علیه هیولاها: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash و Spiral Slash علیه هیولاها: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash علیه هیولاها: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -44,6 +44,7 @@ const en = {
   'charInfo.hintSkillsEnergy': 'Its spells (Evil Spirit, Hellfire, Inferno, Mana Rays, Gigantic Storm): +{value} per hit',
   'charInfo.hintSpiralSlashPercent': 'Spiral Slash damage: +{value}%',
   'charInfo.hintSlashesPvmPercent': 'Against monsters: Fire Slash +{fire}%, Spiral Slash +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Against monsters: Fire Slash +{value}%',
   'charInfo.hintAgilitySkillPercent': 'Fire Slash, Flame Strike damage: +{value}% (Power Slash +{power}%)',
   'charInfo.hintAttackRate': 'Attack rate: +{pvm} (PvM) / +{pvp} (PvP)',
   'charInfo.hintDefense': 'Defense: +{value}',

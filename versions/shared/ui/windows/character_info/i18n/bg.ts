@@ -49,5 +49,6 @@ export default {
   'charInfo.plateAddStatsTip': 'Разпредели много точки наведнъж или остави сървъра да го направи вместо теб.',
   'charInfo.plateResetTip': 'Започва героя отначало на по-ниско ниво и добавя едно към броя ресети.',
   'charInfo.plateGrandResetTip': 'Заменя пълна серия ресети с един гранд ресет и ги започва отново.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash и Spiral Slash срещу чудовища: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash и Spiral Slash срещу чудовища: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash срещу чудовища: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

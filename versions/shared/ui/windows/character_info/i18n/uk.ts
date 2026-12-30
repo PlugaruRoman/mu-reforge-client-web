@@ -47,5 +47,6 @@ export default {
   'charInfo.plateAddStatsTip': 'Розподіли багато очок одразу або дозволь серверу робити це за тебе.',
   'charInfo.plateResetTip': 'Починає персонажа заново з меншого рівня й додає один ресет.',
   'charInfo.plateGrandResetTip': 'Міняє повне коло ресетів на один гранд-ресет і починає їх заново.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash і Spiral Slash проти монстрів: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash і Spiral Slash проти монстрів: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash проти монстрів: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

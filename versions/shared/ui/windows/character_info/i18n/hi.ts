@@ -47,5 +47,6 @@ export default {
   'charInfo.plateAddStatsTip': 'एक साथ कई लेवल अप पॉइंट खर्च करें, या सर्वर को आपके लिए खर्च करने दें।',
   'charInfo.plateResetTip': 'चरित्र को निचले लेवल से फिर शुरू करता है और आपकी रीसेट गिनती में एक जोड़ता है।',
   'charInfo.plateGrandResetTip': 'रीसेट की पूरी श्रृंखला को एक ग्रैंड रीसेट से बदलता है, और उन्हें फिर से शुरू करता है।',
-  'charInfo.hintSlashesPvmPercent': 'राक्षसों के विरुद्ध Fire Slash और Spiral Slash: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'राक्षसों के विरुद्ध Fire Slash और Spiral Slash: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'राक्षसों के विरुद्ध Fire Slash: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

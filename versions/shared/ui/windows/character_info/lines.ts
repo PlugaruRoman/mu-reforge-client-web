@@ -81,6 +81,8 @@ export function gladiatorStatHint(stat: HintStat, value: number, classFactor: nu
   // (BuildIdentitySkillScaling.PvmSchoolTerms).
   if (stat === 'str') lines.push(t('charInfo.hintSlashesPvmPercent', { fire: Math.trunc((value * 100) / 10000), spiral: Math.trunc((value * 100) / 16000) }));
   if (stat === 'agi') lines.push(t('charInfo.hintAgilitySkillPercent', { value: Math.trunc((value * 100) / 16000), power: Math.trunc((value * 100) / 40000) }));
+  // R26 (server 3e0bc8e18): against monsters agility takes 1 / 80000 back out of Fire Slash, a net agility / 20000.
+  if (stat === 'agi') lines.push(t('charInfo.hintFireSlashAgilityPvm', { value: Math.trunc((value * 100) / 20000) }));
   if (stat === 'str' || stat === 'agi') lines.push(t('charInfo.hintAttackRate', { pvm: attackRatePvm(base, only), pvp: attackRatePvp(base, only) }));
   // Stats.DefenseFinal is half of the stat defense.
   if (stat === 'agi' || stat === 'vit') lines.push(t('charInfo.hintDefense', { value: Math.trunc(defenseBase(base, only) / 2) }));

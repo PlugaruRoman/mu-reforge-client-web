@@ -47,5 +47,6 @@ export default {
   'charInfo.plateAddStatsTip': '一次分配大量升級點數，或讓伺服器替你分配。',
   'charInfo.plateResetTip': '讓角色從較低等級重新開始，並使重置次數加一。',
   'charInfo.plateGrandResetTip': '用一整輪重置換取一次大重置，並重新開始計算。',
-  'charInfo.hintSlashesPvmPercent': '對怪物 Fire Slash、Spiral Slash：+{value}%',
+  'charInfo.hintSlashesPvmPercent': '對怪物 Fire Slash、Spiral Slash：+{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': '對怪物 Fire Slash：+{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

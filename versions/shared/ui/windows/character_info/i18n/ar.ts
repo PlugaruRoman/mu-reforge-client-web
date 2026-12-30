@@ -47,5 +47,6 @@ export default {
   'charInfo.plateAddStatsTip': 'أنفق نقاط ترقية كثيرة دفعة واحدة، أو دع الخادم ينفقها عنك.',
   'charInfo.plateResetTip': 'يعيد الشخصية إلى مستوى أدنى ويضيف واحدًا إلى عدد إعاداتك.',
   'charInfo.plateGrandResetTip': 'يستبدل سلسلة كاملة من الإعادات بإعادة كبرى واحدة، ثم يبدأها من جديد.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash و Spiral Slash ضد الوحوش: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash و Spiral Slash ضد الوحوش: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash ضد الوحوش: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;

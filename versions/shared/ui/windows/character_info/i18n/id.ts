@@ -47,5 +47,6 @@ export default {
   'charInfo.plateAddStatsTip': 'Gunakan banyak poin naik level sekaligus, atau biarkan server menggunakannya untukmu.',
   'charInfo.plateResetTip': 'Memulai ulang karakter di level lebih rendah dan menambah satu jumlah reset-mu.',
   'charInfo.plateGrandResetTip': 'Menukar satu putaran penuh reset dengan satu grand reset, lalu memulainya lagi.',
-  'charInfo.hintSlashesPvmPercent': 'Fire Slash dan Spiral Slash terhadap monster: +{value}%',
+  'charInfo.hintSlashesPvmPercent': 'Fire Slash dan Spiral Slash terhadap monster: +{fire}% / +{spiral}%',
+  'charInfo.hintFireSlashAgilityPvm': 'Fire Slash terhadap monster: +{value}%',
 } satisfies Partial<Record<keyof typeof en, string>>;
