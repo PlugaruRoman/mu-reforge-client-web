@@ -56,16 +56,21 @@ export function entranceFacts(tiers: readonly EventTier[], hero: EventHero): Fac
   const at = preferredTier(tiers, hero);
   if (at < 0) return [];
   const ranges = tiers.map(tier => entranceLevels(tier, hero.special));
-  const max = Math.max(...ranges.map(r => r.max));
+  // The master tiers have no levels of their own (0 - 400): they count only when there is no other.
+  const open = ranges.filter((_, i) => !tiers[i].masterOnly);
+  const shown = open.length ? open : ranges;
+  const max = Math.max(...shown.map(r => r.max));
   if (max === 0) return [];
-  const facts: Fact[] = [{ label: t('eventTimer.fact.level'), value: `${Math.min(...ranges.map(r => r.min))} - ${max}` }];
+  const facts: Fact[] = [{ label: t('eventTimer.fact.level'), value: `${Math.min(...shown.map(r => r.min))} - ${max}` }];
   const tier = tiers[at];
   const own = ranges[at];
   const fits = tierFits(tier, hero);
   if (!fits || tiers.length > 1) {
     facts.push({
       label: t('eventTimer.fact.forYou'),
-      value: fits ? t('eventTimer.ownTier', { n: tier.level, min: own.min, max: own.max }) : t('eventTimer.noTier'),
+      value: !fits ? t('eventTimer.noTier')
+        : tier.masterOnly ? t('eventTimer.ownMasterTier', { n: tier.level })
+        : t('eventTimer.ownTier', { n: tier.level, min: own.min, max: own.max }),
     });
   }
   if (tier.ticket && known(tier.ticket.group, tier.ticket.num)) {

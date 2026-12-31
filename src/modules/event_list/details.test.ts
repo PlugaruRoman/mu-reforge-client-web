@@ -137,11 +137,11 @@ describe('the rules of the details', () => {
   const level = (n: number, min: number, max: number, masterOnly = false): EventTier => ({
     level: n, minLevel: min, maxLevel: max, minSpecialLevel: min - 10, maxSpecialLevel: max - 10, masterOnly, ticket: null, entranceFee: 0, dailyLimit: 0, loots: [],
   });
-  const tiers = [level(1, 20, 100), level(2, 101, 200), level(3, 201, 400), level(4, 400, 400, true)];
+  const tiers = [level(1, 20, 100), level(2, 101, 200), level(3, 201, 400), level(4, 0, 400, true)];
 
   it('opens on the level that fits the hero', () => {
     const pick = (hero: number, special = false, master = false) => preferredTier(tiers, { level: hero, special, master });
-    expect([pick(150), pick(95, true), pick(400), pick(400, false, true), pick(5)]).toEqual([1, 1, 2, 2, 0]);
+    expect([pick(150), pick(95, true), pick(400), pick(400, false, true), pick(30, false, true), pick(5)]).toEqual([1, 1, 2, 3, 3, 0]);
     expect(preferredTier([], { level: 1, special: false, master: false })).toBe(-1);
     expect(preferredTier(tiers.slice(0, 2), { level: 300, special: false, master: false })).toBe(1);
   });

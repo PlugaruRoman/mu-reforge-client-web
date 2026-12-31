@@ -107,6 +107,7 @@ export default {
   'eventTimer.fact.level': 'Уровень для входа',
   'eventTimer.fact.forYou': 'Для вас',
   'eventTimer.ownTier': '№ {n}  (уровень {min} - {max})',
+  'eventTimer.ownMasterTier': '№ {n}  (мастер-класс)',
   'eventTimer.noTier': 'Не для вашего уровня',
   'eventTimer.fact.ticket': 'Билет',
   'eventTimer.fact.fee': 'Плата за вход',

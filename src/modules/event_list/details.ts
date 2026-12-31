@@ -329,8 +329,8 @@ export function tierFits(tier: EventTier, hero: EventHero): boolean {
 }
 
 /**
- * The tier the window opens on: the highest that fits, a master tier only when no other does (as the server
- * picks). Without one the last tier the hero has outgrown, or the first. -1 without tiers.
+ * The tier the window opens on: the master tier for a master class, as the NPC of the event offers it, or else the
+ * highest that fits. Without one the last tier the hero has outgrown, or the first. -1 without tiers.
  */
 export function preferredTier(tiers: readonly EventTier[], hero: EventHero): number {
   let best = -1;
@@ -345,7 +345,7 @@ export function preferredTier(tiers: readonly EventTier[], hero: EventHero): num
       outgrown = i;
     }
   });
-  return [best, bestMaster, outgrown].find(i => i >= 0) ?? (tiers.length ? 0 : -1);
+  return [bestMaster, best, outgrown].find(i => i >= 0) ?? (tiers.length ? 0 : -1);
 }
 
 const CONDITION_ORDER: readonly number[] = [

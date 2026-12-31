@@ -105,6 +105,7 @@ const en = {
   'eventTimer.fact.level': 'Entrance level',
   'eventTimer.fact.forYou': 'For you',
   'eventTimer.ownTier': 'No. {n}  (level {min} - {max})',
+  'eventTimer.ownMasterTier': 'No. {n}  (master class)',
   'eventTimer.noTier': 'Not for your level',
   'eventTimer.fact.ticket': 'Ticket',
   'eventTimer.fact.fee': 'Entrance fee',
