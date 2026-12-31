@@ -1,8 +1,11 @@
 import { runInAction } from 'mobx';
+import { CastleSiegeGateCurrentStatePacket, CastleSiegeGateSwitchStatePacket } from '@versions/reforge/packets/ServerToClientPackets';
+import { playSfx } from '@/controllers/sound/sfx';
 import { EventBus } from '@/core/eventBus';
 import { Ecs } from '../../ecs/current';
 import { registerNpcClick } from '../npc_shop';
 import { readCaptureLine, readFighters, readRegistrationState, readSides, readWarps } from './codec';
+import { GateLever, setGateOpen } from './gate';
 import { FortSiege, HERALD_NUMBER } from './state';
 
 const map = () => Ecs.world?.mapIndex ?? -1;
@@ -37,10 +40,27 @@ export function installNet(): void {
     runInAction(() => FortSiege.setFighters(fighters));
   });
 
+  // The fortress gates outside the battle (S FortSiegePlugIn.PeaceGates.cs) speak the castle gate's packets.
+  EventBus.on('CastleSiegeGateSwitchState', packet => {
+    const p = new CastleSiegeGateSwitchStatePacket(packet);
+    if (p.Result === 1) runInAction(() => GateLever.show(p.GateId));
+  });
+  EventBus.on('CastleSiegeGateCurrentState', packet => {
+    const p = new CastleSiegeGateCurrentStatePacket(packet);
+    if (setGateOpen(p.GateId, p.IsOpen)) playSfx('Sound/battlecastle/oCDoorMove', null);
+  });
+  // The window closed with the request; the gate's own state came with 13.
+  EventBus.on('CastleSiegeGateOperateResponse', () => {});
+
   registerNpcClick(HERALD_NUMBER, npc => {
     FortSiege.openHerald(npc.netId);
     return true;
   });
 
-  EventBus.on('wsClosed', () => runInAction(() => FortSiege.reset()));
+  EventBus.on('wsClosed', () =>
+    runInAction(() => {
+      FortSiege.reset();
+      GateLever.reset();
+    })
+  );
 }

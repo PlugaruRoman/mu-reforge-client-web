@@ -9,7 +9,7 @@ import { MuSpriteFrame } from '@/controllers/interface/components/mu_sprite';
 import { MuText, TEXT_COLOR } from '@/controllers/interface/components/mu_text';
 import { Doppelganger } from '@/modules/doppelganger';
 import { ImperialGuardian, PHASE_BATTLE, type GuardianBox } from '@/modules/imperial_guardian';
-import { FortSiege, HERALD_WINDOW } from '@/modules/fort_siege';
+import { FortSiege, GateLever, HERALD_WINDOW } from '@/modules/fort_siege';
 import { HeraldWindow } from './heraldWindow';
 import { useTick } from './useTick';
 import { NoticeBox, useStage } from './noticeBox';
@@ -238,9 +238,21 @@ export const ImperialGuardianHud = observer(() => (
   </>
 ));
 
+/** The gate lever of a fortress (`CGateSwitchWindow`): OK switches the gate, Cancel closes. */
+const GateLeverBox = observer(() =>
+  GateLever.gateId === null ? null : (
+    <NoticeBox
+      lines={[t('reforgeEvents.fort.gateTitle'), '', t(GateLever.gateOpen ? 'reforgeEvents.fort.gateClose' : 'reforgeEvents.fort.gateOpen')]}
+      onOk={() => GateLever.toggle()}
+      onCancel={() => GateLever.close()}
+    />
+  )
+);
+
 export const FortSiegeWindows = observer(() => (
   <>
     <CaptureLine />
+    <GateLeverBox />
     {MuWindows.isOpen(HERALD_WINDOW) && <HeraldWindow />}
   </>
 ));

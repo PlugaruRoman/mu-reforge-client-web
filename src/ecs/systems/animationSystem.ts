@@ -598,6 +598,15 @@ export const AnimationSystem: ISystemFactory = world => {
         // Killed but the Die clip has not started yet (death delay): freeze.
         if (entity.dying) continue;
 
+        // A gate that stands open: its opening clip once, then the last frame.
+        if (monsterAnimation.held !== undefined) {
+          modelObject.AnimationSpeed =
+            modelObject.actionPlaySpeed(monsterAnimation.held) ??
+            monsterPlaySpeed(monsterModelTypeOf(entity.npcType), monsterAnimation.held);
+          modelObject.playAction(monsterAnimation.held, false);
+          continue;
+        }
+
         const oneShot = MONSTER_ONE_SHOT_ACTIONS.has(monsterAnimation.action);
         if (
           oneShot &&

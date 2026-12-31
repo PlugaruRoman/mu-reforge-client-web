@@ -108,6 +108,11 @@ export const FortSiege = new (class _FortSiege {
     if (sides.length === 0) this.fighters = [];
   }
 
+  /** `IsBattleActive`: a battle runs on the hero's map. */
+  battleOn(map: number): boolean {
+    return this.sides.length > 0 && this.sidesMap === map;
+  }
+
   setFighters(fighters: Fighter[]): void {
     this.fighters = fighters;
   }

@@ -122,4 +122,7 @@ export default {
   'reforgeEvents.fort.bonusExp': '+{n}% опыта',
   'reforgeEvents.fort.bonusDrop': '+{n}% дропа и зена',
   'reforgeEvents.fort.zenTax': '{n}% чужого зена оттуда',
+  'reforgeEvents.fort.gateTitle': 'Рычаг ворот крепости',
+  'reforgeEvents.fort.gateOpen': 'Ворота закрыты. Открыть их?',
+  'reforgeEvents.fort.gateClose': 'Ворота открыты. Закрыть их?',
 } satisfies Partial<Record<keyof typeof en, string>>;

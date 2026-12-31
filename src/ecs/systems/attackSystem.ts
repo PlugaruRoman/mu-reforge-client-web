@@ -40,6 +40,7 @@ import { isOn } from '../../controllers/fidelity';
 import { isSliding } from './positionSlideSystem';
 import { isSanctuaryMap } from '../../modules/sanctuary';
 import { isTvtEnemy, mayAttackInTvt, structureReach } from '../../modules/tvt';
+import { mayAttackFortGate } from '../../modules/fort_siege';
 
 /**
  * Left-click basic attack (`Action()` MOVEMENT_ATTACK, ZzzInterface.cpp:3283-3356):
@@ -145,6 +146,8 @@ export function isAttackableEntity(
   if (isNpcOrTrapType(e.npcType)) return false;
   // MU Reforge: the towers, nexuses and minions of the hero's own Team vs Team side, or not open yet.
   if (!mayAttackInTvt(e.npcType, e.netId)) return false;
+  // MU Reforge: a fortress gate only during the battle.
+  if (!mayAttackFortGate(e.npcType)) return false;
 
   const player = world.playerEntity;
   if (player?.attributeSystem.isAboveZero('inSafeZone')) return false;

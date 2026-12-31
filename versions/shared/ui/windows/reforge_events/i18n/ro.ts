@@ -122,4 +122,7 @@ export default {
   'reforgeEvents.fort.bonusExp': '+{n}% EXP',
   'reforgeEvents.fort.bonusDrop': '+{n}% item drops and zen',
   'reforgeEvents.fort.zenTax': "{n}% of the others' zen there",
+  'reforgeEvents.fort.gateTitle': 'Maneta porții fortăreței',
+  'reforgeEvents.fort.gateOpen': 'Poarta este închisă. O deschizi?',
+  'reforgeEvents.fort.gateClose': 'Poarta este deschisă. O închizi?',
 } satisfies Partial<Record<keyof typeof en, string>>;

@@ -226,6 +226,8 @@ export type Entity = Partial<{
   ball: { height: number; gravity: number; spinX: number; spinZ: number; ticks: number };
   monsterAnimation: {
     action: MonsterActionType;
+    /** A clip played once whose last frame stays, before `action`: an open fortress gate. */
+    held?: MonsterActionType;
   };
   /**
    * Death state (the original's c->Dead / c->Rot / o->Alpha, ZzzCharacter.cpp:3105,3958).

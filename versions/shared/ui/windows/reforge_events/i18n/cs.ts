@@ -122,4 +122,7 @@ export default {
   'reforgeEvents.fort.bonusExp': '+{n}% EXP',
   'reforgeEvents.fort.bonusDrop': '+{n}% item drops and zen',
   'reforgeEvents.fort.zenTax': "{n}% of the others' zen there",
+  'reforgeEvents.fort.gateTitle': 'Fortress gate lever',
+  'reforgeEvents.fort.gateOpen': 'The gate is closed. Open it?',
+  'reforgeEvents.fort.gateClose': 'The gate is open. Close it?',
 } satisfies Partial<Record<keyof typeof en, string>>;
