@@ -87,7 +87,7 @@ describe('the Event Timer timetable (EventTimerEntries.cpp)', () => {
     expect(entry('centaurBosses').timetable.times).toEqual([9 * 60 + 31, 21 * 60 + 31]);
   });
 
-  it('has the tier 1 to 3 and Golden runs of S update 465, the White Wizard of 455', () => {
+  it('has the tier 1 to 3 runs of S update 465, the Golden runs of 481, the White Wizard of 455', () => {
     const starts = (id: string) => {
       const found: number[] = [];
       for (let m = 0; m < 1440; m++) {
@@ -100,7 +100,7 @@ describe('the Event Timer timetable (EventTimerEntries.cpp)', () => {
     expect(starts('icarusOverlord')).toEqual([0, 8, 16].map(h => h * 60 + 35));
     expect(starts('blueAlien')).toEqual([6, 14, 22].map(h => h * 60 + 35));
     expect(starts('demonBull')).toEqual([11, 21].map(h => h * 60 + 33));
-    expect(starts('goldenInvasion')).toEqual([2, 13, 17].map(h => h * 60 + 45));
+    expect(starts('goldenInvasion')).toEqual([2, 17].map(h => h * 60 + 45));
     expect(starts('whiteWizard')).toEqual([12, 15, 18, 21].map(h => h * 60 + 40));
   });
 

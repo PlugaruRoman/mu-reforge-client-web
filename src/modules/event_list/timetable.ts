@@ -104,8 +104,8 @@ export const TIMER_ENTRIES: readonly TimerEntry[] = [
   row('castleSiege', 'castle_siege', [13, 11], [DetailsKind.Scheduled, 4], 'valleyOfLoren', 'events', weekly(SUNDAY, [at(15, 0)], 60)),
   row('olympiad', 'olympiad', [14, 23], [DetailsKind.Scheduled, 5], 'lorencia', 'events', weekly(SATURDAY, [at(16, 0)], 180)),
   row('fortSiege', 'fort_siege', [14, 180], [DetailsKind.Scheduled, 6], 'fortSiegeWhere', 'events', weekly(TUESDAY, [at(16, 0)], 60, 1 << FRIDAY)),
-  // Moss the Gambler (S MossMerchantConfiguration): 30 minutes in Elbeland, four times a day.
-  row('moss', 'moss', [14, 54], [DetailsKind.Scheduled, 7], 'elbeland', 'events', dailyAt([at(2, 15), at(8, 15), at(14, 15), at(20, 15)], 30)),
+  // Moss the Gambler (S MossMerchantConfiguration): 30 minutes in Elbeland, three times a day.
+  row('moss', 'moss', [14, 54], [DetailsKind.Scheduled, 7], 'elbeland', 'events', dailyAt([at(8, 15), at(14, 15), at(20, 15)], 30)),
   // The bosses come in waves, a few minutes apart by tier, so one party cannot take them all.
   // Tier 1 every 6 hours, tier 2 every 8, tier 3 10 hours apart, tier 4 every 12 (S update 465).
   row('icarusOverlord', 'icarus_overlord', [14, 67], [DetailsKind.Invasion, 5], 'icarus', 'bosses', every(480, at(0, 35), 60), 5),
@@ -115,7 +115,7 @@ export const TIMER_ENTRIES: readonly TimerEntry[] = [
   row('pharaoh', 'pharaoh', [13, 49], [DetailsKind.Invasion, 10], 'karutan', 'bosses', dailyAt([at(9, 33), at(19, 33)], 90), 10),
   row('harpyQueen', 'harpy_queen', [13, 53], [DetailsKind.Invasion, 6], 'kanturuRelics', 'bosses', every(480, at(2, 35), 60), 6),
   row('malgruth', 'malgruth', [14, 17], [DetailsKind.Invasion, 2], 'lostTower', 'bosses', every(360, at(1, 37), 40), 2),
-  row('goldenInvasion', 'golden_invasion', [14, 11, 8], [DetailsKind.Invasion, 20], 'townsAndFields', 'invasions', dailyAt([at(2, 45), at(13, 45), at(17, 45)], 30), 20),
+  row('goldenInvasion', 'golden_invasion', [14, 11, 8], [DetailsKind.Invasion, 20], 'townsAndFields', 'invasions', dailyAt([at(2, 45), at(17, 45)], 30), 20),
   row('roshan', 'roshan', [14, 66], [DetailsKind.Invasion, 7], 'aida', 'bosses', every(480, at(4, 35), 60), 7),
   row('lordOfDarkness', 'lord_of_darkness', [14, 68], [DetailsKind.Invasion, 3], 'atlans', 'bosses', every(360, at(4, 37), 40), 3),
   row('demonBull', 'demon_bull', [13, 35], [DetailsKind.Invasion, 11], 'crywolf', 'bosses', dailyAt([at(11, 33), at(21, 33)], 90), 11),
@@ -126,8 +126,8 @@ export const TIMER_ENTRIES: readonly TimerEntry[] = [
   row('lordOfKundun', 'lord_of_kundun', [14, 29], [DetailsKind.Invasion, 13], 'swampOfPeace', 'bosses', dailyAt([at(7, 31), at(19, 31)], 120), 13),
   row('centaurBosses', 'centaur_bosses', [13, 2], [DetailsKind.Invasion, 12], 'raklion', 'bosses', dailyAt([at(9, 31), at(21, 31)], 120), 12),
   row('selupan', 'selupan', [13, 8], [DetailsKind.Invasion, 14], 'raklionBossRoom', 'bosses', dailyAt([at(5, 31), at(17, 31)], 120), 14),
-  // The weekly guild boss (S GameLogic/Ignaroth): Friday 22:00 in Moldova, 20:00 UTC in winter (the table has no
-  // summer time). The Ashen Gate is open up to 25 minutes, then the dragon is awake for two hours.
+  // The weekly guild boss (S GameLogic/Ignaroth): Friday 20:00 UTC (no summer time).
+  // The Ashen Gate is open up to 25 minutes, then the dragon is awake for two hours.
   row('ignaroth', 'ignaroth', [13, 200], [DetailsKind.WeeklyBoss, 773], 'ignarothNest', 'bosses', weekly(FRIDAY, [at(20, 0)], 145)),
   // The second weekly boss (S GameLogic/Vharzul): Wednesday 20:00 UTC (no summer time). The Crimson Portal in Tarkan is
   // open for as long as Vharzul lives, two hours at most.
