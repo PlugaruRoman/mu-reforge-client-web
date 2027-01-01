@@ -18,6 +18,7 @@ plug-ins: the `...Extended` packets and the 5-15 byte `ItemSerializerExtended` i
 - `packets` (`packets/index.ts`): `ServerToClientPackets`, `ClientToServerPackets`,
   `ConnectServerPackets`, `ChangeMapServerInfoPacket`, `REPLACED_BY_EXTENDED` and `SAME_FRAME`.
 - `packets/healthStatus.ts`: `ShowHealthStatusPacket`, the hand-written C1 ED 01.
+- `packets/bossSkill.ts`: `ShowBossSkillPacket`, the hand-written C1 ED 0C, read by `boss_zones`.
 - `packets/requestsState.ts`: `RequestsStatePacket`, the hand-written C1 E4 01 (requests allowed), read by
   `reforge_hud`.
 - `packets/eventPackets.ts`: the hand-written event frames (C2 CC 01 invasion status, C1 E2 01 / 02

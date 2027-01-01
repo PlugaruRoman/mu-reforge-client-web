@@ -34,4 +34,5 @@ export const REFORGE_ONLY_MODULES: readonly string[] = [
   'guild_browser',
   'party_search',
   'missions',
+  'boss_zones',
 ];

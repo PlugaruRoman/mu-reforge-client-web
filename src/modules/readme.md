@@ -61,6 +61,7 @@ Controllers, ECS systems and `app/boot.tsx` add theirs at runtime, after the mod
 
 ## The modules
 - [band](band/readme.md): instruments and band play from MIDI files, relayed by the proxy.
+- [boss_zones](boss_zones/readme.md): the ground zones of Mu Reforge's boss skills (ED 0C).
 - [chaos_mix](chaos_mix/readme.md): chaos machine packets; state in `Economy`.
 - [character_select](character_select/readme.md): create / delete answers, line-up layout, backdrop.
 - [chat](chat/readme.md): chat packets, log model, notices, `/` commands, item links, emojis.

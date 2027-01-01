@@ -13,6 +13,7 @@ import { ClientToServerPackets as generatedRequests } from './ClientToServerPack
 import { ChangeMapServerInfoPacket } from '../../season6/packets/mapServerMove';
 import { PingRelayPacket } from '../../season6/packets/pingRelay';
 import { ShowHealthStatusPacket } from './healthStatus';
+import { ShowBossSkillPacket } from './bossSkill';
 import { BuffValuesPacket, ClassDamageFactorPacket, SkillDamagePacket } from './buffValues';
 import { MarketStoreCurrenciesPacket } from './marketStoreCurrencies';
 import { EVENT_PACKETS } from './eventPackets';
@@ -81,7 +82,7 @@ const keep = (p: { Name: string }) =>
  * band module would read as a performer's Start / Stop; `band` is in `modulesOff` (../index.ts). FB 01 / 02 are
  * our Missions (`./missions.ts`), so our proxy runs `PING=off` and no ping relay frame arrives.
  */
-export const ServerToClientPackets = [...generated.filter(keep), ChangeMapServerInfoPacket, PingRelayPacket, ShowHealthStatusPacket, BuffValuesPacket, ClassDamageFactorPacket, SkillDamagePacket, ...EVENT_PACKETS, ...SYSTEM_PACKETS, ...ACCOUNT_SYSTEM_PACKETS, ...ITEM_COLLECTION_PACKETS, MarketStoreCurrenciesPacket, ...CASH_SHOP_PACKETS, ...QUEST_BOARD_PACKETS, ...PARTY_SEARCH_PACKETS, ...GUILD_BROWSER_PACKETS, ...GUILD_LEVEL_PACKETS, ...MISSION_PACKETS];
+export const ServerToClientPackets = [...generated.filter(keep), ChangeMapServerInfoPacket, PingRelayPacket, ShowHealthStatusPacket, ShowBossSkillPacket, BuffValuesPacket, ClassDamageFactorPacket, SkillDamagePacket, ...EVENT_PACKETS, ...SYSTEM_PACKETS, ...ACCOUNT_SYSTEM_PACKETS, ...ITEM_COLLECTION_PACKETS, MarketStoreCurrenciesPacket, ...CASH_SHOP_PACKETS, ...QUEST_BOARD_PACKETS, ...PARTY_SEARCH_PACKETS, ...GUILD_BROWSER_PACKETS, ...GUILD_LEVEL_PACKETS, ...MISSION_PACKETS];
 export const ClientToServerPackets = generatedRequests.filter(keep);
 export { ChangeMapServerInfoPacket };
 export { ConnectServerPackets } from './ConnectServerPackets';

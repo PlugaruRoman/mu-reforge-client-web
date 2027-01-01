@@ -17,6 +17,7 @@ import { blurLayer } from './blur';
 import { tailsLayer } from './tails';
 import { ringLayer } from './ring';
 import { pathLayer } from './path';
+import { bossZonesLayer } from './bossZones';
 import { auraLayer } from './aura';
 import { burstsLayer } from './bursts';
 import { itemAuraLayer } from './itemAura';
@@ -62,6 +63,7 @@ export const EFFECT_LAYERS = [
   raysLayer,
   blurLayer,
   tailsLayer,
+  bossZonesLayer, // spawns into the ring, the particles and the quake
   ringLayer,
   pathLayer,
   homingLayer, // reads its centre (a body) only

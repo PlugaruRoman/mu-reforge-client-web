@@ -312,6 +312,10 @@ static, which silently stops every other GreasedLine from rendering. The public 
 setter throws on null, and a throw from a release froze the render loop (the Drain Life "hang"),
 so the private `_colorsTexture` is cleared first. Used by `joint.ts`, `itemCrackle.ts`, `spiritSwarm.ts`.
 
+### bossZones.ts
+The zones of our server's boss skills, drawn from `modules/boss_zones/zones.ts`: one mesh and one draw per cast, vertex
+colours only.
+
 ### homing.ts
 Each joint starts `radius` out on the upper half sphere, gains `accel` a tick (`Velocity += 4`),
 turns on the centre (`MoveHumming`), loses light by `decay` and stamps a BITMAP_SHINY+1 on the
