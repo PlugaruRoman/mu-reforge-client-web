@@ -61,6 +61,13 @@ describe('master skills cast as the skill they replace', () => {
     expect(skillDefinition(434)?.damage).toBe(raw(427)?.damage);
   });
 
+  it('casts every rank of Drain Life as the area skill it is on the server', () => {
+    // Drain Life Mastery had no row in the chain: it went out as a TargetedSkill.
+    expect(shape(458)).toEqual(shape(214));
+    expect(shape(462)).toEqual(shape(214));
+    expect(shape(462)?.type).toBe('AreaSkillExplicitTarget');
+  });
+
   it('leaves the passive tree entries and the replaced skills alone', () => {
     expect(skillDefinition(334)).toBe(raw(334));
     expect(skillDefinition(41)).toBe(raw(41));

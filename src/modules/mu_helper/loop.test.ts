@@ -205,4 +205,49 @@ describe('updateMuHelperLoop', () => {
     expect(goesFor({ pickAllItems: true }, shield)).toBe(true);
     expect(goesFor({ pickSelectedItems: true }, shield)).toBe(false);
   });
+
+  /** The skill one tick casts at a monster next to a hero who owns `owned`. */
+  function attackTick(change: Record<string, unknown>, owned: number[], hp = 100): number {
+    on.module = true;
+    on.state.config = { ...defaultMuHelperConfig(), ...change };
+    HeroSkills.setSkillList(owned.map((number, index) => ({ index, number, level: 1 })));
+    HeroSkills.selectSkill(-1);
+    Hero.maxHP = 100;
+    Hero.currentHP = hp;
+    const monster = { netId: 7, npcType: 3, worldIndex: 0, transform: { pos: { x: 11, z: 10 } } };
+    const world = {
+      playerEntity: { transform: { pos: { x: 10, z: 10 } }, attributeSystem: { isAboveZero: () => false } },
+      mapIndex: 0,
+      castRequest: null,
+      pickupTarget: null,
+      getTerrainFlag: () => 0,
+      netObjsQuery: { entities: [monster] },
+      playersQuery: { entities: [] },
+    } as unknown as World;
+    on.helper.active = true;
+    updateMuHelperLoop(world, 0.3);
+    const cast = world.castRequest ? HeroSkills.currentSkill : 0;
+    on.helper.active = false;
+    updateMuHelperLoop(world, 0.3);
+    return cast;
+  }
+
+  it('hunts with the owned rank of Drain Life, up and down the master tree', () => {
+    const slot = { skills: [214, 0, 0], useDrainLife: false };
+    expect(attackTick(slot, [214])).toBe(214);
+    expect(attackTick(slot, [458])).toBe(458);
+    expect(attackTick(slot, [462])).toBe(462);
+    expect(attackTick({ ...slot, skills: [462, 0, 0] }, [214])).toBe(214);
+    expect(attackTick(slot, [215])).toBe(0);
+  });
+
+  it('opens the combo with the owned rank of Drain Life', () => {
+    expect(attackTick({ skills: [214, 215, 230], useCombo: true, useDrainLife: false }, [215, 230, 458])).toBe(458);
+  });
+
+  it('drains at low health with the owned rank, whatever the slots hold', () => {
+    const drain = { skills: [215, 0, 0], useDrainLife: true, healThreshold: 60 };
+    expect(attackTick(drain, [215, 462], 30)).toBe(462);
+    expect(attackTick(drain, [215, 462], 90)).toBe(215);
+  });
 });

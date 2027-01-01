@@ -18,7 +18,7 @@ import { ensureMuHelperWatching, MuHelperState, MuHelper } from './state';
 import type { MuHelperConfig } from './config';
 import { matchesFilteredItem } from './itemFilters';
 import { GameOptions } from '@/controllers/settings';
-import { skillDefinition } from '@versions/shared/skills/skillsDatabase';
+import { MASTER_REPLACES, skillDefinition } from '@versions/shared/skills/skillsDatabase';
 
 /**
  * The MU Helper automation loop, ported from `CMuHelper` (MuHelper.cpp). It
@@ -149,6 +149,28 @@ function entityTile(e: Entity): Point {
 
 function isLearned(num: number): boolean {
   return num > 0 && HeroSkills.skills.some(s => s.number === num);
+}
+
+function isUpgradeOf(num: number, lower: number): boolean {
+  for (let n = MASTER_REPLACES[num]; n !== undefined; n = MASTER_REPLACES[n]) if (n === lower) return true;
+  return false;
+}
+
+/**
+ * The rank of a configured skill the hero owns, 0 when none (`ResolveOwnedSkillVariant`, `GetConfiguredSkill` on the
+ * server): a master skill takes the place of the one it replaces in the skill list, so a slot set to
+ * Drain Life found nothing once its Strengthener was learned - and the reverse after a master tree reset.
+ */
+function ownedRank(num: number): number {
+  if (num <= 0) return 0;
+  let best = isLearned(num) ? num : 0;
+  for (const s of HeroSkills.skills) {
+    if (isUpgradeOf(s.number, best || num)) best = s.number;
+  }
+  for (let n = MASTER_REPLACES[num]; !best && n !== undefined; n = MASTER_REPLACES[n]) {
+    if (isLearned(n)) best = n;
+  }
+  return best;
 }
 
 /** `(life * 100 + max - 1) / max` - the original's ceiling percent. */
@@ -344,13 +366,10 @@ function recoverHealth(world: World, hero: Entity, config: MuHelperConfig): bool
     }
   }
 
-  if (
-    config.useDrainLife &&
-    isLearned(DRAIN_LIFE_SKILL) &&
-    hpPercent <= config.healThreshold
-  ) {
+  const drainSkill = config.useDrainLife ? ownedRank(DRAIN_LIFE_SKILL) : 0;
+  if (drainSkill > 0 && hpPercent <= config.healThreshold) {
     const target = nearestTarget(world, hero, distanceByRange(config.huntingRange));
-    if (target && castSkill(world, DRAIN_LIFE_SKILL, target)) return false;
+    if (target && castSkill(world, drainSkill, target)) return false;
   }
 
   if (config.useHealPotion && hpPercent <= config.potionThreshold) {
@@ -476,8 +495,8 @@ function selectAttackSkill(world: World, hero: Entity, config: MuHelperConfig): 
   );
 
   for (const index of [1, 2] as const) {
-    const num = config.skills[index];
-    if (!isLearned(num)) continue;
+    const num = ownedRank(config.skills[index]);
+    if (num <= 0) continue;
     const cond = config.skillConditions[index];
     const interval = config.skillIntervals[index];
     if (cond.onTimer && interval > 0 && secondsElapsed % interval === 0) {
@@ -486,7 +505,7 @@ function selectAttackSkill(world: World, hero: Entity, config: MuHelperConfig): 
     if (cond.onCondition && nearby >= cond.minMobs) return num;
   }
 
-  return isLearned(config.skills[0]) ? config.skills[0] : 0;
+  return ownedRank(config.skills[0]);
 }
 
 /** `CMuHelper::Attack` (+ `SimulateComboAttack`) through the cast seam. */
@@ -510,8 +529,9 @@ function attack(world: World, hero: Entity, config: MuHelperConfig): void {
   }
 
   let skillNum: number;
-  if (config.useCombo && config.skills.every(n => isLearned(n))) {
-    skillNum = config.skills[comboState];
+  const comboSkills = config.useCombo ? config.skills.map(ownedRank) : [];
+  if (config.useCombo && comboSkills.every(n => n > 0)) {
+    skillNum = comboSkills[comboState];
     comboState = (comboState + 1) % 3;
   } else {
     skillNum = selectAttackSkill(world, hero, config);
