@@ -24,8 +24,9 @@ import {
   SetFriendOnlineStatePacket,
 } from '@versions/shared/packets/ClientToServerPackets';
 import { playUiSound } from '../../controllers/sound/sfx';
+import { buildFriendDetailsRequest, buildIgnoreRequest, type FriendDetails } from './friendDetails';
 
-export type MessengerTab = 'friends' | 'letters' | 'rooms';
+export type MessengerTab = 'friends' | 'ignored' | 'letters' | 'rooms';
 
 /** The window the letter box opens on top of itself: read or write. */
 type LetterView =
@@ -44,6 +45,10 @@ export const Messenger = new (class _Messenger {
   friends: Friend[] = [];
   /** The row the friend list has selected, by name. */
   selectedFriend = '';
+  /** Level, class and map of the friends by name; null until a server which knows them answered. */
+  details: ReadonlyMap<string, FriendDetails> | null = null;
+  ignored: FriendDetails[] = [];
+  selectedIgnored = '';
 
   letters: Letter[] = [];
   /** `MaximumLetterCount` from MessengerInitialization. */
@@ -66,6 +71,9 @@ export const Messenger = new (class _Messenger {
       tab: observable,
       friends: observable.shallow,
       selectedFriend: observable,
+      details: observable.ref,
+      ignored: observable.ref,
+      selectedIgnored: observable,
       letters: observable.shallow,
       maxLetters: observable,
       selectedLetter: observable,
@@ -90,6 +98,9 @@ export const Messenger = new (class _Messenger {
     this.tab = 'friends';
     this.friends = [];
     this.selectedFriend = '';
+    this.details = null;
+    this.ignored = [];
+    this.selectedIgnored = '';
     this.letters = [];
     this.maxLetters = 0;
     this.selectedLetter = -1;
@@ -134,6 +145,12 @@ export const Messenger = new (class _Messenger {
   selectFriend(name: string): void {
     runInAction(() => {
       this.selectedFriend = name;
+    });
+  }
+
+  selectIgnored(name: string): void {
+    runInAction(() => {
+      this.selectedIgnored = name;
     });
   }
 
@@ -222,6 +239,38 @@ export const Messenger = new (class _Messenger {
     runInAction(() => {
       this.appearOffline = offline;
     });
+  }
+
+  // ---- details and ignore list (head code CE) -----------------------------
+
+  /** The window asks when it opens and every 15 seconds while it is open. */
+  requestDetails(): void {
+    Session.sendToGS(buildFriendDetailsRequest());
+  }
+
+  setDetails(details: FriendDetails[]): void {
+    runInAction(() => {
+      this.details = new Map(details.map(d => [d.name, d]));
+    });
+  }
+
+  setIgnored(ignored: FriendDetails[]): void {
+    runInAction(() => {
+      this.ignored = ignored;
+      if (!ignored.some(d => d.name === this.selectedIgnored)) this.selectedIgnored = '';
+    });
+  }
+
+  /** The server finds the character, ends a friendship with it and sends the new list. */
+  ignore(name: string): boolean {
+    const target = name.trim();
+    if (!target) return false;
+    Session.sendToGS(buildIgnoreRequest(true, target));
+    return true;
+  }
+
+  stopIgnoring(name: string): void {
+    Session.sendToGS(buildIgnoreRequest(false, name));
   }
 
   /** The Talk button: put the friend in the chat box's whisper field. */

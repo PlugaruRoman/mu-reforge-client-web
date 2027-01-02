@@ -8,6 +8,7 @@ import { WorldLabel } from '@/controllers/interface/components/world_label';
 import { NameTags } from '../name_tags';
 import { PartyBars } from '../party_bars';
 import { EmojiBubbles } from '../emoji_bubbles';
+import { DebuffRows } from '../debuff_rows';
 import { useRenderId, useEventBus } from '@/controllers/interface/hooks';
 import { onScreenPosition } from '@/controllers/interface/screenPositionBus';
 import { dropLabel } from '@/controllers/item_rules';
@@ -218,6 +219,7 @@ export const WorldObjects = observer(() => {
       ))}
       <NameTags />
       <PartyBars />
+      <DebuffRows />
       <EmojiBubbles />
     </div>
   );

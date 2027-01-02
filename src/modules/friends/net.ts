@@ -3,6 +3,7 @@ import { ChatRooms } from '../chat/chatRooms';
 import { EventBus } from '@/core/eventBus';
 import { FRIEND_OFFLINE } from './friendList';
 import { Messenger } from './messenger';
+import { parseFriendDetails } from './friendDetails';
 import { Social } from '../social/social';
 import { t, type TextKey } from '@/i18n';
 import { UI_BUS, playSfx } from '@/controllers/sound/sfx';
@@ -70,6 +71,16 @@ export function installNet(): void {
   EventBus.on('FriendOnlineStateUpdate', packet => {
     const p = new FriendOnlineStateUpdatePacket(packet);
     Messenger.setFriendState(cleanName(p.FriendName), friendServer(p.ServerId));
+  });
+
+  // Our server's CE 01 / CE 02, the answers to `Messenger.requestDetails` and to a change of the ignore list.
+  EventBus.on('FriendDetails', view => {
+    const details = parseFriendDetails(view);
+    if (details) Messenger.setDetails(details);
+  });
+  EventBus.on('IgnoreList', view => {
+    const ignored = parseFriendDetails(view);
+    if (ignored) Messenger.setIgnored(ignored);
   });
 
   /** FriendRequest (0xC2): another player wants to add the hero. */

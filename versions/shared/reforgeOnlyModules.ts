@@ -35,4 +35,6 @@ export const REFORGE_ONLY_MODULES: readonly string[] = [
   'party_search',
   'missions',
   'boss_zones',
+  'debuffs',
+  'event_portal',
 ];

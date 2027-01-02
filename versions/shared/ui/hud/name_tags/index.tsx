@@ -38,6 +38,7 @@ import { GuildMemberRoleEnum } from '@versions/shared/packets/ServerToClientPack
 import { devQuery } from '@/core/devSeams';
 import { onLanguageChanged } from '@/i18n';
 import { EmojiText } from '../../components/emoji_text';
+import { tagTops } from '../world_objects/overhead';
 import {
   type TagInputs,
   type TagSlot,
@@ -476,9 +477,13 @@ export const NameTags = () => {
     const offAny = onAnyScreenPosition(visibility);
     // Inside the ECS pass, before scene.render: the balloons land in the
     // frame their positions were projected for.
-    const offEnd = onScreenPositionFrameEnd(() =>
-      layoutTags(slots.values(), viewW, viewH)
-    );
+    const offEnd = onScreenPositionFrameEnd(() => {
+      layoutTags(slots.values(), viewW, viewH);
+      for (const slot of slots.values()) {
+        if (slot.visible && slot.height > 0) tagTops.set(slot.entity, slot.ty);
+        else tagTops.delete(slot.entity);
+      }
+    });
     return () => {
       offAny();
       offEnd();

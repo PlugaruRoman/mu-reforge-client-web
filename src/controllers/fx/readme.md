@@ -316,6 +316,10 @@ so the private `_colorsTexture` is cleared first. Used by `joint.ts`, `itemCrack
 The zones of our server's boss skills, drawn from `modules/boss_zones/zones.ts`: one mesh and one draw per cast, vertex
 colours only.
 
+### eventPortal.ts
+The shine of the Crimson Portal in Tarkan (`modules/event_portal`): two turning flares and a light, lit by `update`
+itself, so a map change needs no new spawn.
+
 ### homing.ts
 Each joint starts `radius` out on the upper half sphere, gains `accel` a tick (`Velocity += 4`),
 turns on the centre (`MoveHumming`), loses light by `decay` and stamps a BITMAP_SHINY+1 on the

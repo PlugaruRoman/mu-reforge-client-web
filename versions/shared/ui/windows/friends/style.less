@@ -102,6 +102,82 @@
     }
   }
 
+  // A friend or an ignored character: the portrait of the class and three lines.
+  .messenger-person {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px;
+    border-bottom: 1px solid #7a6b4540;
+    cursor: pointer;
+    color: #e2e2e2;
+
+    &:hover {
+      background-color: #ffffff14;
+    }
+    &.selected {
+      background: linear-gradient(90deg, #82561cbe, #82561c3c);
+    }
+    b {
+      color: #ffd678;
+    }
+    .details {
+      font-size: 10px;
+    }
+    .place {
+      font-size: 10px;
+      color: #aaa091;
+    }
+    &.ignored b {
+      color: #e2e2e2;
+    }
+    &.offline {
+      &,
+      b,
+      .place {
+        color: #8c8c8c;
+      }
+      .messenger-portrait {
+        filter: grayscale(1) brightness(0.6);
+      }
+    }
+  }
+
+  .messenger-portrait {
+    flex: none;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #92867a;
+    // 4 x 2 tiles; the component moves the tile of the class in.
+    background: url('./classes.webp') 0 0 / 400% 200%;
+  }
+
+  .messenger-who {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .messenger-line {
+    display: block;
+    line-height: 12px;
+    min-height: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    .messenger-dot {
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+  }
+
+  .messenger-online {
+    float: right;
+    color: #a8a8a8;
+  }
+
   .messenger-dot {
     flex: none;
     width: 5px;
@@ -109,6 +185,10 @@
     border-radius: 50%;
     background-color: #4a4a4a;
 
+    &.ignored {
+      background-color: #d8503c;
+    }
+    &.online,
     &.on {
       background-color: #46e04a;
     }
@@ -154,6 +234,15 @@
     display: flex;
     gap: 3px;
     align-items: center;
+
+    // Five things do not fit into one line.
+    &.wrap {
+      flex-wrap: wrap;
+
+      button {
+        flex: 1 0 30%;
+      }
+    }
   }
 
   .messenger-hide {

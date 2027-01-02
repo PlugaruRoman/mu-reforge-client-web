@@ -9,6 +9,7 @@ import { useRenderId } from '@/controllers/interface/hooks';
 import { onScreenPosition } from '@/controllers/interface/screenPositionBus';
 import type { Entity } from '@/ecs/world';
 import { stableKeyOf } from '@/core/stableKey';
+import { partyBarTops } from '../world_objects/overhead';
 
 type PartyEntity = With<Entity, 'objectNameInWorld' | 'screenPosition'>;
 
@@ -54,6 +55,7 @@ const PartyBar = observer(
               screenPosition.y - OFFSET_Y
             )}px)`
           : 'translate(-10000px, -10000px)';
+        partyBarTops.set(entity, screenPosition.y - OFFSET_Y);
 
         const now = Ecs.world?.currentPointerTarget === entity;
         if (now !== hoveredRef.current) {
@@ -61,7 +63,11 @@ const PartyBar = observer(
           setHovered(now);
         }
       };
-      return onScreenPosition(entity, handler);
+      const off = onScreenPosition(entity, handler);
+      return () => {
+        off();
+        partyBarTops.delete(entity);
+      };
     }, [entity]);
 
     const filled = Math.max(0, Math.min(STEPS, step));

@@ -60,6 +60,8 @@ import guildBrowser from './guild_browser/module';
 import partySearch from './party_search/module';
 import missions from './missions/module';
 import bossZones from './boss_zones/module';
+import debuffs from './debuffs/module';
+import eventPortal from './event_portal/module';
 import gm from './gm/module';
 import credits from './credits/module';
 
@@ -123,6 +125,8 @@ export const MODULES: readonly ModuleDef[] = [
   partySearch,
   missions,
   bossZones,
+  debuffs,
+  eventPortal,
   gm,
   credits,
 ];

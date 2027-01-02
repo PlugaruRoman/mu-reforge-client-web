@@ -212,6 +212,8 @@ const ColumnArt = observer(() => (
 type MuItemWindowProps = {
   id: string;
   column?: number;
+  /** Opens in the middle of the screen instead of docking to a column on the right edge. */
+  centered?: boolean;
   /**
    * The window's size on a phone when it lays itself out again there (the inventory: wide and low,
    * as our Android client's mobile my_inventory.rcss). It draws on a flat dark plate with a gold rim
@@ -231,7 +233,7 @@ type MuItemWindowProps = {
 };
 
 export const MuItemWindow = observer(
-  ({ id, column: askedColumn = 0, phoneSize, className, style, label, onClose, children }: MuItemWindowProps) => {
+  ({ id, column: askedColumn = 0, centered = false, phoneSize, className, style, label, onClose, children }: MuItemWindowProps) => {
     const column = packedColumn(id) ?? askedColumn;
     const back = useMuSprite(BACK_SPRITE);
     const phone = isMobileDevice();
@@ -245,9 +247,11 @@ export const MuItemWindow = observer(
     });
     const stackRef = chrome.ref as (el: HTMLElement | null) => void;
     useEffect(() => {
+      // In the middle it covers no corner and takes no column from the docked ones.
+      if (centered) return;
       runInAction(() => dockedColumns.set(id, column));
       return () => runInAction(() => void dockedColumns.delete(id));
-    }, [id, column]);
+    }, [id, column, centered]);
     // Docked, a column or the bar may not push the window off a small screen (a phone): the
     // fit-capped scale makes it fit, so it slides left / down over the bar until it does.
     const viewport = useUiViewport();
@@ -268,8 +272,10 @@ export const MuItemWindow = observer(
     }, [phone, id]);
     const right = phone
       ? phoneRight(id, column, drawnWidth, viewport.width)
-      : Math.max(0, Math.min(column * drawnWidth, viewport.width - drawnWidth));
-    const bottom = phone
+      : centered
+        ? Math.max(0, (viewport.width - drawnWidth) / 2)
+        : Math.max(0, Math.min(column * drawnWidth, viewport.width - drawnWidth));
+    const bottom = phone || centered
       ? Math.max(0, (viewport.height - height * chrome.scale) / 2)
       : Math.max(0, Math.min(bottomBarScreenHeight(), viewport.height - WINDOW_HEIGHT * chrome.scale));
     // Joins the stack and takes the focus, so the window is the keyboard's

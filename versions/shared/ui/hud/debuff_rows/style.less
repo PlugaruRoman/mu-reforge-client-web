@@ -1,0 +1,36 @@
+.debuff-rows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  .debuff-row {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: none;
+    gap: calc(var(--debuff-size) * 0.04);
+    will-change: transform;
+  }
+
+  // The strip: 15 icons and the whole gold ring, which the elapsed time eats clockwise from the top.
+  .debuff-icon,
+  .debuff-icon::after {
+    width: var(--debuff-size);
+    height: var(--debuff-size);
+    background: url('./debuffs.webp') 0 0 / 1600% 100% no-repeat;
+  }
+
+  .debuff-icon {
+    flex: none;
+    background-position-x: calc(var(--tile) * 100% / 15);
+
+    &::after {
+      content: '';
+      display: block;
+      background-position-x: 100%;
+      -webkit-mask-image: conic-gradient(transparent var(--gone), #000 0);
+      mask-image: conic-gradient(transparent var(--gone), #000 0);
+    }
+  }
+}

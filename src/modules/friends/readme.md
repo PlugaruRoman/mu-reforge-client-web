@@ -9,6 +9,8 @@ actions that send friend and letter requests. Chat rooms with friends live in
   lists (`friends`, `letters`, `unreadLetters`), `friendRequest`, and the actions below.
 - friend actions: `requestAddFriend(name)`, `respondToFriendRequest(ok)`, `deleteFriend(name)`,
   `setAppearOffline(offline)`, `whisperFriend(name)` (fills the chat whisper field).
+- details and ignore list (our server only): `details`, `ignored`, `requestDetails()`, `ignore(name)`,
+  `stopIgnoring(name)`; the frames and the rows are in `friendDetails.ts`.
 - letter actions: `openLetter(index)`, `deleteLetter(index)`, `composeLetter(to, subject)`,
   `updateDraft(patch)`, `sendLetter()`, `closeLetterView()`.
 - `Messenger.reset()`: clears everything per character.
@@ -38,9 +40,12 @@ actions that send friend and letter requests. Chat rooms with friends live in
 - `AddLetter`: one letter row; a `New` one also plays the mail sound and prints a line.
 - `OpenLetter`: the body of the opened letter.
 - `RemoveLetter`: a letter was deleted, or a failure line.
+- `FriendDetails` / `IgnoreList` (CE 01 / CE 02): state, class, levels and map of the friends and of the
+  ignored characters. Hand-written; a server without them leaves `details` null and the list plain.
 - `LetterSendResponse`: the send result as a system or error line; ends `sending`.
 - Outgoing: `FriendListRequest`, `FriendAddRequest`, `FriendAddResponse`, `FriendDelete`,
-  `SetFriendOnlineState`, `LetterListRequest`, `LetterReadRequest`, `LetterDeleteRequest`, `LetterSendRequest`.
+  `SetFriendOnlineState`, `LetterListRequest`, `LetterReadRequest`, `LetterDeleteRequest`, `LetterSendRequest`;
+  CE 01 (ask for both lists), CE 02 / CE 03 (ignore / no more).
 
 ## Depends on / used by
 - uses: `social/social.ts` (system lines, whisper target), `chat/chatRooms.ts`, `chat/chat.ts`
@@ -56,4 +61,5 @@ actions that send friend and letter requests. Chat rooms with friends live in
 - change the window: `versions/shared/ui/windows/friends/index.tsx`.
 
 ## Tests
-- none yet.
+- `friendDetails.test.ts`: reading and building the CE frames.
+- `letters.test.ts`: the letter list.

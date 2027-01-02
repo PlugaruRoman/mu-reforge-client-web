@@ -19,7 +19,7 @@ Always-on interface elements, one folder per element, same shape as a window. Re
 | Folder | id (slot, order) | Shows | Reads |
 |---|---|---|---|
 | `low_health_overlay` | low_health_overlay (world, 10) | red or blue screen-edge pulse at low health or mana | Hero, options |
-| `world_objects` | world_objects (world, 20) | drop names and tooltips (ALT), and hosts name tags, party bars, emoji bubbles | Ecs.world, drops, options |
+| `world_objects` | world_objects (world, 20) | drop names and tooltips (ALT), and hosts name tags, party bars, debuff rows, emoji bubbles | Ecs.world, drops, options |
 | `damage_numbers` | damage_numbers (world, 30) | floating damage, miss and shield numbers | `objectDamaged` events |
 | `target_health_bar` | target_health_bar (hud, 10) | the target's name and health bar | Ecs.world |
 | `map_name_banner` | map_name_banner (hud, 20) | the map name picture on entering a map | Loading.sceneLoading, events |
@@ -37,6 +37,7 @@ Always-on interface elements, one folder per element, same shape as a window. Re
 | `mu_helper_buttons` | mu_helper_buttons (hud, 456) | MU Helper Start / Stop and Settings under the event timers (ours, `muHelperButtons`); only with the `mu_helper` module | mu_helper, events, options |
 | `mobile_controls` | mobile_controls (hud, 490) | the phone's touch HUD, laid out as our Android client's mobile theme: status plate top left (portrait, HP/SD/MP/AG, exp), round shortcuts left of the radar (warp, character, shop, inventory, Menu), joystick, attack button, four skill buttons (hot keys 1-4) with the picker, MU Helper pair, potions, chat; the combat controls step aside while a window is open; hides the bottom bar, the Menu (N) launcher, HUD toggles and helper buttons; installs the touch item gestures (`components/item_grid/touchItems.ts`) | AppState, hero, skills, inventory, mu_helper, social |
 | `name_tags` | - | names and guild marks over characters | Ecs.world, guild, social |
+| `debuff_rows` | - | round debuff icons with a timer ring over the players and the marked monsters (Mu Reforge, `modules/debuffs`); a fixed pool written once a frame after the name tags, standing on the name and the party bar (`world_objects/overhead.ts`) | Ecs.world, debuffs |
 | `party_list` | party_list (hud, 65) | the always-on member list at the top right (`CNewUIPartyListWindow`); left of the corner minimap while that is on, not moved for open windows (ours are scaled and dragged) | social, skills, Ecs.world |
 | `party_bars` | - | party member HP pips over heads | social |
 | `emoji_bubbles` | - | a character's emoji bubble | chat |

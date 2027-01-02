@@ -67,6 +67,7 @@ Controllers, ECS systems and `app/boot.tsx` add theirs at runtime, after the mod
 - [chat](chat/readme.md): chat packets, log model, notices, `/` commands, item links, emojis.
 - [combat](combat/readme.md): attack and skill animations, hits and kills of other objects.
 - [credits](credits/readme.md): the project credits read from GitHub, for the landing and the Ctrl+F8 window.
+- [debuffs](debuffs/readme.md): the debuff icons over the heads and their time (ED 0D / 0E).
 - [drops](drops/readme.md): items and zen on the ground, name tiers, loot filter.
 - [economy](economy/readme.md): the `Economy` store for vault, chaos machine, trade, personal shop.
 - [events](events/readme.md): Blood Castle, Devil Square, Chaos Castle, Duel and the other events.

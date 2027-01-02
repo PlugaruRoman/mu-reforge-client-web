@@ -32,6 +32,16 @@ const en = {
   'friends.roomsCount': 'Chat rooms ({count})',
   'friends.roomAlert': 'New',
   'friends.open': 'Open',
+  'friends.tab.ignored': 'Ignore',
+  'friends.levelClass': 'Lv. {level} {name}',
+  'friends.online': '{count} online',
+  'friends.waiting': 'Request sent',
+  'friends.declined': 'Request declined',
+  'friends.ignore': 'Ignore',
+  'friends.stopIgnoring': 'Remove from the list',
+  'friends.ignoredCount': 'Ignored ({count}/{max})',
+  'friends.ignoredEmpty': 'You ignore nobody.',
+  'friends.blocked': 'Chat and requests blocked',
 };
 
 export default en;

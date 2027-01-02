@@ -26,6 +26,8 @@ import { PARTY_SEARCH_PACKETS } from './partySearch';
 import { GUILD_BROWSER_PACKETS } from './guildBrowser';
 import { GUILD_LEVEL_PACKETS } from './guildLevels';
 import { MISSION_PACKETS } from './missions';
+import { DEBUFF_PACKETS } from './debuffs';
+import { FRIEND_DETAILS_PACKETS } from './friendDetails';
 
 /**
  * The classic packets a ClientVersion(106, 3) never gets: the `[MinimumClient(106, 3)]` plug-in
@@ -82,7 +84,7 @@ const keep = (p: { Name: string }) =>
  * band module would read as a performer's Start / Stop; `band` is in `modulesOff` (../index.ts). FB 01 / 02 are
  * our Missions (`./missions.ts`), so our proxy runs `PING=off` and no ping relay frame arrives.
  */
-export const ServerToClientPackets = [...generated.filter(keep), ChangeMapServerInfoPacket, PingRelayPacket, ShowHealthStatusPacket, ShowBossSkillPacket, BuffValuesPacket, ClassDamageFactorPacket, SkillDamagePacket, ...EVENT_PACKETS, ...SYSTEM_PACKETS, ...ACCOUNT_SYSTEM_PACKETS, ...ITEM_COLLECTION_PACKETS, MarketStoreCurrenciesPacket, ...CASH_SHOP_PACKETS, ...QUEST_BOARD_PACKETS, ...PARTY_SEARCH_PACKETS, ...GUILD_BROWSER_PACKETS, ...GUILD_LEVEL_PACKETS, ...MISSION_PACKETS];
+export const ServerToClientPackets = [...generated.filter(keep), ChangeMapServerInfoPacket, PingRelayPacket, ShowHealthStatusPacket, ShowBossSkillPacket, BuffValuesPacket, ClassDamageFactorPacket, SkillDamagePacket, ...EVENT_PACKETS, ...SYSTEM_PACKETS, ...ACCOUNT_SYSTEM_PACKETS, ...ITEM_COLLECTION_PACKETS, MarketStoreCurrenciesPacket, ...CASH_SHOP_PACKETS, ...QUEST_BOARD_PACKETS, ...PARTY_SEARCH_PACKETS, ...GUILD_BROWSER_PACKETS, ...GUILD_LEVEL_PACKETS, ...MISSION_PACKETS, ...FRIEND_DETAILS_PACKETS, ...DEBUFF_PACKETS];
 export const ClientToServerPackets = generatedRequests.filter(keep);
 export { ChangeMapServerInfoPacket };
 export { ConnectServerPackets } from './ConnectServerPackets';

@@ -1,10 +1,13 @@
 import './style.less';
 import { t, type TextKey } from '@/i18n';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { isKey } from '@/controllers/interface/keyBindings';
 import { Ecs } from '@/ecs/current';
 import { Messenger, type MessengerTab } from '@/modules/friends/messenger';
+import { FriendState, classTile, type FriendDetails } from '@/modules/friends/friendDetails';
+import { getClassName } from '@/modules/hero/characterStats';
+import { mapName } from '@/modules/gm/gmMaps';
 import { ChatRooms } from '@/modules/chat/chatRooms';
 import {
   MAX_FRIENDS,
@@ -37,7 +40,8 @@ const HEAD_CLOSE = { left: 169, top: 7, width: 13, height: 12 };
 
 // GuildConstants::UILayout, shared with the guild window's tab strip.
 const TAB = { x: 12, y: 68, width: 166, height: 22 };
-const TAB_WIDTH = 55;
+/** The server drops more than one question in 3 seconds. */
+const DETAILS_INTERVAL_MS = 15000;
 const LIST = { x: 12, y: 96, width: 166, height: 250 };
 const BUTTONS_Y = 352;
 const EXIT_BUTTON = { x: 13, y: 392, width: 36, height: 29 };
@@ -48,11 +52,16 @@ const EXIT_SPRITE = 'newui_exit_00.OZT';
 
 const TABS: { key: MessengerTab; labelKey: TextKey }[] = [
   { key: 'friends', labelKey: 'friends.tab.friends' },
+  { key: 'ignored', labelKey: 'friends.tab.ignored' },
   { key: 'letters', labelKey: 'friends.tab.letters' },
   { key: 'rooms', labelKey: 'friends.tab.rooms' },
 ];
 
-const TabStrip = observer(() => (
+const TabStrip = observer(() => {
+  // Only a server which answered with the details keeps an ignore list.
+  const tabs = TABS.filter(tab => tab.key !== 'ignored' || Messenger.details);
+  const tabWidth = TAB.width / tabs.length;
+  return (
   <>
     <MuSpriteFrame
       file={TAB_STRIP_SPRITE}
@@ -61,18 +70,18 @@ const TabStrip = observer(() => (
       className="messenger-tab-strip"
       style={{ left: TAB.x, top: TAB.y, backgroundSize: '100% 100%' }}
     />
-    {TABS.map((tab, i) => (
+    {tabs.map((tab, i) => (
       <div
         key={tab.key}
         className={`messenger-tab${Messenger.tab === tab.key ? ' active' : ''}`}
         data-no-drag="true"
-        style={{ left: TAB.x + i * TAB_WIDTH, top: TAB.y, width: TAB_WIDTH, height: TAB.height }}
+        style={{ left: TAB.x + i * tabWidth, top: TAB.y, width: tabWidth, height: TAB.height }}
         onClick={uiClick(() => Messenger.setTab(tab.key))}
       >
         {Messenger.tab === tab.key && (
           <MuSpriteFrame
             file={TAB_ON_SPRITE}
-            width={TAB_WIDTH}
+            width={tabWidth}
             height={TAB.height}
             style={{ position: 'absolute', left: 0, top: 0, backgroundSize: '100% 100%' }}
           />
@@ -81,7 +90,56 @@ const TabStrip = observer(() => (
       </div>
     ))}
   </>
-));
+  );
+});
+
+/** "Lv. 400+200 Grand Master"; empty while the class is unknown. */
+function describe(details: FriendDetails | undefined): string {
+  if (!details || details.serverClass === null) return '';
+  const level = details.masterLevel > 0 ? `${details.level}+${details.masterLevel}` : `${details.level}`;
+  return t('friends.levelClass', { level, name: getClassName(details.serverClass) });
+}
+
+/** The map, or why there is none. */
+function placeOf(details: FriendDetails | undefined, online: boolean, server: number): string {
+  if (online) return details && details.map >= 0 ? mapName(details.map) : t('friends.server', { server });
+  if (details?.state === FriendState.Requested) return t('friends.waiting');
+  if (details?.state === FriendState.Declined) return t('friends.declined');
+  return t('common.offline');
+}
+
+/** The portrait of the class, the name over level and class, and a third line: where, or what is blocked. */
+const Person = (p: {
+  name: string;
+  details: FriendDetails | undefined;
+  place: string;
+  mood: 'online' | 'offline' | 'ignored';
+  selected: boolean;
+  onSelect: () => void;
+  onOpen?: () => void;
+}) => {
+  const tile = classTile(p.details?.serverClass ?? null);
+  return (
+    <div
+      className={`messenger-person ${p.mood}${p.selected ? ' selected' : ''}`}
+      onClick={uiClick(p.onSelect)}
+      onDoubleClick={p.onOpen}
+    >
+      <span
+        className="messenger-portrait"
+        style={{ backgroundPosition: `${((tile % 4) * 100) / 3}% ${Math.floor(tile / 4) * 100}%` }}
+      />
+      <span className="messenger-who">
+        <span className="messenger-line">
+          <span className={`messenger-dot ${p.mood}`} />
+          <b>{p.name}</b>
+        </span>
+        <span className="messenger-line details">{describe(p.details)}</span>
+        <span className="messenger-line place">{p.place}</span>
+      </span>
+    </div>
+  );
+};
 
 /** The original's button 3: chat room when online, whisper otherwise. */
 function talkTo(name: string): void {
@@ -90,13 +148,33 @@ function talkTo(name: string): void {
   else Messenger.whisperFriend(name);
 }
 
-const FriendsTab = observer(() => {
+/** A name and its button: add a friend, ignore somebody. The field clears when the request went out. */
+const NameField = (p: { label: string; onSubmit: (name: string) => boolean }) => {
   const [name, setName] = useState('');
-  const selected = Messenger.selectedFriend;
-
-  const add = () => {
-    if (Messenger.requestAddFriend(name)) setName('');
+  const submit = () => {
+    if (p.onSubmit(name)) setName('');
   };
+  return (
+    <label className="messenger-add">
+      <input
+        value={name}
+        maxLength={10}
+        spellCheck={false}
+        placeholder={t('friends.namePlaceholder')}
+        onChange={e => setName(e.target.value.replace(/[^A-Za-z0-9]/g, ''))}
+        onKeyDown={e => {
+          if (e.key === 'Enter') submit();
+        }}
+      />
+      <button type="button" onClick={uiClick(submit)} disabled={!name}>
+        {p.label}
+      </button>
+    </label>
+  );
+};
+
+const FriendsTab = observer(() => {
+  const selected = Messenger.selectedFriend;
 
   return (
     <div
@@ -109,6 +187,9 @@ const FriendsTab = observer(() => {
           count: Messenger.friends.length,
           max: MAX_FRIENDS,
         })}
+        <span className="messenger-online">
+          {t('friends.online', { count: Messenger.friends.filter(isFriendOnline).length })}
+        </span>
       </div>
       <div className="messenger-list">
         {Messenger.friends.length === 0 && (
@@ -116,42 +197,23 @@ const FriendsTab = observer(() => {
         )}
         {Messenger.friends.map(friend => {
           const online = isFriendOnline(friend);
+          const details = Messenger.details?.get(friend.name);
           return (
-            <div
+            <Person
               key={friend.name}
-              className={`messenger-row${selected === friend.name ? ' selected' : ''}${
-                online ? '' : ' offline'
-              }`}
-              onClick={uiClick(() => Messenger.selectFriend(friend.name))}
-              onDoubleClick={() => talkTo(friend.name)}
-            >
-              <span className={`messenger-dot${online ? ' on' : ''}`} />
-              <span className="messenger-name">{friend.name}</span>
-              <span className="messenger-meta">
-                {online
-                  ? t('friends.server', { server: friend.server })
-                  : t('common.offline')}
-              </span>
-            </div>
+              name={friend.name}
+              details={details}
+              place={placeOf(details, online, friend.server)}
+              mood={online ? 'online' : 'offline'}
+              selected={selected === friend.name}
+              onSelect={() => Messenger.selectFriend(friend.name)}
+              onOpen={() => talkTo(friend.name)}
+            />
           );
         })}
       </div>
 
-      <label className="messenger-add">
-        <input
-          value={name}
-          maxLength={10}
-          spellCheck={false}
-          placeholder={t('friends.namePlaceholder')}
-          onChange={e => setName(e.target.value.replace(/[^A-Za-z0-9]/g, ''))}
-          onKeyDown={e => {
-            if (e.key === 'Enter') add();
-          }}
-        />
-        <button type="button" onClick={uiClick(add)} disabled={!name}>
-          {t('friends.add')}
-        </button>
-      </label>
+      <NameField label={t('friends.add')} onSubmit={name => Messenger.requestAddFriend(name)} />
     </div>
   );
 });
@@ -161,7 +223,7 @@ const FriendsButtons = observer(() => {
   const has = !!selected && Messenger.friends.some(f => f.name === selected);
 
   return (
-    <div className="messenger-buttons" data-no-drag="true" style={{ top: BUTTONS_Y }}>
+    <div className="messenger-buttons wrap" data-no-drag="true" style={{ top: BUTTONS_Y }}>
       <button type="button" disabled={!has} onClick={uiClick(() => talkTo(selected))}>
         {t('friends.talk')}
       </button>
@@ -171,6 +233,11 @@ const FriendsButtons = observer(() => {
       <button type="button" disabled={!has} onClick={uiClick(() => Messenger.deleteFriend(selected))}>
         {t('friends.delete')}
       </button>
+      {Messenger.details && (
+        <button type="button" disabled={!has} onClick={uiClick(() => Messenger.ignore(selected))}>
+          {t('friends.ignore')}
+        </button>
+      )}
       <label className="messenger-hide">
         <input
           type="checkbox"
@@ -182,6 +249,44 @@ const FriendsButtons = observer(() => {
     </div>
   );
 });
+
+/** Nothing these characters write and none of their requests reach the hero (S PlayerIgnoreList.cs). */
+const IgnoredTab = observer(() => (
+  <div
+    className="messenger-body"
+    data-no-drag="true"
+    style={{ left: LIST.x + 8, top: LIST.y + 8, width: LIST.width - 16, height: LIST.height - 16 }}
+  >
+    <div className="messenger-head">{t('friends.ignoredCount', { count: Messenger.ignored.length, max: MAX_FRIENDS })}</div>
+    <div className="messenger-list">
+      {Messenger.ignored.length === 0 && <div className="messenger-empty">{t('friends.ignoredEmpty')}</div>}
+      {Messenger.ignored.map(ignored => (
+        <Person
+          key={ignored.name}
+          name={ignored.name}
+          details={ignored}
+          place={t('friends.blocked')}
+          mood="ignored"
+          selected={Messenger.selectedIgnored === ignored.name}
+          onSelect={() => Messenger.selectIgnored(ignored.name)}
+        />
+      ))}
+    </div>
+    <NameField label={t('friends.ignore')} onSubmit={name => Messenger.ignore(name)} />
+  </div>
+));
+
+const IgnoredButtons = observer(() => (
+  <div className="messenger-buttons" data-no-drag="true" style={{ top: BUTTONS_Y }}>
+    <button
+      type="button"
+      disabled={!Messenger.selectedIgnored}
+      onClick={uiClick(() => Messenger.stopIgnoring(Messenger.selectedIgnored))}
+    >
+      {t('friends.stopIgnoring')}
+    </button>
+  </div>
+));
 
 /**
  * `CUIChatRoomListTabWindow`: the open chat-room windows by name;
@@ -416,7 +521,15 @@ export const FriendWindow = observer(() => {
     else Messenger.closeWindow();
   };
 
-  if (!Messenger.windowEnabled) return null;
+  const open = Messenger.windowEnabled;
+  useEffect(() => {
+    if (!open) return;
+    Messenger.requestDetails();
+    const timer = setInterval(() => Messenger.requestDetails(), DETAILS_INTERVAL_MS);
+    return () => clearInterval(timer);
+  }, [open]);
+
+  if (!open) return null;
 
   const tab = Messenger.tab;
 
@@ -424,7 +537,7 @@ export const FriendWindow = observer(() => {
     <MuItemWindow
       id={WINDOW_ID}
       className="messenger-window"
-      column={2}
+      centered
       label={t('friends.title')}
       onClose={onClose}
     >
@@ -446,8 +559,8 @@ export const FriendWindow = observer(() => {
       />
       <MuTableFrame left={LIST.x} top={LIST.y} width={LIST.width} height={LIST.height} />
 
-      {tab === 'letters' ? <LettersTab /> : tab === 'rooms' ? <RoomsTab /> : <FriendsTab />}
-      {tab === 'letters' ? <LettersButtons /> : tab === 'rooms' ? <RoomsButtons /> : <FriendsButtons />}
+      {tab === 'letters' ? <LettersTab /> : tab === 'ignored' ? <IgnoredTab /> : tab === 'rooms' ? <RoomsTab /> : <FriendsTab />}
+      {tab === 'letters' ? <LettersButtons /> : tab === 'ignored' ? <IgnoredButtons /> : tab === 'rooms' ? <RoomsButtons /> : <FriendsButtons />}
 
       <LetterSheet />
 
